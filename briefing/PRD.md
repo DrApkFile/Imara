@@ -30,7 +30,7 @@ Borrow dollars against your GNOT without selling it, from a contract nobody can 
 |---|---|---|
 | MCR (min collateral ratio) | 150% (15000 bps) | GNOT is young and volatile; testnet oracle is thin |
 | Borrow fee | 0.5% of the borrowed amount, one-time, added to debt | goes to Savings (P1) or Stability Pool (if Savings not shipped) |
-| Liquidation reserve | 2 IMD per trove, minted to the realm's reserve | paid to the liquidator; returned on close |
+| Liquidation reserve | 2 IMD per trove, minted to the realm's reserve | transferred to liquidator on liquidation; burned on close or full redemption |
 | Min net debt | 10 IMD | keeps dust troves out of the index |
 | Liquidator bonus | 0.5% of the trove's collateral, in GNOT | plus the liquidation reserve |
 | Redemption fee | 0.5% of GNOT redeemed | stays with the protocol and goes to SP depositors as GNOT gain |
@@ -38,6 +38,19 @@ Borrow dollars against your GNOT without selling it, from a contract nobody can 
 | Max liquidations per batch call | 10 | gas bound |
 | Oracle min attesters | 3 (Clarion quorum) | |
 | Oracle sane range | $0.0001 to $10,000 | anything outside = unavailable |
+
+Enforced numeric bounds (Q5):
+
+| Domain | Enforced bound / behavior |
+|---|---|
+| Native/token amounts, trove collateral/debt, aggregate collateral/debt, SP deposits/gains, surplus and unallocated redemption fees, savings assets/shares | 0 to 9,223,372,036,854,775,807 base units (MaxInt64); nonzero entry points reject zero |
+| Checked unsigned intermediates, savings virtual additions and cumulative fee counter | 0 to 18,446,744,073,709,551,615 (MaxUint64); overflow is `ERR_MATH` |
+| SP product P | uint64, initially 1e18; partial offsets rescale by 1e9 until P ≥ 1e9 (at most three rescalings per offset); full depletion resets P and starts a new epoch |
+| New/refreshed SP deposit snapshot | compounded principal + addition ≤ current P, also subject to amount/aggregate caps; `ERR_MATH` otherwise; existing withdrawals and claims remain available |
+| SP sum S / payout intermediates | checked unsigned 128-bit S and 192-bit products; out-of-domain results fail with `ERR_MATH`; fixed-point remainders stay in SP custody |
+| SP gain traversal | current plus five later scales; from the sixth later scale the maximum representable entitlement is zero |
+| Savings display history | launch block to current block; no rate below 22,600 elapsed blocks; unrepresentable display rate is explicitly unavailable |
+| Per-call traversal | at most 20 troves inspected by redemption/list page, 10 liquidated per batch, six radix steps per wide division, five scale steps per wide gain |
 
 Parameters are constants in code. There is no admin setter in the live instance. That is the pitch.
 
@@ -68,17 +81,23 @@ account, collateral sent back.
 
 **Liquidate(addr) / LiquidateBatch(n).** Allowed when ICR < MCR. Lowest ICR = lowest NICR at a
 given price, so batch walks the index from the bottom.
-Offset: the SP's IMD absorbs (debt − reserve) and is burned; the SP depositors receive the
-collateral minus the liquidator bonus as GNOT gain; the liquidator gets the bonus and the reserve.
-P0 rule: if SP IMD < debt − reserve, revert with `ERR_SP_INSUFFICIENT` (fail closed, documented).
+Offset: the SP's IMD absorbs the FULL trove debt (including the reserve) and is burned; the SP depositors receive the
+collateral minus the liquidator bonus as GNOT gain; the liquidator gets the 0.5% GNOT bonus
+and the existing 2 IMD reserve by transfer. The reserve is not burned again: total supply and
+aggregate trove debt both decrease by the full trove debt, preserving INV-1.
+P0 rule: if SP IMD < full debt, revert with `ERR_SP_INSUFFICIENT` (fail closed, documented).
 P2 replaces this with Liquity-style redistribution.
 
 **Redeem(amount, maxFeeBps).** Burns `amount` IMD from the caller and pays GNOT worth `amount`
 at the oracle price minus the redemption fee, taken from troves in ascending NICR order,
 skipping troves with ICR < 100%. If a partial redemption would leave net debt below the minimum,
-that trove is fully redeemed: its debt goes to zero, the trove closes and the owner's leftover
-collateral moves to a surplus balance claimable with `ClaimSurplus`. Stops after 20 troves;
-returns the amount actually redeemed.
+fully redeem it only if the remaining requested budget covers all its net debt; otherwise stop
+before that trove without creating dust or skipping it. On full redemption burn net debt from
+the redeemer and reserve IMD from the reserve account, close the trove and credit the owner's
+leftover collateral to a surplus balance claimable with `ClaimSurplus`. Stops after inspecting 20 troves;
+returns the amount actually redeemed. Redemption fees earned with no SP deposits are retained
+as `UnallocatedRedemptionFees` (ugnot), shown on `:params`, included in custody and excluded
+from future depositors' gains.
 
 **Stability Pool.** Liquity's product-sum algorithm ("Scalable Reward Distribution with
 Compounding Stakes"): running product P, sum S, epoch and scale, per-depositor snapshots.
@@ -87,7 +106,14 @@ their compounded deposit.
 
 **Savings (P1).** sIMD shares, assets = IMD held by the vault. Fees minted into the vault raise
 the share price. Use virtual shares and assets (offset 1e6) against the first-depositor
-inflation attack. Deposit rounds shares down; withdraw rounds assets down.
+inflation attack. Deposit rounds shares down; withdraw rounds assets down. Track cumulative
+borrow fees minted to the vault (exclude donations and deposits). The savings page shows
+share price (IMD per share, with virtual offset), total fees to savers and the simple realised
+annualised rate since deployment: `(current share price / launch share price − 1) ×
+8,249,000 / elapsed blocks`, labelled "realised, not a promise". Launch share price is 1 IMD/share.
+The estimate uses 22,600 blocks/day × 365; block times vary, so this is not a wall-clock return.
+Below 22,600 blocks show "not enough history". Compute with checked integer maths, without
+compounding; disclose when a display value cannot be represented.
 
 **Trove index.** avl tree keyed by `zero-padded NICR + ":" + address`. Re-key on every change
 to coll or debt. NICR does not change with price, so the order stays valid.
@@ -95,7 +121,7 @@ to coll or debt. NICR does not change with price, so the order stays valid.
 ## 7. Invariants (each one has a test, see AGENTS.md)
 - **INV-1 Supply.** IMD total supply == Σ trove debt. (Every IMD minted is someone's debt.)
 - **INV-2 Custody.** Realm ugnot balance == Σ trove coll + SP unclaimed gains + surplus + dust
-  counter. Never less.
+  counter + UnallocatedRedemptionFees. Never less.
 - **INV-3 Safety.** After Open/Borrow/WithdrawColl, the trove's ICR ≥ MCR.
 - **INV-4 Mint/burn paths.** Only Open/Borrow (+fee/reserve) mint. Only Repay/Close/Redeem/
   SP offset burn.
@@ -117,7 +143,8 @@ ERR_MATH, ERR_NOT_DEPLOYER, ERR_DEMO_ONLY`
 | demo | `gno.land/r/<addr>/imara/demo` | DemoFeed | liquidation and redemption demo for the video |
 | math | `gno.land/p/<addr>/imara/mathx/v1` | — | pure maths |
 Same source; `scripts/build-instances.sh` writes the two realm dirs from `gno/r/imara/v1` with a
-different `config.gno`.
+different `config.gno`, module metadata and mechanically renamed `demo` package clauses;
+protocol behavior stays shared.
 
 ## 10. Render pages
 `/` system health (total coll, debt, TCR, price + source + freshness, SP size, savings rate,

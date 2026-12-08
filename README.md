@@ -34,12 +34,17 @@ actions when no fresh price is available. The team plans to run Clarion's three 
 
 ## Local contracts
 The core, Stability Pool, redemptions and savings contracts are implemented locally. No protocol
-instance has been deployed by this task. See `evidence/contracts/SUMMARY.json` for validation, the local initialized-storage estimate, and retained test runs.
+instance has been deployed by this task. See [M4.1 validation](evidence/contracts/M4.1.md)
+for the current tests. `evidence/contracts/SUMMARY.json` retains the earlier M4 validation
+and storage estimate; it is not an estimate for the changed M4.1 sources.
 
-Pending PRD clarification in `briefing/QUESTIONS.md`, liquidations burn the 2 IMD reserve and
-pay the GNOT bonus. Redemptions stop when a full close would exceed the remaining budget, and
-fees earned while the SP is empty remain protocol dust. Savings uses per-account sIMD shares
-with a 1e6 virtual asset/share offset; withdrawals take shares. SP additions must fit the current per-account precision limit shown on `:sp`. Oversized additions fail with `ERR_MATH`. No annualized yield is promised.
+Liquidations burn the full trove debt from the SP and transfer the existing 2 IMD reserve
+plus the 0.5% GNOT bonus to the liquidator (INV-1). Redemptions stop when a full close would exceed the remaining budget, and
+fees earned while the SP is empty remain separately accounted as `UnallocatedRedemptionFees`
+on `:params`, unavailable to future depositors. Savings uses per-account sIMD shares
+with a 1e6 virtual asset/share offset; withdrawals take shares. SP additions must fit the current per-account precision limit shown on `:sp`. Oversized additions fail with `ERR_MATH`. Savings shows share price, total borrow fees to savers and a simple realised annualised rate
+since launch, labelled "realised, not a promise"; below 22,600 blocks it shows "not enough history".
+The estimate assumes 22,600 blocks/day (8,249,000/year); block times vary.
 
 ## License
 To be chosen before submission.

@@ -2,14 +2,55 @@ package imara
 
 import (
 	"chain"
+	"chain/runtime"
 
+	"gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1"
 	"gno.land/p/nt/avl/v0"
 )
 
 const SavingsVirtualOffset uint64 = 1000000
+const SavingsMinHistoryBlocks uint64 = 22600
+const SavingsBlocksPerYear uint64 = 8249000
 
 var savingsShares avl.Tree
 var totalSavingsShares uint64
+var savingsLaunchHeight int64
+var totalSavingsFees uint64
+
+func SavingsTotalFees() uint64 { return totalSavingsFees }
+func SavingsSharePrice() uint64 {
+	return assetsForShares(1000000, SavingsAssets(), totalSavingsShares)
+}
+
+func savingsRateBps(sharePrice, elapsed uint64) (uint64, bool) {
+	if elapsed < SavingsMinHistoryBlocks || sharePrice < 1000000 {
+		return 0, false
+	}
+	// 8,249,000 * 10,000 / 1,000,000 = 82,490; no rounded intermediate.
+	return mathx.MulDiv(sharePrice-1000000, SavingsBlocksPerYear/100, elapsed)
+}
+
+func savingsRateText() string {
+	elapsed := runtime.ChainHeight() - savingsLaunchHeight
+	if elapsed < int64(SavingsMinHistoryBlocks) {
+		return "not enough history (below 22,600 blocks); realised, not a promise"
+	}
+	rate, ok := savingsRateBps(SavingsSharePrice(), uint64(elapsed))
+	if !ok {
+		return "— (rate outside display range); realised, not a promise"
+	}
+	fraction := u(rate % 100)
+	if rate%100 < 10 {
+		fraction = "0" + fraction
+	}
+	return u(rate/100) + "." + fraction + "% (realised, not a promise)"
+}
+
+func mintSavingsFee(fee, total uint64) {
+	mint(savingsAddress, fee)
+	totalSavingsFees = total
+	chain.Emit("savings_fee", "amount", u(fee), "total_fees", u(totalSavingsFees))
+}
 
 func SavingsAssets() uint64 { return BalanceOf(savingsAddress) }
 func SavingsShares() uint64 { return totalSavingsShares }

@@ -13,15 +13,17 @@ const spScaleFactor uint64 = 1000000000
 // S is collateral per deposit weighted by P. Prior epoch/scale sums remain
 // available to old snapshots; neither AVL tree is exposed outside this realm.
 var (
-	spP          uint64 = spPrecision
-	spEpoch      uint64
-	spScale      uint64
-	spTotal      uint64
-	spCollateral uint64
-	protocolDust uint64
-	spSums       avl.Tree
-	spDepositors avl.Tree
+	spP                       uint64 = spPrecision
+	spEpoch                   uint64
+	spScale                   uint64
+	spTotal                   uint64
+	spCollateral              uint64
+	unallocatedRedemptionFees uint64
+	spSums                    avl.Tree
+	spDepositors              avl.Tree
 )
+
+func UnallocatedRedemptionFees() uint64 { return unallocatedRedemptionFees }
 
 type spSnapshot struct {
 	Deposit uint64
@@ -122,7 +124,7 @@ func distributeSP(collateral uint64) {
 		return
 	}
 	if spTotal == 0 {
-		protocolDust = add(protocolDust, collateral)
+		unallocatedRedemptionFees = add(unallocatedRedemptionFees, collateral)
 		return
 	}
 	delta := weightedSum(collateral, spP, spTotal)

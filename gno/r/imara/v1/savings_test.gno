@@ -3,6 +3,7 @@ package imara
 import (
 	"chain"
 	"math/bits"
+	"strings"
 	"testing"
 )
 
@@ -226,4 +227,61 @@ func TestNativeCustody_unsolicited_transfers_are_visible_as_dust(cur realm, t *t
 	if bank != 123 || assigned != 0 || dust != 123 {
 		t.Fatal("unattributed GNOT must remain dust")
 	}
+}
+
+func TestSavings_realised_annualised_rate_uses_share_price_and_elapsed_blocks(t *testing.T) {
+	if _, ok := savingsRateBps(1100000, 22599); ok {
+		t.Fatal("rate must wait for 22,600 blocks of history")
+	}
+	if rate, ok := savingsRateBps(1100000, 22600); !ok || rate != 365000 {
+		t.Fatal("10% share-price increase over one estimated day must annualise simply")
+	}
+	if rate, ok := savingsRateBps(1100000, SavingsBlocksPerYear); !ok || rate != 1000 {
+		t.Fatal("one year at 10% share-price change must report 10%")
+	}
+	if rate, ok := savingsRateBps(1000000, SavingsBlocksPerYear); !ok || rate != 0 {
+		t.Fatal("unchanged share price must show zero")
+	}
+	if rate, ok := savingsRateBps(1100001, SavingsBlocksPerYear); !ok || rate != 1000 {
+		t.Fatal("rate rounds down")
+	}
+	if rate, ok := savingsRateBps(1100000, maxAmount); !ok || rate != 0 {
+		t.Fatal("long history must not overflow a denominator")
+	}
+	if _, ok := savingsRateBps(maxAmount, SavingsMinHistoryBlocks); ok {
+		t.Fatal("unrepresentable display rate must be unavailable")
+	}
+}
+
+func TestSavings_page_shows_fees_share_price_and_history_from_launch(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	if SavingsSharePrice() != 1000000 || SavingsTotalFees() != 0 {
+		t.Fatal("launch share price must be one with zero fees")
+	}
+	testing.SetRealm(testing.NewUserRealm(alice))
+	fundNative(1000000000)
+	OpenTrove(cross(cur), 100000000)
+	testing.SetOriginSend(chain.Coins{})
+	DepositSavings(cross(cur), 10000000)
+	Borrow(cross(cur), 1000000)
+	fees := SavingsTotalFees()
+	if fees != 505000 {
+		t.Fatal("opening and borrowing fees must accrue cumulatively")
+	}
+	Transfer(cross(cur), savingsAddress, 1000000)
+	WithdrawSavings(cross(cur), SavingsSharesOf(alice)/2)
+	if SavingsTotalFees() != fees {
+		t.Fatal("donations and withdrawals must not change cumulative fees")
+	}
+	testing.SetHeight(22699)
+	page := Render(":savings")
+	if !strings.Contains(page, "not enough history") || !strings.Contains(page, "Total fees to savers (micro-IMD): 505000") || !strings.Contains(page, "Share price") {
+		t.Fatal("savings page must show share price, cumulative fees and insufficient history since launch")
+	}
+	testing.SetHeight(22700)
+	page = Render(":savings")
+	if strings.Contains(page, "not enough history") || !strings.Contains(page, "% (realised, not a promise)") || !strings.Contains(page, "22,600 blocks/day") {
+		t.Fatal("savings page must disclose realised rate and block-time assumption at threshold")
+	}
+	assertSavings(t)
 }

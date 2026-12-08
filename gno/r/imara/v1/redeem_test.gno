@@ -3,6 +3,7 @@ package imara
 import (
 	"chain"
 	"chain/banker"
+	"strings"
 	"testing"
 )
 
@@ -63,8 +64,8 @@ func TestRedemption_skips_ICR_below_one_hundred_and_enforces_fee_balance_and_fre
 	if Redeem(cross(cur), 20100000, 50) != 20100000 || GetTrove(bob) != oldBob || GetTrove(carol).Debt != 0 {
 		t.Fatal("skip below 100%")
 	}
-	if protocolDust != 201000 {
-		t.Fatal("empty SP fee must remain protocol dust")
+	if unallocatedRedemptionFees != 201000 {
+		t.Fatal("empty SP fee must remain unallocated")
 	}
 	testing.SetRealm(testing.NewUserRealm(carol))
 	expect(t, ErrInsufficientIMD, func() { Redeem(cross(cur), 30000000, 50) })
@@ -131,5 +132,31 @@ func TestRedemption_walk_counts_skipped_troves_and_stops_after_twenty(cur realm,
 	if Redeem(cross(cur), 500000000, 50) != 402000000 || troves.Size() != 2 {
 		t.Fatal("20 trove redemption bound")
 	}
+	assertCustody(t)
+}
+
+func TestT03_empty_SP_fees_are_unallocated_visible_and_unclaimable_by_later_depositors(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(alice))
+	fundNative(1000000000)
+	OpenTrove(cross(cur), 100000000)
+	testing.SetOriginSend(chain.Coins{})
+	Redeem(cross(cur), 10000000, 50)
+	if UnallocatedRedemptionFees() != 50000 || !strings.Contains(Render(":params"), "UnallocatedRedemptionFees (ugnot): 50000") {
+		t.Fatal("empty-SP fee must be named and visible on params")
+	}
+	bank, assigned, dust := NativeCustody()
+	if bank != assigned || dust != 0 {
+		t.Fatal("unallocated fees must remain explicitly assigned custody")
+	}
+	DepositSP(cross(cur), 10000000)
+	if SPGainOf(alice) != 0 {
+		t.Fatal("later depositor inherited past redemption fees")
+	}
+	Redeem(cross(cur), 10000000, 50)
+	if SPGainOf(alice) != 50000 || UnallocatedRedemptionFees() != 50000 {
+		t.Fatal("new fees go to SP without reallocating past fees")
+	}
+	ClaimSPGains(cross(cur))
 	assertCustody(t)
 }

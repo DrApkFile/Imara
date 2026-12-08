@@ -8,8 +8,8 @@ import (
 
 func assertCustody(t *testing.T) {
 	bank := uint64(banker.NewReadonlyBanker().GetCoin(realmAddress, "ugnot"))
-	if bank != totalCollateral+spCollateral+protocolDust+totalSurplus {
-		t.Fatalf("INV-2 custody: bank %d coll %d SP %d dust %d", bank, totalCollateral, spCollateral, protocolDust)
+	if bank != totalCollateral+spCollateral+unallocatedRedemptionFees+totalSurplus {
+		t.Fatalf("INV-2 custody: bank %d coll %d SP %d dust %d", bank, totalCollateral, spCollateral, unallocatedRedemptionFees)
 	}
 	if BalanceOf(spAddress) != spTotal {
 		t.Fatal("SP IMD custody mismatch")
@@ -26,7 +26,7 @@ func assertCustody(t *testing.T) {
 	assertCore(t)
 }
 
-func TestT02_liquidation_pays_SP_GNOT_bonus_and_burns_Q1_reserve(cur realm, t *testing.T) {
+func TestT02_liquidation_offsets_full_debt_and_pays_IMD_reserve_plus_GNOT_bonus(cur realm, t *testing.T) {
 	fixture(cross(cur))
 	testing.SetRealm(testing.NewUserRealm(alice))
 	fundNative(10000000000)
@@ -43,20 +43,25 @@ func TestT02_liquidation_pays_SP_GNOT_bonus_and_burns_Q1_reserve(cur realm, t *t
 	priceSource = testFeed{50000000, true}
 	before := banker.NewReadonlyBanker().GetCoin(bob, "ugnot")
 	supply := TotalSupply()
+	liquidatorIMD := BalanceOf(bob)
+	pool := spTotal
 	Liquidate(cross(cur), bob)
 	if banker.NewReadonlyBanker().GetCoin(bob, "ugnot")-before != 200000 {
 		t.Fatal("liquidator GNOT bonus")
 	}
 	if TotalSupply() != supply-22100000 || BalanceOf(reserveAddress) != LiquidationReserve {
-		t.Fatal("Q1 reserve must burn with deleted debt")
+		t.Fatal("full debt must burn from SP and reserve must leave reserve account")
 	}
-	if SPGainOf(alice) != 19900000 || SPGainOf(carol) != 19900000 || SPDepositOf(alice) != 39950000 {
+	if BalanceOf(bob) != liquidatorIMD+LiquidationReserve || spTotal != pool-22100000 {
+		t.Fatal("liquidator must receive existing reserve while SP offsets full debt")
+	}
+	if SPGainOf(alice) != 19900000 || SPGainOf(carol) != 19900000 || SPDepositOf(alice) != 38950000 {
 		t.Fatal("T02 payout")
 	}
 	expect(t, ErrAmountZero, func() { WithdrawSP(cross(cur), 1) })
 	testing.SetRealm(testing.NewUserRealm(carol))
 	before = banker.NewReadonlyBanker().GetCoin(carol, "ugnot")
-	if WithdrawSP(cross(cur), 50000000) != 39950000 {
+	if WithdrawSP(cross(cur), 50000000) != 38950000 {
 		t.Fatal("withdraw exceeds compounded deposit")
 	}
 	if banker.NewReadonlyBanker().GetCoin(carol, "ugnot")-before != 19900000 {
@@ -73,7 +78,7 @@ func TestSP_epoch_depletion_preserves_gains_and_new_deposits_get_no_past_gain(cu
 	fundNative(10000000000)
 	OpenTrove(cross(cur), 1000000000)
 	testing.SetOriginSend(chain.Coins{})
-	DepositSP(cross(cur), 20100000)
+	DepositSP(cross(cur), 22100000)
 	testing.SetRealm(testing.NewUserRealm(bob))
 	fundNative(40000000)
 	OpenTrove(cross(cur), 20000000)
@@ -179,7 +184,7 @@ func poolSequence(cur realm, t *testing.T) {
 				deposits[idx] -= 1000000
 			}
 		case 2:
-			if spTotal >= 10050000 {
+			if spTotal >= 12050000 {
 				priceSource = testFeed{100000000, true}
 				testing.SetRealm(testing.NewUserRealm(bob))
 				fundNative(20000000)
@@ -189,7 +194,7 @@ func poolSequence(cur realm, t *testing.T) {
 				pool := spTotal
 				for j := 0; j < 2; j++ {
 					gains[j] += mulDiv(deposits[j], 19900000, pool)
-					deposits[j] = mulDiv(deposits[j], pool-10050000, pool)
+					deposits[j] = mulDiv(deposits[j], pool-12050000, pool)
 				}
 				Liquidate(cross(cur), bob)
 				liquidations++
@@ -229,7 +234,7 @@ func TestSP_real_offset_crosses_scale_and_keeps_claims_bounded(cur realm, t *tes
 	fundNative(10000000000000)
 	OpenTrove(cross(cur), 2000000000000)
 	testing.SetOriginSend(chain.Coins{})
-	DepositSP(cross(cur), 1005000000001)
+	DepositSP(cross(cur), 1005002000001)
 	testing.SetRealm(testing.NewUserRealm(bob))
 	fundNative(2000000000000)
 	OpenTrove(cross(cur), 1000000000000)
@@ -281,7 +286,7 @@ func TestSP_low_oracle_price_liquidation_handles_GNOT_sum_above_uint64(cur realm
 	testing.SetOriginSend(chain.Coins{})
 	priceSource = testFeed{OracleMinPrice, true}
 	Liquidate(cross(cur), bob)
-	if spSum(spEpoch, spScale).hi == 0 || SPGainOf(alice) != 199000000000 || SPDepositOf(alice) != 29900000 {
+	if spSum(spEpoch, spScale).hi == 0 || SPGainOf(alice) != 199000000000 || SPDepositOf(alice) != 27900000 {
 		t.Fatal("128-bit S at minimum sane price")
 	}
 	testing.SetRealm(testing.NewUserRealm(alice))
@@ -313,7 +318,7 @@ func TestSP_precision_guard_refuses_oversized_new_snapshot_without_touching_exis
 	fundNative(10000000000000)
 	OpenTrove(cross(cur), 1000000000000)
 	testing.SetOriginSend(chain.Coins{})
-	DepositSP(cross(cur), 100500002)
+	DepositSP(cross(cur), 102500002)
 	testing.SetRealm(testing.NewUserRealm(bob))
 	fundNative(200000000)
 	OpenTrove(cross(cur), 100000000)
@@ -369,4 +374,37 @@ func failSum(cur realm, subtract bool) {
 	} else {
 		sumAdd(spSum128{1<<64 - 1, 1<<64 - 1}, spSum128{1, 0})
 	}
+}
+
+func TestT02_liquidation_refuses_net_only_coverage_and_exact_full_debt_depletes_SP(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(alice))
+	fundNative(1000000000)
+	OpenTrove(cross(cur), 100000000)
+	testing.SetOriginSend(chain.Coins{})
+	DepositSP(cross(cur), 20100000)
+	testing.SetRealm(testing.NewUserRealm(bob))
+	fundNative(40000000)
+	OpenTrove(cross(cur), 20000000)
+	testing.SetOriginSend(chain.Coins{})
+	priceSource = testFeed{50000000, true}
+	old := GetTrove(bob)
+	supply, reserve, reward := TotalSupply(), BalanceOf(reserveAddress), BalanceOf(bob)
+	expect(t, ErrSPInsufficient, func() { Liquidate(cross(cur), bob) })
+	expect(t, ErrSPInsufficient, func() { LiquidateBatch(cross(cur), 1) })
+	if GetTrove(bob) != old || TotalSupply() != supply || BalanceOf(reserveAddress) != reserve || BalanceOf(bob) != reward || spTotal != 20100000 {
+		t.Fatal("net-only SP coverage must fail before any state change or reward")
+	}
+	assertCustody(t)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	DepositSP(cross(cur), LiquidationReserve)
+	Liquidate(cross(cur), bob)
+	if spTotal != 0 || spEpoch != 1 || TotalSupply() != supply-old.Debt || BalanceOf(alice) != 79900000 {
+		t.Fatal("full-debt burn and reserve reward on exact depletion")
+	}
+	assertCustody(t)
+}
+
+func TestINV1_supply_equals_debt_after_every_seeded_full_debt_liquidation(cur realm, t *testing.T) {
+	poolSequence(cross(cur), t)
 }

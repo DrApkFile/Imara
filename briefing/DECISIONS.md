@@ -31,3 +31,24 @@ underlying signed balance is at its maximum.
 
 2026-12-08: The demo generator also renames package clauses to `demo`, as required by Gno's
 package/path validation (Q6). Only generated metadata differs; protocol logic stays shared.
+
+
+2026-12-08 — M4.1 answers (user approved; supersedes the pending Q1–Q6 interpretations above):
+
+- Q1: Liquity rule. The SP burns the full trove debt, including the 2 IMD reserve.
+  Transfer the existing reserve IMD to the liquidator, plus 0.5% of trove collateral in GNOT.
+  Do not burn the reserve again. Supply and aggregate debt both fall by the full debt (INV-1).
+- Q2: Accept the budget-safe redemption rule: stop before a partial redemption creating dust
+  unless the remaining budget covers all net debt. Burn the reserve on full redemption.
+- Q3: Empty-SP redemption fees remain in custody as `UnallocatedRedemptionFees` (ugnot),
+  separately accounted and visible on `:params`; future SP depositors cannot claim them.
+- Q4: Savings shows the virtual-offset share price, cumulative borrow fees minted to savers,
+  and the simple realised annualised rate since launch from share-price change over blocks.
+  Label it "realised, not a promise". Below 22,600 elapsed blocks show "not enough history".
+  Use 22,600 estimated blocks/day (8,249,000/year), based on the measured Onyx interval;
+  state this assumption, not a wall-clock guarantee. Launch price is 1 IMD/share.
+  Deposits, withdrawals and donations affect share price; donations are excluded from total fees.
+- Q5: Accept the checked fixed-width domain and per-account SP precision cap; document
+  the enforced bounds in PRD §3. Overflow fails closed, with no approximation or wraparound.
+- Q6: Accept mechanical package-clause renaming to `demo` in generated demo sources;
+  the realm logic remains shared.

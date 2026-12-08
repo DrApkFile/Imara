@@ -2,6 +2,7 @@ package imara
 
 import (
 	"chain"
+	"chain/runtime"
 
 	"gno.land/p/nt/grc20/v0"
 	"gno.land/r/nt/grc20reg/v0"
@@ -24,6 +25,7 @@ func init(cur realm) {
 	reserveAddress = chain.PackageAddress(string(realmAddress) + "/reserve")
 	savingsAddress = chain.PackageAddress(string(realmAddress) + "/savings")
 	spAddress = chain.PackageAddress(string(realmAddress) + "/sp")
+	savingsLaunchHeight = runtime.ChainHeight()
 	token, ledger = grc20.NewToken("Imara Dollar", "IMD", IMDDecimals, 0, cur)
 	registryKey = grc20reg.Register(cross(cur), token, "")
 	priceSource = ClarionSource{}

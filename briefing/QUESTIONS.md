@@ -1,6 +1,19 @@
 # Protocol questions (2026-12-08)
 
-These are explicit conservative interpretations pending PRD clarification. No deployment is authorized.
+Resolved by the user's M4.1 answers on 2026-12-08; see [DECISIONS.md](DECISIONS.md) and
+PRD §§3, 6, 9. The original questions below are retained as history and are superseded.
+Deployment is authorized only after M5 verifies a fresh Clarion quorum (`ok=true`).
+
+| Question | Accepted answer |
+|---|---|
+| Q1 | SP burns full debt including reserve; existing reserve IMD and 0.5% GNOT bonus go to liquidator; INV-1 preserved |
+| Q2 | Stop before dust-producing partial redemption when the budget cannot cover full net debt |
+| Q3 | Explicit `UnallocatedRedemptionFees` custody, visible on `:params`, never inherited by future depositors |
+| Q4 | Share price, cumulative fees, simple realised annualised rate since launch; 22,600-block minimum; "realised, not a promise" |
+| Q5 | Checked numeric bounds accepted and specified in PRD §3 |
+| Q6 | Generated demo package clauses renamed mechanically |
+
+## Original questions (superseded)
 
 - Q1 — Liquidation reserve vs INV-1: §6 pays the 2 IMD reserve to the liquidator while deleting all trove debt. This leaves unbacked circulating IMD and violates supply == sum of trove debt. Safer implementation: burn the reserve on liquidation, pay the specified GNOT bonus, and emit the burned reserve amount. The IMD reserve reward is withheld pending a consistent debt/backing rule. This is a deliberate deviation from §6, not a claim of full acceptance of the specified reserve payout.
 - Q2 — Full redemption vs amount budget: a forced full redemption can exceed the requested or available IMD. Safer implementation: fully redeem only if the remaining budget covers all net debt; otherwise stop before that trove. Never overcharge, create dust debt, or jump past a blocking redeemable trove. Reserve is burned on full redemption.

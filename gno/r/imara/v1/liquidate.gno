@@ -9,7 +9,7 @@ func Liquidate(cur realm, who address) {
 	if icr(t.Collateral, t.Debt, price) >= MCRBps {
 		panic(ErrNotLiquidatable)
 	}
-	if spTotal < t.Debt-LiquidationReserve {
+	if spTotal < t.Debt {
 		panic(ErrSPInsufficient)
 	}
 	liquidateTrove(cur, who, cur.Previous().Address())
@@ -18,12 +18,10 @@ func Liquidate(cur realm, who address) {
 func liquidateTrove(cur realm, who, liquidator address) {
 	t := ownedTrove(who)
 	bonus := mulDiv(t.Collateral, LiquidatorBonusBps, 10000)
-	net := t.Debt - LiquidationReserve
-	offsetSP(net, t.Collateral-bonus)
+	offsetSP(t.Debt, t.Collateral-bonus)
 	putTrove(who, Trove{})
-	// Q1: burning avoids unbacked reserve IMD after the trove is deleted.
-	burn(reserveAddress, LiquidationReserve)
-	chain.Emit("trove_liquidate", "owner", string(who), "liquidator", string(liquidator), "debt_offset", u(net), "sp_collateral", u(t.Collateral-bonus), "bonus_ugnot", u(bonus), "reserve_burned", u(LiquidationReserve))
+	moveIMD(reserveAddress, liquidator, LiquidationReserve)
+	chain.Emit("trove_liquidate", "owner", string(who), "liquidator", string(liquidator), "debt_offset", u(t.Debt), "sp_collateral", u(t.Collateral-bonus), "bonus_ugnot", u(bonus), "reserve_paid", u(LiquidationReserve))
 	sendGNOT(cur, liquidator, bonus)
 }
 
@@ -47,7 +45,7 @@ func LiquidateBatch(cur realm, n int) int {
 		if icr(t.Collateral, t.Debt, price) >= MCRBps {
 			break
 		}
-		needed = add(needed, t.Debt-LiquidationReserve)
+		needed = add(needed, t.Debt)
 		owners[count] = who
 		count++
 	}

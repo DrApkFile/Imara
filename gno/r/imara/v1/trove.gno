@@ -47,12 +47,13 @@ func OpenTrove(cur realm, amount uint64) {
 		panic(ErrTroveExists)
 	}
 	fee := mulDivUp(amount, BorrowFeeBps, 10000)
+	nextFees := addUint(totalSavingsFees, fee)
 	debt := add(add(amount, fee), LiquidationReserve)
 	next := Trove{coll, debt}
 	safeTrove(next, price)
 	putTrove(who, next)
 	mint(who, amount)
-	mint(savingsAddress, fee)
+	mintSavingsFee(fee, nextFees)
 	mint(reserveAddress, LiquidationReserve)
 	troveEvent("trove_open", who, next)
 }
@@ -89,11 +90,12 @@ func Borrow(cur realm, amount uint64) {
 	who := cur.Previous().Address()
 	next := ownedTrove(who)
 	fee := mulDivUp(amount, BorrowFeeBps, 10000)
+	nextFees := addUint(totalSavingsFees, fee)
 	next.Debt = add(next.Debt, add(amount, fee))
 	safeTrove(next, price)
 	putTrove(who, next)
 	mint(who, amount)
-	mint(savingsAddress, fee)
+	mintSavingsFee(fee, nextFees)
 	troveEvent("trove_borrow", who, next)
 }
 

@@ -30,7 +30,7 @@ func fixture(cur realm) {
 	}
 	troves, troveIndex = avl.Tree{}, avl.Tree{}
 	spP, spEpoch, spScale = spPrecision, 0, 0
-	spTotal, spCollateral, protocolDust = 0, 0, 0
+	spTotal, spCollateral, unallocatedRedemptionFees = 0, 0, 0
 	spSums, spDepositors = avl.Tree{}, avl.Tree{}
 	surplusBalances, totalSurplus = avl.Tree{}, 0
 	savingsShares, totalSavingsShares = avl.Tree{}, 0
@@ -39,6 +39,7 @@ func fixture(cur realm) {
 	priceSource = testFeed{100000000, true}
 	demoPrice, demoHeight, demoSet = 0, 0, false
 	testing.SetHeight(100)
+	savingsLaunchHeight, totalSavingsFees = 100, 0
 }
 
 func fundNative(amount uint64) {
