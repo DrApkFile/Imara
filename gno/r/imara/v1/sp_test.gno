@@ -8,7 +8,7 @@ import (
 
 func assertCustody(t *testing.T) {
 	bank := uint64(banker.NewReadonlyBanker().GetCoin(realmAddress, "ugnot"))
-	if bank != totalCollateral+spCollateral+protocolDust {
+	if bank != totalCollateral+spCollateral+protocolDust+totalSurplus {
 		t.Fatalf("INV-2 custody: bank %d coll %d SP %d dust %d", bank, totalCollateral, spCollateral, protocolDust)
 	}
 	if BalanceOf(spAddress) != spTotal {

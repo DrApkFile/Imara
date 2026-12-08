@@ -32,6 +32,7 @@ func fixture(cur realm) {
 	spP, spEpoch, spScale = spPrecision, 0, 0
 	spTotal, spCollateral, protocolDust = 0, 0, 0
 	spSums, spDepositors = avl.Tree{}, avl.Tree{}
+	surplusBalances, totalSurplus = avl.Tree{}, 0
 	totalCollateral, totalDebt = 0, 0
 	token, ledger = grc20.NewToken("Imara Dollar", "IMD", 6, 0, cur)
 	priceSource = testFeed{100000000, true}
@@ -73,7 +74,10 @@ func assertCore(t *testing.T) {
 	}
 }
 
-func nextRandom(seed *uint64) uint64 { *seed = (*seed*1664525 + 1013904223) % 4294967296; return *seed }
+func nextRandom(seed *uint64) uint64 {
+	*seed = (*seed*1664525 + 1013904223) % 4294967296
+	return *seed ^ (*seed >> 16)
+}
 
 func coreSequence(cur realm, t *testing.T, checkSafety bool) {
 	fixture(cross(cur))

@@ -29,7 +29,7 @@ func Render(path string) string {
 		if ok && t.Debt > 0 {
 			out += "ICR (bps): " + u(icr(t.Collateral, t.Debt, price)) + "\n\n"
 		}
-		out += action("AddColl") + " · " + action("WithdrawColl") + " · " + action("Borrow") + " · " + action("Repay") + " · " + action("CloseTrove")
+		out += action("AddColl") + " · " + action("WithdrawColl") + " · " + action("Borrow") + " · " + action("Repay") + " · " + action("CloseTrove") + " · " + action("ClaimSurplus") + "\n\nSurplus (ugnot): " + u(SurplusOf(who))
 	case strings.HasPrefix(path, "troves"):
 		offset := 0
 		parts := strings.Split(path, "/")
@@ -58,7 +58,7 @@ func Render(path string) string {
 		if ok {
 			out += "Price (USD/GNOT, 8 decimals): " + u(price) + "; " + source + ". TCR (bps): " + u(icr(totalCollateral, totalDebt, price)) + "\n\n"
 		}
-		out += "SP deposits (micro-IMD): " + u(spTotal) + "; [Stability Pool](:sp).\n\nSavings fee assets (micro-IMD): " + u(BalanceOf(savingsAddress)) + "; savings rate: — (not specified).\n\n" + action("OpenTrove") + " · [Troves](:troves) · [Parameters](:params)"
+		out += "SP deposits (micro-IMD): " + u(spTotal) + "; [Stability Pool](:sp).\n\nSavings fee assets (micro-IMD): " + u(BalanceOf(savingsAddress)) + "; savings rate: — (not specified).\n\n" + action("OpenTrove") + " · " + action("Redeem") + " · [Troves](:troves) · [Parameters](:params)"
 	}
 	if InstanceKind == "demo" {
 		out += "\n\n" + action("SetDemoPrice")
