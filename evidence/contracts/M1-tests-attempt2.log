@@ -1,0 +1,191 @@
+=== RUN   TestINV1_supply_equals_trove_debt_after_seeded_adjustments
+panic: ERR_NOT_USER_CALL
+go stacktrace:
+goroutine 1 [running]:
+runtime/debug.Stack()
+	/__t/go/1.25.9/x64/src/runtime/debug/stack.go:26 +0x5e
+github.com/gnolang/gno/gnovm/pkg/test.(*TestOptions).runTestFiles.func1()
+	/__w/gno/gno/gnovm/pkg/test/test.go:513 +0xfd
+panic({0x1215280?, 0xc00b447c30?})
+	/__t/go/1.25.9/x64/src/runtime/panic.go:783 +0x132
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).runOnce.func1()
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:1891 +0x125
+panic({0x1215280?, 0xc00b447c30?})
+	/__t/go/1.25.9/x64/src/runtime/panic.go:783 +0x132
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).doOpReturnCallDefers(0xc00af9d188)
+	/__w/gno/gno/gnovm/pkg/gnolang/op_call.go:903 +0x1245
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).runOnce(0xc00af9d188)
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:2206 +0x16ec
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).Run(0xc00af9d188, {0x132f4c7?, 0x168ba58?})
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:1856 +0xa7
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).Eval(0xc00af9d188, {0x167e510, 0xc00d0e2e80})
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:1095 +0x572
+github.com/gnolang/gno/gnovm/pkg/test.(*TestOptions).runTestFiles(0xc000162000, 0xc001644ba0, 0xc00ce20de0, {0x168e060, 0xc00b854000})
+	/__w/gno/gno/gnovm/pkg/test/test.go:623 +0xeb7
+github.com/gnolang/gno/gnovm/pkg/test.Test(0xc001644ba0, {0xc001160340, 0x10}, 0xc000162000)
+	/__w/gno/gno/gnovm/pkg/test/test.go:393 +0x3c5
+main.(*testCmd).testPkg.func2()
+	/__w/gno/gno/gnovm/cmd/gno/test.go:463 +0x296
+main.catchPanic({0xc000168640, 0x43}, {0xc0011676c0, 0x3c}, {0x1668090, 0xc00011c040}, 0xc000e87ae0)
+	/__w/gno/gno/gnovm/cmd/gno/common.go:220 +0x169
+main.(*testCmd).testPkg(0xc00019af50, 0xc000518f00, 0xc000162000, 0xc000dc6ba0, {0x167b3b0, 0xc00019aeb0})
+	/__w/gno/gno/gnovm/cmd/gno/test.go:443 +0x88f
+main.execTest(0xc00019af50, {0xc00012fe30?, 0x10?, 0x0?}, {0x167b3b0, 0xc00019aeb0})
+	/__w/gno/gno/gnovm/cmd/gno/test.go:276 +0x9b2
+main.newTestCmd.func1({0x11f6400?, 0xc00013a170?}, {0xc00012fe30?, 0xc000037c20?, 0x0?})
+	/__w/gno/gno/gnovm/cmd/gno/test.go:105 +0x30
+github.com/gnolang/gno/tm2/pkg/commands.(*Command).Run(0xc0002d20c0?, {0x166d6f0?, 0x2043880?})
+	/__w/gno/gno/tm2/pkg/commands/command.go:265 +0x192
+github.com/gnolang/gno/tm2/pkg/commands.(*Command).Run(0xc0002d2000?, {0x166d6f0?, 0x2043880?})
+	/__w/gno/gno/tm2/pkg/commands/command.go:269 +0x13e
+main.main()
+	/__w/gno/gno/gnovm/cmd/gno/main.go:49 +0x1a5
+
+gno machine: Machine:
+    Stage: StageRun
+    Op: [OpHalt OpBody OpPopResults OpExec OpBody OpPopResults OpExec OpBody OpPopResults OpExec OpBody OpRangeIter OpPopResults OpExec OpBody OpDefine OpBody OpPopBlock OpBody OpPopResults OpReturn OpPanic2]
+    Values: (len: 8)
+          #7 (panic func(interface {}))
+          #6 (incoming func(.uverse.realm) uint64)
+          #5 (OpenTrove func(.uverse.realm, uint64))
+          #4 (slice[("g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh" .uverse.address),("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5" .uverse.address)] [].uverse.address)
+          #3 (coreSequence func(.uverse.realm, *testing.T, bool))
+          #2 (TestINV1_supply_equals_trove_debt_after_seeded_adjustments testing.testingFunc_cur)
+          #1 (tRunner_cur func(*testing.T, testing.testingFunc_cur, .uverse.realm, bool))
+          #0 (runTest_cur func(string, bool, bool, testing.InternalTest) string)
+    Exprs:
+    Stmts:
+          #11 bodyStmt[0/0/1]=(end) Active:<nil>
+          #10 bodyStmt[0/0/1]=sent<!VPBlock(1,2)> := (const (ref(chain/runtime/unsafe) package{})).OriginSend() Active:<nil>
+          #9 bodyStmt[0/0/1]=price<!VPBlock(1,3)> := requirePrice<VPBlock(3,69)>()* Active:coll<!VPBlock(1,2)> := incoming<VPBlock(3,107)>(cur<VPBlock(1,0)>)
+          #8 return
+          #7 bodyStmt[2/0/3]=(end) Active:<nil>
+          #6 bodyStmt[0/0/3]=seed<!~VPBlock(1,4)> := (const (81173 uint64))* Active:for _<VPBlock(0,0)>, who<!VPBlock(1,0)> := range users<VPBlock(2,3)> { caller<VPBlock(4,7)>(who<VPBlock(1,0)>); fundNative<VPBlock(4,8)>((const (200000000 uint64))); OpenTrove<VPBlock(4,111)>((const (cross func(.uverse.realm) .uverse.realm))(cur<VPBlock(2,0)>), (const (50000000 uint64))) }
+          #5 return
+          #4 bodyStmt[0/0/1]=(end) Active:<nil>
+          #3 return
+          #2 bodyStmt[0/0/5]=(end) Active:<nil>
+          #1 return
+          #0 bodyStmt[0/0/3]=if !t<VPBlock(2,5)>.verbose && t<VPBlock(2,5)>.Failed() { t<VPBlock(2,5)>.printFailure() } Active:<nil>
+    Blocks:
+          @(667) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d1d3208,Source:func panic(exception interface {...,Parent:0xc000e3a008)
+            exception: ("ERR_NOT_USER_CALL" string) static:interface {}
+          @(741) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d200008,Source:if !cur<VPBlock(2,0)>.Previous()...,Parent:0xc00d1d26c8)
+          @(791) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d1d26c8,Source:func incoming(cur (const-type .u...,Parent:0xc00cbe9b08)
+            cur: (&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            .res.0: (0 uint64) static:uint64
+            sent: (undefined) static:chain.Coins
+          @(1095) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d1d3688,Source:func OpenTrove(cur (const-type ....,Parent:0xc00cbe9b08)
+            cur: (&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            amount: (50000000 uint64) static:uint64
+            coll: (undefined) static:uint64
+            price: (undefined) static:uint64
+            who: (undefined) static:.uverse.address
+            fee: (undefined) static:uint64
+            debt: (undefined) static:uint64
+            next: (undefined) static:gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1.Trove
+          @(1496) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d11d448,Source:for _<VPBlock(0,0)>, who<!VPBloc...,Parent:0xc00d11d8c8)
+            who: ("g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh" .uverse.address) static:.uverse.address
+          @(1580) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d11d8c8,Source:func coreSequence(cur (const-typ...,Parent:0xc00aa8c488)
+            cur: (&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            t: (&(struct{("TestINV1_supply_equals_trove_debt_after_seeded_adjustments" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T) static:*testing.T
+            checkSafety: (false bool) static:bool
+            users: (slice[("g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh" .uverse.address),("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5" .uverse.address)] [].uverse.address) static:[].uverse.address
+            seed: (heapitem((undefined)) heapitem) static:uint64
+          @(2072) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d11cfc8,Source:func TestINV1_supply_equals_trov...,Parent:0xc00aa8c488)
+            cur: (&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            t: (&(struct{("TestINV1_supply_equals_trove_debt_after_seeded_adjustments" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T) static:*testing.T
+          @(2402) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d11cb48,Source:func tRunner_cur(t~ *(typeval{te...,Parent:0xc00d11c6c8)
+            t: (heapitem((&(struct{("TestINV1_supply_equals_trove_debt_after_seeded_adjustments" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T)) heapitem) static:*testing.T
+            fn: (TestINV1_supply_equals_trove_debt_after_seeded_adjustments testing.testingFunc_cur) static:testing.testingFunc_cur
+            next: (&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            verbose: (true bool) static:bool
+            start: (heapitem((1796724127139048393 int64)) heapitem) static:int64
+          @(2826) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00cecad88,Source:func runTest_cur(runFlag (const-...,Parent:0xc00d11c6c8)
+            runFlag: ("" string) static:string
+            verbose: (true bool) static:bool
+            failfast: (false bool) static:bool
+            test: (struct{("TestINV1_supply_equals_trove_debt_after_seeded_adjustments" string),(nil testing.testingFunc),(TestINV1_supply_equals_trove_debt_after_seeded_adjustments testing.testingFunc_cur),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm)} testing.InternalTest) static:testing.InternalTest
+            ret: ( string) static:string
+            t: (&(struct{("TestINV1_supply_equals_trove_debt_after_seeded_adjustments" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T) static:*testing.T
+            report: (heapitem((undefined)) heapitem) static:testing.Report
+    Blocks (other):
+          #8 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d200008,Source:if !cur<VPBlock(2,0)>.Previous()...,Parent:0xc00d1d26c8)
+          #7 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d1d26c8,Source:func incoming(cur (const-type .u...,Parent:0xc00cbe9b08)
+            cur: (&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            .res.0: (0 uint64) static:uint64
+            sent: (undefined) static:chain.Coins
+          #6 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d1d3688,Source:func OpenTrove(cur (const-type ....,Parent:0xc00cbe9b08)
+            cur: (&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            amount: (50000000 uint64) static:uint64
+            coll: (undefined) static:uint64
+            price: (undefined) static:uint64
+            who: (undefined) static:.uverse.address
+            fee: (undefined) static:uint64
+            debt: (undefined) static:uint64
+            next: (undefined) static:gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1.Trove
+          #5 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d11d448,Source:for _<VPBlock(0,0)>, who<!VPBloc...,Parent:0xc00d11d8c8)
+            who: ("g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh" .uverse.address) static:.uverse.address
+          #4 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d11d8c8,Source:func coreSequence(cur (const-typ...,Parent:0xc00aa8c488)
+            cur: (&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            t: (&(struct{("TestINV1_supply_equals_trove_debt_after_seeded_adjustments" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T) static:*testing.T
+            checkSafety: (false bool) static:bool
+            users: (slice[("g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh" .uverse.address),("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5" .uverse.address)] [].uverse.address) static:[].uverse.address
+            seed: (heapitem((undefined)) heapitem) static:uint64
+          #3 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d11cfc8,Source:func TestINV1_supply_equals_trov...,Parent:0xc00aa8c488)
+            cur: (&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            t: (&(struct{("TestINV1_supply_equals_trove_debt_after_seeded_adjustments" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T) static:*testing.T
+          #2 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00d11cb48,Source:func tRunner_cur(t~ *(typeval{te...,Parent:0xc00d11c6c8)
+            t: (heapitem((&(struct{("TestINV1_supply_equals_trove_debt_after_seeded_adjustments" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T)) heapitem) static:*testing.T
+            fn: (TestINV1_supply_equals_trove_debt_after_seeded_adjustments testing.testingFunc_cur) static:testing.testingFunc_cur
+            next: (&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            verbose: (true bool) static:bool
+            start: (heapitem((1796724127139048393 int64)) heapitem) static:int64
+          #1 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc00cecad88,Source:func runTest_cur(runFlag (const-...,Parent:0xc00d11c6c8)
+            runFlag: ("" string) static:string
+            verbose: (true bool) static:bool
+            failfast: (false bool) static:bool
+            test: (struct{("TestINV1_supply_equals_trove_debt_after_seeded_adjustments" string),(nil testing.testingFunc),(TestINV1_supply_equals_trove_debt_after_seeded_adjustments testing.testingFunc_cur),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm)} testing.InternalTest) static:testing.InternalTest
+            ret: ( string) static:string
+            t: (&(struct{("TestINV1_supply_equals_trove_debt_after_seeded_adjustments" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T) static:*testing.T
+            report: (heapitem((undefined)) heapitem) static:testing.Report
+    Frames:
+          #5 [FRAME FUNC:OpenTrove RECV:(undefined) (2 args) 13/5/0/8/6 LASTPKG:gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1 LASTRLM:Realm{Path:"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1",Time:109}#08C25AE8878885031DB08BBA73EF9EEBEB108C59 WSW:true DSW:true ISDEFER:false LASTEX:<nil>]
+          #4 [FRAME LABEL:  11/4/0/7/5]
+          #3 [FRAME FUNC:coreSequence RECV:(undefined) (3 args) 9/3/0/5/4 LASTPKG:gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1 LASTRLM:Realm{Path:"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1",Time:109}#08C25AE8878885031DB08BBA73EF9EEBEB108C59 WSW:true DSW:true ISDEFER:false LASTEX:<nil>]
+          #2 [FRAME FUNC:TestINV1_supply_equals_trove_debt_after_seeded_adjustments RECV:(undefined) (2 args) 6/2/0/3/3 LASTPKG:testing LASTRLM:Realm{Path:"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1",Time:109}#08C25AE8878885031DB08BBA73EF9EEBEB108C59 WSW:false DSW:true ISDEFER:false LASTEX:<nil>]
+          #1 [FRAME FUNC:tRunner_cur RECV:(undefined) (4 args) 3/1/0/1/2 LASTPKG:testing LASTRLM:Realm{Path:"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1",Time:109}#08C25AE8878885031DB08BBA73EF9EEBEB108C59 WSW:false DSW:false ISDEFER:false LASTEX:<nil>]
+          #0 [FRAME FUNC:runTest_cur RECV:(undefined) (4 args) 1/0/0/0/1 LASTPKG:gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1 LASTRLM:Realm{Path:"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1",Time:109}#08C25AE8878885031DB08BBA73EF9EEBEB108C59 WSW:false DSW:false ISDEFER:false LASTEX:<nil>]
+    Realm:
+      gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1
+    Exception:
+      ERR_NOT_USER_CALL
+
+gno stacktrace:
+OpenTrove<VPBlock(4,111)>(cross(cur<VPBlock(2,0)>),50000000)
+    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1/trove.gno:10
+coreSequence<VPBlock(3,12)>(cross(cur<VPBlock(1,0)>),t<VPBlock(1,1)>,false)
+    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1/core_test.gno:64
+fn<VPBlock(1,1)>(next<VPBlock(1,2)>,t<~VPBlock(1,0)>)
+    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1/core_test.gno:79
+tRunner_cur<VPBlock(3,90)>(t<VPBlock(1,5)>,test<VPBlock(1,3)>.F_cur,test<VPBlock(1,3)>.Cur,verbose<VPBlock(1,1)>)
+    testing/testing.gno:493
+runTest_cur(,true,false,(const-type testing.InternalTest)<len=3>)
+    testing/testing.gno:365
+; panic: ERR_NOT_USER_CALL
+incoming<VPBlock(3,107)>(cur<VPBlock(1,0)>)
+    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1/trove.gno:10
+OpenTrove<VPBlock(4,111)>(cross(cur<VPBlock(2,0)>),50000000)
+    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1/trove.gno:32
+coreSequence<VPBlock(3,12)>(cross(cur<VPBlock(1,0)>),t<VPBlock(1,1)>,false)
+    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1/core_test.gno:64
+fn<VPBlock(1,1)>(next<VPBlock(1,2)>,t<~VPBlock(1,0)>)
+    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1/core_test.gno:79
+tRunner_cur<VPBlock(3,90)>(t<VPBlock(1,5)>,test<VPBlock(1,3)>.F_cur,test<VPBlock(1,3)>.Cur,verbose<VPBlock(1,1)>)
+    testing/testing.gno:493
+runTest_cur(,true,false,(const-type testing.InternalTest)<len=3>)
+    testing/testing.gno:365
+
+FAIL    ./gno/r/imara/v1 	12.35s
+FAIL
+FAIL: 0 build errors, 1 test errors

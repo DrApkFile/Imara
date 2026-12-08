@@ -30,7 +30,7 @@ and the Savings vault.
 
 ## Price oracle
 Imara reads GNOT/USD from Clarion (another Gnome Tavern project) and stops price-dependent
-actions when no fresh price is available. Who runs Clarion's attesters on testnet will be stated here.
+actions when no fresh price is available. The team plans to run Clarion's three attesters on Onyx with a scheduled bot posting the real market price. The live instance reads Clarion only and has no admin price. The live spike found no GNOT/USD feed; it stays frozen until a fresh quorum exists. A separate, clearly labelled DEMO instance uses a deployer-set price. No attester bot is deployed by this contracts task.
 
 ## License
 To be chosen before submission.

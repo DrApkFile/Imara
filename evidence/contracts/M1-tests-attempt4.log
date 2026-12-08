@@ -1,0 +1,35 @@
+=== RUN   TestINV1_supply_equals_trove_debt_after_seeded_adjustments
+--- PASS: TestINV1_supply_equals_trove_debt_after_seeded_adjustments (0.78s)
+--- GAS:  164181721
+=== RUN   TestINV3_risk_increasing_operations_preserve_MCR
+--- PASS: TestINV3_risk_increasing_operations_preserve_MCR (1.14s)
+--- GAS:  171540020
+=== RUN   TestT01_open_adjust_close_burns_debt_and_returns_collateral
+--- PASS: TestT01_open_adjust_close_burns_debt_and_returns_collateral (0.06s)
+--- GAS:  8428664
+=== RUN   TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero
+--- PASS: TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero (0.02s)
+--- GAS:  3122762
+=== RUN   TestT06_dust_minimum_debt_MCR_and_overflow_refused
+--- PASS: TestT06_dust_minimum_debt_MCR_and_overflow_refused (0.02s)
+--- GAS:  3319309
+=== RUN   TestINV7_other_callers_cannot_adjust_an_owners_trove
+--- PASS: TestINV7_other_callers_cannot_adjust_an_owners_trove (0.09s)
+--- GAS:  22852611
+=== RUN   TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works
+--- PASS: TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works (0.12s)
+--- GAS:  39430137
+=== RUN   TestOracle_quorum_range_staleness_and_live_admin_refused
+--- PASS: TestOracle_quorum_range_staleness_and_live_admin_refused (0.00s)
+--- GAS:  1279942
+=== RUN   TestIndex_zero_padded_numeric_order_ties_and_rekey
+tie breaker must be address
+--- FAIL: TestIndex_zero_padded_numeric_order_ties_and_rekey (0.00s)
+--- GAS:  1387578
+=== RUN   TestToken_registry_key_and_authenticated_allowances
+--- PASS: TestToken_registry_key_and_authenticated_allowances (0.01s)
+--- GAS:  3287691
+failed: "TestIndex_zero_padded_numeric_order_ties_and_rekey"
+FAIL    ./gno/r/imara/v1 	10.76s
+FAIL
+FAIL: 0 build errors, 1 test errors
