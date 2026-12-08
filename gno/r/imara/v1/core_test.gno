@@ -29,6 +29,9 @@ func fixture(cur realm) {
 		sendGNOT(cur, alice, uint64(balance))
 	}
 	troves, troveIndex = avl.Tree{}, avl.Tree{}
+	spP, spEpoch, spScale = spPrecision, 0, 0
+	spTotal, spCollateral, protocolDust = 0, 0, 0
+	spSums, spDepositors = avl.Tree{}, avl.Tree{}
 	totalCollateral, totalDebt = 0, 0
 	token, ledger = grc20.NewToken("Imara Dollar", "IMD", 6, 0, cur)
 	priceSource = testFeed{100000000, true}
