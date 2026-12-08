@@ -1,0 +1,48 @@
+{
+  "recorded_at": "2026-12-08T08:25:43.973021+00:00",
+  "commands": [
+    {
+      "command": "git -C /home/kingghidorah/.gno/src rev-parse HEAD",
+      "cwd": "/home/kingghidorah/Documents/projects/bounties/imara",
+      "exit_code": 0,
+      "output": "L0-source-revision.log"
+    },
+    {
+      "command": "go version -m /home/kingghidorah/.gno/bin/gnodev",
+      "cwd": "/home/kingghidorah/Documents/projects/bounties/imara",
+      "exit_code": 0,
+      "output": "L0-gnodev-build.log"
+    },
+    {
+      "command": "/home/kingghidorah/.gno/bin/gno version",
+      "cwd": "/home/kingghidorah/Documents/projects/bounties/imara",
+      "exit_code": 0,
+      "output": "L0-gno-version.log"
+    },
+    {
+      "command": "/home/kingghidorah/.gno/bin/gnokey version",
+      "cwd": "/home/kingghidorah/Documents/projects/bounties/imara",
+      "exit_code": 0,
+      "output": "L0-gnokey-version.log"
+    },
+    {
+      "command": "/home/kingghidorah/.gno/bin/gnodev --help",
+      "cwd": "/home/kingghidorah/Documents/projects/bounties/imara",
+      "exit_code": 0,
+      "output": "L0-gnodev-verify.log"
+    },
+    {
+      "command": "/home/kingghidorah/.gno/bin/gnokey list",
+      "cwd": "/home/kingghidorah/Documents/projects/bounties/imara",
+      "exit_code": 0,
+      "output": "L0-keys-before.log"
+    },
+    {
+      "command": "/home/kingghidorah/.gno/bin/gnokey add -nobackup -insecure-password-stdin imara-dev",
+      "cwd": "/home/kingghidorah/Documents/projects/bounties/imara",
+      "exit_code": 0,
+      "stdin": "two copies of private passphrase, omitted",
+      "output": "L0-key-create.log"
+    }
+  ]
+}

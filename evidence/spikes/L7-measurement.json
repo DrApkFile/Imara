@@ -1,0 +1,55 @@
+{
+  "height_start": 1708304,
+  "height_end": 1708463,
+  "blocks": 159,
+  "time_start": "2026-12-08T08:34:28.077892611Z",
+  "time_end": "2026-12-08T08:44:35.653981188Z",
+  "elapsed_chain_seconds": "607.576088577",
+  "seconds_per_block": "3.821233261490566037735849057",
+  "query_start": {
+    "command": "gnokey query vm/qeval -data 'gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/hello/v1.Height()' -remote https://rpc.onyx.testnets.gno.land:443",
+    "argv": [
+      "gnokey",
+      "query",
+      "vm/qeval",
+      "-data",
+      "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/hello/v1.Height()",
+      "-remote",
+      "https://rpc.onyx.testnets.gno.land:443"
+    ],
+    "cwd": "/home/kingghidorah/Documents/projects/bounties/imara",
+    "started_at": "2026-12-08T08:34:27.097553+00:00",
+    "finished_at": "2026-12-08T08:34:32.799113+00:00",
+    "elapsed_seconds": 5.701568551012315,
+    "exit_code": 0,
+    "environment": {
+      "GNOROOT": "/home/kingghidorah/.gno/src",
+      "PATH_prefix": "/home/kingghidorah/.gno/bin"
+    },
+    "stdin": "closed",
+    "raw_output": "evidence/spikes/L7-height-start.log"
+  },
+  "query_end": {
+    "command": "gnokey query vm/qeval -data 'gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/hello/v1.Height()' -remote https://rpc.onyx.testnets.gno.land:443",
+    "argv": [
+      "gnokey",
+      "query",
+      "vm/qeval",
+      "-data",
+      "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/hello/v1.Height()",
+      "-remote",
+      "https://rpc.onyx.testnets.gno.land:443"
+    ],
+    "cwd": "/home/kingghidorah/Documents/projects/bounties/imara",
+    "started_at": "2026-12-08T08:44:35.969284+00:00",
+    "finished_at": "2026-12-08T08:44:41.664717+00:00",
+    "elapsed_seconds": 5.695436896989122,
+    "exit_code": 0,
+    "environment": {
+      "GNOROOT": "/home/kingghidorah/.gno/src",
+      "PATH_prefix": "/home/kingghidorah/.gno/bin"
+    },
+    "stdin": "closed",
+    "raw_output": "evidence/spikes/L7-height-end.log"
+  }
+}

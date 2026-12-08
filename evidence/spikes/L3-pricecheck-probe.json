@@ -1,0 +1,36 @@
+{
+  "command": "gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/pricecheck/v1 -func Probe -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+  "argv": [
+    "gnokey",
+    "maketx",
+    "call",
+    "-insecure-password-stdin",
+    "-pkgpath",
+    "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/pricecheck/v1",
+    "-func",
+    "Probe",
+    "-gas-fee",
+    "100000ugnot",
+    "-gas-wanted",
+    "20000000",
+    "-max-deposit",
+    "10000000ugnot",
+    "-chainid",
+    "onyx-1",
+    "-remote",
+    "https://rpc.onyx.testnets.gno.land:443",
+    "-broadcast",
+    "imara-dev"
+  ],
+  "cwd": "/home/kingghidorah/Documents/projects/bounties/imara",
+  "started_at": "2026-12-08T08:39:43.798761+00:00",
+  "finished_at": "2026-12-08T08:39:54.059921+00:00",
+  "elapsed_seconds": 10.261166564072482,
+  "exit_code": 0,
+  "environment": {
+    "GNOROOT": "/home/kingghidorah/.gno/src",
+    "PATH_prefix": "/home/kingghidorah/.gno/bin"
+  },
+  "stdin": "private passphrase, omitted",
+  "raw_output": "evidence/spikes/L3-pricecheck-probe.log"
+}

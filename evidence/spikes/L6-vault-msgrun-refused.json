@@ -1,0 +1,39 @@
+{
+  "command": "gnokey maketx run -insecure-password-stdin -send 1000000ugnot -max-send 1000000ugnot -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -simulate skip -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev scripts/spikes/vault-run.gno",
+  "argv": [
+    "gnokey",
+    "maketx",
+    "run",
+    "-insecure-password-stdin",
+    "-send",
+    "1000000ugnot",
+    "-max-send",
+    "1000000ugnot",
+    "-gas-fee",
+    "100000ugnot",
+    "-gas-wanted",
+    "20000000",
+    "-max-deposit",
+    "10000000ugnot",
+    "-simulate",
+    "skip",
+    "-chainid",
+    "onyx-1",
+    "-remote",
+    "https://rpc.onyx.testnets.gno.land:443",
+    "-broadcast",
+    "imara-dev",
+    "scripts/spikes/vault-run.gno"
+  ],
+  "cwd": "/home/kingghidorah/Documents/projects/bounties/imara",
+  "started_at": "2026-12-08T08:41:10.920042+00:00",
+  "finished_at": "2026-12-08T08:41:13.281983+00:00",
+  "elapsed_seconds": 2.3619501310167834,
+  "exit_code": 1,
+  "environment": {
+    "GNOROOT": "/home/kingghidorah/.gno/src",
+    "PATH_prefix": "/home/kingghidorah/.gno/bin"
+  },
+  "stdin": "private passphrase, omitted",
+  "raw_output": "evidence/spikes/L6-vault-msgrun-refused.log"
+}

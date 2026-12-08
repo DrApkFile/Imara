@@ -1,0 +1,144 @@
+# PRD: Imara
+
+Status: v1, 2026-12-08. Single source of truth. Changes go in `briefing/DECISIONS.md` first.
+
+## 1. One line
+Borrow dollars against your GNOT without selling it, from a contract nobody can ever change.
+
+## 2. What we ship (scope)
+| Pri | Feature | Notes |
+|---|---|---|
+| P0 | IMD token (GRC20, 6 decimals), mint authority private to the Imara realm | registered in `gno.land/r/nt/grc20reg/v0` |
+| P0 | Troves: open, add/withdraw collateral, borrow more, repay, close | one trove per address |
+| P0 | Oracle adapter: Clarion `GNOT/USD` (live instance) / DemoFeed (demo instance) | fail closed |
+| P0 | Liquidation against the Stability Pool | P0 requires SP coverage, see §6 |
+| P0 | Stability Pool: deposit, withdraw, claim GNOT gains | Liquity P/S/epoch/scale accounting |
+| P0 | Redemptions: 1 IMD → $1 of GNOT from the lowest-NICR troves | sorted trove index |
+| P0 | Render dashboard (gnoweb) | home, trove, SP, savings, troves list, params |
+| P1 | Savings vault (sIMD), fed by borrow fees | feature 2 from the pitch |
+| P1 | Web app (Adena) | Borrow, Earn, Redeem, System pages |
+| P1 | IMD/GNOT pool on GnoSwap, created by script | feature 3; needs 100 GNS fee (S3) |
+| P2 | Redistribution when the SP is empty | Liquity L_GNOT/L_IMD pending rewards |
+| P2 | AI yield autopilot | only if P0+P1 are live by day 6 |
+| — | Recovery mode, borrower-set rates, multi-collateral | ROADMAP only |
+
+## 3. Units and parameters (testnet values)
+- GNOT in ugnot (1e6). IMD in micro-IMD (1e6). Price: USD per GNOT, 8 decimals (Clarion).
+- All multiply-then-divide via `gno/p/imara/mathx` (tested against math/big, 2M random cases).
+
+| Param | Value | Why |
+|---|---|---|
+| MCR (min collateral ratio) | 150% (15000 bps) | GNOT is young and volatile; testnet oracle is thin |
+| Borrow fee | 0.5% of the borrowed amount, one-time, added to debt | goes to Savings (P1) or Stability Pool (if Savings not shipped) |
+| Liquidation reserve | 2 IMD per trove, minted to the realm's reserve | paid to the liquidator; returned on close |
+| Min net debt | 10 IMD | keeps dust troves out of the index |
+| Liquidator bonus | 0.5% of the trove's collateral, in GNOT | plus the liquidation reserve |
+| Redemption fee | 0.5% of GNOT redeemed | stays with the protocol and goes to SP depositors as GNOT gain |
+| Max troves touched per redemption | 20 | gas bound |
+| Max liquidations per batch call | 10 | gas bound |
+| Oracle min attesters | 3 (Clarion quorum) | |
+| Oracle sane range | $0.0001 to $10,000 | anything outside = unavailable |
+
+Parameters are constants in code. There is no admin setter in the live instance. That is the pitch.
+
+## 4. Roles and identity
+- Trove owner = `cur.Previous().Address()` at the time of the call. Never a caller-supplied address.
+- Calls that attach GNOT (`OpenTrove`, `AddColl`) require `cur.Previous().IsUserCall()` and read
+  the amount from `unsafe.OriginSend()` (exactly one coin, denom `ugnot`, amount > 0).
+- No admin in the live instance. The demo instance has exactly one privileged action,
+  `SetDemoPrice`, restricted to the deployer address, and every page says DEMO.
+
+## 5. Oracle
+`type PriceSource interface { Price() (price uint64, ok bool, source string) }`
+- Live instance: Clarion v3 `GetPrice("GNOT/USD")`; ok only if Clarion ok, attesters ≥ 3,
+  price in sane range.
+- Demo instance: DemoFeed with a deployer-set price and the block height it was set; ok only if
+  set within the last 900 blocks.
+- **Frozen mode** when !ok: OpenTrove, Borrow, WithdrawColl, Liquidate, Redeem revert with
+  `ERR_ORACLE_UNAVAILABLE`. Repay, AddColl, CloseTrove, all SP and Savings calls still work.
+  A user can always reduce risk and get out.
+
+## 6. Mechanics
+**Open / adjust.** debt = requested + fee + reserve (reserve only at open). After the change,
+ICR ≥ MCR at the current price, net debt ≥ min. Mint requested to the user, fee to Savings
+(or SP), reserve to the reserve account.
+
+**Close.** Owner repays debt − reserve (burned from owner), reserve is burned from the reserve
+account, collateral sent back.
+
+**Liquidate(addr) / LiquidateBatch(n).** Allowed when ICR < MCR. Lowest ICR = lowest NICR at a
+given price, so batch walks the index from the bottom.
+Offset: the SP's IMD absorbs (debt − reserve) and is burned; the SP depositors receive the
+collateral minus the liquidator bonus as GNOT gain; the liquidator gets the bonus and the reserve.
+P0 rule: if SP IMD < debt − reserve, revert with `ERR_SP_INSUFFICIENT` (fail closed, documented).
+P2 replaces this with Liquity-style redistribution.
+
+**Redeem(amount, maxFeeBps).** Burns `amount` IMD from the caller and pays GNOT worth `amount`
+at the oracle price minus the redemption fee, taken from troves in ascending NICR order,
+skipping troves with ICR < 100%. If a partial redemption would leave net debt below the minimum,
+that trove is fully redeemed: its debt goes to zero, the trove closes and the owner's leftover
+collateral moves to a surplus balance claimable with `ClaimSurplus`. Stops after 20 troves;
+returns the amount actually redeemed.
+
+**Stability Pool.** Liquity's product-sum algorithm ("Scalable Reward Distribution with
+Compounding Stakes"): running product P, sum S, epoch and scale, per-depositor snapshots.
+Deposit and withdraw pay out pending GNOT gains first. A depositor can never withdraw more than
+their compounded deposit.
+
+**Savings (P1).** sIMD shares, assets = IMD held by the vault. Fees minted into the vault raise
+the share price. Use virtual shares and assets (offset 1e6) against the first-depositor
+inflation attack. Deposit rounds shares down; withdraw rounds assets down.
+
+**Trove index.** avl tree keyed by `zero-padded NICR + ":" + address`. Re-key on every change
+to coll or debt. NICR does not change with price, so the order stays valid.
+
+## 7. Invariants (each one has a test, see AGENTS.md)
+- **INV-1 Supply.** IMD total supply == Σ trove debt. (Every IMD minted is someone's debt.)
+- **INV-2 Custody.** Realm ugnot balance == Σ trove coll + SP unclaimed gains + surplus + dust
+  counter. Never less.
+- **INV-3 Safety.** After Open/Borrow/WithdrawColl, the trove's ICR ≥ MCR.
+- **INV-4 Mint/burn paths.** Only Open/Borrow (+fee/reserve) mint. Only Repay/Close/Redeem/
+  SP offset burn.
+- **INV-5 Savings.** sIMD share price never decreases.
+- **INV-6 Frozen.** With the oracle unavailable, no price-dependent call changes state.
+- **INV-7 Identity.** Nobody can act on another address's trove, SP deposit or savings.
+- **INV-8 Redemption value.** A redeemer never receives more than $1 of GNOT per IMD.
+
+## 8. Errors (closed set; panics carry exactly one of these codes)
+`ERR_NOT_USER_CALL, ERR_BAD_SEND, ERR_TROVE_EXISTS, ERR_NO_TROVE, ERR_BELOW_MCR,
+ERR_BELOW_MIN_DEBT, ERR_ORACLE_UNAVAILABLE, ERR_NOT_LIQUIDATABLE, ERR_SP_INSUFFICIENT,
+ERR_INSUFFICIENT_IMD, ERR_FEE_TOO_HIGH, ERR_NOTHING_TO_REDEEM, ERR_AMOUNT_ZERO,
+ERR_MATH, ERR_NOT_DEPLOYER, ERR_DEMO_ONLY`
+
+## 9. Deployments
+| Instance | Path | Price source | Purpose |
+|---|---|---|---|
+| live | `gno.land/r/<addr>/imara/v1` | Clarion GNOT/USD | the real protocol |
+| demo | `gno.land/r/<addr>/imara/demo` | DemoFeed | liquidation and redemption demo for the video |
+| math | `gno.land/p/<addr>/imara/mathx/v1` | — | pure maths |
+Same source; `scripts/build-instances.sh` writes the two realm dirs from `gno/r/imara/v1` with a
+different `config.gno`.
+
+## 10. Render pages
+`/` system health (total coll, debt, TCR, price + source + freshness, SP size, savings rate,
+frozen banner) · `:trove/<addr>` · `:troves` (sorted, paged) · `:sp` · `:savings` · `:params`.
+Every action has a gnoweb call link (`p/moul/txlink`) so the app works without our web UI.
+
+## 11. Acceptance (rubric → test/evidence IDs)
+| ID | Criterion | Proof |
+|---|---|---|
+| T01 | open/adjust/close works and respects MCR | tests + evidence/T01 tx hashes |
+| T02 | liquidation pays SP and liquidator correctly | tests + demo instance tx |
+| T03 | redemption floor holds (INV-8) | property test + demo tx |
+| T04 | SP accounting matches a reference model over random sequences | property test |
+| T05 | frozen mode (INV-6) | tests |
+| T06 | attacks refused: MsgRun deposit, spoofed owner, dust, inflation attack | adversarial tests |
+| U01 | web app: borrow in ≤ 3 clicks with Adena | demo video |
+| C01 | "immutable dollar" + composes Clarion and GnoSwap | README + live links |
+| D01 | README judge path ≤ 60 s from gnoweb link | clean-clone audit |
+
+## 12. Demo script (video, ≤ 2.5 min)
+1. Problem (10 s). 2. Open trove on the live instance with Adena (30 s). 3. Switch to the demo
+instance: price drops, trove turns red, someone calls Liquidate, SP depositors' GNOT gain
+appears (45 s). 4. Redeem 10 IMD for $10 of GNOT (20 s). 5. Savings rate ticks up from fees
+(15 s). 6. gnoweb source tab: "this code can never change" (15 s).

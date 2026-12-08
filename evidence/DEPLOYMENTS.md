@@ -1,0 +1,69 @@
+# Deployments
+
+Appended by scripts/deploy-onyx.sh. Never edit by hand.
+
+## 2026-12-08T08:33:31Z gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/hello/v1
+```
+Enter password.
+
+OK!
+GAS WANTED: 200000000
+GAS USED:   3162318
+HEIGHT:     1708286
+EVENTS:     []
+INFO:       
+TX HASH:    1WEw1Vg4NFfLcwtElhksbIPtTEhupLinB/Addfws+BA=
+PKGPATH:    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/hello/v1
+```
+## 2026-12-08T08:34:25Z gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1
+```
+Enter password.
+
+OK!
+GAS WANTED: 200000000
+GAS USED:   11392765
+HEIGHT:     1708302
+EVENTS:     []
+INFO:       
+TX HASH:    z6H1Mf/i48HbedCcXi2MipvWM3BGz6rgtUdXkBcqLtY=
+PKGPATH:    gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1
+```
+## 2026-12-08T08:38:02Z gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/pricecheck/v1
+```
+Enter password.
+
+OK!
+GAS WANTED: 200000000
+GAS USED:   3624774
+HEIGHT:     1708360
+EVENTS:     []
+INFO:       
+TX HASH:    JEo2gyoUSc1HtgGwI6XyeGyUY/0UqeVTXhlyep9gXyA=
+PKGPATH:    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/pricecheck/v1
+```
+## 2026-12-08T08:38:44Z gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/token/v1
+```
+Enter password.
+
+OK!
+GAS WANTED: 200000000
+GAS USED:   3940220
+HEIGHT:     1708371
+EVENTS:     []
+INFO:       
+TX HASH:    QZK9I6y4Yqna0Y38pIQjIuxGK1IrcvM7dmyKGHsBKKI=
+PKGPATH:    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/token/v1
+```
+## 2026-12-08T08:39:19Z gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/vault/v1
+```
+Enter password.
+
+OK!
+GAS WANTED: 200000000
+GAS USED:   7313425
+HEIGHT:     1708380
+EVENTS:     []
+INFO:       
+TX HASH:    xVjXirJbtIkiNMTX+RlxSV2/JpWpytK5GcN2uW3vmuI=
+PKGPATH:    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/vault/v1
+```

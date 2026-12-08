@@ -1,0 +1,21 @@
+Log: --= Error =--
+Data: &errors.errorString{s:"gno.land/r/gnoswap/pool:0:0: name GetCurrentVersion not declared:\n--- preprocess stack ---\nstack 0: package gno.land/r/gnoswap/pool:0:0\n------------------------"}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: gno.land/r/gnoswap/pool:0:0: name GetCurrentVersion not declared:
+--- preprocess stack ---
+stack 0: package gno.land/r/gnoswap/pool:0:0
+------------------------
+Stacktrace:
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1578
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1527
+    4  /usr/local/go/src/runtime/panic.go:783
+... 29 more lines elided
+gno.land/r/gnoswap/pool:0:0: name GetCurrentVersion not declared:
+--- preprocess stack ---
+stack 0: package gno.land/r/gnoswap/pool:0:0
+------------------------

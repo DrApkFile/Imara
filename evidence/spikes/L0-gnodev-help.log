@@ -1,0 +1,18 @@
+USAGE
+  gnodev <cmd> [flags] 
+
+The gnodev command starts an in-memory node and a gno.land
+web interface, primarily for realm package development.
+
+Currently gnodev comes with two mode <local> and <staging>, those command mostly
+differ by there default values, while gnodev local as default for working
+locally, satging default are oriented to be use on server.
+
+If no command is provided, gnodev will automatically start in <local> mode.
+
+For more information and flags usage description, use 'gnodev local -h'.
+
+SUBCOMMANDS
+  local    Start gnodev in local development mode (default)
+  staging  Start gnodev in staging mode
+

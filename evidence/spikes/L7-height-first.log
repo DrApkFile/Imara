@@ -1,0 +1,18 @@
+Log: --= Error =--
+Data: vm.InvalidPkgPathError{abciError:vm.abciError{}}
+Msg Traces:
+    0  /gnoroot/gno.land/pkg/sdk/vm/errors.go:89 - package not found: gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/hello/v1
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/gno.land/pkg/sdk/vm/errors.go:89
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:2012
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1957
+    4  /gnoroot/gno.land/pkg/sdk/vm/handler.go:309
+    5  /gnoroot/gno.land/pkg/sdk/vm/handler.go:154
+    6  /gnoroot/tm2/pkg/sdk/baseapp.go:641
+    7  /gnoroot/tm2/pkg/sdk/baseapp.go:473
+    8  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:193
+    9  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:144
+   10  /gnoroot/tm2/pkg/bft/rpc/core/abci.go:31
+... 17 more lines elided
+invalid package path

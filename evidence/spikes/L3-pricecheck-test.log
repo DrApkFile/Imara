@@ -1,0 +1,23 @@
+gno: downloading gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3
+?       ./gno/r/spikes/pricecheck 	[no test files]
+/home/kingghidorah/.config/gno/pkg/mod/gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3: query files list for pkg "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3": qfile failed: invalid package
+--= Error =--
+Data: &vm.InvalidPackageError{abciError:vm.abciError{}}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - package "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3" is not available
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:2075
+    3  /gnoroot/gno.land/pkg/sdk/vm/handler.go:382
+    4  /gnoroot/gno.land/pkg/sdk/vm/handler.go:162
+    5  /gnoroot/tm2/pkg/sdk/baseapp.go:641
+    6  /gnoroot/tm2/pkg/sdk/baseapp.go:473
+    7  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:193
+    8  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:144
+    9  /gnoroot/tm2/pkg/bft/rpc/core/abci.go:31
+   10  /usr/local/go/src/reflect/value.go:581
+... 16 more lines elided
+FAIL    ./../../../../.config/gno/pkg/mod/gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3 	[setup failed]
+FAIL
+FAIL: 1 build errors, 0 test errors

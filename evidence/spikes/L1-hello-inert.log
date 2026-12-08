@@ -1,0 +1,18 @@
+Log: --= Error =--
+Data: std.UnknownRequestError{abciError:std.abciError{}}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/std/errors.go:94 - unknown vm query endpoint qinert in vm/qinert
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/tm2/pkg/std/errors.go:94
+    2  /gnoroot/gno.land/pkg/sdk/vm/handler.go:180
+    3  /gnoroot/tm2/pkg/sdk/baseapp.go:641
+    4  /gnoroot/tm2/pkg/sdk/baseapp.go:473
+    5  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:193
+    6  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:144
+    7  /gnoroot/tm2/pkg/bft/rpc/core/abci.go:31
+    8  /usr/local/go/src/reflect/value.go:581
+    9  /usr/local/go/src/reflect/value.go:365
+   10  /gnoroot/tm2/pkg/bft/rpc/lib/server/handlers.go:301
+... 14 more lines elided
+unknown request error

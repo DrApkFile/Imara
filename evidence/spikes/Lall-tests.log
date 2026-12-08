@@ -1,0 +1,39 @@
+?       ./gno/r/imara/v1 	[no test files]
+?       ./gno/r/spikes/hello 	[no test files]
+?       ./gno/r/spikes/pricecheck 	[no test files]
+?       ./gno/r/spikes/token 	[no test files]
+=== RUN   TestMulDiv_matches_plain_maths_when_no_overflow
+--- PASS: TestMulDiv_matches_plain_maths_when_no_overflow (0.03s)
+--- GAS:  521448
+=== RUN   TestMulDiv_handles_products_beyond_64_bits
+--- PASS: TestMulDiv_handles_products_beyond_64_bits (0.00s)
+--- GAS:  405214
+=== RUN   TestMulDiv_refuses_division_by_zero_and_overflowing_results
+--- PASS: TestMulDiv_refuses_division_by_zero_and_overflowing_results (0.00s)
+--- GAS:  366353
+=== RUN   TestMulDivUp_rounds_up_only_when_there_is_a_remainder
+--- PASS: TestMulDivUp_rounds_up_only_when_there_is_a_remainder (0.00s)
+--- GAS:  423718
+=== RUN   TestICRBps_example_from_PRD
+--- PASS: TestICRBps_example_from_PRD (0.00s)
+--- GAS:  391287
+=== RUN   TestNICR_does_not_depend_on_price
+--- PASS: TestNICR_does_not_depend_on_price (0.00s)
+--- GAS:  388988
+=== RUN   TestGnotForUsd_never_pays_more_than_a_dollar_per_IMD
+--- PASS: TestGnotForUsd_never_pays_more_than_a_dollar_per_IMD (0.00s)
+--- GAS:  388937
+=== RUN   TestCheckedAddSub
+--- PASS: TestCheckedAddSub (0.00s)
+--- GAS:  358808
+ok      ./gno/p/imara/mathx 	7.18s
+=== RUN   TestL6_withdraw_returns_only_the_callers_deposit
+--- PASS: TestL6_withdraw_returns_only_the_callers_deposit (0.02s)
+--- GAS:  1021416
+=== RUN   TestL6_indirect_realm_deposit_is_refused
+--- PASS: TestL6_indirect_realm_deposit_is_refused (0.00s)
+--- GAS:  550848
+=== RUN   TestL6_empty_wrong_denom_multiple_coins_and_zero_are_refused
+--- PASS: TestL6_empty_wrong_denom_multiple_coins_and_zero_are_refused (0.00s)
+--- GAS:  979281
+ok      ./gno/r/spikes/vault 	7.71s
