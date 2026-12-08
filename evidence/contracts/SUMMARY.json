@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-08",
+  "deployment_performed": false,
+  "milestones": [
+    {
+      "name": "M1 Core",
+      "commit": "0cbba2c",
+      "gate_log": "M1-formatted-pass.log"
+    },
+    {
+      "name": "M2 Stability Pool + liquidation",
+      "commit": "ac2cd54",
+      "gate_log": "M2-pass.log"
+    },
+    {
+      "name": "M3 Redemptions",
+      "commit": "bb7c487",
+      "gate_log": "M3-pass.log"
+    },
+    {
+      "name": "M4 Savings",
+      "gate_log": "M4-final-validated.log"
+    }
+  ],
+  "final_validation": {
+    "command": "gno test -v ./gno/...",
+    "exit_code": 0,
+    "passing_test_executions": 77,
+    "protocol_tests_per_instance": 33,
+    "instances": [
+      "live source v1",
+      "generated demo"
+    ],
+    "mathx_tests": 8,
+    "custody_spike_tests": 3,
+    "invariants": [
+      "INV-1",
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-6",
+      "INV-7",
+      "INV-8"
+    ],
+    "reference_model": {
+      "seed": 73981,
+      "operations": 100,
+      "liquidations": 17,
+      "tolerance": "cumulative error <= one base unit per operation; aggregate entitlements never exceed pool custody"
+    },
+    "lint": {
+      "command": "gno lint ./gno/...",
+      "exit_code": 0,
+      "log": "M4-final-lint.log"
+    },
+    "failed_attempts_retained": true
+  },
+  "storage_estimate": {
+    "initialized_storage_bytes": 107156,
+    "keeper_storage_counter_before_charges": 0,
+    "method": "local Gno test store, production files only; fresh initialization RealmStorageDiffs, before keeper charges",
+    "on_chain_deployment": false,
+    "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1",
+    "log": "storage-final.log",
+    "limitations": "Fresh local VM initialization with mock init caller, excluding dependency realms and subsequent state growth. The keeper counter is zero until storage charges are applied; the estimate uses the initialization byte delta. Not an Onyx deposit or gas quote."
+  },
+  "open_questions": [
+    {
+      "id": "Q1",
+      "issue": "Liquidation reserve payout contradicts INV-1",
+      "choice": "Burn reserve; pay GNOT bonus only. Specified IMD liquidator reward remains withheld."
+    },
+    {
+      "id": "Q2",
+      "issue": "Forced full redemption can exceed requested budget",
+      "choice": "Stop before a dust-producing partial when budget cannot cover full net debt."
+    },
+    {
+      "id": "Q3",
+      "issue": "Redemption fees when SP has no depositors",
+      "choice": "Retain as protocol dust, inaccessible to future deposits."
+    },
+    {
+      "id": "Q4",
+      "issue": "Savings APY/rate undefined",
+      "choice": "Show observed share price; rate unavailable."
+    },
+    {
+      "id": "Q5",
+      "issue": "Aggregate and precision domain unspecified",
+      "choice": "Checked signed token/native limits, 128-bit S and 192-bit intermediates; refreshed SP principal must fit P."
+    },
+    {
+      "id": "Q6",
+      "issue": "PRD demo literal-copy wording conflicts with Gno package naming",
+      "choice": "Generator also renames package clauses to demo."
+    }
+  ],
+  "questions_file": "briefing/QUESTIONS.md",
+  "specified_PRD_acceptance_limit": "T02 confirms the conservative GNOT payout/offset path. Q1 prevents claiming the specified IMD reserve payout is implemented."
+}

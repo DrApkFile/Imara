@@ -33,6 +33,7 @@ func fixture(cur realm) {
 	spTotal, spCollateral, protocolDust = 0, 0, 0
 	spSums, spDepositors = avl.Tree{}, avl.Tree{}
 	surplusBalances, totalSurplus = avl.Tree{}, 0
+	savingsShares, totalSavingsShares = avl.Tree{}, 0
 	totalCollateral, totalDebt = 0, 0
 	token, ledger = grc20.NewToken("Imara Dollar", "IMD", 6, 0, cur)
 	priceSource = testFeed{100000000, true}
@@ -205,7 +206,7 @@ func TestINV7_other_callers_cannot_adjust_an_owners_trove(cur realm, t *testing.
 	for step := 0; step < 40; step++ {
 		testing.SetRealm(testing.NewUserRealm(bob))
 		testing.SetOriginSend(chain.Coins{})
-		switch nextRandom(&seed) % 4 {
+		switch nextRandom(&seed) % 5 {
 		case 0:
 			expect(t, ErrNoTrove, func() { Borrow(cross(cur), 1) })
 		case 1:
@@ -214,6 +215,9 @@ func TestINV7_other_callers_cannot_adjust_an_owners_trove(cur realm, t *testing.
 			expect(t, ErrNoTrove, func() { WithdrawColl(cross(cur), 1) })
 		case 3:
 			expect(t, ErrNoTrove, func() { CloseTrove(cross(cur)) })
+		case 4:
+			testing.SetOriginSend(chain.Coins{{"ugnot", 1}})
+			expect(t, ErrNoTrove, func() { AddColl(cross(cur)) })
 		}
 		if GetTrove(alice) != old {
 			t.Fatal("INV-7 another caller changed trove")
@@ -241,7 +245,7 @@ func TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works(cur realm, t
 		oldDebt, oldColl, oldSupply := totalDebt, totalCollateral, TotalSupply()
 		testing.SetRealm(testing.NewUserRealm(alice))
 		testing.SetOriginSend(chain.Coins{})
-		switch nextRandom(&seed) % 3 {
+		switch nextRandom(&seed) % 5 {
 		case 0:
 			expect(t, ErrOracleUnavailable, func() { Borrow(cross(cur), 1) })
 		case 1:
@@ -249,6 +253,10 @@ func TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works(cur realm, t
 		case 2:
 			testing.SetOriginSend(chain.Coins{{"ugnot", 100000000}})
 			expect(t, ErrOracleUnavailable, func() { OpenTrove(cross(cur), 20000000); testing.SetOriginSend(chain.Coins{}) })
+		case 3:
+			expect(t, ErrOracleUnavailable, func() { Liquidate(cross(cur), bob) })
+		case 4:
+			expect(t, ErrOracleUnavailable, func() { Redeem(cross(cur), 1, 50) })
 		}
 		if totalDebt != oldDebt || totalCollateral != oldColl || TotalSupply() != oldSupply {
 			t.Fatal("INV-6 frozen call mutated state")
@@ -346,4 +354,21 @@ func mapInstance() string {
 		return "demo"
 	}
 	return "v1"
+}
+
+func TestRender_all_pages_disclose_frozen_and_demo_modes(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	priceSource = testFeed{0, false}
+	for _, path := range []string{"", ":trove/" + string(alice), ":troves", ":params", ":sp", ":savings"} {
+		page := Render(path)
+		if !strings.Contains(page, "Frozen: price unavailable") || !strings.Contains(page, "Testnet only. Unaudited.") {
+			t.Fatal("missing health disclosure")
+		}
+		if InstanceKind == "demo" && !strings.Contains(page, "DEMO —") {
+			t.Fatal("missing DEMO banner")
+		}
+	}
+	if !strings.Contains(Render("savings"), "func=DepositSavings") || !strings.Contains(Render("sp"), "func=DepositSP") {
+		t.Fatal("missing transaction links")
+	}
 }

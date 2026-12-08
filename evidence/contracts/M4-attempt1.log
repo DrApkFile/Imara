@@ -1,0 +1,214 @@
+=== RUN   TestINV1_supply_equals_trove_debt_after_seeded_adjustments
+--- PASS: TestINV1_supply_equals_trove_debt_after_seeded_adjustments (1.02s)
+--- GAS:  160918597
+=== RUN   TestINV3_risk_increasing_operations_preserve_MCR
+--- PASS: TestINV3_risk_increasing_operations_preserve_MCR (1.04s)
+--- GAS:  168057781
+=== RUN   TestT01_open_adjust_close_burns_debt_and_returns_collateral
+--- PASS: TestT01_open_adjust_close_burns_debt_and_returns_collateral (0.05s)
+--- GAS:  8433426
+=== RUN   TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero
+--- PASS: TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero (0.01s)
+--- GAS:  3127524
+=== RUN   TestT06_dust_minimum_debt_MCR_and_overflow_refused
+--- PASS: TestT06_dust_minimum_debt_MCR_and_overflow_refused (0.01s)
+--- GAS:  3324071
+=== RUN   TestINV7_other_callers_cannot_adjust_an_owners_trove
+--- PASS: TestINV7_other_callers_cannot_adjust_an_owners_trove (0.06s)
+--- GAS:  22882510
+=== RUN   TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works
+--- PASS: TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works (0.18s)
+--- GAS:  39318717
+=== RUN   TestOracle_quorum_range_staleness_and_live_admin_refused
+--- PASS: TestOracle_quorum_range_staleness_and_live_admin_refused (0.01s)
+--- GAS:  1284704
+=== RUN   TestIndex_zero_padded_numeric_order_ties_and_rekey
+--- PASS: TestIndex_zero_padded_numeric_order_ties_and_rekey (0.00s)
+--- GAS:  1345017
+=== RUN   TestToken_registry_key_and_authenticated_allowances
+--- PASS: TestToken_registry_key_and_authenticated_allowances (0.04s)
+--- GAS:  3292453
+=== RUN   TestT03_redemption_partial_full_surplus_and_SP_fee
+--- PASS: TestT03_redemption_partial_full_surplus_and_SP_fee (0.17s)
+--- GAS:  8105703
+=== RUN   TestRedemption_skips_ICR_below_one_hundred_and_enforces_fee_balance_and_freeze
+--- PASS: TestRedemption_skips_ICR_below_one_hundred_and_enforces_fee_balance_and_freeze (0.04s)
+--- GAS:  6832454
+=== RUN   TestINV8_T03_redeemer_never_gets_above_dollar_value_after_seeded_redemptions
+--- PASS: TestINV8_T03_redeemer_never_gets_above_dollar_value_after_seeded_redemptions (1.44s)
+--- GAS:  230333704
+=== RUN   TestRedemption_walk_counts_skipped_troves_and_stops_after_twenty
+--- PASS: TestRedemption_walk_counts_skipped_troves_and_stops_after_twenty (0.32s)
+--- GAS:  58739056
+=== RUN   TestSavings_pure_conversions_round_against_depositor_and_withdrawer
+--- PASS: TestSavings_pure_conversions_round_against_depositor_and_withdrawer (0.00s)
+--- GAS:  541489
+=== RUN   TestINV5_savings_share_price_never_decreases_over_seeded_operations
+--- PASS: TestINV5_savings_share_price_never_decreases_over_seeded_operations (1.07s)
+--- GAS:  197220540
+=== RUN   TestT06_first_depositor_inflation_attack_cannot_profit_or_steal_victim_assets
+--- PASS: TestT06_first_depositor_inflation_attack_cannot_profit_or_steal_victim_assets (0.04s)
+--- GAS:  6575925
+=== RUN   TestINV7_savings_and_SP_actions_change_only_the_callers_position
+--- PASS: TestINV7_savings_and_SP_actions_change_only_the_callers_position (0.51s)
+--- GAS:  65822788
+=== RUN   TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD
+panic: ERR_SP_INSUFFICIENT
+go stacktrace:
+goroutine 1 [running]:
+runtime/debug.Stack()
+	/__t/go/1.25.9/x64/src/runtime/debug/stack.go:26 +0x5e
+github.com/gnolang/gno/gnovm/pkg/test.(*TestOptions).runTestFiles.func1()
+	/__w/gno/gno/gnovm/pkg/test/test.go:513 +0xfd
+panic({0x1215280?, 0xc00e1f2da0?})
+	/__t/go/1.25.9/x64/src/runtime/panic.go:783 +0x132
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).runOnce.func1()
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:1891 +0x125
+panic({0x1215280?, 0xc00e1f2da0?})
+	/__t/go/1.25.9/x64/src/runtime/panic.go:783 +0x132
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).doOpReturnCallDefers(0xc01651a708)
+	/__w/gno/gno/gnovm/pkg/gnolang/op_call.go:903 +0x1245
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).runOnce(0xc01651a708)
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:2206 +0x16ec
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).Run(0xc01651a708, {0x132f4c7?, 0x168ba58?})
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:1856 +0xa7
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).Eval(0xc01651a708, {0x167e510, 0xc016646400})
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:1095 +0x572
+github.com/gnolang/gno/gnovm/pkg/test.(*TestOptions).runTestFiles(0xc0000dbc80, 0xc0012fd620, 0xc00cd1ae88, {0x168e060, 0xc00c5fc6c0})
+	/__w/gno/gno/gnovm/pkg/test/test.go:623 +0xeb7
+github.com/gnolang/gno/gnovm/pkg/test.Test(0xc0012fd620, {0xc0000153e0, 0x10}, 0xc0000dbc80)
+	/__w/gno/gno/gnovm/pkg/test/test.go:393 +0x3c5
+main.(*testCmd).testPkg.func2()
+	/__w/gno/gno/gnovm/cmd/gno/test.go:463 +0x296
+main.catchPanic({0xc000e946e0, 0x43}, {0xc0015ebbc0, 0x3c}, {0x1668090, 0xc00006a048}, 0xc001087ae0)
+	/__w/gno/gno/gnovm/cmd/gno/common.go:220 +0x169
+main.(*testCmd).testPkg(0xc0001560a0, 0xc000434200, 0xc0000dbc80, 0xc0004911d0, {0x167b3b0, 0xc000156000})
+	/__w/gno/gno/gnovm/cmd/gno/test.go:443 +0x88f
+main.execTest(0xc0001560a0, {0xc000ed00e0?, 0x10?, 0x0?}, {0x167b3b0, 0xc000156000})
+	/__w/gno/gno/gnovm/cmd/gno/test.go:276 +0x9b2
+main.newTestCmd.func1({0x11f6400?, 0xc000036290?}, {0xc000ed00e0?, 0xc000427920?, 0x0?})
+	/__w/gno/gno/gnovm/cmd/gno/test.go:105 +0x30
+github.com/gnolang/gno/tm2/pkg/commands.(*Command).Run(0xc0000da240?, {0x166d6f0?, 0x2043880?})
+	/__w/gno/gno/tm2/pkg/commands/command.go:265 +0x192
+github.com/gnolang/gno/tm2/pkg/commands.(*Command).Run(0xc0000da000?, {0x166d6f0?, 0x2043880?})
+	/__w/gno/gno/tm2/pkg/commands/command.go:269 +0x13e
+main.main()
+	/__w/gno/gno/gnovm/cmd/gno/main.go:49 +0x1a5
+
+gno machine: Machine:
+    Stage: StageRun
+    Op: [OpHalt OpBody OpPopResults OpExec OpBody OpPopResults OpExec OpBody OpForLoop OpPopFrameAndReset OpPopBlock OpBody OpPopResults OpExec OpBody OpPopBlock OpBody OpPopResults OpReturn OpPanic2]
+    Values: (len: 5)
+          #4 (panic func(interface {}))
+          #3 (Liquidate func(.uverse.realm, .uverse.address))
+          #2 (TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD testing.testingFunc_cur)
+          #1 (tRunner_cur func(*testing.T, testing.testingFunc_cur, .uverse.realm, bool))
+          #0 (runTest_cur func(string, bool, bool, testing.InternalTest) string)
+    Exprs:
+    Stmts:
+          #9 bodyStmt[0/0/1]=(end) Active:<nil>
+          #8 bodyStmt[0/0/5]=liquidateTrove<VPBlock(3,52)>(cur<VPBlock(1,0)>, who<VPBlock(1,1)>, cur<VPBlock(1,0)>.Previous().Address()) Active:<nil>
+          #7 return
+          #6 bodyStmt[0/0/8]=expected<VPBlock(2,2)> -= (const (12050000 uint64)) Active:<nil>
+          #5 bodyStmt[0/0/5]=if TotalSupply<VPBlock(5,175)>() != expected<VPBlock(2,2)> { t<VPBlock(3,1)>.Fatalf((const ("INV-4 unexpected IMD mint/burn at step %d" string)), step.loopvar<VPBlock(2,0)>) } Active:<nil>
+          #4 bodyStmt[0/0/12]=(end) Active:for step.loopvar<!VPBlock(1,0)> := (const (0 int)); step.loopvar<VPBlock(1,0)> < (const (100 int)); step.loopvar<VPBlock(1,0)>++ { (const (ref(testing) package{})).SetRealm((const (ref(testing) package{})).NewUserRealm((const ("g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh" .uverse.address)))); (const (ref(testing) package{})).SetOriginSend((const-type chain.Coins){}); before<!VPBlock(1,1)> := TotalSupply<VPBlock(4,175)>(); expected<!VPBlock(1,2)> := before<VPBlock(1,1)>; switch nextRandom<VPBlock(5,10)>(&(seed<~VPBlock(3,2)>)) % (const (8 uint64)) { case (const (0 uint64)): Borrow<VPBlock(5,192)>((const (cross func(.uverse.realm) .uverse.realm))(cur<VPBlock(3,0)>), (const (100000 uint64))); expected<VPBlock(2,2)> += (const (100500 uint64)); case (const (1 uint64)): Repay<VPBlock(5,193)>((const (cross func(.uverse.realm) .uverse.realm))(cur<VPBlock(3,0)>), (const (100000 uint64))); expected<VPBlock(2,2)> -= (const (100000 uint64)); case (const (2 uint64)): DepositSavings<VPBlock(5,111)>((const (cross func(.uverse.realm) .uverse.realm))(cur<VPBlock(3,0)>), (const (100000 uint64))); case (const (3 uint64)): if SavingsSharesOf<VPBlock(6,107)>((const ("g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh" .uverse.address))) > (const (0 uint64)) { WithdrawSavings<VPBlock(6,112)>((const (cross func(.uverse.realm) .uverse.realm))(cur<VPBlock(4,0)>), SavingsSharesOf<VPBlock(6,107)>((const ("g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh" .uverse.address))) / (const (2 uint64)) + (const (1 uint64))) }; case (const (4 uint64)): Transfer<VPBlock(5,182)>((const (cross func(.uverse.realm) .uverse.realm))(cur<VPBlock(3,0)>), (const ("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5" .uverse.address)), (const (1 uint64))); case (const (5 uint64)): DepositSP<VPBlock(5,150)>((const (cross func(.uverse.realm) .uverse.realm))(cur<VPBlock(3,0)>), (const (10000 uint64))); case (const (6 uint64)): expected<VPBlock(2,2)> -= Redeem<VPBlock(5,91)>((const (cross func(.uverse.realm) .uverse.realm))(cur<VPBlock(3,0)>), (const (100000 uint64)), (const (50 uint64))); case (const (7 uint64)): priceSource<~VPBlock(5,64)> = (const-type gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1.testFeed){(const (100000000 uint64)), (const (true bool))}; (const (ref(testing) package{})).SetRealm((const (ref(testing) package{})).NewUserRealm(carol<~VPBlock(5,4)>)); fundNative<VPBlock(5,7)>((const (20000000 uint64))); OpenTrove<VPBlock(5,189)>((const (cross func(.uverse.realm) .uverse.realm))(cur<VPBlock(3,0)>), (const (10000000 uint64))); expected<VPBlock(2,2)> += (const (12050000 uint64)); (const (ref(testing) package{})).SetOriginSend((const-type chain.Coins){}); priceSource<~VPBlock(5,64)> = (const-type gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1.testFeed){(const (50000000 uint64)), (const (true bool))}; Liquidate<VPBlock(5,51)>((const (cross func(.uverse.realm) .uverse.realm))(cur<VPBlock(3,0)>), carol<~VPBlock(5,4)>); expected<VPBlock(2,2)> -= (const (12050000 uint64)) }; if TotalSupply<VPBlock(5,175)>() != expected<VPBlock(2,2)> { t<VPBlock(3,1)>.Fatalf((const ("INV-4 unexpected IMD mint/burn at step %d" string)), step.loopvar<VPBlock(2,0)>) }; assertSavings<VPBlock(4,114)>(t<VPBlock(2,1)>) }
+          #3 return
+          #2 bodyStmt[0/0/5]=(end) Active:<nil>
+          #1 return
+          #0 bodyStmt[0/0/3]=if !t<VPBlock(2,5)>.verbose && t<VPBlock(2,5)>.Failed() { t<VPBlock(2,5)>.printFailure() } Active:<nil>
+    Blocks:
+          @(1558) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc01664efc8,Source:func panic(exception interface {...,Parent:0xc000586008)
+            exception: ("ERR_SP_INSUFFICIENT" string) static:interface {}
+          @(1633) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc015e77688,Source:if spTotal<VPBlock(4,127)> < t<V...,Parent:0xc016648fc8)
+          @(1684) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc016648fc8,Source:func Liquidate(cur (const-type ....,Parent:0xc00afc8248)
+            cur: (&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            who: ("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address) static:.uverse.address
+            price: (50000000 uint64) static:uint64
+            t: (struct{(20000000 uint64),(12050000 uint64)} gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1.Trove) static:gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1.Trove
+          @(1969) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc01664cb48,Source:switch nextRandom<VPBlock(5,10)>...,Parent:0xc016649448)
+          @(2019) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc016649448,Source:for step.loopvar<!VPBlock(1,0)> ...,Parent:0xc016648b48)
+            step.loopvar: (80 int) static:int
+            before: (1510305000 uint64) static:uint64
+            expected: (1522355000 uint64) static:uint64
+          @(2122) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc016648b48,Source:func TestINV4_only_borrow_mints_...,Parent:0xc00a5fad88)
+            cur: (&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            t: (&(struct{("TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T) static:*testing.T
+            seed: (heapitem((4212354260 uint64)) heapitem) static:uint64
+          @(2388) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc0166486c8,Source:func tRunner_cur(t~ *(typeval{te...,Parent:0xc00d1e2fc8)
+            t: (heapitem((&(struct{("TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T)) heapitem) static:*testing.T
+            fn: (TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD testing.testingFunc_cur) static:testing.testingFunc_cur
+            next: (&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            verbose: (true bool) static:bool
+            start: (heapitem((1796725070673034103 int64)) heapitem) static:int64
+          @(2726) Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc016642b48,Source:func runTest_cur(runFlag (const-...,Parent:0xc00d1e2fc8)
+            runFlag: ("" string) static:string
+            verbose: (true bool) static:bool
+            failfast: (false bool) static:bool
+            test: (struct{("TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD" string),(nil testing.testingFunc),(TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD testing.testingFunc_cur),(&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} testing.InternalTest) static:testing.InternalTest
+            ret: ( string) static:string
+            t: (&(struct{("TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T) static:*testing.T
+            report: (heapitem((undefined)) heapitem) static:testing.Report
+    Blocks (other):
+          #7 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc015e77688,Source:if spTotal<VPBlock(4,127)> < t<V...,Parent:0xc016648fc8)
+          #6 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc016648fc8,Source:func Liquidate(cur (const-type ....,Parent:0xc00afc8248)
+            cur: (&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            who: ("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address) static:.uverse.address
+            price: (50000000 uint64) static:uint64
+            t: (struct{(20000000 uint64),(12050000 uint64)} gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1.Trove) static:gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1.Trove
+          #5 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc01664cb48,Source:switch nextRandom<VPBlock(5,10)>...,Parent:0xc016649448)
+          #4 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc016649448,Source:for step.loopvar<!VPBlock(1,0)> ...,Parent:0xc016648b48)
+            step.loopvar: (80 int) static:int
+            before: (1510305000 uint64) static:uint64
+            expected: (1522355000 uint64) static:uint64
+          #3 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc016648b48,Source:func TestINV4_only_borrow_mints_...,Parent:0xc00a5fad88)
+            cur: (&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            t: (&(struct{("TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T) static:*testing.T
+            seed: (heapitem((4212354260 uint64)) heapitem) static:uint64
+          #2 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc0166486c8,Source:func tRunner_cur(t~ *(typeval{te...,Parent:0xc00d1e2fc8)
+            t: (heapitem((&(struct{("TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T)) heapitem) static:*testing.T
+            fn: (TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD testing.testingFunc_cur) static:testing.testingFunc_cur
+            next: (&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm) static:.uverse.realm
+            verbose: (true bool) static:bool
+            start: (heapitem((1796725070673034103 int64)) heapitem) static:int64
+          #1 Block(ID:08c25ae8878885031db08bba73ef9eebeb108c59:0,Addr:0xc016642b48,Source:func runTest_cur(runFlag (const-...,Parent:0xc00d1e2fc8)
+            runFlag: ("" string) static:string
+            verbose: (true bool) static:bool
+            failfast: (false bool) static:bool
+            test: (struct{("TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD" string),(nil testing.testingFunc),(TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD testing.testingFunc_cur),(&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} testing.InternalTest) static:testing.InternalTest
+            ret: ( string) static:string
+            t: (&(struct{("TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD" string),(false bool),(false bool),(nil []*testing.T),(nil *testing.T),(&(struct{("g1hrpwq8k6j8cu8pwf0d87ay9cftks9cdxc3twxa" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm),(nil []uint8),(true bool),(false bool),(undefined),( string)} testing.T) *testing.T) static:*testing.T
+            report: (heapitem((undefined)) heapitem) static:testing.Report
+    Frames:
+          #5 [FRAME FUNC:Liquidate RECV:(undefined) (2 args) 13/3/0/7/6 LASTPKG:gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1 LASTRLM:Realm{Path:"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1",Time:10024}#08C25AE8878885031DB08BBA73EF9EEBEB108C59 WSW:true DSW:true ISDEFER:false LASTEX:<nil>]
+          #4 [FRAME LABEL:  9/3/0/6/5]
+          #3 [FRAME LABEL:  8/3/0/5/4]
+          #2 [FRAME FUNC:TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD RECV:(undefined) (2 args) 6/2/0/3/3 LASTPKG:testing LASTRLM:Realm{Path:"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1",Time:10024}#08C25AE8878885031DB08BBA73EF9EEBEB108C59 WSW:false DSW:true ISDEFER:false LASTEX:<nil>]
+          #1 [FRAME FUNC:tRunner_cur RECV:(undefined) (4 args) 3/1/0/1/2 LASTPKG:testing LASTRLM:Realm{Path:"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1",Time:10024}#08C25AE8878885031DB08BBA73EF9EEBEB108C59 WSW:false DSW:false ISDEFER:false LASTEX:<nil>]
+          #0 [FRAME FUNC:runTest_cur RECV:(undefined) (4 args) 1/0/0/0/1 LASTPKG:gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1 LASTRLM:Realm{Path:"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1",Time:10024}#08C25AE8878885031DB08BBA73EF9EEBEB108C59 WSW:false DSW:false ISDEFER:false LASTEX:<nil>]
+    Realm:
+      gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1
+    Exception:
+      ERR_SP_INSUFFICIENT
+
+gno stacktrace:
+Liquidate<VPBlock(5,51)>(cross(cur<VPBlock(3,0)>),carol<~VPBlock(5,4)>)
+    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1/liquidate.gno:13
+fn<VPBlock(1,1)>(next<VPBlock(1,2)>,t<~VPBlock(1,0)>)
+    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1/savings_test.gno:200
+tRunner_cur<VPBlock(3,90)>(t<VPBlock(1,5)>,test<VPBlock(1,3)>.F_cur,test<VPBlock(1,3)>.Cur,verbose<VPBlock(1,1)>)
+    testing/testing.gno:493
+runTest_cur(,true,false,(const-type testing.InternalTest)<len=3>)
+    testing/testing.gno:365
+; panic: ERR_SP_INSUFFICIENT
+Liquidate<VPBlock(5,51)>(cross(cur<VPBlock(3,0)>),carol<~VPBlock(5,4)>)
+    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1/liquidate.gno:13
+fn<VPBlock(1,1)>(next<VPBlock(1,2)>,t<~VPBlock(1,0)>)
+    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1/savings_test.gno:200
+tRunner_cur<VPBlock(3,90)>(t<VPBlock(1,5)>,test<VPBlock(1,3)>.F_cur,test<VPBlock(1,3)>.Cur,verbose<VPBlock(1,1)>)
+    testing/testing.gno:493
+runTest_cur(,true,false,(const-type testing.InternalTest)<len=3>)
+    testing/testing.gno:365
+
+FAIL    ./gno/r/imara/v1 	19.27s
+FAIL
+FAIL: 0 build errors, 1 test errors

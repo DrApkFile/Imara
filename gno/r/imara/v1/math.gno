@@ -20,9 +20,17 @@ func mulDivUp(a, b, d uint64) uint64 {
 	return v
 }
 
-func add(a, b uint64) uint64 {
+func addUint(a, b uint64) uint64 {
 	v, ok := mathx.AddChecked(a, b)
-	if !ok || v > maxAmount {
+	if !ok {
+		panic(ErrMath)
+	}
+	return v
+}
+
+func add(a, b uint64) uint64 {
+	v := addUint(a, b)
+	if v > maxAmount {
 		panic(ErrMath)
 	}
 	return v

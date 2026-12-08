@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
-# Write the demo instance from the live source. Only config.gno and gnomod.toml differ.
+# Write the demo instance from live source; rename its package to match /demo.
 # Portable (no GNU-only sed/grep flags).
 set -euo pipefail
 src=gno/r/imara/v1
 dst=gno/r/imara/demo
 rm -rf "$dst" && cp -r "$src" "$dst"
+# Gno requires the package name to match the final non-version path element.
+for source_file in "$dst"/*.gno; do
+  sed 's/^package imara$/package demo/' "$source_file" > "$source_file.tmp"
+  mv "$source_file.tmp" "$source_file"
+done
 cat > "$dst/config.gno" <<'GNO'
-package imara
+package demo
 
 // Demo instance: price comes from a deployer-set DemoFeed. Every page says DEMO.
 const (

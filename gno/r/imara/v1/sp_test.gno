@@ -130,7 +130,7 @@ func TestSP_pure_scale_rescaling_keeps_remainders_and_old_epoch_is_zero(t *testi
 	if scales != 1 || p != 1000000000000000 {
 		t.Fatal("scale rescale")
 	}
-	s := spSnapshot{1000000000000, spPrecision, 0, 0, 0}
+	s := spSnapshot{1000000000000, spPrecision, spSum128{}, 0, 0}
 	if compounded(s, p, 0, 1) != 1 || compounded(s, p, 1, 0) != 0 {
 		t.Fatal("scaled principal or epoch")
 	}
@@ -265,4 +265,108 @@ func TestLiquidateBatch_never_touches_more_than_ten_troves(cur realm, t *testing
 		t.Fatal("batch bound")
 	}
 	assertCustody(t)
+}
+
+func TestSP_low_oracle_price_liquidation_handles_GNOT_sum_above_uint64(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	priceSource = testFeed{20000, true}
+	testing.SetRealm(testing.NewUserRealm(alice))
+	fundNative(100000000000000)
+	OpenTrove(cross(cur), 1000000000)
+	testing.SetOriginSend(chain.Coins{})
+	DepositSP(cross(cur), 50000000)
+	testing.SetRealm(testing.NewUserRealm(bob))
+	fundNative(200000000000)
+	OpenTrove(cross(cur), 20000000)
+	testing.SetOriginSend(chain.Coins{})
+	priceSource = testFeed{OracleMinPrice, true}
+	Liquidate(cross(cur), bob)
+	if spSum(spEpoch, spScale).hi == 0 || SPGainOf(alice) != 199000000000 || SPDepositOf(alice) != 29900000 {
+		t.Fatal("128-bit S at minimum sane price")
+	}
+	testing.SetRealm(testing.NewUserRealm(alice))
+	ClaimSPGains(cross(cur))
+	assertCustody(t)
+}
+
+func TestSP_fixed_width_sum_division_and_gain_are_exact(t *testing.T) {
+	// (2^128-1)/3, independently known repeating hexadecimal digits.
+	q := divide192([3]uint64{1<<64 - 1, 1<<64 - 1, 0}, 3)
+	if q[0] != 0x5555555555555555 || q[1] != 0x5555555555555555 || q[2] != 0 {
+		t.Fatal("wide division")
+	}
+	sum := weightedSum(199000000000, spPrecision, 50000000)
+	if sum.hi == 0 || sumEntitlement(50000000, sum, spPrecision, 0) != 199000000000 {
+		t.Fatal("wide gain")
+	}
+	if sumEntitlement(50000000, sum, spPrecision, 1) != 199 || sumEntitlement(50000000, sum, spPrecision, 2) != 0 {
+		t.Fatal("wide scaled gain")
+	}
+	if sumSubtract(sumAdd(sum, sum), sum) != sum {
+		t.Fatal("wide add/subtract")
+	}
+}
+
+func TestSP_precision_guard_refuses_oversized_new_snapshot_without_touching_existing_funds(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(alice))
+	fundNative(10000000000000)
+	OpenTrove(cross(cur), 1000000000000)
+	testing.SetOriginSend(chain.Coins{})
+	DepositSP(cross(cur), 100500002)
+	testing.SetRealm(testing.NewUserRealm(bob))
+	fundNative(200000000)
+	OpenTrove(cross(cur), 100000000)
+	testing.SetOriginSend(chain.Coins{})
+	priceSource = testFeed{50000000, true}
+	Liquidate(cross(cur), bob)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	before, balance := SPDepositOf(alice), BalanceOf(alice)
+	expect(t, ErrMath, func() { DepositSP(cross(cur), spP+1) })
+	if SPDepositOf(alice) != before || BalanceOf(alice) != balance {
+		t.Fatal("precision rejection mutated funds")
+	}
+	ClaimSPGains(cross(cur))
+	assertCustody(t)
+}
+
+// Quotients generated independently with Python integers (seed 941).
+func TestSP_wide_division_matches_independent_integer_vectors(cur realm, t *testing.T) {
+	cases := []struct {
+		words    [3]uint64
+		divisor  uint64
+		expected [3]uint64
+	}{
+		{[3]uint64{18446744073709551615, 18446744073709551615, 18446744073709551615}, 9000000000000000000, [3]uint64{2817447943960817945, 915663732685170486, 2}},
+		{[3]uint64{18446744073709551615, 18446744073709551615, 0}, 3, [3]uint64{6148914691236517205, 6148914691236517205, 0}},
+		{[3]uint64{9760576725185134088, 7324334124454692498, 15748457686650692901}, 6089129546837557331, [3]uint64{9986284751589653358, 10815756050245742584, 2}},
+		{[3]uint64{7724270991597091148, 14332920389048447574, 14773820515674629139}, 2946284347024374599, [3]uint64{6974398869149002657, 265459596485985651, 5}},
+		{[3]uint64{697082090446020033, 13659133123253772184, 17767419373272549675}, 3082820044914154680, [3]uint64{15244087087376365555, 14081612104306444867, 5}},
+		{[3]uint64{18236113020154967114, 17516381643739383938, 15285933409060895838}, 6159633438259360108, [3]uint64{17567575328555050254, 8884512175339703191, 2}},
+		{[3]uint64{17824482842824829362, 258371339240378316, 16066425794491703134}, 8419747302321583815, [3]uint64{14372751038463158600, 16753034989554599061, 1}},
+		{[3]uint64{4918026045147334870, 16531000667111932622, 11020970173697602620}, 6607579663255729794, [3]uint64{621912379253175582, 12321105365734690320, 1}},
+		{[3]uint64{9201668816081380073, 3741738699736285444, 16833445624253372282}, 7495768969932544495, [3]uint64{15103114102737337657, 4532850438374091689, 2}},
+		{[3]uint64{2006055168453162551, 1780216650466621417, 5624705188507859393}, 1112294071215591638, [3]uint64{573259935201411808, 1048712566725713423, 5}},
+		{[3]uint64{1440749532821236618, 17207897924932878184, 9750341273480671617}, 5653843425548288294, [3]uint64{1835439465611506914, 13365606669941061973, 1}},
+		{[3]uint64{14064794476309893106, 5488034801227258286, 3085791117635410839}, 4669432251081790755, [3]uint64{11528036020530820122, 12190518236721177145, 0}},
+	}
+	for _, c := range cases {
+		if divide192(c.words, c.divisor) != c.expected {
+			t.Fatal("wide quotient differs from independent reference")
+		}
+	}
+	if sumEntitlement(maxAmount, spSum128{1<<64 - 1, 1<<64 - 1}, spScaleFactor, 5) != 3138 {
+		t.Fatal("fifth-scale gain was lost")
+	}
+	expect(t, ErrMath, func() { failSum(cross(cur), false) })
+	expect(t, ErrMath, func() { failSum(cross(cur), true) })
+}
+
+// Overflow panics must cross a test boundary for revive to observe them.
+func failSum(cur realm, subtract bool) {
+	if subtract {
+		sumSubtract(spSum128{}, spSum128{1, 0})
+	} else {
+		sumAdd(spSum128{1<<64 - 1, 1<<64 - 1}, spSum128{1, 0})
+	}
 }

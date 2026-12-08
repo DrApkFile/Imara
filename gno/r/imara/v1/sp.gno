@@ -26,18 +26,18 @@ var (
 type spSnapshot struct {
 	Deposit uint64
 	P       uint64
-	S       uint64
+	S       spSum128
 	Epoch   uint64
 	Scale   uint64
 }
 
 func sumKey(epoch, scale uint64) string { return u(epoch) + ":" + u(scale) }
-func spSum(epoch, scale uint64) uint64 {
+func spSum(epoch, scale uint64) spSum128 {
 	v := spSums.Get(sumKey(epoch, scale))
 	if v == nil {
-		return 0
+		return spSum128{}
 	}
-	return v.(uint64)
+	return v.(spSum128)
 }
 
 func depositor(who address) spSnapshot {
@@ -95,9 +95,9 @@ func pendingGain(s spSnapshot) uint64 {
 	if s.Deposit == 0 {
 		return 0
 	}
-	gain := mulDiv(s.Deposit, spSum(s.Epoch, s.Scale)-s.S, s.P)
-	for i := uint64(1); i <= 3; i++ {
-		gain = add(gain, scaledEntitlement(s.Deposit, spSum(s.Epoch, s.Scale+i), s.P, i))
+	gain := sumEntitlement(s.Deposit, sumSubtract(spSum(s.Epoch, s.Scale), s.S), s.P, 0)
+	for i := uint64(1); i <= 5; i++ {
+		gain = add(gain, sumEntitlement(s.Deposit, spSum(s.Epoch, s.Scale+i), s.P, i))
 	}
 	return gain
 }
@@ -125,11 +125,8 @@ func distributeSP(collateral uint64) {
 		protocolDust = add(protocolDust, collateral)
 		return
 	}
-	delta := mulDiv(collateral, spP, spTotal)
-	next, ok := addSum(spSum(spEpoch, spScale), delta)
-	if !ok {
-		panic(ErrMath)
-	}
+	delta := weightedSum(collateral, spP, spTotal)
+	next := sumAdd(spSum(spEpoch, spScale), delta)
 	spSums.Set(sumKey(spEpoch, spScale), next)
 	spCollateral = add(spCollateral, collateral)
 }
@@ -190,6 +187,11 @@ func DepositSP(cur realm, amount uint64) {
 	requireIMD(who, amount)
 	deposit, gain := SPDepositOf(who), SPGainOf(who)
 	next := add(deposit, amount)
+	// Keep each snapshot's exposure per P unit <= 1 base unit. Existing
+	// withdrawals and claims stay available at every product value.
+	if next > spP {
+		panic(ErrMath)
+	}
 	total := add(spTotal, amount)
 	if gain > spCollateral {
 		panic(ErrMath)

@@ -1,0 +1,38 @@
+=== RUN   ./scripts/storage-probe/storage_filetest.gno
+--- FAIL: ./scripts/storage-probe/storage_filetest.gno (elapsed: 0.00s, gas: 0)
+unexpected panic: package name "main" does not match path element "imara_storage_probe"
+output:
+
+stacktrace:
+
+stack:
+goroutine 10 [running]:
+runtime/debug.Stack()
+	/__t/go/1.25.9/x64/src/runtime/debug/stack.go:26 +0x5e
+github.com/gnolang/gno/gnovm/pkg/test.(*TestOptions).runTest.func1()
+	/__w/gno/gno/gnovm/pkg/test/filetest.go:380 +0xd4
+panic({0x119ae60?, 0xc00cf42aa0?})
+	/__t/go/1.25.9/x64/src/runtime/panic.go:783 +0x132
+github.com/gnolang/gno/gnovm/pkg/test.(*TestOptions).runTest(0xc0000ddc80, 0xc00f035188, {0xc0057fb89c, 0x23}, {0xc000feea6b, 0x14}, {0xc00998ea80, 0x17a, 0x1?}, {0x0, ...}, ...)
+	/__w/gno/gno/gnovm/pkg/test/filetest.go:400 +0x1698
+github.com/gnolang/gno/gnovm/pkg/test.(*TestOptions).runFiletest(0xc0000ddc80, {0xc000feea6b, 0x14}, {0xc00998ea80, 0x17a, 0x180}, {0x168db70, 0xc000e43440}, 0x0)
+	/__w/gno/gno/gnovm/pkg/test/filetest.go:93 +0x989
+github.com/gnolang/gno/gnovm/pkg/test.Test(0xc00038fda0, {0xc0004c29d8, 0x17}, 0xc0000ddc80)
+	/__w/gno/gno/gnovm/pkg/test/test.go:441 +0x869
+main.(*testCmd).testPkg.func2()
+	/__w/gno/gno/gnovm/cmd/gno/test.go:463 +0x296
+main.catchPanic({0xc0001646e0, 0x4a}, {0xc00035d000, 0x23}, {0x1667e38, 0xc0010fd110}, 0xc000ff9e08)
+	/__w/gno/gno/gnovm/cmd/gno/common.go:220 +0x169
+main.(*testCmd).testPkg(0xc00044f630, 0xc000517780, 0xc0000ddc80, 0xc0012d1050, {0x167b3b0, 0xc00044fae0})
+	/__w/gno/gno/gnovm/cmd/gno/test.go:443 +0x88f
+main.execTest.func4()
+	/__w/gno/gno/gnovm/cmd/gno/test.go:326 +0x2a5
+sync.(*WaitGroup).Go.func1()
+	/__t/go/1.25.9/x64/src/sync/waitgroup.go:239 +0x4a
+created by sync.(*WaitGroup).Go in goroutine 1
+	/__t/go/1.25.9/x64/src/sync/waitgroup.go:237 +0x73
+
+./scripts/storage-probe/storage_filetest.gno failed
+FAIL    ./scripts/storage-probe 	8.97s
+FAIL
+FAIL: 0 build errors, 1 test errors

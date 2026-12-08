@@ -1,0 +1,67 @@
+=== RUN   ./scripts/storage-probe/initialized_filetest.gno
+--- FAIL: ./scripts/storage-probe/initialized_filetest.gno (elapsed: 0.26s, gas: 530022, storage: gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1:+91616b)
+unexpected panic: grc20reg: token already registered
+output:
+
+stacktrace:
+panic: grc20reg: token already registered
+ref(gno.land/r/nt/grc20reg/v0).Register(cross(cur<VPBlock(1,0)>),token<~VPBlock(3,118)>,)
+    gno.land/r/nt/grc20reg/v0/grc20reg.gno:47
+init.126<VPBlock(2,126)>(&(struct{("g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v" .uverse.address),("gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1" string),(&(struct{("" .uverse.address),("" string),(undefined)} .uverse..grealm) *.uverse..grealm)} .uverse..grealm))
+    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1/initialized.gno:848
+
+stack:
+goroutine 38 [running]:
+runtime/debug.Stack()
+	/__t/go/1.25.9/x64/src/runtime/debug/stack.go:26 +0x5e
+github.com/gnolang/gno/gnovm/pkg/test.(*TestOptions).runTest.func1()
+	/__w/gno/gno/gnovm/pkg/test/filetest.go:380 +0xd4
+panic({0x1215280?, 0xc00004b6e0?})
+	/__t/go/1.25.9/x64/src/runtime/panic.go:783 +0x132
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).runOnce.func1()
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:1891 +0x125
+panic({0x1215280?, 0xc00004b6e0?})
+	/__t/go/1.25.9/x64/src/runtime/panic.go:783 +0x132
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).doOpReturnCallDefers(0xc0108dc008)
+	/__w/gno/gno/gnovm/pkg/gnolang/op_call.go:903 +0x1245
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).runOnce(0xc0108dc008)
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:2206 +0x16ec
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).Run(0xc0108dc008, {0x132f4bf?, 0xc006be4008?})
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:1856 +0xa7
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).RunStatement(0xc0108dc008, {0x132f4bf, 0x8}, {0x167ebd0, 0xc00a8f8640})
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:1197 +0x28a
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).runFunc(0xc0108dc008, {0x132f4bf, 0x8}, {0xc00ec921a8, 0x8}, 0xf0?)
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:990 +0x32d
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).runInitFromUpdates(0xc0108dc008, 0xc010eb03c0, {0xc007a23508?, 0x1?, 0x1?})
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:913 +0x265
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).runMemPackage(0xc0108dc008, 0xc010f93a40, 0x1, 0x0, 0x0)
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:493 +0x4b9
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).RunMemPackageOverRealm(...)
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:405
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*Machine).RunMemPackage(0x1fde620?, 0x1317280?, 0x0?)
+	/__w/gno/gno/gnovm/pkg/gnolang/machine.go:387 +0x17
+github.com/gnolang/gno/gnovm/pkg/test.(*TestOptions).runTest(0xc000558000, 0xc0108dc008, {0xc0110f00ac, 0x3c}, {0xc00009c12b, 0x18}, {0xc0110f8000, 0x7748, 0x1?}, {0x0, ...}, ...)
+	/__w/gno/gno/gnovm/pkg/test/filetest.go:486 +0xd8e
+github.com/gnolang/gno/gnovm/pkg/test.(*TestOptions).runFiletest(0xc000558000, {0xc00009c12b, 0x18}, {0xc0110f8000, 0x7748, 0x8000}, {0x168db70, 0xc0002de900}, 0x0)
+	/__w/gno/gno/gnovm/pkg/test/filetest.go:93 +0x989
+github.com/gnolang/gno/gnovm/pkg/test.Test(0xc000dc62a0, {0xc00012e0d8, 0x17}, 0xc000558000)
+	/__w/gno/gno/gnovm/pkg/test/test.go:441 +0x869
+main.(*testCmd).testPkg.func2()
+	/__w/gno/gno/gnovm/cmd/gno/test.go:463 +0x296
+main.catchPanic({0xc000efe6e0, 0x4a}, {0xc000522040, 0x23}, {0x1667e38, 0xc000e12130}, 0xc001185e08)
+	/__w/gno/gno/gnovm/cmd/gno/common.go:220 +0x169
+main.(*testCmd).testPkg(0xc000412c30, 0xc00048f800, 0xc000558000, 0xc000e80000, {0x167b3b0, 0xc00053e190})
+	/__w/gno/gno/gnovm/cmd/gno/test.go:443 +0x88f
+main.execTest.func4()
+	/__w/gno/gno/gnovm/cmd/gno/test.go:326 +0x2a5
+sync.(*WaitGroup).Go.func1()
+	/__t/go/1.25.9/x64/src/sync/waitgroup.go:239 +0x4a
+created by sync.(*WaitGroup).Go in goroutine 1
+	/__t/go/1.25.9/x64/src/sync/waitgroup.go:237 +0x73
+
+=== RUN   ./scripts/storage-probe/storage_filetest.gno
+--- PASS: ./scripts/storage-probe/storage_filetest.gno (elapsed: 0.02s, gas: 376165)
+./scripts/storage-probe/initialized_filetest.gno failed
+FAIL    ./scripts/storage-probe 	5.58s
+FAIL
+FAIL: 0 build errors, 1 test errors
