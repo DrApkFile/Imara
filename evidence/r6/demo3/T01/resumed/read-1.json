@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-09T11:19:52.960328+00:00",
+  "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.Render(\":params\")",
+  "raw": {
+    "jsonrpc": "2.0",
+    "id": "",
+    "result": {
+      "response": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": "KCIjIEltYXJhXG5cblRlc3RuZXQgb25seS4gVW5hdWRpdGVkLlxuXG4qKkRFTU8g4oCUIGRlcGxveWVyLXNldCBwcmljZTsgbm90IGEgbWFya2V0IG9yYWNsZS4qKlxuXG5NQ1IgYnBzOiAxNTAwMDsgYm9ycm93IGZlZSBicHM6IDUwOyByZWRlbXB0aW9uIGZlZSBicHM6IDUwOyBsaXF1aWRhdGlvbiBib251cyBicHM6IDUwOyByZXNlcnZlIG1pY3JvLUlNRDogNTAwMDAwOyBtaW5pbXVtIG5ldCBkZWJ0IChtaWNyby1JTUQpOiAyMDAwMDAwLlxuXG5SZWRlbXB0aW9uIGxpbWl0OiAyMDsgYmF0Y2ggbGlxdWlkYXRpb24gbGltaXQ6IDEwOyBxdW9ydW06IDM7IGRlbW8gZnJlc2huZXNzOiA5MDAgYmxvY2tzLiBPcmFjbGUgcHJpY2UgcmFuZ2UgKDggZGVjaW1hbHMpOiAxMDAwMCB0byAxMDAwMDAwMDAwMDAwOyBzYXZpbmdzIHZpcnR1YWwgb2Zmc2V0OiAxMDAwMDAwLlxuXG5VbmFsbG9jYXRlZFJlZGVtcHRpb25GZWVzICh1Z25vdCk6IDAuIEZ1dHVyZSBTUCBkZXBvc2l0b3JzIGNhbm5vdCBjbGFpbSBwYXN0IHVuYWxsb2NhdGVkIGZlZXMuXG5cbkxpcXVpZGF0aW9uIHVzZXMgYXZhaWxhYmxlIFNQIGRlcG9zaXRzLCB0aGVuIHJlZGlzdHJpYnV0ZXMgcmVtYWluaW5nIGRlYnQgYW5kIGNvbGxhdGVyYWwgdG8gc3Vydml2aW5nIHN0YWtlcy4gQSBmaW5hbCB0cm92ZSBzdGlsbCByZXF1aXJlcyBmdWxsIFNQIGNvdmVyYWdlLiBMaXF1aWRhdG9yIHJlY2VpdmVzIHRoZSBleGlzdGluZyAwLjUgSU1EIHJlc2VydmUgYW5kIDAuNSUgR05PVCBib251cy4gTGl2ZSBvcmFjbGUgaGFzIG5vIGFkbWluIHNldHRlci5cblxuW1NldERlbW9QcmljZV0oL3IvZzF0OHlya3NkbTMyeTY0cWx0eWZzY2NqNHh4dzUzZG03ZWxtdndkaC9pbWFyYS9kZW1vMyRoZWxwJmZ1bmM9U2V0RGVtb1ByaWNlKSIgc3RyaW5nKQ==",
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "Key": null,
+        "Value": null,
+        "Proof": null,
+        "Height": "0"
+      }
+    }
+  },
+  "decoded": "(\"# Imara\\n\\nTestnet only. Unaudited.\\n\\n**DEMO \u2014 deployer-set price; not a market oracle.**\\n\\nMCR bps: 15000; borrow fee bps: 50; redemption fee bps: 50; liquidation bonus bps: 50; reserve micro-IMD: 500000; minimum net debt (micro-IMD): 2000000.\\n\\nRedemption limit: 20; batch liquidation limit: 10; quorum: 3; demo freshness: 900 blocks. Oracle price range (8 decimals): 10000 to 1000000000000; savings virtual offset: 1000000.\\n\\nUnallocatedRedemptionFees (ugnot): 0. Future SP depositors cannot claim past unallocated fees.\\n\\nLiquidation uses available SP deposits, then redistributes remaining debt and collateral to surviving stakes. A final trove still requires full SP coverage. Liquidator receives the existing 0.5 IMD reserve and 0.5% GNOT bonus. Live oracle has no admin setter.\\n\\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=SetDemoPrice)\" string)"
+}

@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-09T11:21:00.182124+00:00",
+  "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3 -func CloseTrove -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+  "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3",
+  "exit_code": 0,
+  "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   15877405\nHEIGHT:     1733551\nSTORAGE DELTA:  -8017 bytes\nSTORAGE REFUND: 801700ugnot\nTOTAL TX COST:  -701700ugnot\nEVENTS:     [{\"type\":\"Transfer\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.IMD.0000000\"},{\"key\":\"from\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"to\",\"value\":\"\"},{\"key\":\"value\",\"value\":\"10055000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"type\":\"Transfer\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.IMD.0000000\"},{\"key\":\"from\",\"value\":\"g1qq4g53l3rqynjh9g0yke2why4wzkavz9jm570a\"},{\"key\":\"to\",\"value\":\"\"},{\"key\":\"value\",\"value\":\"500000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"type\":\"trove_close\",\"attrs\":[{\"key\":\"owner\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"collateral\",\"value\":\"30000000\"},{\"key\":\"debt\",\"value\":\"10555000\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3\"},{\"from\":\"g13jf3y3m4uw7zwrdjdy0esvzg9yx6nualsjgc7a\",\"to\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\",\"coins\":[{\"denom\":\"ugnot\",\"amount\":30000000}]},{\"bytes_delta\":-8017,\"fee_refund\":{\"denom\":\"ugnot\",\"amount\":801700},\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3\",\"refund_withheld\":false}]\nINFO:       \nTX HASH:    CkjRjDvErGaO1xXFwnASwdkVy4uYTZXjYzDrODQUXt4=\n",
+  "tx_hash": "CkjRjDvErGaO1xXFwnASwdkVy4uYTZXjYzDrODQUXt4=",
+  "height": 1733551,
+  "expected_error": null,
+  "verified": true
+}

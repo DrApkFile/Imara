@@ -1,0 +1,490 @@
+window	Set up job	﻿2026-12-09T12:27:54.7613293Z Current runner version: '2.338.2'
+window	Set up job	2026-12-09T12:27:54.7640993Z ##[group]Runner Image Provisioner
+window	Set up job	2026-12-09T12:27:54.7641922Z Hosted Compute Agent
+window	Set up job	2026-12-09T12:27:54.7642783Z Version: 20261111.635
+window	Set up job	2026-12-09T12:27:54.7643458Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+window	Set up job	2026-12-09T12:27:54.7644238Z Build Date: 2026-11-11T01:49:01Z
+window	Set up job	2026-12-09T12:27:54.7644997Z Worker ID: {c44ee5c7-d3c1-478e-8f90-6576de1286d8}
+window	Set up job	2026-12-09T12:27:54.7645698Z Region: centralus
+window	Set up job	2026-12-09T12:27:54.7646229Z Cloud: Azure
+window	Set up job	2026-12-09T12:27:54.7646818Z ##[endgroup]
+window	Set up job	2026-12-09T12:27:54.7648302Z ##[group]Operating System
+window	Set up job	2026-12-09T12:27:54.7649000Z Ubuntu
+window	Set up job	2026-12-09T12:27:54.7649532Z 26.04.1
+window	Set up job	2026-12-09T12:27:54.7650030Z LTS
+window	Set up job	2026-12-09T12:27:54.7650612Z ##[endgroup]
+window	Set up job	2026-12-09T12:27:54.7651201Z ##[group]Runner Image
+window	Set up job	2026-12-09T12:27:54.7651825Z Image: ubuntu-26.04
+window	Set up job	2026-12-09T12:27:54.7652548Z Version: 20261129.15.1
+window	Set up job	2026-12-09T12:27:54.7653618Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+window	Set up job	2026-12-09T12:27:54.7655499Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+window	Set up job	2026-12-09T12:27:54.7656480Z ##[endgroup]
+window	Set up job	2026-12-09T12:27:54.7657562Z ##[group]GITHUB_TOKEN Permissions
+window	Set up job	2026-12-09T12:27:54.7659469Z Contents: read
+window	Set up job	2026-12-09T12:27:54.7660108Z Metadata: read
+window	Set up job	2026-12-09T12:27:54.7660692Z ##[endgroup]
+window	Set up job	2026-12-09T12:27:54.7663250Z Secret source: Actions
+window	Set up job	2026-12-09T12:27:54.7664257Z Cache mode: write
+window	Set up job	2026-12-09T12:27:54.7665075Z Prepare workflow directory
+window	Set up job	2026-12-09T12:27:54.8066195Z Prepare all required actions
+window	Set up job	2026-12-09T12:27:54.8182670Z Complete job name: window
+window	Run now=$(date -u +%Y%m%d%H%M%S)	﻿2026-12-09T12:27:54.9474643Z ##[group]Run now=$(date -u +%Y%m%d%H%M%S)
+window	Run now=$(date -u +%Y%m%d%H%M%S)	2026-12-09T12:27:54.9475633Z ^[[36;1mnow=$(date -u +%Y%m%d%H%M%S)^[[0m
+window	Run now=$(date -u +%Y%m%d%H%M%S)	2026-12-09T12:27:54.9476658Z ^[[36;1mif [[ "$EVENT" = workflow_dispatch || ( "$now" -ge 20261217120000 && "$now" -lt 20261222000000 ) ]]; then^[[0m
+window	Run now=$(date -u +%Y%m%d%H%M%S)	2026-12-09T12:27:54.9477811Z ^[[36;1m  echo 'enabled=true' >> "$GITHUB_OUTPUT"^[[0m
+window	Run now=$(date -u +%Y%m%d%H%M%S)	2026-12-09T12:27:54.9478657Z ^[[36;1mfi^[[0m
+window	Run now=$(date -u +%Y%m%d%H%M%S)	2026-12-09T12:27:54.9897110Z shell: /usr/bin/bash -e {0}
+window	Run now=$(date -u +%Y%m%d%H%M%S)	2026-12-09T12:27:54.9898211Z env:
+window	Run now=$(date -u +%Y%m%d%H%M%S)	2026-12-09T12:27:54.9898792Z   EVENT: workflow_dispatch
+window	Run now=$(date -u +%Y%m%d%H%M%S)	2026-12-09T12:27:54.9899494Z ##[endgroup]
+window	Complete job	﻿2026-12-09T12:27:55.0283576Z Evaluate and set job outputs
+window	Complete job	2026-12-09T12:27:55.0291507Z Set output 'enabled'
+window	Complete job	2026-12-09T12:27:55.0294529Z Cleaning up orphan processes
+attest	Set up job	﻿2026-12-09T12:28:00.4030628Z Current runner version: '2.338.2'
+attest	Set up job	2026-12-09T12:28:00.4049922Z ##[group]Runner Image Provisioner
+attest	Set up job	2026-12-09T12:28:00.4050783Z Hosted Compute Agent
+attest	Set up job	2026-12-09T12:28:00.4051230Z Version: 20261111.635
+attest	Set up job	2026-12-09T12:28:00.4052017Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+attest	Set up job	2026-12-09T12:28:00.4052585Z Build Date: 2026-11-11T01:49:01Z
+attest	Set up job	2026-12-09T12:28:00.4053082Z Worker ID: {a0f55723-ed73-4b24-858c-2f236699c595}
+attest	Set up job	2026-12-09T12:28:00.4053690Z Region: us-west-2
+attest	Set up job	2026-12-09T12:28:00.4054100Z Cloud: AWS
+attest	Set up job	2026-12-09T12:28:00.4054505Z ##[endgroup]
+attest	Set up job	2026-12-09T12:28:00.4055553Z ##[group]Operating System
+attest	Set up job	2026-12-09T12:28:00.4056009Z Ubuntu
+attest	Set up job	2026-12-09T12:28:00.4056426Z 26.04.1
+attest	Set up job	2026-12-09T12:28:00.4056824Z LTS
+attest	Set up job	2026-12-09T12:28:00.4057226Z ##[endgroup]
+attest	Set up job	2026-12-09T12:28:00.4057630Z ##[group]Runner Image
+attest	Set up job	2026-12-09T12:28:00.4058125Z Image: ubuntu-26.04
+attest	Set up job	2026-12-09T12:28:00.4058535Z Version: 20261129.15.1
+attest	Set up job	2026-12-09T12:28:00.4059666Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+attest	Set up job	2026-12-09T12:28:00.4060992Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+attest	Set up job	2026-12-09T12:28:00.4061925Z ##[endgroup]
+attest	Set up job	2026-12-09T12:28:00.4062782Z ##[group]GITHUB_TOKEN Permissions
+attest	Set up job	2026-12-09T12:28:00.4064611Z Contents: read
+attest	Set up job	2026-12-09T12:28:00.4065026Z Metadata: read
+attest	Set up job	2026-12-09T12:28:00.4065517Z ##[endgroup]
+attest	Set up job	2026-12-09T12:28:00.4067112Z Secret source: Actions
+attest	Set up job	2026-12-09T12:28:00.4067815Z Cache mode: write
+attest	Set up job	2026-12-09T12:28:00.4068318Z Prepare workflow directory
+attest	Set up job	2026-12-09T12:28:00.4297091Z Prepare all required actions
+attest	Set up job	2026-12-09T12:28:00.4349194Z Getting action download info
+attest	Set up job	2026-12-09T12:28:00.8908631Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+attest	Set up job	2026-12-09T12:28:02.5725110Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+attest	Set up job	2026-12-09T12:28:02.6854409Z Download action repository 'actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16' (SHA:924ae3a1cded613372ab5595356fb5720e22ba16)
+attest	Set up job	2026-12-09T12:28:03.1399241Z Complete job name: attest
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-09T12:28:03.2002770Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2003450Z with:
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2003881Z   persist-credentials: false
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2004207Z   repository: DrApkFile/Imara
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2006199Z   token: ***
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2006582Z   ssh-strict: true
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2006873Z   ssh-user: git
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2007176Z   clean: true
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2007467Z   sparse-checkout-cone-mode: true
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2007812Z   fetch-depth: 1
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2008117Z   fetch-tags: false
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2008400Z   show-progress: true
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2008710Z   lfs: false
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2008997Z   submodules: false
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2009297Z   set-safe-directory: true
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2009610Z   allow-unsafe-pr-checkout: false
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:03.2010107Z ##[endgroup]
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.5662836Z Syncing repository: DrApkFile/Imara
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.5665038Z ##[group]Getting Git version info
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.5665747Z Working directory is '/home/runner/work/Imara/Imara'
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.5666853Z [command]/usr/bin/git version
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.5667286Z git version 2.56.1
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.5668703Z ##[endgroup]
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.5674618Z Temporarily overriding HOME='/home/runner/work/_temp/a7db27ce-127f-49c1-b474-ff9ce42021d6' before making global git config changes
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.5678933Z Adding repository directory to the temporary git global config as a safe directory
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.5679779Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Imara/Imara
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6064928Z Deleting the contents of '/home/runner/work/Imara/Imara'
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6068719Z ##[group]Determining repository object format
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6070362Z ##[endgroup]
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6071494Z ##[group]Initializing the repository
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6074912Z [command]/usr/bin/git init /home/runner/work/Imara/Imara
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6942914Z hint: Using 'master' as the name for the initial branch. This default branch name
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6943737Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6944517Z hint: to use in all of your new repositories, which will suppress this warning,
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6944948Z hint: call:
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6945287Z hint:
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6945650Z hint: 	git config --global init.defaultBranch <name>
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6945992Z hint:
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6946377Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6946923Z hint: 'development'. The just-created branch can be renamed via this command:
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6947297Z hint:
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6947597Z hint: 	git branch -m <name>
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6947866Z hint:
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6948246Z hint: Disable this message with "git config set advice.defaultBranchName false"
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6967070Z Initialized empty Git repository in /home/runner/work/Imara/Imara/.git/
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.6977255Z [command]/usr/bin/git remote add origin https://github.com/DrApkFile/Imara
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.7035803Z ##[endgroup]
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.7036623Z ##[group]Disabling automatic garbage collection
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.7039175Z [command]/usr/bin/git config --local gc.auto 0
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.7062629Z ##[endgroup]
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.7063386Z ##[group]Setting up auth
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.7063885Z Removing SSH command configuration
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.7068184Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:05.7090934Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1093603Z Removing HTTP extra header
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1100792Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1125431Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1302889Z Removing includeIf entries pointing to credentials config files
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1314965Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1332254Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1506619Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1531476Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Imara/Imara/.git.path /home/runner/work/_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1551443Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Imara/Imara/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1575691Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1603135Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1620689Z ##[endgroup]
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1621373Z ##[group]Fetching the repository
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.1627123Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +78d167f2ff6dc9f824db09636a1e9c5c55fcc388:refs/remotes/origin/main
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9280204Z From https://github.com/DrApkFile/Imara
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9282366Z  * [new ref]         78d167f2ff6dc9f824db09636a1e9c5c55fcc388 -> origin/main
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9320223Z [command]/usr/bin/git branch --list --remote origin/main
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9323073Z   origin/main
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9326013Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9335003Z 78d167f2ff6dc9f824db09636a1e9c5c55fcc388
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9337532Z ##[endgroup]
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9338014Z ##[group]Determining the checkout info
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9338958Z ##[endgroup]
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9342971Z [command]/usr/bin/git sparse-checkout disable
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9387866Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9407185Z ##[group]Checking out the ref
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9409838Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9668820Z Switched to a new branch 'main'
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9677154Z branch 'main' set up to track 'origin/main'.
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9681178Z ##[endgroup]
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9724082Z [command]/usr/bin/git log -1 --format=%H
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9741142Z 78d167f2ff6dc9f824db09636a1e9c5c55fcc388
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9748334Z ##[group]Removing auth
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9748880Z Removing SSH command configuration
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9751114Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9770953Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9959696Z Removing HTTP extra header
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9963284Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:06.9985541Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0159419Z Removing includeIf entries pointing to credentials config files
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0164588Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0179678Z includeif.gitdir:/home/runner/work/Imara/Imara/.git.path
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0180180Z includeif.gitdir:/home/runner/work/Imara/Imara/.git/worktrees/*.path
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0180664Z includeif.gitdir:/github/workspace/.git.path
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0181035Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0185714Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Imara/Imara/.git.path
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0201353Z /home/runner/work/_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0208620Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Imara/Imara/.git.path /home/runner/work/_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0232080Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Imara/Imara/.git/worktrees/*.path
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0247112Z /home/runner/work/_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0252701Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Imara/Imara/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0278697Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0291304Z /github/runner_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0302416Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0323868Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0338147Z /github/runner_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0374706Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0395801Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0567810Z Removing credentials config '/home/runner/work/_temp/git-credentials-ed3543e3-c113-402e-9acb-239223a60cdb.config'
+attest	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:28:07.0574759Z ##[endgroup]
+attest	Select temporary key directory	﻿2026-12-09T12:28:07.0733562Z ##[group]Run printf 'IMARA_ATTESTER_TEMP=%s/imara-attester-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+attest	Select temporary key directory	2026-12-09T12:28:07.0734470Z ^[[36;1mprintf 'IMARA_ATTESTER_TEMP=%s/imara-attester-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"^[[0m
+attest	Select temporary key directory	2026-12-09T12:28:07.0758317Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+attest	Select temporary key directory	2026-12-09T12:28:07.0758679Z ##[endgroup]
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-09T12:28:07.0898371Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-09T12:28:07.0898805Z with:
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-09T12:28:07.0899056Z   python-version: 3.12
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-09T12:28:07.0899345Z   check-latest: false
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-09T12:28:07.0901365Z   token: ***
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-09T12:28:07.0901819Z   update-environment: true
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-09T12:28:07.0902123Z   allow-prereleases: false
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-09T12:28:07.0902409Z   freethreaded: false
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-09T12:28:07.0902643Z env:
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-09T12:28:07.0902963Z   IMARA_ATTESTER_TEMP: /home/runner/work/_temp/imara-attester-48301836714-1
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-09T12:28:07.0903335Z ##[endgroup]
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-09T12:28:07.2224556Z ##[group]Installed versions
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-09T12:28:07.3633385Z Successfully set up CPython (3.12.16)
+attest	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-12-09T12:28:07.3634087Z ##[endgroup]
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	﻿2026-12-09T12:28:07.3746572Z ##[group]Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3746981Z with:
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3747224Z   go-version: 1.25.9
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3747466Z   cache: false
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3748021Z   check-latest: false
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3750023Z   token: ***
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3750259Z env:
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3750601Z   IMARA_ATTESTER_TEMP: /home/runner/work/_temp/imara-attester-48301836714-1
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3751032Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3751463Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3752072Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3752553Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3752911Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3753324Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.3753673Z ##[endgroup]
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.4767996Z Setup go version spec 1.25.9
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:07.4776145Z Attempting to download 1.25.9...
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:08.1337379Z matching 1.25.9...
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:08.1375602Z Acquiring 1.25.9 from https://github.com/actions/go-versions/releases/download/1.25.9-24114140790/go-1.25.9-linux-x64.tar.gz
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:08.6775411Z Extracting Go...
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:08.7218152Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/8d8b8800-8119-48f4-a0cb-47f82d70669b -f /home/runner/work/_temp/9dc055af-f4f1-488a-9a60-7ba133e80af0
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:09.4168552Z Successfully extracted go to /home/runner/work/_temp/8d8b8800-8119-48f4-a0cb-47f82d70669b
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:09.4169303Z Adding to the cache ...
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:11.7157906Z Successfully cached go to /opt/hostedtoolcache/go/1.25.9/x64
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:11.7158596Z Added go to the path
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:11.7160645Z Successfully set up Go version 1.25.9
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:11.7310443Z go version go1.25.9 linux/amd64
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:11.7310778Z 
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:11.7311151Z ##[group]go env
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7920416Z AR='ar'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7920884Z CC='gcc'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7921285Z CGO_CFLAGS='-O2 -g'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7921578Z CGO_CPPFLAGS=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7922011Z CGO_CXXFLAGS='-O2 -g'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7922310Z CGO_ENABLED='1'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7922600Z CGO_FFLAGS='-O2 -g'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7922889Z CGO_LDFLAGS='-O2 -g'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7923234Z CXX='g++'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7923482Z GCCGO='gccgo'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7923749Z GO111MODULE=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7924074Z GOAMD64='v1'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7924344Z GOARCH='amd64'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7924613Z GOAUTH='netrc'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7924892Z GOBIN=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7925164Z GOCACHE='/home/runner/.cache/go-build'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7925491Z GOCACHEPROG=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7925795Z GODEBUG=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7926121Z GOENV='/home/runner/.config/go/env'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7926425Z GOEXE=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7926809Z GOEXPERIMENT=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7927131Z GOFIPS140='off'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7927403Z GOFLAGS=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7928289Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build2260392382=/tmp/go-build -gno-record-gcc-switches'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7929074Z GOHOSTARCH='amd64'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7929394Z GOHOSTOS='linux'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7929755Z GOINSECURE=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7930053Z GOMOD='/dev/null'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7930380Z GOMODCACHE='/home/runner/go/pkg/mod'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7930773Z GONOPROXY=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7931110Z GONOSUMDB=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7931389Z GOOS='linux'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7932036Z GOPATH='/home/runner/go'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7932382Z GOPRIVATE=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7932783Z GOPROXY='https://proxy.golang.org,direct'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7933258Z GOROOT='/opt/hostedtoolcache/go/1.25.9/x64'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7933669Z GOSUMDB='sum.golang.org'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7934043Z GOTELEMETRY='local'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7934733Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7935130Z GOTMPDIR=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7935475Z GOTOOLCHAIN='local'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7935858Z GOTOOLDIR='/opt/hostedtoolcache/go/1.25.9/x64/pkg/tool/linux_amd64'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7936338Z GOVCS=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7936643Z GOVERSION='go1.25.9'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7937557Z GOWORK=''
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7937864Z PKG_CONFIG='pkg-config'
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7938068Z 
+attest	Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	2026-12-09T12:28:12.7938582Z ##[endgroup]
+attest	Build verified Gno v1.8.1 gnokey	﻿2026-12-09T12:28:12.8047491Z ##[group]Run set -euo pipefail
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8047906Z ^[[36;1mset -euo pipefail^[[0m
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8048374Z ^[[36;1mgit clone --quiet --depth 1 --branch v1.8.1 https://github.com/gnolang/gno.git "$RUNNER_TEMP/imara-gno-source"^[[0m
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8049041Z ^[[36;1mtest "$(git -C "$RUNNER_TEMP/imara-gno-source" rev-parse HEAD)" = '296f29ac3a70e2110bdc84c0975aa43625b31132'^[[0m
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8049514Z ^[[36;1mmkdir -p "$RUNNER_TEMP/imara-bin"^[[0m
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8049848Z ^[[36;1mcd "$RUNNER_TEMP/imara-gno-source"^[[0m
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8050252Z ^[[36;1mgo build -trimpath -o "$RUNNER_TEMP/imara-bin/gnokey" ./gno.land/cmd/gnokey^[[0m
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8050632Z ^[[36;1m"$RUNNER_TEMP/imara-bin/gnokey" version^[[0m
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8070236Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8070668Z env:
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8071008Z   IMARA_ATTESTER_TEMP: /home/runner/work/_temp/imara-attester-48301836714-1
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8071412Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8072088Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8072509Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8072887Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8073254Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8073627Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8074054Z   GOTOOLCHAIN: local
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:12.8074445Z ##[endgroup]
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1875007Z warning: refs/tags/v1.8.1 8107b128e678ad794b426876850fe29e7e86b644 is not a commit!
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1884971Z Note: switching to '296f29ac3a70e2110bdc84c0975aa43625b31132'.
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1885356Z 
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1885663Z You are in 'detached HEAD' state. You can look around, make experimental
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1886294Z changes and commit them, and you can discard any commits you make in this
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1887012Z state without impacting any branches by switching back to a branch.
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1887362Z 
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1887635Z If you want to create a new branch to retain commits you create, you may
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1888260Z do so (now or later) by using -c with the switch command. Example:
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1888591Z 
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1888763Z   git switch -c <new-branch-name>
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1889006Z 
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1889254Z Or undo this operation with:
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1889465Z 
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1889630Z   git switch -
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1889843Z 
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1890113Z Turn off this advice by setting config variable advice.detachedHead to false
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.1890499Z 
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.7498801Z go: downloading github.com/peterbourgon/ff/v3 v3.4.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.7511323Z go: downloading golang.org/x/term v0.44.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.7943050Z go: downloading github.com/cockroachdb/apd/v3 v3.2.3
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.8218537Z go: downloading go.opentelemetry.io/otel v1.44.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.8219350Z go: downloading go.opentelemetry.io/otel/metric v1.44.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.8226945Z go: downloading go.uber.org/multierr v1.11.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.8567467Z go: downloading github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.8577688Z go: downloading github.com/dgraph-io/ristretto/v2 v2.4.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.8860613Z go: downloading github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.8905468Z go: downloading golang.org/x/tools v0.47.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.9160477Z go: downloading github.com/valyala/bytebufferpool v1.0.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:16.9352712Z go: downloading google.golang.org/protobuf v1.36.11
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.1792673Z go: downloading github.com/rs/xid v1.6.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.1802784Z go: downloading golang.org/x/crypto v0.53.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.1808410Z go: downloading github.com/btcsuite/btcd/btcec/v2 v2.5.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.2014071Z go: downloading github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.1
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.2134455Z go: downloading golang.org/x/sys v0.46.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.2561176Z go: downloading github.com/pelletier/go-toml v1.9.5
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.2842723Z go: downloading golang.org/x/mod v0.37.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.3168671Z go: downloading github.com/cosmos/ics23/go v0.11.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.3270087Z go: downloading go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.44.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.3271209Z go: downloading go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.44.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.3443437Z go: downloading go.opentelemetry.io/otel/sdk/metric v1.44.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.3635909Z go: downloading go.opentelemetry.io/otel/sdk v1.44.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.3648023Z go: downloading github.com/cespare/xxhash/v2 v2.3.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.3805948Z go: downloading github.com/dustin/go-humanize v1.0.1
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.3944913Z go: downloading golang.org/x/sync v0.21.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.3954483Z go: downloading github.com/syndtr/goleveldb v1.0.1-0.20210819022825-2ae1ddf74ef7
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.4292762Z go: downloading github.com/gorilla/websocket v1.5.3
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.4301014Z go: downloading github.com/stretchr/testify v1.11.1
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.4302131Z go: downloading github.com/btcsuite/btcd/btcutil v1.2.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.4334537Z go: downloading github.com/gofrs/flock v0.13.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.4806365Z go: downloading github.com/consensys/gnark-crypto v0.20.1
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.4972500Z go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.44.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.5119425Z go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.44.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.5313038Z go: downloading go.opentelemetry.io/otel/trace v1.44.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.5564341Z go: downloading github.com/go-logr/logr v1.4.3
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.5811545Z go: downloading github.com/cosmos/gogoproto v1.7.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.7828871Z go: downloading go.opentelemetry.io/proto/otlp v1.10.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.8034519Z go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260526163538-3dc84a4a5aaa
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:17.8150955Z go: downloading google.golang.org/grpc v1.81.1
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.0074826Z go: downloading github.com/libp2p/go-buffer-pool v0.1.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.0083071Z go: downloading github.com/sig-0/insertion-queue v0.0.0-20241004125609-6b3ca841346b
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.0083839Z go: downloading github.com/google/uuid v1.6.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.0084632Z go: downloading github.com/cosmos/ledger-cosmos-go v1.0.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.0536391Z go: downloading github.com/zondax/hid v0.9.2
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.0582909Z go: downloading golang.org/x/net v0.56.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.0595381Z go: downloading github.com/emicklei/dot v1.11.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.0772275Z go: downloading github.com/go-logr/stdr v1.2.2
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.0862922Z go: downloading go.opentelemetry.io/auto/sdk v1.2.1
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.0954806Z go: downloading github.com/google/go-cmp v0.7.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.0991289Z go: downloading github.com/cenkalti/backoff/v5 v5.0.3
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.1055669Z go: downloading github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.1240097Z go: downloading github.com/bits-and-blooms/bitset v1.24.4
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.2104435Z go: downloading github.com/gtank/merlin v0.1.1
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.2111593Z go: downloading github.com/zondax/ledger-go v1.0.1
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.2136254Z go: downloading github.com/golang/snappy v0.0.4
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.2137901Z go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.2416589Z go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20260526163538-3dc84a4a5aaa
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.2417563Z go: downloading github.com/mimoo/StrobeGo v0.0.0-20181016162300-f8f6d4d2b643
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.2450395Z go: downloading gopkg.in/yaml.v3 v3.0.1
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.2499675Z go: downloading github.com/golang/protobuf v1.5.4
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.2697885Z go: downloading github.com/pkg/errors v0.9.1
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.2709869Z go: downloading github.com/zondax/golem v0.27.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.2825394Z go: downloading golang.org/x/text v0.38.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:18.3151958Z go: downloading go.uber.org/zap v1.28.0
+attest	Build verified Gno v1.8.1 gnokey	2026-12-09T12:28:51.0674677Z gnokey version: develop
+attest	Test attester safeguards	﻿2026-12-09T12:28:51.0713313Z ##[group]Run python3 -m unittest discover -s scripts/attester -p 'test_*.py' -v
+attest	Test attester safeguards	2026-12-09T12:28:51.0713826Z ^[[36;1mpython3 -m unittest discover -s scripts/attester -p 'test_*.py' -v^[[0m
+attest	Test attester safeguards	2026-12-09T12:28:51.0732446Z shell: /usr/bin/bash -e {0}
+attest	Test attester safeguards	2026-12-09T12:28:51.0732763Z env:
+attest	Test attester safeguards	2026-12-09T12:28:51.0733089Z   IMARA_ATTESTER_TEMP: /home/runner/work/_temp/imara-attester-48301836714-1
+attest	Test attester safeguards	2026-12-09T12:28:51.0733529Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Test attester safeguards	2026-12-09T12:28:51.0733950Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+attest	Test attester safeguards	2026-12-09T12:28:51.0734336Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Test attester safeguards	2026-12-09T12:28:51.0734704Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Test attester safeguards	2026-12-09T12:28:51.0735090Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Test attester safeguards	2026-12-09T12:28:51.0735455Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+attest	Test attester safeguards	2026-12-09T12:28:51.0735785Z   GOTOOLCHAIN: local
+attest	Test attester safeguards	2026-12-09T12:28:51.0736038Z ##[endgroup]
+attest	Test attester safeguards	2026-12-09T12:28:53.7787998Z test_cleanup_and_redaction_on_success_and_bot_failure (test_bot.EphemeralKeyTests.test_cleanup_and_redaction_on_success_and_bot_failure) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7789978Z test_refuses_existing_workdir_without_deleting_it (test_bot.EphemeralKeyTests.test_refuses_existing_workdir_without_deleting_it) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7792157Z test_wrong_mnemonic_address_cleans_up_and_never_starts_bot (test_bot.EphemeralKeyTests.test_wrong_mnemonic_address_cleans_up_and_never_starts_bot) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7793601Z test_coingecko_checks_actual_asset_and_official_homepage (test_bot.MarketTests.test_coingecko_checks_actual_asset_and_official_homepage) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7794937Z test_coinmarketcap_checks_identity_status_and_source_update_time (test_bot.MarketTests.test_coinmarketcap_checks_identity_status_and_source_update_time) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7796155Z test_divergence_threshold_is_strict_at_three_percent_of_lower_price (test_bot.MarketTests.test_divergence_threshold_is_strict_at_three_percent_of_lower_price) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7798724Z test_expired_in_memory_batch_never_signs (test_bot.MarketTests.test_expired_in_memory_batch_never_signs) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7799823Z test_kraken_refuses_wrong_pair_and_uses_trade_timestamp (test_bot.MarketTests.test_kraken_refuses_wrong_pair_and_uses_trade_timestamp) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7800990Z test_median_has_exact_decimal_conversion_and_rounds_down (test_bot.MarketTests.test_median_has_exact_decimal_conversion_and_rounds_down) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7804956Z test_one_failed_transaction_stops_without_retry_or_later_submissions (test_bot.MarketTests.test_one_failed_transaction_stops_without_retry_or_later_submissions) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7806051Z test_one_outlier_refuses_even_when_other_two_agree (test_bot.MarketTests.test_one_outlier_refuses_even_when_other_two_agree) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7806914Z test_requires_two_distinct_sources (test_bot.MarketTests.test_requires_two_distinct_sources) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7815734Z test_source_failure_never_reuses_a_previous_quote (test_bot.MarketTests.test_source_failure_never_reuses_a_previous_quote) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7817200Z test_stale_future_nonfinite_and_out_of_range_prices_are_refused (test_bot.MarketTests.test_stale_future_nonfinite_and_out_of_range_prices_are_refused) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7830454Z test_submission_is_not_attempted_without_a_market_quorum (test_bot.MarketTests.test_submission_is_not_attempted_without_a_market_quorum) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7835977Z test_R0_actual_storage_shortfall_continues_without_retrying_key (test_bot.R0AvailabilityTests.test_R0_actual_storage_shortfall_continues_without_retrying_key) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7842007Z test_R0_allow_low_never_blocks_another_attester (test_bot.R0AvailabilityTests.test_R0_allow_low_never_blocks_another_attester) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7846972Z test_R0_confirmed_funding_failure_does_not_block_other_keys (test_bot.R0AvailabilityTests.test_R0_confirmed_funding_failure_does_not_block_other_keys) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7857434Z test_R0_low_runway_submits_and_verifies_then_fails_loudly (test_bot.R0AvailabilityTests.test_R0_low_runway_submits_and_verifies_then_fails_loudly) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7861849Z test_R0_only_unfunded_key_is_skipped_and_storage_is_capped_to_balance (test_bot.R0AvailabilityTests.test_R0_only_unfunded_key_is_skipped_and_storage_is_capped_to_balance) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7867478Z test_R0_empty_bank_balance_is_zero_and_does_not_block_other_keys (test_bot.R0EmptyBalanceTests.test_R0_empty_bank_balance_is_zero_and_does_not_block_other_keys) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7875986Z test_R0_checks_all_three_and_refuses_unreadable_balances (test_bot.R0RunwayTests.test_R0_checks_all_three_and_refuses_unreadable_balances) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7877651Z test_R0_warns_below_one_day (test_bot.R0RunwayTests.test_R0_warns_below_one_day) ... ok
+attest	Test attester safeguards	2026-12-09T12:28:53.7878320Z 
+attest	Test attester safeguards	2026-12-09T12:28:53.7878639Z ----------------------------------------------------------------------
+attest	Test attester safeguards	2026-12-09T12:28:53.7879422Z Ran 23 tests in 0.012s
+attest	Test attester safeguards	2026-12-09T12:28:53.7882202Z 
+attest	Test attester safeguards	2026-12-09T12:28:53.7882544Z OK
+attest	Restore ephemeral keys and post fresh market median	﻿2026-12-09T12:28:53.8094199Z ##[group]Run python3 scripts/attester/run_ci.py --gnokey "$RUNNER_TEMP/imara-bin/gnokey" --workdir "$IMARA_ATTESTER_TEMP"
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8095016Z ^[[36;1mpython3 scripts/attester/run_ci.py --gnokey "$RUNNER_TEMP/imara-bin/gnokey" --workdir "$IMARA_ATTESTER_TEMP"^[[0m
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8113543Z shell: /usr/bin/bash -e {0}
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8113851Z env:
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8114250Z   IMARA_ATTESTER_TEMP: /home/runner/work/_temp/imara-attester-48301836714-1
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8114669Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8115108Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8115498Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8115910Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8116280Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8116657Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8117098Z   GOTOOLCHAIN: local
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8117982Z   IMARA_ATTESTER_1_MNEMONIC: ***
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8118599Z   IMARA_ATTESTER_2_MNEMONIC: ***
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8119196Z   IMARA_ATTESTER_3_MNEMONIC: ***
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8119487Z   GNOROOT: /home/runner/work/_temp/imara-gno-source
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:28:53.8119797Z ##[endgroup]
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:29:13.3631955Z {"event": "gas_runway", "key": "imara-attester-1", "balance_ugnot": 43898718, "days": 1, "fee_ugnot": 25000, "runs_per_day": 48}
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:29:13.3632895Z {"event": "gas_runway", "key": "imara-attester-2", "balance_ugnot": 43898718, "days": 1, "fee_ugnot": 25000, "runs_per_day": 48}
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:29:13.3633538Z {"event": "gas_runway", "key": "imara-attester-3", "balance_ugnot": 43898718, "days": 1, "fee_ugnot": 25000, "runs_per_day": 48}
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:29:13.3634795Z {"event": "preflight", "active_params": "(struct{(900 int64),(3 int),(10000000 int64),(1000 int64),(5000 int64),(2000 int64)} gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.Params)\n(struct{(0 int64),(0 int),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.Params)\n(false bool)\n(0 int64)"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:29:13.3637362Z {"event": "sources", "quotes": [{"source": "CoinGecko", "usd": "0.03754476", "updated_at": "1796819325", "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"}, {"source": "CoinMarketCap", "usd": "0.03753674936827181", "updated_at": "1796819328.101", "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"}, {"source": "Kraken", "usd": "0.037550000", "updated_at": "1796819311.3479357", "endpoint": "https://api.kraken.com/0/public/Trades?pair=GNOTUSD&count=1"}], "errors": {}}
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:29:13.3639197Z {"event": "market_consensus", "median_usd": "0.03754476", "price_8_decimals": 3754476, "divergence_percent": "0.035300424120875489649823600", "rounding": "floor", "fetched_at": 1796819336}
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:29:13.3641139Z {"event": "submit", "key": "imara-attester-1", "price_8_decimals": 3754476, "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   10405682\nHEIGHT:     1734611\nSTORAGE DELTA:  3113 bytes\nSTORAGE FEE:    311300ugnot\nTOTAL TX COST:  336300ugnot\nEVENTS:     [{\"bytes_delta\":3113,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":311300},\"pkg_path\":\"gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3\"}]\nINFO:       \nTX HASH:    yk7Fex+OitbOqD4l8XczUL6monklWHphlh9qOcAH+UQ=\n", "tx_hash": "yk7Fex+OitbOqD4l8XczUL6monklWHphlh9qOcAH+UQ=", "exit_code": 0}
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:29:13.3643921Z {"event": "submit", "key": "imara-attester-2", "price_8_decimals": 3754476, "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   10691371\nHEIGHT:     1734612\nSTORAGE DELTA:  3113 bytes\nSTORAGE FEE:    311300ugnot\nTOTAL TX COST:  336300ugnot\nEVENTS:     [{\"bytes_delta\":3113,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":311300},\"pkg_path\":\"gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3\"}]\nINFO:       \nTX HASH:    2ZeCUVCiBVATFqrL8xYWAXleGXs6+jGY+VP1WI5yFyE=\n", "tx_hash": "2ZeCUVCiBVATFqrL8xYWAXleGXs6+jGY+VP1WI5yFyE=", "exit_code": 0}
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:29:13.3647094Z {"event": "submit", "key": "imara-attester-3", "price_8_decimals": 3754476, "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   14057559\nHEIGHT:     1734613\nSTORAGE DELTA:  5128 bytes\nSTORAGE FEE:    512800ugnot\nTOTAL TX COST:  537800ugnot\nEVENTS:     [{\"bytes_delta\":5128,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":512800},\"pkg_path\":\"gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3\"}]\nINFO:       \nTX HASH:    DxprQ6V6XXs9Rt4/b+4PLViiRPfnoRwIRG8/izFIiAI=\n", "tx_hash": "DxprQ6V6XXs9Rt4/b+4PLViiRPfnoRwIRG8/izFIiAI=", "exit_code": 0}
+attest	Restore ephemeral keys and post fresh market median	2026-12-09T12:29:13.3651130Z {"event": "oracle_result", "get_price": "(3754476 int64)\n(3 int)\n(true bool)", "get_submissions": "(\"g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun=3754476@1734612#10000000,g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk=3754476@1734611#10000000,g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p=3754476@1734613#10000000\" string)\n(true bool)"}
+attest	Remove temporary keybase on every exit	﻿2026-12-09T12:29:13.3787224Z ##[group]Run if [[ -n "${IMARA_ATTESTER_TEMP:-}" ]]; then
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3787655Z ^[[36;1mif [[ -n "${IMARA_ATTESTER_TEMP:-}" ]]; then^[[0m
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3787952Z ^[[36;1m  rm -rf -- "$IMARA_ATTESTER_TEMP"^[[0m
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3788276Z ^[[36;1mfi^[[0m
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3805857Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3806192Z env:
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3806519Z   IMARA_ATTESTER_TEMP: /home/runner/work/_temp/imara-attester-48301836714-1
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3806973Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3807376Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3807776Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3808151Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3808540Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3808886Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3809337Z   GOTOOLCHAIN: local
+attest	Remove temporary keybase on every exit	2026-12-09T12:29:13.3809579Z ##[endgroup]
+attest	Post Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16	﻿2026-12-09T12:29:13.3929856Z Post job cleanup.
+attest	Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	﻿2026-12-09T12:29:13.4998167Z Post job cleanup.
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	﻿2026-12-09T12:29:13.6237135Z Post job cleanup.
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.6924170Z [command]/usr/bin/git version
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.6955419Z git version 2.56.1
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.6982416Z Temporarily overriding HOME='/home/runner/work/_temp/774d7bad-9b4e-44c0-96bd-4b60d4e55c42' before making global git config changes
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.6983572Z Adding repository directory to the temporary git global config as a safe directory
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.6986551Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Imara/Imara
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.7012379Z Removing SSH command configuration
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.7017242Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.7044637Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.7259213Z Removing HTTP extra header
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.7283672Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.7303247Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.7548136Z Removing includeIf entries pointing to credentials config files
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.7556743Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+attest	Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-12-09T12:29:13.7598315Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+attest	Complete job	﻿2026-12-09T12:29:13.7957221Z Cleaning up orphan processes

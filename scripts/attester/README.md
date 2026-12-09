@@ -100,8 +100,13 @@ python3 -m unittest discover -s scripts/attester -p 'test_*.py' -v
 The workflow is active at [DrApkFile/Imara](https://github.com/DrApkFile/Imara).
 [Manual run 48206867190, attempt 2](https://github.com/DrApkFile/Imara/actions/runs/48206867190/attempts/2)
 passed, including temporary-key cleanup and a fresh Clarion quorum. The initial missing-Secret
-failure is retained in evidence/M5-oracle.md. The reviewed live v1 and DEMO2 realms are now deployed; see
-[evidence/M6-demo2.md](../../evidence/M6-demo2.md) and the
-[live proof](../../evidence/T01-live.md). The funding target is 150 GNOT per key.
+failure is retained in evidence/M5-oracle.md. The reviewed live v2 and DEMO3 realms are now deployed; see
+[evidence/M6-demo3.md](../../evidence/M6-demo3.md) and the
+[live proof](../../evidence/T01-live-v2.md). The scheduled-window budget is 135 GNOT per key (216 submissions at 0.625 GNOT), plus manual runs and funding transfer fees.
 Current balances and the exact remaining shortfall are in
 [evidence/R0-funding-final.md](../../evidence/R0-funding-final.md).
+
+R6 final verification: [manual run 48301836714](https://github.com/DrApkFile/Imara/actions/runs/48301836714)
+passed after the new funding plan. The active window starts December 17 at
+12:00 UTC. The 135 GNOT/key scheduled-window target and remaining 274.514246
+GNOT shortfall are detailed in the funding report above.

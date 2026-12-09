@@ -1,0 +1,15 @@
+
+> imara-web@0.1.0 build
+> tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 3 modules transformed.
+✗ Build failed in 774ms
+error during build:
+Could not resolve "./style.css" from "src/main.tsx"
+file: /home/kingghidorah/Documents/projects/bounties/imara/web/src/main.tsx
+    at getRollupError (file:///home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/rollup/dist/es/shared/parseAst.js:356:41)
+    at error (file:///home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/rollup/dist/es/shared/parseAst.js:352:42)
+    at ModuleLoader.handleInvalidResolvedId (file:///home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/rollup/dist/es/shared/node-entry.js:23837:24)
+    at file:///home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/rollup/dist/es/shared/node-entry.js:23797:26

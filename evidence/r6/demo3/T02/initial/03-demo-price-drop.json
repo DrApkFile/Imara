@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-09T11:21:24.127555+00:00",
+  "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3 -func SetDemoPrice -args 50000000 -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+  "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3",
+  "exit_code": 0,
+  "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   4050416\nHEIGHT:     1733558\nEVENTS:     [{\"type\":\"demo_price\",\"attrs\":[{\"key\":\"price\",\"value\":\"50000000\"},{\"key\":\"height\",\"value\":\"1733558\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3\"}]\nINFO:       \nTX HASH:    Ii92z3HMJCCi84K4Exbi8wAIBJN6b69yY4nP5vvcx+A=\n",
+  "tx_hash": "Ii92z3HMJCCi84K4Exbi8wAIBJN6b69yY4nP5vvcx+A=",
+  "height": 1733558,
+  "expected_error": null,
+  "verified": true
+}

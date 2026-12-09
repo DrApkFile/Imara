@@ -106,3 +106,29 @@ INFO:
 TX HASH:    bwDPXtJVHL3FAZQ9ImqtcAqC/L2v1VfOOZUKh6JbLjk=
 PKGPATH:    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1
 ```
+## 2026-12-09T11:08:20Z gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2
+```
+Enter password.
+
+OK!
+GAS WANTED: 200000000
+GAS USED:   117120661
+HEIGHT:     1733352
+EVENTS:     []
+INFO:
+TX HASH:    GC6HR1tXnnGxUcpY5h/KqO9Da1+hlubDfBWzyOS9Dwc=
+PKGPATH:    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2
+```
+## 2026-12-09T11:09:16Z gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3
+```
+Enter password.
+
+OK!
+GAS WANTED: 200000000
+GAS USED:   116963671
+HEIGHT:     1733366
+EVENTS:     []
+INFO:
+TX HASH:    9yBhnh7nq9F11XlGoUBcGZjh1fKZe19LgHQGW1Cz5ak=
+PKGPATH:    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3
+```

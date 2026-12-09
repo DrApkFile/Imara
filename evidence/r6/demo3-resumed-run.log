@@ -1,0 +1,24 @@
+{"step": "02-owner-open", "function": "OpenTrove", "tx_hash": "grxV78VtZGy465vvr7sCaxMTdJFwaC3+gkqw6Hnr9Iw=", "height": 1733534, "verified": true}
+{"step": "03-second-owner-open", "function": "OpenTrove", "tx_hash": "2CVcrOiWZcbzQXPLVuoshUKfGVTwww8Jvj+/pGR0lYc=", "height": 1733535, "verified": true}
+{"step": "04-cover-close-fee", "function": "Transfer", "tx_hash": "eXEHRTTV1AfVXq8DgZ+jTLm9cbLairX7xldt2jSSoQw=", "height": 1733537, "verified": true}
+{"step": "05-add-collateral", "function": "AddColl", "tx_hash": "1coPUucKRsbn6lkwGEUCfDHsvX9vDStym7wwFaxBCkM=", "height": 1733539, "verified": true}
+{"step": "06-borrow-more", "function": "Borrow", "tx_hash": "vnq6NZWt/l0FkjjFfshCyvGJD82HesnwC12VfFZLeOo=", "height": 1733544, "verified": true}
+{"step": "07-repay", "function": "Repay", "tx_hash": "EudpuvfpTpBt1H4OnMaq4OuUeVk/Nt9v/zvO4KA8biY=", "height": 1733546, "verified": true}
+{"step": "08-withdraw-collateral", "function": "WithdrawColl", "tx_hash": "fTBkKKXy/TrhAvGUw/Iquo13CEZIu/7bcCSrkFfobTQ=", "height": 1733549, "verified": true}
+{"step": "09-close", "function": "CloseTrove", "tx_hash": "CkjRjDvErGaO1xXFwnASwdkVy4uYTZXjYzDrODQUXt4=", "height": 1733551, "verified": true}
+{"acceptance": "T01", "verified": true, "summary": "Open, add collateral, borrow, repay, withdraw and close succeeded. Close returned 30 GNOT; remaining supply equals the second trove debt."}
+{"step": "01-open-SP-provider-trove", "function": "OpenTrove", "tx_hash": "sGWoC3rvFMaRwmQ64n9bGiFSBnx0JwywwS0W5vktklA=", "height": 1733554, "verified": true}
+{"step": "02-deposit-SP", "function": "DepositSP", "tx_hash": "nqHLlTXZ9iFZE1IjyosBEsvVLXOXvR+U/dTM6xHxIAo=", "height": 1733556, "verified": true}
+{"step": "03-demo-price-drop", "function": "SetDemoPrice", "tx_hash": "Ii92z3HMJCCi84K4Exbi8wAIBJN6b69yY4nP5vvcx+A=", "height": 1733558, "verified": true}
+{"step": "04-liquidate", "function": "Liquidate", "tx_hash": "3vI8fyS2vldveHHTJUNqY5b24J6hyWhAkXpNW8C2egQ=", "height": 1733561, "verified": true}
+{"step": "05-claim-SP-collateral", "function": "ClaimSPGains", "tx_hash": "cj82Kd+Eerni3k++pzlBmouoIuRnQ1ActVD4jMOevtM=", "height": 1733563, "verified": true}
+{"acceptance": "T02", "verified": true, "summary": "25 IMD deposited; SP burned the full 20.6 IMD debt and retained 4.4 IMD. Liquidator received 0.5 IMD plus 0.2 GNOT. SP depositor claimed 39.8 GNOT."}
+{"step": "01-restore-demo-dollar-price", "function": "SetDemoPrice", "tx_hash": "P0j/p8+jJzkOCWSQ8JCJ8jI76FPlcy/YlN3oO54ZQUw=", "height": 1733566, "verified": true}
+{"step": "02-redeem-ten-IMD", "function": "Redeem", "tx_hash": "J8rwOf9Vzumeg+SU+AtxYNXh3u3NXZ8V7TT8wUdyO3c=", "height": 1733568, "verified": true}
+{"step": "03-claim-redemption-fee", "function": "ClaimSPGains", "tx_hash": "MXv6aj3Vh6B48e6q1iJazUA1PfEh/mBp/GcVHny+vpw=", "height": 1733571, "verified": true}
+{"acceptance": "T03", "verified": true, "summary": "10 IMD burned at DemoFeed $1/GNOT; redeemer received 9.95 GNOT, worth $9.95 at that price. The 0.05 GNOT fee was credited to and claimed by the SP depositor."}
+{"step": "01-savings-deposit", "function": "DepositSavings", "tx_hash": "16Cj3cw2i+6WmxpytFPfFPBdH9IwZM8jDQNcApXvqVk=", "height": 1733573, "verified": true}
+{"step": "02-borrow-generates-saver-fee", "function": "Borrow", "tx_hash": "jW/keRUwccAuP9nKvPZ84DNLygcd9pAFgteAOahVEiI=", "height": 1733576, "verified": true}
+{"acceptance": "T04", "verified": true, "summary": "5 IMD savings deposit minted sIMD shares. Borrowing 1 IMD accrued 0.005 IMD to savers and increased the share price. The savings page shows the realised-rate history gate."}
+{"step": "01-start-real-staleness-window", "function": "SetDemoPrice", "tx_hash": "5njSFzdEjc8Psa6ZQ6GL25Nru4MnYyS7B4sUnrJC91M=", "height": 1733580, "verified": true}
+{"stale_window_started": true, "first_stale_height": 1734481}

@@ -171,3 +171,12 @@ feed window is [2026-12-17 12:00 UTC, 2026-12-22 00:00 UTC), every 30 minutes,
 manual otherwise: 216 submissions/key at 0.625 GNOT = 135 GNOT/key (405 total),
 excluding manual runs and future transfer fees. Final liquid balances determine
 the shortfall; user will top up daily before December 17.
+
+R6 deployment result: both v2/demo3 activated; live v2 open and demo3 T01–T05
+verified, including actual 900-block expiry. v2 holds 133.633646 GNOT for a
+2 IMD requested borrow; v1 and its 500 GNOT trove remain unchanged. Native
+funding left dev at 20 GNOT and equalized attesters before a successful hosted
+manual refresh. After that run their liquid balances are 43.562418 / 43.562418 /
+43.360918 GNOT; shortfall to the revised 135/key budget is 274.514246 GNOT,
+excluding future manual runs and funding fees. See evidence/M6-demo3.md,
+evidence/T01-live-v2.md and evidence/R0-funding-final.md.

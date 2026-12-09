@@ -18,8 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 RPC = 'https://rpc.onyx.testnets.gno.land:443'
 DEPLOYER = 'g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh'
 BOB = 'g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk'
-DEMO = 'gno.land/r/' + DEPLOYER + '/imara/demo2'
-PROOF_ROOT = ROOT / 'evidence/review/demo2'
+DEMO = 'gno.land/r/' + DEPLOYER + '/imara/demo3'
+PROOF_ROOT = ROOT / 'evidence/r6/demo3'
 KEYS = {'imara-dev': DEPLOYER, 'imara-attester-1': BOB}
 
 
@@ -76,7 +76,7 @@ class Proof:
         return result[0]
 
     def guard(self):
-        check(DEMO.endswith('/imara/demo2'), 'Only the DEMO instance is allowed')
+        check(DEMO.endswith('/imara/demo3'), 'Only the DEMO instance is allowed')
         page = self.query('Render(":params")')
         check('DEMO' in page and 'deployer-set price' in page, 'Realm is not labelled DEMO')
         listing = subprocess.run([str(Path.home() / '.gno/bin/gnokey'), 'list'], capture_output=True,
@@ -160,7 +160,7 @@ class Proof:
         record = {'acceptance': self.acceptance, 'at': stamp(), 'realm': DEMO, 'verified': True,
                   'summary': summary, 'transactions': self.txns, 'observations': self.observations}
         self.save('result', record)
-        filename = 'T04-savings-demo2.md' if self.acceptance == 'T04' else self.acceptance + '-demo2.md'
+        filename = 'T04-savings-demo3.md' if self.acceptance == 'T04' else self.acceptance + '-demo3.md'
         lines = ['# ' + self.acceptance + ' DEMO proof', '', summary, '', 'Realm: `' + DEMO + '`.', '',
                  '| Function | Height | Transaction hash |', '|---|---:|---|']
         lines += ['| ' + r['command'].split(' -func ')[1].split(' ')[0] + ' | ' + str(r['height']) +
@@ -169,7 +169,7 @@ class Proof:
             timer = json.loads((PROOF_ROOT / 'stale-window.json').read_text())
             lines += ['', 'Price-setting transaction: `' + timer['price_tx_hash'] + '` at height ' + str(timer['set_height']) + '.',
                       'First stale height: ' + str(timer['first_stale_height']) + '.']
-        lines += ['', 'Verified readbacks, assertions and raw outputs: `review/demo2/' + self.acceptance + '/`.',
+        lines += ['', 'Verified readbacks, assertions and raw outputs: `r6/demo3/' + self.acceptance + '/`.',
                   'This instance uses a clearly labelled deployer-set DemoFeed. No Clarion prices are changed.']
         path = ROOT / 'evidence' / filename
         check(not path.exists(), 'Acceptance summary already exists')
@@ -188,12 +188,12 @@ def t01(proof):
     proof.call('06-borrow-more', 'Borrow', 1000000)
     proof.call('07-repay', 'Repay', 1000000)
     proof.call('08-withdraw-collateral', 'WithdrawColl', 1000000)
-    check(proof.value('GetTrove("' + DEPLOYER + '").Debt') == 12055000, 'Adjusted debt mismatch')
+    check(proof.value('GetTrove("' + DEPLOYER + '").Debt') == 10555000, 'Adjusted debt mismatch')
     result = proof.call('09-close', 'CloseTrove')
     proof.payout(result, DEPLOYER, 30000000)
     check(proof.value('GetTrove("' + DEPLOYER + '").Debt') == 0, 'Owner trove did not close')
-    check(proof.value('GetTrove("' + BOB + '").Debt') == 22100000, 'Second owner trove changed')
-    check(proof.value('TotalSupply()') == 22100000, 'Supply/debt mismatch after close')
+    check(proof.value('GetTrove("' + BOB + '").Debt') == 20600000, 'Second owner trove changed')
+    check(proof.value('TotalSupply()') == 20600000, 'Supply/debt mismatch after close')
     proof.finish('Open, add collateral, borrow, repay, withdraw and close succeeded. Close returned 30 GNOT; remaining supply equals the second trove debt.')
 
 
@@ -206,15 +206,15 @@ def t02(proof):
     proof.call('03-demo-price-drop', 'SetDemoPrice', 50000000)
     result = proof.call('04-liquidate', 'Liquidate', BOB)
     proof.payout(result, DEPLOYER, 200000)
-    check(proof.value('BalanceOf("' + DEPLOYER + '")') == before_balance + 2000000,
-          'Liquidator did not receive 2 IMD reserve')
-    check(proof.value('TotalSupply()') == before_supply - 22100000, 'Full trove debt was not burned')
+    check(proof.value('BalanceOf("' + DEPLOYER + '")') == before_balance + 500000,
+          'Liquidator did not receive 0.5 IMD reserve')
+    check(proof.value('TotalSupply()') == before_supply - 20600000, 'Full trove debt was not burned')
     check(proof.value('GetTrove("' + BOB + '").Debt') == 0, 'Target trove remains open')
-    check(proof.value('SPDepositOf("' + DEPLOYER + '")') == 2900000, 'SP did not offset full debt')
+    check(proof.value('SPDepositOf("' + DEPLOYER + '")') == 4400000, 'SP did not offset full debt')
     check(proof.value('SPGainOf("' + DEPLOYER + '")') == 39800000, 'SP collateral gain mismatch')
     claim = proof.call('05-claim-SP-collateral', 'ClaimSPGains')
     proof.payout(claim, DEPLOYER, 39800000)
-    proof.finish('25 IMD deposited; SP burned the full 22.1 IMD debt and retained 2.9 IMD. Liquidator received 2 IMD plus 0.2 GNOT. SP depositor claimed 39.8 GNOT.')
+    proof.finish('25 IMD deposited; SP burned the full 20.6 IMD debt and retained 4.4 IMD. Liquidator received 0.5 IMD plus 0.2 GNOT. SP depositor claimed 39.8 GNOT.')
 
 
 def t03(proof):
