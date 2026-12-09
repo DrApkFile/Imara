@@ -35,6 +35,15 @@ func Render(path string) string {
 		who := address(strings.TrimPrefix(path, "trove/"))
 		t := GetTrove(who)
 		out += "Owner: " + string(who) + "\n\nCollateral (ugnot): " + u(t.Collateral) + "; debt (micro-IMD): " + u(t.Debt) + "\n\n"
+		needed := uint64(0)
+		if t.Debt >= LiquidationReserve {
+			needed = t.Debt - LiquidationReserve
+		}
+		balance := BalanceOf(who)
+		out += "IMD needed to close (micro-IMD): " + u(needed) + "; owner's IMD balance (micro-IMD): " + u(balance) + "\n\n"
+		if balance < needed {
+			out += "IMD shortfall to close (micro-IMD): " + u(needed-balance) + "\n\n"
+		}
 		if ok && t.Debt > 0 {
 			out += "ICR (bps): " + ratioText(t.Collateral, t.Debt, price) + "\n\n"
 		}

@@ -165,6 +165,8 @@ protocol behavior stays shared.
 ## 10. Render pages
 `/` system health (total coll, debt, TCR, price + source + freshness, SP size, savings rate,
 frozen banner) · `:trove/<addr>` · `:troves` (sorted, paged) · `:sp` · `:savings` · `:params`.
+The trove page shows IMD needed to close (effective debt minus reserve), the owner’s
+IMD balance, and any shortfall.
 Every action has a gnoweb call link (`p/moul/txlink`) so the app works without our web UI.
 
 ## 11. Acceptance (rubric → test/evidence IDs)

@@ -111,3 +111,8 @@ is below MCR. Both checks include pending redistribution; exact MCR remains elig
 the dashboard displays CUSTODY MISMATCH and the exact deficit instead of reverting.
 Display ICR/TCR uses checked math with an explicit unavailable value on overflow.
 No unsigned deficit wraparound or state change during Render.
+
+2026-12-09 — R5: trove page compares IMD needed to close (effective debt minus
+reserve) with that owner's actual IMD balance, plus a nonnegative shortfall. This
+includes pending redistribution, does not use the viewer's balance, and shows zero
+for an address with no trove. Tests cover pending debt and the borrowing-fee gap.
