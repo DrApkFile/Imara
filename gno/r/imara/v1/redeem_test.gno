@@ -45,16 +45,16 @@ func TestT03_redemption_partial_full_surplus_and_SP_fee(cur realm, t *testing.T)
 	assertCustody(t)
 }
 
-func TestRedemption_skips_ICR_below_one_hundred_and_enforces_fee_balance_and_freeze(cur realm, t *testing.T) {
+func TestR3_redemption_skips_ICR_below_MCR_and_enforces_fee_balance_and_freeze(cur realm, t *testing.T) {
 	fixture(cross(cur))
 	testing.SetRealm(testing.NewUserRealm(alice))
 	fundNative(1000000000)
 	OpenTrove(cross(cur), 200000000)
 	testing.SetRealm(testing.NewUserRealm(bob))
-	fundNative(40000000)
+	fundNative(50000000)
 	OpenTrove(cross(cur), 20000000)
 	testing.SetRealm(testing.NewUserRealm(carol))
-	fundNative(60000000)
+	fundNative(70000000)
 	OpenTrove(cross(cur), 20000000)
 	testing.SetRealm(testing.NewUserRealm(alice))
 	testing.SetOriginSend(chain.Coins{})
@@ -62,7 +62,7 @@ func TestRedemption_skips_ICR_below_one_hundred_and_enforces_fee_balance_and_fre
 	oldBob := GetTrove(bob)
 	expect(t, ErrFeeTooHigh, func() { Redeem(cross(cur), 20100000, 49) })
 	if Redeem(cross(cur), 20100000, 50) != 20100000 || GetTrove(bob) != oldBob || GetTrove(carol).Debt != 0 {
-		t.Fatal("skip below 100%")
+		t.Fatal("skip below MCR including 100–150%")
 	}
 	if unallocatedRedemptionFees != 201000 {
 		t.Fatal("empty SP fee must remain unallocated")
@@ -158,5 +158,35 @@ func TestT03_empty_SP_fees_are_unallocated_visible_and_unclaimable_by_later_depo
 		t.Fatal("new fees go to SP without reallocating past fees")
 	}
 	ClaimSPGains(cross(cur))
+	assertCustody(t)
+}
+
+func TestR3_TCR_below_MCR_refuses_redemption_without_changes(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(alice))
+	fundNative(40000000)
+	OpenTrove(cross(cur), 20000000)
+	testing.SetOriginSend(chain.Coins{})
+	priceSource = testFeed{50000000, true}
+	before, supply, balance := GetTrove(alice), TotalSupply(), BalanceOf(alice)
+	expect(t, ErrTCRBelowMCR, func() { Redeem(cross(cur), 1000000, 50) })
+	if GetTrove(alice) != before || TotalSupply() != supply || BalanceOf(alice) != balance {
+		t.Fatal("low TCR redemption changed state")
+	}
+	assertCustody(t)
+}
+
+func TestR3_exact_MCR_is_eligible(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(alice))
+	fundNative(33150000)
+	OpenTrove(cross(cur), 20000000)
+	testing.SetOriginSend(chain.Coins{})
+	if icr(totalCollateral, totalDebt, 100000000) != MCRBps {
+		t.Fatal("boundary fixture")
+	}
+	if Redeem(cross(cur), 1000000, 50) != 1000000 {
+		t.Fatal("MCR boundary refused")
+	}
 	assertCustody(t)
 }

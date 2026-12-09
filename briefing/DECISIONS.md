@@ -102,3 +102,7 @@ overflow: checked 128-bit sums / 192-bit payout products already support the sig
 amount domain; compounded principal remains rounded down. Amount and aggregate caps
 stay MaxInt64. Regression deposits more than P after a real scale change and withdraws
 it, checking balances and custody. Supersedes Q5's account precision cap.
+
+2026-12-09 — R3: redemption skips every trove below MCR (150%), including the
+100–150% band. Refuse the whole call with ERR_TCR_BELOW_MCR when aggregate TCR
+is below MCR. Both checks include pending redistribution; exact MCR remains eligible.

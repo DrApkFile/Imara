@@ -105,7 +105,8 @@ all remaining dust. With no surviving recipient, insufficient SP coverage remain
 
 **Redeem(amount, maxFeeBps).** Burns `amount` IMD from the caller and pays GNOT worth `amount`
 at the oracle price minus the redemption fee, taken from troves in ascending NICR order,
-skipping troves with ICR < 100%. If a partial redemption would leave net debt below the minimum,
+skipping troves with ICR < MCR. Refuse when system TCR < MCR with
+`ERR_TCR_BELOW_MCR`. Exact MCR is eligible; ratios include pending rewards. If a partial redemption would leave net debt below the minimum,
 fully redeem it only if the remaining requested budget covers all its net debt; otherwise stop
 before that trove without creating dust or skipping it. On full redemption burn net debt from
 the redeemer and reserve IMD from the reserve account, close the trove and credit the owner's
@@ -147,7 +148,7 @@ to coll or debt. NICR does not change with price, so the order stays valid.
 
 ## 8. Errors (closed set; panics carry exactly one of these codes)
 `ERR_NOT_USER_CALL, ERR_BAD_SEND, ERR_TROVE_EXISTS, ERR_NO_TROVE, ERR_BELOW_MCR,
-ERR_BELOW_MIN_DEBT, ERR_ORACLE_UNAVAILABLE, ERR_NOT_LIQUIDATABLE, ERR_SP_INSUFFICIENT,
+ERR_TCR_BELOW_MCR, ERR_BELOW_MIN_DEBT, ERR_ORACLE_UNAVAILABLE, ERR_NOT_LIQUIDATABLE, ERR_SP_INSUFFICIENT,
 ERR_INSUFFICIENT_IMD, ERR_FEE_TOO_HIGH, ERR_NOTHING_TO_REDEEM, ERR_AMOUNT_ZERO,
 ERR_MATH, ERR_NOT_DEPLOYER, ERR_DEMO_ONLY`
 

@@ -34,7 +34,7 @@ func redemptionPlan(amount, price uint64) ([MaxRedeemTroves]redemptionStep, int,
 		_, value := troveIndex.GetByIndex(i)
 		who := value.(address)
 		t := GetTrove(who)
-		if icr(t.Collateral, t.Debt, price) < 10000 {
+		if icr(t.Collateral, t.Debt, price) < MCRBps {
 			continue
 		}
 		net := t.Debt - LiquidationReserve
@@ -65,6 +65,9 @@ func Redeem(cur realm, amount, maxFeeBps uint64) uint64 {
 	noSend(cur)
 	price := requirePrice()
 	positive(amount)
+	if icr(totalCollateral, totalDebt, price) < MCRBps {
+		panic(ErrTCRBelowMCR)
+	}
 	if maxFeeBps < RedemptionFeeBps {
 		panic(ErrFeeTooHigh)
 	}

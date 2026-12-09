@@ -2,6 +2,7 @@ package imara
 
 // Closed set of error codes (PRD §8). Every panic in this realm uses one of these.
 const (
+	ErrTCRBelowMCR       = "ERR_TCR_BELOW_MCR"
 	ErrNotUserCall       = "ERR_NOT_USER_CALL"
 	ErrBadSend           = "ERR_BAD_SEND"
 	ErrTroveExists       = "ERR_TROVE_EXISTS"
