@@ -4,11 +4,20 @@ import (
 	"strconv"
 	"strings"
 
+	"gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1"
 	"gno.land/p/moul/txlink/v0"
 )
 
 func u(n uint64) string         { return strconv.FormatUint(n, 10) }
 func action(name string) string { return "[" + name + "](" + txlink.Call(name) + ")" }
+
+func ratioText(coll, debt, price uint64) string {
+	ratio, ok := mathx.ICRBps(coll, debt, price)
+	if !ok {
+		return "— (ratio outside display range)"
+	}
+	return u(ratio)
+}
 
 func Render(path string) string {
 	path = strings.TrimPrefix(path, ":")
@@ -27,7 +36,7 @@ func Render(path string) string {
 		t := GetTrove(who)
 		out += "Owner: " + string(who) + "\n\nCollateral (ugnot): " + u(t.Collateral) + "; debt (micro-IMD): " + u(t.Debt) + "\n\n"
 		if ok && t.Debt > 0 {
-			out += "ICR (bps): " + u(icr(t.Collateral, t.Debt, price)) + "\n\n"
+			out += "ICR (bps): " + ratioText(t.Collateral, t.Debt, price) + "\n\n"
 		}
 		out += action("AddColl") + " · " + action("WithdrawColl") + " · " + action("Borrow") + " · " + action("Repay") + " · " + action("CloseTrove") + " · " + action("ClaimSurplus") + "\n\nSurplus (ugnot): " + u(SurplusOf(who))
 	case strings.HasPrefix(path, "troves"):
@@ -57,10 +66,13 @@ func Render(path string) string {
 		out += "MCR bps: " + u(MCRBps) + "; borrow fee bps: " + u(BorrowFeeBps) + "; redemption fee bps: " + u(RedemptionFeeBps) + "; liquidation bonus bps: " + u(LiquidatorBonusBps) + "; reserve micro-IMD: " + u(LiquidationReserve) + "; minimum net debt: " + u(MinNetDebt) + ".\n\nRedemption limit: 20; batch liquidation limit: 10; quorum: 3; demo freshness: 900 blocks. Oracle price range (8 decimals): " + u(OracleMinPrice) + " to " + u(OracleMaxPrice) + "; savings virtual offset: " + u(SavingsVirtualOffset) + ".\n\nUnallocatedRedemptionFees (ugnot): " + u(UnallocatedRedemptionFees()) + ". Future SP depositors cannot claim past unallocated fees.\n\nLiquidation uses available SP deposits, then redistributes remaining debt and collateral to surviving stakes. A final trove still requires full SP coverage. Liquidator receives the existing 2 IMD reserve and 0.5% GNOT bonus. Live oracle has no admin setter."
 	default:
 		bank, assigned, dust := NativeCustody()
+		if bank < assigned {
+			out += "**CUSTODY MISMATCH** — bank below assigned collateral; deficit (ugnot): " + u(assigned-bank) + "\n\n"
+		}
 		out += "Native custody (ugnot): " + u(bank) + "; assigned: " + u(assigned) + "; protocol dust and unsolicited transfers: " + u(dust) + "\n\n"
 		out += "Total collateral (ugnot): " + u(totalCollateral) + "; debt (micro-IMD): " + u(totalDebt) + "; troves: " + strconv.Itoa(troves.Size()) + "\n\n"
 		if ok {
-			out += "Price (USD/GNOT, 8 decimals): " + u(price) + "; " + source + ". TCR (bps): " + u(icr(totalCollateral, totalDebt, price)) + "\n\n"
+			out += "Price (USD/GNOT, 8 decimals): " + u(price) + "; " + source + ". TCR (bps): " + ratioText(totalCollateral, totalDebt, price) + "\n\n"
 		}
 		out += "SP deposits (micro-IMD): " + u(spTotal) + "; [Stability Pool](:sp).\n\n[Savings](:savings) assets (micro-IMD): " + u(BalanceOf(savingsAddress)) + "; realised annualised rate since launch: " + savingsRateText() + ".\n\n" + action("OpenTrove") + " · " + action("Redeem") + " · " + action("Transfer") + " · " + action("Approve") + " · " + action("TransferFrom") + " · [Troves](:troves) · [Parameters](:params)"
 	}

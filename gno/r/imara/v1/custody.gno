@@ -8,7 +8,7 @@ func NativeCustody() (bank, assigned, dust uint64) {
 	bank = uint64(banker.NewReadonlyBanker().GetCoin(realmAddress, "ugnot"))
 	assigned = add(add(add(totalCollateral, spCollateral), totalSurplus), unallocatedRedemptionFees)
 	if bank < assigned {
-		panic(ErrMath)
+		return bank, assigned, 0
 	}
 	return bank, assigned, bank - assigned
 }

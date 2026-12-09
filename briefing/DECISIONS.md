@@ -106,3 +106,8 @@ it, checking balances and custody. Supersedes Q5's account precision cap.
 2026-12-09 — R3: redemption skips every trove below MCR (150%), including the
 100–150% band. Refuse the whole call with ERR_TCR_BELOW_MCR when aggregate TCR
 is below MCR. Both checks include pending redistribution; exact MCR remains eligible.
+
+2026-12-09 — R4: NativeCustody reports bank/assigned with zero dust during a deficit;
+the dashboard displays CUSTODY MISMATCH and the exact deficit instead of reverting.
+Display ICR/TCR uses checked math with an explicit unavailable value on overflow.
+No unsigned deficit wraparound or state change during Render.
