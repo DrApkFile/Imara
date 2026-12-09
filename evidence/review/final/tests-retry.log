@@ -1,0 +1,16 @@
+ok      ./gno/p/imara/mathx 	17.37s
+?       ./gno/r/spikes/hello 	[no test files]
+?       ./gno/r/spikes/pricecheck 	[no test files]
+?       ./gno/r/spikes/token 	[no test files]
+ok      ./gno/r/spikes/vault 	3.57s
+ok      ./gno/r/imara/demo 	74.14s
+--- FAIL: TestToken_registry_key_and_authenticated_allowances (0.05s)
+registry key must omit sequence suffix
+failed: "TestToken_registry_key_and_authenticated_allowances"
+FAIL    ./gno/r/imara/v1 	79.85s
+--- FAIL: TestToken_registry_key_and_authenticated_allowances (0.09s)
+registry key must omit sequence suffix
+failed: "TestToken_registry_key_and_authenticated_allowances"
+FAIL    ./gno/r/imara/demo2 	80.10s
+FAIL
+FAIL: 0 build errors, 2 test errors

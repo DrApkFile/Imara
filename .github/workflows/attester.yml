@@ -24,7 +24,7 @@ jobs:
           fi
   attest:
     needs: window
-    if: needs.window.outputs.enabled == 'true' 
+    if: needs.window.outputs.enabled == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

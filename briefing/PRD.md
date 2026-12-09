@@ -156,10 +156,10 @@ ERR_MATH, ERR_NOT_DEPLOYER, ERR_DEMO_ONLY`
 | Instance | Path | Price source | Purpose |
 |---|---|---|---|
 | live | `gno.land/r/<addr>/imara/v1` | Clarion GNOT/USD | the real protocol |
-| demo | `gno.land/r/<addr>/imara/demo` | DemoFeed | liquidation and redemption demo for the video |
+| demo | `gno.land/r/<addr>/imara/demo2` | DemoFeed | liquidation and redemption demo for the video |
 | math | `gno.land/p/<addr>/imara/mathx/v1` | — | pure maths |
 Same source; `scripts/build-instances.sh` writes the two realm dirs from `gno/r/imara/v1` with a
-different `config.gno`, module metadata and mechanically renamed `demo` package clauses;
+different `config.gno`, module metadata and mechanically renamed `demo2` package clauses;
 protocol behavior stays shared.
 
 ## 10. Render pages

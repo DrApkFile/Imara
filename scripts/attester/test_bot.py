@@ -161,8 +161,6 @@ class EphemeralKeyTests(unittest.TestCase):
                 run_ci.execute('gnokey', Path(parent), self.mnemonic_fixtures())
             self.assertTrue(Path(parent).exists())
 
-if __name__ == '__main__':
-    unittest.main()
 
 class R0RunwayTests(unittest.TestCase):
     def test_R0_refuses_any_balance_below_three_days(self):
@@ -184,3 +182,6 @@ class R0RunwayTests(unittest.TestCase):
             with patch.object(bot.subprocess, 'run', return_value=result):
                 with self.assertRaises(bot.Refused):
                     bot.check_runways('gnokey', Path('/tmp/keys'))
+
+if __name__ == '__main__':
+    unittest.main()

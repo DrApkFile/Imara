@@ -333,6 +333,8 @@ func TestIndex_zero_padded_numeric_order_ties_and_rekey(t *testing.T) {
 	}
 }
 
+func registryPath(cur realm) string { return cur.PkgPath() + ".IMD" }
+
 func TestToken_registry_key_and_authenticated_allowances(cur realm, t *testing.T) {
 	fixture(cross(cur))
 	testing.SetRealm(testing.NewUserRealm(alice))
@@ -340,7 +342,7 @@ func TestToken_registry_key_and_authenticated_allowances(cur realm, t *testing.T
 	fundNative(100000000)
 	OpenTrove(cross(cur), 20000000)
 	testing.SetOriginSend(chain.Coins{})
-	if !strings.HasSuffix(RegistryKey(), "/imara/"+mapInstance()+".IMD") {
+	if RegistryKey() != registryPath(cross(cur)) {
 		t.Fatal("registry key must omit sequence suffix")
 	}
 	Approve(cross(cur), bob, 100)
@@ -354,13 +356,6 @@ func TestToken_registry_key_and_authenticated_allowances(cur realm, t *testing.T
 	testing.SetOriginSend(chain.Coins{})
 	expect(t, ErrInsufficientIMD, func() { TransferFrom(cross(cur), alice, bob, 1) })
 	assertCore(t)
-}
-
-func mapInstance() string {
-	if InstanceKind == "demo" {
-		return "demo"
-	}
-	return "v1"
 }
 
 func TestRender_all_pages_disclose_frozen_and_demo_modes(cur realm, t *testing.T) {

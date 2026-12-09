@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 RPC = 'https://rpc.onyx.testnets.gno.land:443'
 DEPLOYER = 'g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh'
 BOB = 'g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk'
-DEMO = 'gno.land/r/' + DEPLOYER + '/imara/demo'
+DEMO = 'gno.land/r/' + DEPLOYER + '/imara/demo2'
+PROOF_ROOT = ROOT / 'evidence/review/demo2'
 KEYS = {'imara-dev': DEPLOYER, 'imara-attester-1': BOB}
 
 
@@ -39,7 +40,7 @@ class Proof:
     def __init__(self, acceptance, attempt="initial"):
         self.acceptance = acceptance
         check(re.fullmatch(r'[a-zA-Z0-9-]+', attempt) is not None, 'Invalid attempt name')
-        self.directory = ROOT / 'evidence/m6/demo' / acceptance / attempt
+        self.directory = PROOF_ROOT / acceptance / attempt
         self.directory.mkdir(parents=True, exist_ok=True)
         self.txns = []
         self.observations = []
@@ -75,7 +76,7 @@ class Proof:
         return result[0]
 
     def guard(self):
-        check(DEMO.endswith('/imara/demo'), 'Only the DEMO instance is allowed')
+        check(DEMO.endswith('/imara/demo2'), 'Only the DEMO instance is allowed')
         page = self.query('Render(":params")')
         check('DEMO' in page and 'deployer-set price' in page, 'Realm is not labelled DEMO')
         listing = subprocess.run([str(Path.home() / '.gno/bin/gnokey'), 'list'], capture_output=True,
@@ -159,16 +160,16 @@ class Proof:
         record = {'acceptance': self.acceptance, 'at': stamp(), 'realm': DEMO, 'verified': True,
                   'summary': summary, 'transactions': self.txns, 'observations': self.observations}
         self.save('result', record)
-        filename = 'T04-savings-demo.md' if self.acceptance == 'T04' else self.acceptance + '-demo.md'
+        filename = 'T04-savings-demo2.md' if self.acceptance == 'T04' else self.acceptance + '-demo2.md'
         lines = ['# ' + self.acceptance + ' DEMO proof', '', summary, '', 'Realm: `' + DEMO + '`.', '',
                  '| Function | Height | Transaction hash |', '|---|---:|---|']
         lines += ['| ' + r['command'].split(' -func ')[1].split(' ')[0] + ' | ' + str(r['height']) +
                   ' | `' + r['tx_hash'] + '` |' for r in self.txns]
         if self.acceptance == 'T05':
-            timer = json.loads((ROOT / 'evidence/m6/demo/stale-window.json').read_text())
+            timer = json.loads((PROOF_ROOT / 'stale-window.json').read_text())
             lines += ['', 'Price-setting transaction: `' + timer['price_tx_hash'] + '` at height ' + str(timer['set_height']) + '.',
                       'First stale height: ' + str(timer['first_stale_height']) + '.']
-        lines += ['', 'Verified readbacks, assertions and raw outputs: `m6/demo/' + self.acceptance + '/`.',
+        lines += ['', 'Verified readbacks, assertions and raw outputs: `review/demo2/' + self.acceptance + '/`.',
                   'This instance uses a clearly labelled deployer-set DemoFeed. No Clarion prices are changed.']
         path = ROOT / 'evidence' / filename
         check(not path.exists(), 'Acceptance summary already exists')
@@ -253,7 +254,7 @@ def stale_start(proof):
     result = proof.call('01-start-real-staleness-window', 'SetDemoPrice', 100000000)
     check(result['height'] is not None, 'Missing actual price-setting height')
     target = result['height'] + 901
-    marker = ROOT / 'evidence/m6/demo/stale-window.json'
+    marker = PROOF_ROOT / 'stale-window.json'
     check(not marker.exists(), 'Staleness timer already exists')
     marker.write_text(json.dumps({'realm': DEMO, 'set_height': result['height'],
                                  'first_stale_height': target, 'price_tx_hash': result['tx_hash']}, indent=2) + '\n')
@@ -261,7 +262,7 @@ def stale_start(proof):
 
 
 def t05(proof):
-    marker = json.loads((ROOT / 'evidence/m6/demo/stale-window.json').read_text())
+    marker = json.loads((PROOF_ROOT / 'stale-window.json').read_text())
     check(marker['realm'] == DEMO, 'Wrong stale-price marker')
     with urlopen(RPC + '/status', timeout=25) as response:
         height = int(json.loads(response.read())['result']['sync_info']['latest_block_height'])
@@ -288,7 +289,7 @@ STEPS = {'T01': t01, 'T02': t02, 'T03': t03, 'T04': t04, 'stale-start': stale_st
 
 
 def wait_for_staleness():
-    marker = json.loads((ROOT / 'evidence/m6/demo/stale-window.json').read_text())
+    marker = json.loads((PROOF_ROOT / 'stale-window.json').read_text())
     check(marker['realm'] == DEMO, 'Wrong stale-price marker')
     for poll in range(160):
         with urlopen(RPC + '/status', timeout=25) as response:
@@ -296,7 +297,7 @@ def wait_for_staleness():
         height = int(status['latest_block_height'])
         record = {'at': stamp(), 'height': height, 'target': marker['first_stale_height'],
                   'remaining_blocks': max(0, marker['first_stale_height'] - height)}
-        with (ROOT / 'evidence/m6/staleness-progress.jsonl').open('a') as output:
+        with (PROOF_ROOT / 'staleness-progress.jsonl').open('a') as output:
             output.write(json.dumps(record) + '\n')
         print(json.dumps(record), flush=True)
         if height >= marker['first_stale_height']:

@@ -116,3 +116,18 @@ No unsigned deficit wraparound or state change during Render.
 reserve) with that owner's actual IMD balance, plus a nonnegative shortfall. This
 includes pending redistribution, does not use the viewer's balance, and shows zero
 for an address with no trove. Tests cover pending debt and the borrowing-fee gap.
+
+2026-12-09 — R0 follow-up and deployment preparation: 500 GNOT faucet top-up to
+imara-dev would cover 250 GNOT per attester (five days spend, up to 16 manual runs,
+and three-day tail reserve) while retaining >100 GNOT in imara-dev. Commands are a
+proposal in evidence/review/R0/funding-plan.sh, not executed. Live minimum collateral
+at the observed real price is about 479 GNOT and is a separate need. User explicitly
+pauses funding; continue local fixes only. Rebuild immutable replacement as demo2 and
+isolate its proof evidence; retain all old deployment and failed-run evidence.
+
+The first demo2 combined check exposed a test assumption hard-coded to /demo.IMD.
+Registry tests now assert the actual current realm path + .IMD, read inside a test-only crossing helper, preserving the no-sequence
+invariant for any immutable version path. Failed validation remains in review/final/tests.log.
+The first retry used the test caller’s mutable realm context after SetRealm; that
+failed too and is retained in tests-retry.log. The crossing helper resolves the package
+identity inside the realm, so changing the simulated user cannot change the expectation.
