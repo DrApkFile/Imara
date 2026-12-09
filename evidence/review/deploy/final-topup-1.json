@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-09T08:47:56.995062+00:00",
+  "command": [
+    "gnokey",
+    "maketx",
+    "send",
+    "-insecure-password-stdin",
+    "-to",
+    "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk",
+    "-send",
+    "1284134ugnot",
+    "-gas-fee",
+    "25000ugnot",
+    "-gas-wanted",
+    "20000000",
+    "-chainid",
+    "onyx-1",
+    "-remote",
+    "https://rpc.onyx.testnets.gno.land:443",
+    "-broadcast",
+    "imara-dev"
+  ],
+  "exit_code": 0,
+  "output": "Enter password.\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   934600\nHEIGHT:     1731155\nEVENTS:     [{\"from\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\",\"to\":\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\",\"coins\":[{\"denom\":\"ugnot\",\"amount\":1284134}]}]\nINFO:       \nTX HASH:    6rXJfToDsPb1Xq45dz4bgiZuen6i1ZUnEMQm3BYhrd4=\n",
+  "tx_hash": "6rXJfToDsPb1Xq45dz4bgiZuen6i1ZUnEMQm3BYhrd4="
+}

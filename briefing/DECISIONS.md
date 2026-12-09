@@ -131,3 +131,27 @@ invariant for any immutable version path. Failed validation remains in review/fi
 The first retry used the test caller’s mutable realm context after SetRealm; that
 failed too and is retained in tests-retry.log. The crossing helper resolves the package
 identity inside the realm, so changing the simulated user cannot change the expectation.
+
+2026-12-09 — Deployment funding priority (user authorized): target 150 GNOT per
+attester, retain at least 100 GNOT in imara-dev after deployments. Deploy/prove demo2
+and live first; fund attesters with remaining liquid funds and report exact shortfall.
+300 GNOT faucet claim confirmed; second claim refused by faucet. Three-day runway
+remains a loud failed workflow, but low balances that cover one call submit and verify
+fresh prices before the nonzero exit. This preserves feed availability with a 150 GNOT
+starting budget. No-source, invalid-price, key/stake/chain and single-call funding
+failures still stop before submission. Fixed target replaces earlier 250 GNOT proposal.
+
+User clarification: warning threshold is ONE day (30 GNOT budget), not three.
+Low runway never blocks a funded price submission: submit, verify, then exit nonzero.
+Only the individual key unable to pay its gas/actual storage cost is skipped; other
+funded keys continue. Cap each transaction's storage allowance to that key's available
+balance minus gas, instead of requiring the conservative 625,000ugnot estimate.
+Unexpected or unknown transaction outcomes still stop without automatic retry.
+
+Deployment/proof and funding result: both realms activated, demo2 T01–T05 and live
+T01 verified; final imara-dev reserve exactly 100 GNOT. Distributed remaining 5.5713
+GNOT after 0.075 transfer fees to equalize attesters at 9.155834 / 9.155833 / 9.155833.
+Shortfall to the user’s 150-each target is 422.532500 GNOT, excluding future transfer
+fees. Old demo collateral recovery and attester-1 capital transfer enabled the live
+500 GNOT position. Details and actual hashes: evidence/R0-funding-final.md. Confirmed
+funding errors (including included failures) skip only that key, without reattempting it.

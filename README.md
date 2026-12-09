@@ -11,9 +11,8 @@ and the Savings vault.
 
 | | |
 |---|---|
-| Live realm (Onyx) | Not deployed; R1–R5 fixed locally, funding confirmation pending |
-| Demo realm (Onyx) | [Imara DEMO](https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo) |
-| Reviewed demo2 | Built locally; not deployed |
+| Live realm (Onyx) | [Imara live](https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1) |
+| Demo realm (Onyx) | [Imara DEMO2](https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2) |
 | Web app | — |
 | Demo video | — |
 
@@ -40,16 +39,21 @@ The bot requires at least two fresh providers and refuses more than 3% disagreem
 The first live quorum is verified in [M5 oracle evidence](evidence/M5-oracle.md).
 The workflow is manual only before December 17, scheduled every 30 minutes from
 2026-12-17 00:00 UTC until 2026-12-22 00:00 UTC, then manual again.
-The [measured fee and storage budget](evidence/review/R0/costs.md) includes a three-day
-runway safeguard. Top-ups are pending confirmation. Its [manual verification run](https://github.com/DrApkFile/Imara/actions/runs/48212029200)
+The [funding report](evidence/R0-funding-final.md) and [measured fee budget](evidence/review/R0/costs.md) includes a one-day
+runway warning: funded keys submit, then the workflow fails loudly below 30 GNOT.
+The requested target is 150 GNOT per attester; deployment costs take priority. Its [manual verification run](https://github.com/DrApkFile/Imara/actions/runs/48212029200)
 succeeded and Clarion returned `ok=true` afterward. The earlier missing-Secret failure is retained
 in the evidence; the three encrypted repository Secrets are now configured.
 The feed expires without new posts. See [attester setup and exact Secret names](scripts/attester/README.md).
 
 ## Local contracts
-The core, Stability Pool, redemptions and savings contracts are deployed on the clearly labelled
-DEMO instance. [T01–T05 on-chain proofs](evidence/M6-demo.md) pass, including a real stale-price borrowing rejection. The live instance
-is not deployed; reviewed fixes await funding confirmation for deployment. See [M4.1 validation](evidence/contracts/M4.1.md)
+The reviewed protocol is deployed on live v1 and the clearly labelled DEMO2 instance.
+[Live T01 proof](evidence/T01-live.md) records a real Clarion-priced 500 GNOT / 10 IMD open.
+Demo2 [T01](evidence/T01-demo2.md), [T02](evidence/T02-demo2.md),
+[T03](evidence/T03-demo2.md) and [savings](evidence/T04-savings-demo2.md) proofs pass;
+[T05](evidence/T05-demo2.md) proves a real stale-price freeze and repayment.
+See the [deployment summary](evidence/M6-demo2.md). The [old demo evidence](evidence/M6-demo.md)
+is retained. Live v1 has no privileged price setter. See [M4.1 validation](evidence/contracts/M4.1.md)
 for historical validation; current finding-specific tests and lint are in
 [evidence/review](evidence/review). `evidence/contracts/SUMMARY.json` retains the earlier M4 validation
 and storage estimate; it is not an estimate for the changed M4.1 sources.
@@ -58,7 +62,7 @@ Reviewed source uses available SP deposits first, then redistributes uncovered d
 collateral to surviving trove stakes. Pending rewards apply on touch and appear in views.
 The existing 2 IMD reserve and 0.5% GNOT bonus go to the liquidator. The final trove
 still needs full SP coverage because it has no redistribution recipient. Redemptions skip
-troves below MCR and refuse when TCR is below MCR. These changes are not yet deployed. Redemptions stop when a full close would exceed the remaining budget, and
+troves below MCR and refuse when TCR is below MCR. These changes are deployed in v1 and demo2. Redemptions stop when a full close would exceed the remaining budget, and
 fees earned while the SP is empty remain separately accounted as `UnallocatedRedemptionFees`
 on `:params`, unavailable to future depositors. Savings uses per-account sIMD shares
 with a 1e6 virtual asset/share offset; withdrawals take shares. Reviewed SP additions use the MaxInt64 amount/aggregate bounds with no P-based deposit cap. Savings shows share price, total borrow fees to savers and a simple realised annualised rate

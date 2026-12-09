@@ -1,3 +1,7 @@
+> Historical measurements and earlier proposal. The user superseded the 250 GNOT target
+> and three-day guard. Current target is 150 GNOT with a one-day warning after submission;
+> see [final funding report](../../R0-funding-final.md) for actual balances and shortfall.
+
 # R0 operating budget — funding awaiting confirmation
 
 No transfers have been broadcast. Queries and Submit probes are real; raw transactions

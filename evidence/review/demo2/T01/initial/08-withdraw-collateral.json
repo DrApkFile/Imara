@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-09T07:19:10.735596+00:00",
+  "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2 -func WithdrawColl -args 1000000 -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+  "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2",
+  "exit_code": 0,
+  "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   13264717\nHEIGHT:     1729760\nEVENTS:     [{\"type\":\"trove_withdraw_coll\",\"attrs\":[{\"key\":\"owner\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"collateral\",\"value\":\"30000000\"},{\"key\":\"debt\",\"value\":\"12055000\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2\"},{\"from\":\"g1qfkl22ey9hfdc3wkaqn54vmcpakjdx6eq949tt\",\"to\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\",\"coins\":[{\"denom\":\"ugnot\",\"amount\":1000000}]}]\nINFO:       \nTX HASH:    OmfVKYaNTTMXo4YR/Fca6zYnj0idaZeOVAfh9mgzkKU=\n",
+  "tx_hash": "OmfVKYaNTTMXo4YR/Fca6zYnj0idaZeOVAfh9mgzkKU=",
+  "height": 1729760,
+  "expected_error": null,
+  "verified": true
+}

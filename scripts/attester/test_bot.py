@@ -163,15 +163,15 @@ class EphemeralKeyTests(unittest.TestCase):
 
 
 class R0RunwayTests(unittest.TestCase):
-    def test_R0_refuses_any_balance_below_three_days(self):
-        minimum = (bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE) * 48 * 3
-        self.assertEqual(bot.require_runway(minimum, 'attester'), 3)
+    def test_R0_warns_below_one_day(self):
+        minimum = (bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE) * 48 * bot.MIN_RUNWAY_DAYS
+        self.assertEqual(bot.require_runway(minimum, 'attester'), 1)
         for balance in (0, minimum - 1):
             with self.assertRaisesRegex(bot.Refused, 'LOW GAS RUNWAY'):
                 bot.require_runway(balance, 'attester')
 
     def test_R0_checks_all_three_and_refuses_unreadable_balances(self):
-        minimum = (bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE) * 48 * 3
+        minimum = (bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE) * 48 * bot.MIN_RUNWAY_DAYS
         good = subprocess.CompletedProcess([], 0, f'data: {minimum}ugnot')
         low = subprocess.CompletedProcess([], 0, f'data: {minimum-1}ugnot')
         with patch.object(bot.subprocess, 'run', side_effect=[good, good, low]) as run, patch('sys.stdout', new=io.StringIO()):
@@ -182,6 +182,62 @@ class R0RunwayTests(unittest.TestCase):
             with patch.object(bot.subprocess, 'run', return_value=result):
                 with self.assertRaises(bot.Refused):
                     bot.check_runways('gnokey', Path('/tmp/keys'))
+
+class R0AvailabilityTests(unittest.TestCase):
+    def test_R0_low_runway_submits_and_verifies_then_fails_loudly(self):
+        output = io.StringIO()
+        with patch.object(bot, 'preflight', return_value={'imara-attester-2': 1000000}), \
+             patch.object(bot, 'collect', return_value=([], None, 3770000)), \
+             patch.object(bot, 'load_passwords', return_value={}), \
+             patch.object(bot, 'submit') as submit, patch.object(bot, 'verify') as verify, \
+             patch('sys.stdout', output):
+            self.assertEqual(bot.main(['--submit']), 1)
+            submit.assert_called_once()
+            verify.assert_called_once_with(3770000)
+        self.assertIn('fresh quorum submitted', output.getvalue())
+
+    def test_R0_allow_low_never_blocks_another_attester(self):
+        good = subprocess.CompletedProcess([], 0, 'data: 1ugnot')
+        with patch.object(bot.subprocess, 'run', return_value=good), patch('sys.stdout', new=io.StringIO()):
+            self.assertEqual(bot.check_runways('gnokey', Path('/tmp/keys'), allow_low=True), {name: 1 for name, _ in bot.KEYS})
+
+    def test_R0_only_unfunded_key_is_skipped_and_storage_is_capped_to_balance(self):
+        quotes = [bot.Quote(source, Decimal('1'), Decimal(str(time.time())), 'https://public.example') for source in ('a', 'b')]
+        passwords = {name: 'fixture-private-' + name for name, _ in bot.KEYS}
+        balances = {name: 400000 for name, _ in bot.KEYS}
+        balances[bot.KEYS[1][0]] = 0
+        good = subprocess.CompletedProcess([], 0, 'OK!\nTX HASH: fixture-hash')
+        with patch.object(bot.subprocess, 'run', return_value=good) as run, patch('sys.stdout', new=io.StringIO()):
+            bot.submit('gnokey', Path('/tmp/keys'), passwords, quotes, 100000000, time.monotonic(), balances=balances)
+            self.assertEqual(run.call_count, 2)
+            for call in run.call_args_list:
+                command = call.args[0]
+                self.assertEqual(command[command.index('-max-deposit')+1], '375000ugnot')
+            self.assertEqual([c.args[0][-1] for c in run.call_args_list], [bot.KEYS[0][0], bot.KEYS[2][0]])
+
+    def test_R0_actual_storage_shortfall_continues_without_retrying_key(self):
+        quotes = [bot.Quote(source, Decimal('1'), Decimal(str(time.time())), 'https://public.example') for source in ('a', 'b')]
+        passwords = {name: 'fixture-private-' + name for name, _ in bot.KEYS}
+        short = subprocess.CompletedProcess([], 1, 'not enough deposit to cover the storage usage')
+        good = subprocess.CompletedProcess([], 0, 'OK!\nTX HASH: fixture-hash')
+        with patch.object(bot.subprocess, 'run', side_effect=[short, good, good]) as run, patch('sys.stdout', new=io.StringIO()):
+            bot.submit('gnokey', Path('/tmp/keys'), passwords, quotes, 100000000, time.monotonic())
+            self.assertEqual([c.args[0][-1] for c in run.call_args_list], [name for name, _ in bot.KEYS])
+
+    def test_R0_confirmed_funding_failure_does_not_block_other_keys(self):
+        quotes = [bot.Quote(source, Decimal('1'), Decimal(str(time.time())), 'https://public.example') for source in ('a', 'b')]
+        passwords = {name: 'fixture-private-' + name for name, _ in bot.KEYS}
+        short = subprocess.CompletedProcess([], 1, 'insufficient account funds\nTX HASH: confirmed-failure-fixture')
+        good = subprocess.CompletedProcess([], 0, 'OK!\nTX HASH: fixture-hash')
+        with patch.object(bot.subprocess, 'run', side_effect=[short, good, good]) as run, patch('sys.stdout', new=io.StringIO()):
+            bot.submit('gnokey', Path('/tmp/keys'), passwords, quotes, 100000000, time.monotonic())
+            self.assertEqual([c.args[0][-1] for c in run.call_args_list], [name for name, _ in bot.KEYS])
+
+class R0EmptyBalanceTests(unittest.TestCase):
+    def test_R0_empty_bank_balance_is_zero_and_does_not_block_other_keys(self):
+        empty = subprocess.CompletedProcess([], 0, 'height: 0\ndata: ""')
+        with patch.object(bot.subprocess, 'run', return_value=empty), patch('sys.stdout', new=io.StringIO()):
+            self.assertEqual(bot.check_runways('gnokey', Path('/tmp/keys'), allow_low=True), {name: 0 for name, _ in bot.KEYS})
 
 if __name__ == '__main__':
     unittest.main()

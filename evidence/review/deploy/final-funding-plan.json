@@ -1,0 +1,83 @@
+{
+  "balance_inputs": {
+    "imara-attester-1": 7871700,
+    "imara-attester-2": 7265600,
+    "imara-attester-3": 6758900,
+    "imara-dev": 105646300
+  },
+  "deployer_reserve": 100000000,
+  "fee_per_transfer": 25000,
+  "topups": {
+    "imara-attester-1": 1284134,
+    "imara-attester-2": 1890233,
+    "imara-attester-3": 2396933
+  },
+  "expected_final_balances": {
+    "imara-attester-1": 9155834,
+    "imara-attester-2": 9155833,
+    "imara-attester-3": 9155833
+  },
+  "shortfall_to_150_each": 422532500,
+  "commands": [
+    [
+      "gnokey",
+      "maketx",
+      "send",
+      "-insecure-password-stdin",
+      "-to",
+      "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk",
+      "-send",
+      "1284134ugnot",
+      "-gas-fee",
+      "25000ugnot",
+      "-gas-wanted",
+      "20000000",
+      "-chainid",
+      "onyx-1",
+      "-remote",
+      "https://rpc.onyx.testnets.gno.land:443",
+      "-broadcast",
+      "imara-dev"
+    ],
+    [
+      "gnokey",
+      "maketx",
+      "send",
+      "-insecure-password-stdin",
+      "-to",
+      "g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun",
+      "-send",
+      "1890233ugnot",
+      "-gas-fee",
+      "25000ugnot",
+      "-gas-wanted",
+      "20000000",
+      "-chainid",
+      "onyx-1",
+      "-remote",
+      "https://rpc.onyx.testnets.gno.land:443",
+      "-broadcast",
+      "imara-dev"
+    ],
+    [
+      "gnokey",
+      "maketx",
+      "send",
+      "-insecure-password-stdin",
+      "-to",
+      "g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p",
+      "-send",
+      "2396933ugnot",
+      "-gas-fee",
+      "25000ugnot",
+      "-gas-wanted",
+      "20000000",
+      "-chainid",
+      "onyx-1",
+      "-remote",
+      "https://rpc.onyx.testnets.gno.land:443",
+      "-broadcast",
+      "imara-dev"
+    ]
+  ]
+}

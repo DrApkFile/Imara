@@ -1,0 +1,4 @@
+{"step": "01-stale-borrow-refused", "function": "Borrow", "tx_hash": "Y03KqYxhzHEia5mZJr2eQ6mp54xqnUsrMbv8gdt8/0c=", "height": 1731121, "verified": true}
+{"step": "02-repay-works-while-frozen", "function": "Repay", "tx_hash": "a4v1NeH+zxIOzcGDmIgcTKjR/wwJsptboLmHQbrjHTA=", "height": 1731123, "verified": true}
+{"step": "03-restore-demo-after-freeze-proof", "function": "SetDemoPrice", "tx_hash": "cgdDO3UqQ19fIELR/grpi+Ey3DJ/KNWhbrkW6qetzR4=", "height": 1731125, "verified": true}
+{"acceptance": "T05", "verified": true, "summary": "After the actual 900-block freshness window, a real included Borrow transaction reverted with ERR_ORACLE_UNAVAILABLE and changed no debt, collateral or supply. Repay still worked while frozen."}

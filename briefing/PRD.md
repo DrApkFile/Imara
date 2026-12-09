@@ -72,6 +72,10 @@ Parameters are constants in code. There is no admin setter in the live instance.
   Source age ≤300 seconds; median converted to 8 decimals by flooring; no stored-price
   fallback. Each of the three keys submits the median. The 30-minute GitHub workflow during 2026-12-17 00:00 to 2026-12-22 00:00 UTC (manual only outside this window)
   restores mnemonic Secrets into a temporary keybase and removes it on every exit.
+  Funding target is 150 GNOT per attester. Below one day of estimated fees (30 GNOT),
+  funded keys still submit and the run exits nonzero after verification. Only an
+  individual key unable to pay its own gas/actual storage deposit is skipped; funded
+  keys continue. Storage allowance is capped to that key's balance after gas.
   Clarion active freshness is read on-chain (900 blocks at M5 verification); it can change
   under Clarion's own governance. README discloses who controls the testnet attesters.
 - Demo instance: DemoFeed with a deployer-set price and the block height it was set; ok only if

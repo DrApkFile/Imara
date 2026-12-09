@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-09T07:48:53.666599+00:00",
+  "command": [
+    "gnokey",
+    "maketx",
+    "call",
+    "-insecure-password-stdin",
+    "-pkgpath",
+    "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo",
+    "-func",
+    "SetDemoPrice",
+    "-args",
+    "1000000000",
+    "-gas-fee",
+    "100000ugnot",
+    "-gas-wanted",
+    "20000000",
+    "-max-deposit",
+    "10000000ugnot",
+    "-chainid",
+    "onyx-1",
+    "-remote",
+    "https://rpc.onyx.testnets.gno.land:443",
+    "-broadcast",
+    "imara-dev"
+  ],
+  "exit_code": 0,
+  "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   3858020\nHEIGHT:     1730222\nEVENTS:     [{\"type\":\"demo_price\",\"attrs\":[{\"key\":\"price\",\"value\":\"1000000000\"},{\"key\":\"height\",\"value\":\"1730222\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo\"}]\nINFO:       \nTX HASH:    elHgtDD4CQeo8n9y5/Ga/BulJFz4pT/rEyH1bdGazzs=\n",
+  "tx_hash": "elHgtDD4CQeo8n9y5/Ga/BulJFz4pT/rEyH1bdGazzs="
+}

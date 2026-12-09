@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-09T07:16:32.544605+00:00",
+  "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1.RegistryKey()",
+  "raw": {
+    "jsonrpc": "2.0",
+    "id": "",
+    "result": {
+      "response": {
+        "ResponseBase": {
+          "Error": {
+            "@type": "/vm.InvalidPkgPathError"
+          },
+          "Data": null,
+          "Events": null,
+          "Log": "--= Error =--\nData: vm.InvalidPkgPathError{abciError:vm.abciError{}}\nMsg Traces:\n    0  /gnoroot/gno.land/pkg/sdk/vm/errors.go:89 - package not found: gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1\nStack Trace:\n    0  /gnoroot/tm2/pkg/errors/errors.go:93\n    1  /gnoroot/gno.land/pkg/sdk/vm/errors.go:89\n    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:2012\n    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1957\n    4  /gnoroot/gno.land/pkg/sdk/vm/handler.go:309\n    5  /gnoroot/gno.land/pkg/sdk/vm/handler.go:154\n    6  /gnoroot/tm2/pkg/sdk/baseapp.go:641\n    7  /gnoroot/tm2/pkg/sdk/baseapp.go:473\n    8  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:193\n    9  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:144\n   10  /gnoroot/tm2/pkg/bft/rpc/core/abci.go:31\n... 15 more lines elided",
+          "Info": ""
+        },
+        "Key": null,
+        "Value": null,
+        "Proof": null,
+        "Height": "0"
+      }
+    }
+  },
+  "error": "ABCI read error: {'@type': '/vm.InvalidPkgPathError'}"
+}

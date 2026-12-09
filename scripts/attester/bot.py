@@ -29,7 +29,7 @@ KEYS = (
 SUBMISSION_FEE = 25000  # observed minimum 20000 at 20M gas, plus 25% margin
 STORAGE_ALLOWANCE = 600000  # measured 512200–512800; budget includes storage
 RUNS_PER_DAY = 48
-MIN_RUNWAY_DAYS = 3
+MIN_RUNWAY_DAYS = 1
 MAX_SOURCE_AGE = 300
 MAX_BATCH_AGE = 120
 MAX_DIVERGENCE = Decimal('0.03')
@@ -177,10 +177,11 @@ def clean_environment():
 def require_runway(balance, name):
     required = (SUBMISSION_FEE + STORAGE_ALLOWANCE) * RUNS_PER_DAY * MIN_RUNWAY_DAYS
     if balance < required:
-        raise Refused(f'{name}: LOW GAS RUNWAY: {balance} ugnot; need {required} for 3 days')
+        raise Refused(f'{name}: LOW GAS RUNWAY: {balance} ugnot; need {required} for 1 day')
     return balance // ((SUBMISSION_FEE + STORAGE_ALLOWANCE) * RUNS_PER_DAY)
 
-def check_runways(gnokey, keybase):
+def check_runways(gnokey, keybase, allow_low=False):
+    balances = {}
     for name, address in KEYS:
         result = subprocess.run([gnokey, 'query', 'bank/balances/' + address,
                                  '-home', str(keybase), '-remote', RPC],
@@ -189,12 +190,25 @@ def check_runways(gnokey, keybase):
         if result.returncode:
             raise Refused(name + ': cannot verify gas balance')
         matches = re.findall(r'(?<![0-9])([0-9]+)ugnot', result.stdout)
-        if len(matches) != 1:
+        if not matches and re.search(r'data:\s*""', result.stdout):
+            balance = 0
+        elif len(matches) == 1:
+            balance = int(matches[0])
+        else:
             raise Refused(name + ': invalid gas balance response')
-        balance = int(matches[0])
-        days = require_runway(balance, name)
+        try:
+            days = require_runway(balance, name)
+        except Refused as error:
+            if not allow_low:
+                raise
+            emit('LOW_GAS_RUNWAY', key=name, reason=str(error),
+                 action='submit fresh quorum, then fail the run')
+
+            days = balance // ((SUBMISSION_FEE + STORAGE_ALLOWANCE) * RUNS_PER_DAY)
         emit('gas_runway', key=name, balance_ugnot=balance, days=days,
              fee_ugnot=SUBMISSION_FEE, runs_per_day=RUNS_PER_DAY)
+        balances[name] = balance
+    return balances
 
 def preflight(gnokey, keybase):
     status = fetch_json(RPC + '/status')['result']
@@ -217,8 +231,9 @@ def preflight(gnokey, keybase):
         state = ints(text)
         if len(state) != 4 or '(true bool)' not in text or state[0] < values[2] or state[1] != 0:
             raise Refused(name + ': stake missing, insufficient, or unbonding')
-    check_runways(gnokey, keybase)
+    low = check_runways(gnokey, keybase, allow_low=True)
     emit('preflight', active_params=params)
+    return low
 
 def load_passwords(directory):
     passwords = {}
@@ -232,8 +247,12 @@ def load_passwords(directory):
         passwords[name] = value
     return passwords
 
-def submit(gnokey, keybase, passwords, quotes, fixed, started):
+def submit(gnokey, keybase, passwords, quotes, fixed, started, balances=None):
     for name, _ in KEYS:
+        balance = balances.get(name) if balances is not None else None
+        if balance is not None and balance < SUBMISSION_FEE:
+            emit('submission_skipped', key=name, reason='balance cannot pay this submission gas fee')
+            continue
         if time.monotonic() - started > MAX_BATCH_AGE:
             raise Refused('in-memory quote batch expired; fetch again')
         _, current = consensus(quotes, time.time())
@@ -243,6 +262,9 @@ def submit(gnokey, keybase, passwords, quotes, fixed, started):
                    '-pkgpath', REALM, '-func', 'Submit', '-args', SYMBOL, '-args', str(fixed),
                    '-gas-fee', str(SUBMISSION_FEE) + 'ugnot', '-gas-wanted', '20000000',
                    '-max-deposit', '10000000ugnot', '-chainid', CHAIN, '-remote', RPC, '-broadcast', name]
+        if balance is not None:
+            deposit_limit = min(10000000, balance - SUBMISSION_FEE)
+            command[command.index('-max-deposit') + 1] = str(deposit_limit) + 'ugnot' if deposit_limit else ''
         try:
             result = subprocess.run(command, input=passwords[name] + '\n', text=True,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -255,6 +277,11 @@ def submit(gnokey, keybase, passwords, quotes, fixed, started):
         match = re.search(r'TX HASH:\s*(\S+)', output)
         emit('submit', key=name, price_8_decimals=fixed, output=output,
              tx_hash=match.group(1) if match else None, exit_code=result.returncode)
+        if result.returncode and any(message in output.lower() for message in (
+            'not enough deposit to cover the storage usage', 'insufficient coins', 'insufficient funds',
+            'insufficient account funds', 'insufficientcoinserror')):
+            emit('submission_skipped', key=name, reason='balance cannot pay actual submission storage/gas')
+            continue
         if result.returncode or 'OK!' not in output or match is None:
             raise Refused(name + ': transaction not confirmed; no automatic retry')
 
@@ -281,7 +308,9 @@ def main(argv=None):
         if args.review and not args.submit:
             raise Refused('--review requires --submit')
         if args.submit:
-            preflight(args.gnokey, args.keybase)
+            balances = preflight(args.gnokey, args.keybase) or {}
+            threshold = (SUBMISSION_FEE + STORAGE_ALLOWANCE) * RUNS_PER_DAY * MIN_RUNWAY_DAYS
+            low_runway = [name for name, balance in balances.items() if balance < threshold]
         started = time.monotonic()
         quotes, _, fixed = collect()
         if args.submit:
@@ -290,8 +319,10 @@ def main(argv=None):
                 if not select.select([sys.stdin], [], [], 60)[0] or sys.stdin.readline().strip() != 'SUBMIT':
                     raise Refused('review gate not satisfied')
             passwords = load_passwords(args.password_dir)
-            submit(args.gnokey, args.keybase, passwords, quotes, fixed, started)
+            submit(args.gnokey, args.keybase, passwords, quotes, fixed, started, balances=balances)
             verify(fixed)
+            if low_runway:
+                raise Refused('LOW GAS RUNWAY: fresh quorum submitted; fund ' + ', '.join(low_runway))
         else:
             emit('dry_run', submitted=False)
         return 0

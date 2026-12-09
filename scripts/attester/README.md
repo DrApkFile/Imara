@@ -89,7 +89,7 @@ Runs serialize (`cancel-in-progress: false`) to avoid account-sequence races. No
 broadcast retry. Schedules require the workflow on the default branch and can be delayed;
 900 blocks is about 57 minutes at the measured testnet pace. An outage can freeze Imara.
 Check the bot logs and on-chain `GetPrice` after enabling the workflow, and monitor gas balances.
-Each Submit uses 25,000ugnot gas fee plus storage (512,200–512,800ugnot measured). Budget 625,000ugnot per submission, including a 600,000ugnot storage allowance. Every run refuses any attester below three days of this budget (90 GNOT at 48 runs/day).
+Each Submit uses 25,000ugnot gas fee plus storage (512,200–512,800ugnot measured). Budget 625,000ugnot per submission, including a 600,000ugnot storage allowance. At less than one day of budget (30 GNOT), submit fresh prices and verify, then fail the workflow loudly. Only an individual key unable to pay for its actual submission is skipped; funded keys continue. Storage is capped to each balance after gas.
 
 Test locally without network or keys:
 
@@ -100,5 +100,8 @@ python3 -m unittest discover -s scripts/attester -p 'test_*.py' -v
 The workflow is active at [DrApkFile/Imara](https://github.com/DrApkFile/Imara).
 [Manual run 48206867190, attempt 2](https://github.com/DrApkFile/Imara/actions/runs/48206867190/attempts/2)
 passed, including temporary-key cleanup and a fresh Clarion quorum. The initial missing-Secret
-failure is retained in evidence/M5-oracle.md. The live protocol realm is withheld for code review;
-only the DEMO instance has been deployed.
+failure is retained in evidence/M5-oracle.md. The reviewed live v1 and DEMO2 realms are now deployed; see
+[evidence/M6-demo2.md](../../evidence/M6-demo2.md) and the
+[live proof](../../evidence/T01-live.md). The funding target is 150 GNOT per key.
+Current balances and the exact remaining shortfall are in
+[evidence/R0-funding-final.md](../../evidence/R0-funding-final.md).

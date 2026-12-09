@@ -1,0 +1,51 @@
+{
+  "verified": true,
+  "oracle_read": "(3772370 uint64)\n(true bool)\n(\"Clarion GNOT/USD; freshness enforced by Clarion (900 blocks)\" string)",
+  "price_8_decimals": 3772370,
+  "ICR_bps_at_read_price": 15652,
+  "transaction": {
+    "at": "2026-12-09T07:53:44.772122+00:00",
+    "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1 -func OpenTrove -args 10000000 -send 500000000ugnot -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 6000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+    "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1",
+    "exit_code": 0,
+    "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   19613624\nHEIGHT:     1730304\nSTORAGE DELTA:  10165 bytes\nSTORAGE FEE:    1016500ugnot\nTOTAL TX COST:  1116500ugnot\nEVENTS:     [{\"from\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\",\"to\":\"g17gmf7vrfjhju9tdcmedzw4wk0drq70c7mcwc7v\",\"coins\":[{\"denom\":\"ugnot\",\"amount\":500000000}]},{\"type\":\"Transfer\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1.IMD.0000000\"},{\"key\":\"from\",\"value\":\"\"},{\"key\":\"to\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"value\",\"value\":\"10000000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"type\":\"Transfer\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1.IMD.0000000\"},{\"key\":\"from\",\"value\":\"\"},{\"key\":\"to\",\"value\":\"g1eyexup9v4pyeq8u8c08uw8xpmerr9ehlxrt5kp\"},{\"key\":\"value\",\"value\":\"50000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"type\":\"savings_fee\",\"attrs\":[{\"key\":\"amount\",\"value\":\"50000\"},{\"key\":\"total_fees\",\"value\":\"50000\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1\"},{\"type\":\"Transfer\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1.IMD.0000000\"},{\"key\":\"from\",\"value\":\"\"},{\"key\":\"to\",\"value\":\"g1lsqv5sn80z3w0z47yulffq0fjw8vqpgv00kxya\"},{\"key\":\"value\",\"value\":\"2000000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"type\":\"trove_open\",\"attrs\":[{\"key\":\"owner\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"collateral\",\"value\":\"500000000\"},{\"key\":\"debt\",\"value\":\"12050000\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1\"},{\"bytes_delta\":10165,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":1016500},\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1\"}]\nINFO:       \nTX HASH:    xk2jn/AOJ65IC+yuj6WewqNSHjKn9WgChlvUZlLkWBQ=\n",
+    "tx_hash": "xk2jn/AOJ65IC+yuj6WewqNSHjKn9WgChlvUZlLkWBQ=",
+    "height": 1730304,
+    "expected_error": null,
+    "verified": true
+  },
+  "observations": [
+    {
+      "expression": "Render(\":params\")",
+      "decoded": "(\"# Imara\\n\\nTestnet only. Unaudited.\\n\\nMCR bps: 15000; borrow fee bps: 50; redemption fee bps: 50; liquidation bonus bps: 50; reserve micro-IMD: 2000000; minimum net debt: 10000000.\\n\\nRedemption limit: 20; batch liquidation limit: 10; quorum: 3; demo freshness: 900 blocks. Oracle price range (8 decimals): 10000 to 1000000000000; savings virtual offset: 1000000.\\n\\nUnallocatedRedemptionFees (ugnot): 0. Future SP depositors cannot claim past unallocated fees.\\n\\nLiquidation uses available SP deposits, then redistributes remaining debt and collateral to surviving stakes. A final trove still requires full SP coverage. Liquidator receives the existing 2 IMD reserve and 0.5% GNOT bonus. Live oracle has no admin setter.\" string)"
+    },
+    {
+      "expression": "Totals()",
+      "decoded": "(0 uint64)\n(0 uint64)\n(0 int)"
+    },
+    {
+      "expression": "OraclePrice()",
+      "decoded": "(3772370 uint64)\n(true bool)\n(\"Clarion GNOT/USD; freshness enforced by Clarion (900 blocks)\" string)"
+    },
+    {
+      "expression": "Totals()",
+      "decoded": "(500000000 uint64)\n(12050000 uint64)\n(1 int)"
+    },
+    {
+      "expression": "TotalSupply()",
+      "decoded": "(12050000 uint64)"
+    },
+    {
+      "expression": "BalanceOf(\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\")",
+      "decoded": "(10000000 uint64)"
+    },
+    {
+      "expression": "NativeCustody()",
+      "decoded": "(500000000 uint64)\n(500000000 uint64)\n(0 uint64)"
+    },
+    {
+      "expression": "Render(\":trove/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\")",
+      "decoded": "(\"# Imara\\n\\nTestnet only. Unaudited.\\n\\nOwner: g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\\n\\nCollateral (ugnot): 500000000; debt (micro-IMD): 12050000\\n\\nIMD needed to close (micro-IMD): 10050000; owner's IMD balance (micro-IMD): 10000000\\n\\nIMD shortfall to close (micro-IMD): 50000\\n\\nICR (bps): 15652\\n\\n[AddColl](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1$help&func=AddColl) \u00b7 [WithdrawColl](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1$help&func=WithdrawColl) \u00b7 [Borrow](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1$help&func=Borrow) \u00b7 [Repay](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1$help&func=Repay) \u00b7 [CloseTrove](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1$help&func=CloseTrove) \u00b7 [ClaimSurplus](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v1$help&func=ClaimSurplus)\\n\\nSurplus (ugnot): 0\" string)"
+    }
+  ]
+}

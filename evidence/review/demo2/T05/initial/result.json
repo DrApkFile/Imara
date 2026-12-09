@@ -1,0 +1,88 @@
+{
+  "acceptance": "T05",
+  "at": "2026-12-09T08:46:15.692437+00:00",
+  "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2",
+  "verified": true,
+  "summary": "After the actual 900-block freshness window, a real included Borrow transaction reverted with ERR_ORACLE_UNAVAILABLE and changed no debt, collateral or supply. Repay still worked while frozen.",
+  "transactions": [
+    {
+      "at": "2026-12-09T08:45:50.610633+00:00",
+      "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2 -func Borrow -args 1000000 -simulate skip -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+      "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2",
+      "exit_code": 1,
+      "output": "Enter password.\nGAS WANTED: 20000000\nGAS USED:   3017877\nHEIGHT:     1731121\nEVENTS:     []\nINFO:       vm.version=v1.8.1-rc.1\nTX HASH:    Y03KqYxhzHEia5mZJr2eQ6mp54xqnUsrMbv8gdt8/0c=\n--= Error =--\nData: ERR_ORACLE_UNAVAILABLE\nMsg Traces:\n    0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--\nData: errors.FmtError{format:\"ERR_ORACLE_UNAVAILABLE\", args:[]interface {}(nil)}\nMsg Traces:\n    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: ERR_ORACLE_UNAVAILABLE\nStacktrace:\npanic: ERR_ORACLE_UNAVAILABLE\nrequirePrice at gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2/oracle.gno:66\nBorrow at gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2/trove.gno:88\n\n\nStack Trace:\n    0  /gnoroot/tm2/pkg/errors/errors.go:88\n    1  /gnoroot/tm2/pkg/errors/errors.go:103\n    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1567\n    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1521\n    4  /usr/local/go/src/runtime/panic.go:783\n... 27 more lines elided,events:[]\n--= /Error =--\n\n",
+      "tx_hash": "Y03KqYxhzHEia5mZJr2eQ6mp54xqnUsrMbv8gdt8/0c=",
+      "height": 1731121,
+      "expected_error": "ERR_ORACLE_UNAVAILABLE",
+      "verified": true
+    },
+    {
+      "at": "2026-12-09T08:45:59.885665+00:00",
+      "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2 -func Repay -args 1000000 -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+      "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2",
+      "exit_code": 0,
+      "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   14556590\nHEIGHT:     1731123\nSTORAGE DELTA:  6 bytes\nSTORAGE FEE:    600ugnot\nTOTAL TX COST:  100600ugnot\nEVENTS:     [{\"type\":\"Transfer\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2.IMD.0000000\"},{\"key\":\"from\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"to\",\"value\":\"\"},{\"key\":\"value\",\"value\":\"1000000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"type\":\"trove_repay\",\"attrs\":[{\"key\":\"owner\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"collateral\",\"value\":\"90000000\"},{\"key\":\"debt\",\"value\":\"42255000\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2\"},{\"bytes_delta\":6,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":600},\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2\"}]\nINFO:       \nTX HASH:    a4v1NeH+zxIOzcGDmIgcTKjR/wwJsptboLmHQbrjHTA=\n",
+      "tx_hash": "a4v1NeH+zxIOzcGDmIgcTKjR/wwJsptboLmHQbrjHTA=",
+      "height": 1731123,
+      "expected_error": null,
+      "verified": true
+    },
+    {
+      "at": "2026-12-09T08:46:08.962928+00:00",
+      "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2 -func SetDemoPrice -args 100000000 -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+      "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2",
+      "exit_code": 0,
+      "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   4053727\nHEIGHT:     1731125\nEVENTS:     [{\"type\":\"demo_price\",\"attrs\":[{\"key\":\"price\",\"value\":\"100000000\"},{\"key\":\"height\",\"value\":\"1731125\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2\"}]\nINFO:       \nTX HASH:    cgdDO3UqQ19fIELR/grpi+Ey3DJ/KNWhbrkW6qetzR4=\n",
+      "tx_hash": "cgdDO3UqQ19fIELR/grpi+Ey3DJ/KNWhbrkW6qetzR4=",
+      "height": 1731125,
+      "expected_error": null,
+      "verified": true
+    }
+  ],
+  "observations": [
+    {
+      "expression": "Render(\":params\")",
+      "decoded": "(\"# Imara\\n\\nTestnet only. Unaudited.\\n\\n**DEMO \u2014 deployer-set price; not a market oracle.**\\n\\n**Frozen: price unavailable** \u2014 DemoFeed: unset, stale, or price out of range.\\n\\nMCR bps: 15000; borrow fee bps: 50; redemption fee bps: 50; liquidation bonus bps: 50; reserve micro-IMD: 2000000; minimum net debt: 10000000.\\n\\nRedemption limit: 20; batch liquidation limit: 10; quorum: 3; demo freshness: 900 blocks. Oracle price range (8 decimals): 10000 to 1000000000000; savings virtual offset: 1000000.\\n\\nUnallocatedRedemptionFees (ugnot): 0. Future SP depositors cannot claim past unallocated fees.\\n\\nLiquidation uses available SP deposits, then redistributes remaining debt and collateral to surviving stakes. A final trove still requires full SP coverage. Liquidator receives the existing 2 IMD reserve and 0.5% GNOT bonus. Live oracle has no admin setter.\\n\\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2$help&func=SetDemoPrice)\" string)"
+    },
+    {
+      "expression": "OraclePrice()",
+      "decoded": "(0 uint64)\n(false bool)\n(\"DemoFeed: unset, stale, or price out of range\" string)"
+    },
+    {
+      "expression": "GetTrove(\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\").Debt",
+      "decoded": "(43255000 uint64)"
+    },
+    {
+      "expression": "GetTrove(\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\").Collateral",
+      "decoded": "(90000000 uint64)"
+    },
+    {
+      "expression": "TotalSupply()",
+      "decoded": "(43255000 uint64)"
+    },
+    {
+      "expression": "GetTrove(\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\").Debt",
+      "decoded": "(43255000 uint64)"
+    },
+    {
+      "expression": "GetTrove(\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\").Collateral",
+      "decoded": "(90000000 uint64)"
+    },
+    {
+      "expression": "TotalSupply()",
+      "decoded": "(43255000 uint64)"
+    },
+    {
+      "expression": "Render(\"\")",
+      "decoded": "(\"# Imara\\n\\nTestnet only. Unaudited.\\n\\n**DEMO \u2014 deployer-set price; not a market oracle.**\\n\\n**Frozen: price unavailable** \u2014 DemoFeed: unset, stale, or price out of range.\\n\\nNative custody (ugnot): 90000000; assigned: 90000000; protocol dust and unsolicited transfers: 0\\n\\nTotal collateral (ugnot): 90000000; debt (micro-IMD): 43255000; troves: 1\\n\\nSP deposits (micro-IMD): 2900000; [Stability Pool](:sp).\\n\\n[Savings](:savings) assets (micro-IMD): 5410000; realised annualised rate since launch: not enough history (below 22,600 blocks); realised, not a promise.\\n\\n[OpenTrove](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2$help&func=OpenTrove) \u00b7 [Redeem](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2$help&func=Redeem) \u00b7 [Transfer](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2$help&func=Transfer) \u00b7 [Approve](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2$help&func=Approve) \u00b7 [TransferFrom](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2$help&func=TransferFrom) \u00b7 [Troves](:troves) \u00b7 [Parameters](:params)\\n\\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2$help&func=SetDemoPrice)\" string)"
+    },
+    {
+      "expression": "GetTrove(\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\").Debt",
+      "decoded": "(42255000 uint64)"
+    },
+    {
+      "expression": "OraclePrice()",
+      "decoded": "(100000000 uint64)\n(true bool)\n(\"DEMO DemoFeed; set at height 1731125\" string)"
+    }
+  ]
+}

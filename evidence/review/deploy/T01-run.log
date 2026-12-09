@@ -1,0 +1,10 @@
+{"step": "01-demo-price", "function": "SetDemoPrice", "tx_hash": "x6FXKHFHbsCrFn7rVLrPhV6QZOZ4EI4f60zknQpCkXU=", "height": 1729749, "verified": true}
+{"step": "02-owner-open", "function": "OpenTrove", "tx_hash": "W/3LvXTN0bq4vB7fvgXZf1/dQ/mZI5zHMPpPFdbXo9M=", "height": 1729750, "verified": true}
+{"step": "03-second-owner-open", "function": "OpenTrove", "tx_hash": "iJsFpPNeSgh7iCEle8FGpKwL/z2MkoyF2sXQ44MVFFE=", "height": 1729752, "verified": true}
+{"step": "04-cover-close-fee", "function": "Transfer", "tx_hash": "WYFsUyoi3jCmsgQPaU7XBpDuUQZ7utv1PpGKS1n54uk=", "height": 1729753, "verified": true}
+{"step": "05-add-collateral", "function": "AddColl", "tx_hash": "BnImbPF+K3HdckGdaHZ64GtOmA8JZqaIOk7qi4djoEc=", "height": 1729755, "verified": true}
+{"step": "06-borrow-more", "function": "Borrow", "tx_hash": "niO27/ifaabJx4149MDRQB6sVx0l63kTTPG2G8T8C9o=", "height": 1729757, "verified": true}
+{"step": "07-repay", "function": "Repay", "tx_hash": "vcICmi/M5WzFx+jD2tkReI0zFc7O9qxX7hghTN4rKzU=", "height": 1729759, "verified": true}
+{"step": "08-withdraw-collateral", "function": "WithdrawColl", "tx_hash": "OmfVKYaNTTMXo4YR/Fca6zYnj0idaZeOVAfh9mgzkKU=", "height": 1729760, "verified": true}
+{"step": "09-close", "function": "CloseTrove", "tx_hash": "kTAT2qAN7aWEzGzwLAELtqL7MSDYQeS80Tf9gZDtWAM=", "height": 1729762, "verified": true}
+{"acceptance": "T01", "verified": true, "summary": "Open, add collateral, borrow, repay, withdraw and close succeeded. Close returned 30 GNOT; remaining supply equals the second trove debt."}

@@ -1,0 +1,73 @@
+{
+  "acceptance": "T04",
+  "at": "2026-12-09T07:47:44.414718+00:00",
+  "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2",
+  "verified": true,
+  "summary": "5 IMD savings deposit minted sIMD shares. Borrowing 1 IMD accrued 0.005 IMD to savers and increased the share price. The savings page shows the realised-rate history gate.",
+  "transactions": [
+    {
+      "at": "2026-12-09T07:45:45.548455+00:00",
+      "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2 -func DepositSavings -args 5000000 -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+      "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2",
+      "exit_code": 0,
+      "output": "Enter password.\n(3558718 uint64)\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   11555977\nHEIGHT:     1730175\nSTORAGE DELTA:  1059 bytes\nSTORAGE FEE:    105900ugnot\nTOTAL TX COST:  205900ugnot\nEVENTS:     [{\"type\":\"Transfer\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2.IMD.0000000\"},{\"key\":\"from\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"to\",\"value\":\"g14vzz6n2ez939d82kgp8d39px0uznzucudw2xpy\"},{\"key\":\"value\",\"value\":\"5000000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"type\":\"savings_deposit\",\"attrs\":[{\"key\":\"owner\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"assets\",\"value\":\"5000000\"},{\"key\":\"shares\",\"value\":\"3558718\"},{\"key\":\"total_assets\",\"value\":\"5405000\"},{\"key\":\"total_shares\",\"value\":\"3558718\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2\"},{\"bytes_delta\":1059,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":105900},\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2\"}]\nINFO:       \nTX HASH:    zitBREfcrNi8fNpQ1e9IsjToYSsKRXEB1fl97pTyn+0=\n",
+      "tx_hash": "zitBREfcrNi8fNpQ1e9IsjToYSsKRXEB1fl97pTyn+0=",
+      "height": 1730175,
+      "expected_error": null,
+      "verified": true
+    },
+    {
+      "at": "2026-12-09T07:47:38.184491+00:00",
+      "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2 -func Borrow -args 1000000 -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+      "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2",
+      "exit_code": 0,
+      "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   16239183\nHEIGHT:     1730202\nEVENTS:     [{\"type\":\"Transfer\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2.IMD.0000000\"},{\"key\":\"from\",\"value\":\"\"},{\"key\":\"to\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"value\",\"value\":\"1000000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"type\":\"Transfer\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2.IMD.0000000\"},{\"key\":\"from\",\"value\":\"\"},{\"key\":\"to\",\"value\":\"g14vzz6n2ez939d82kgp8d39px0uznzucudw2xpy\"},{\"key\":\"value\",\"value\":\"5000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"type\":\"savings_fee\",\"attrs\":[{\"key\":\"amount\",\"value\":\"5000\"},{\"key\":\"total_fees\",\"value\":\"410000\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2\"},{\"type\":\"trove_borrow\",\"attrs\":[{\"key\":\"owner\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"collateral\",\"value\":\"90000000\"},{\"key\":\"debt\",\"value\":\"43255000\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2\"}]\nINFO:       \nTX HASH:    WgCz8hsHyHJqHaE/6jcMSNarb3ZrR1inCd7lrtNGEfM=\n",
+      "tx_hash": "WgCz8hsHyHJqHaE/6jcMSNarb3ZrR1inCd7lrtNGEfM=",
+      "height": 1730202,
+      "expected_error": null,
+      "verified": true
+    }
+  ],
+  "observations": [
+    {
+      "expression": "Render(\":params\")",
+      "decoded": "(\"# Imara\\n\\nTestnet only. Unaudited.\\n\\n**DEMO \u2014 deployer-set price; not a market oracle.**\\n\\nMCR bps: 15000; borrow fee bps: 50; redemption fee bps: 50; liquidation bonus bps: 50; reserve micro-IMD: 2000000; minimum net debt: 10000000.\\n\\nRedemption limit: 20; batch liquidation limit: 10; quorum: 3; demo freshness: 900 blocks. Oracle price range (8 decimals): 10000 to 1000000000000; savings virtual offset: 1000000.\\n\\nUnallocatedRedemptionFees (ugnot): 0. Future SP depositors cannot claim past unallocated fees.\\n\\nLiquidation uses available SP deposits, then redistributes remaining debt and collateral to surviving stakes. A final trove still requires full SP coverage. Liquidator receives the existing 2 IMD reserve and 0.5% GNOT bonus. Live oracle has no admin setter.\\n\\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2$help&func=SetDemoPrice)\" string)"
+    },
+    {
+      "expression": "SavingsTotalFees()",
+      "decoded": "(405000 uint64)"
+    },
+    {
+      "expression": "SavingsSharesOf(\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\")",
+      "decoded": "(3558718 uint64)"
+    },
+    {
+      "expression": "SavingsAssets()",
+      "decoded": "(5405000 uint64)"
+    },
+    {
+      "expression": "SavingsTotalFees()",
+      "decoded": "(405000 uint64)"
+    },
+    {
+      "expression": "SavingsSharePrice()",
+      "decoded": "(1405000 uint64)"
+    },
+    {
+      "expression": "SavingsAssets()",
+      "decoded": "(5410000 uint64)"
+    },
+    {
+      "expression": "SavingsTotalFees()",
+      "decoded": "(410000 uint64)"
+    },
+    {
+      "expression": "SavingsSharePrice()",
+      "decoded": "(1406097 uint64)"
+    },
+    {
+      "expression": "Render(\":savings\")",
+      "decoded": "(\"# Imara\\n\\nTestnet only. Unaudited.\\n\\n**DEMO \u2014 deployer-set price; not a market oracle.**\\n\\n## Savings (sIMD)\\n\\nVault assets (micro-IMD): 5410000; shares: 3558718; virtual assets and shares: 1000000.\\n\\nShare price (micro-IMD per 1e6 shares, including virtual offset): 1406097. Total fees to savers (micro-IMD): 410000. Realised annualised rate since launch: not enough history (below 22,600 blocks); realised, not a promise. Estimate: 22,600 blocks/day, 8,249,000 blocks/year; simple share-price change, including rounding and donations. Block times vary.\\n\\n[DepositSavings](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2$help&func=DepositSavings) \u00b7 [WithdrawSavings](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2$help&func=WithdrawSavings)\\n\\nWithdrawSavings takes shares. Tiny deposits minting zero shares are refused.\\n\\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2$help&func=SetDemoPrice)\" string)"
+    }
+  ]
+}

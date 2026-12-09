@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-09T07:45:39.445533+00:00",
+  "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2 -func ClaimSPGains -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+  "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2",
+  "exit_code": 0,
+  "output": "Enter password.\n(50000 uint64)\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   9434838\nHEIGHT:     1730173\nEVENTS:     [{\"type\":\"sp_claim\",\"attrs\":[{\"key\":\"owner\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"amount\",\"value\":\"0\"},{\"key\":\"gain_ugnot\",\"value\":\"50000\"},{\"key\":\"total\",\"value\":\"2900000\"},{\"key\":\"epoch\",\"value\":\"0\"},{\"key\":\"scale\",\"value\":\"0\"},{\"key\":\"P\",\"value\":\"116000000000000000\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo2\"},{\"from\":\"g1qfkl22ey9hfdc3wkaqn54vmcpakjdx6eq949tt\",\"to\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\",\"coins\":[{\"denom\":\"ugnot\",\"amount\":50000}]}]\nINFO:       \nTX HASH:    vIoTT6FydihFWlqMWamN9cSruDj+2BiDdpx4lhb7fe4=\n",
+  "tx_hash": "vIoTT6FydihFWlqMWamN9cSruDj+2BiDdpx4lhb7fe4=",
+  "height": 1730173,
+  "expected_error": null,
+  "verified": true
+}
