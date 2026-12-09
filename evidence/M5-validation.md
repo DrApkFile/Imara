@@ -9,7 +9,9 @@ job-level runner context; that failure remains in `m5/workflow-validation.log`, 
 subsequent passes are retained. All Actions are pinned to verified v6 commit IDs.
 
 The pinned Gno v1.8.1 source commit built gnokey successfully locally and its call
-help ran successfully. Separately, actual gnokey restored all three mnemonic backups
+version command ran successfully. The original help smoke check returned exit 1 after
+printing usage; its output is retained and the workflow uses `version` instead.
+Separately, actual gnokey restored all three mnemonic backups
 into a new private temporary keybase, verified each expected address, ran the bot in
 dry-run mode, and removed the temporary keybase. No mnemonic values were logged;
 no extra price submissions were made by that test. Details:

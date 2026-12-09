@@ -27,8 +27,25 @@
     },
     {
       "command": "/tmp/imara-m5-built-gnokey maketx call -help",
+      "exit_code": 1,
+      "log": "built-gnokey-help.log",
+      "note": "Printed usage and returned 1; the workflow now uses version instead."
+    },
+    {
+      "command": "/tmp/imara-m5-built-gnokey version",
       "exit_code": 0,
-      "log": "built-gnokey-help.log"
+      "log": "built-gnokey-version.log"
+    },
+    {
+      "command": "go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 .github/workflows/attester.yml",
+      "exit_code": 0,
+      "log": "workflow-validation-version.log"
+    },
+    {
+      "command": "gno test ./gno/...",
+      "exit_code": 0,
+      "log": "contracts-pre-fix-commit.log",
+      "note": "Full suite passed again before the workflow smoke-check correction commit."
     }
   ],
   "ephemeral_key_restore": "ci-key-restore-check.json",
@@ -39,6 +56,8 @@
     "scripts/attester/bot.py": "b3111749ca0588419871389eb40bba62b16d3065cc8a49e73eeb55eab78db2f2",
     "scripts/attester/run_ci.py": "a42692c7f0968e98a14e71fa1f32fb60c9d6cf690bac064186b0d0d0db6830df",
     "scripts/attester/test_bot.py": "cd057d7382a8bff963a55f62d25fcfc425c1496d10e53360723028a97c7d3df0",
-    ".github/workflows/attester.yml": "33a05bb6cfa10c7d2cc5cd7e2cb5d04c69649769db45da139b68b17d2bc1dcea"
-  }
+    ".github/workflows/attester.yml": "9c9a677262825ba406339061d00b3312c8b4a3eca37e364dba80d679388ea509"
+  },
+  "built_gnokey_sha256": "26f108bafc5622ed559aaa773b9d2c59bf3a436ad0f5ee1c57039fbec541350b",
+  "raw_log_whitespace": "Original gnokey output contains trailing whitespace; raw evidence retained verbatim."
 }

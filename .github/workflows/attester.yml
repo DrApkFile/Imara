@@ -36,7 +36,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/imara-bin"
           cd "$RUNNER_TEMP/imara-gno-source"
           go build -trimpath -o "$RUNNER_TEMP/imara-bin/gnokey" ./gno.land/cmd/gnokey
-          "$RUNNER_TEMP/imara-bin/gnokey" maketx call -help >/dev/null
+          "$RUNNER_TEMP/imara-bin/gnokey" version
       - name: Test attester safeguards
         run: python3 -m unittest discover -s scripts/attester -p 'test_*.py' -v
       - name: Restore ephemeral keys and post fresh market median
