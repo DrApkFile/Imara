@@ -1,5 +1,132 @@
-# Web app
+# Imara web
 
-Vite + React + TypeScript + Adena wallet. Pages: Borrow, Earn (Stability Pool + Savings), Redeem, System.
-Reads with RPC `abci_query` (`vm/qeval`, `vm/qrender`); writes with `window.adena.DoContract` (MsgCall, with `send` for GNOT).
-Not started: built after the realm is live (PRD P1).
+Standalone Vite + React + TypeScript client for **Onyx testnet (`onyx-1`)**.
+Testnet only. Unaudited. No backend, credentials, API keys or server functions.
+Live uses immutable **imara/v2** with Clarion; Demo uses **imara/demo3** with a
+clearly labelled deployer-set DemoFeed. Balances and oracle availability are real
+chain reads. The Imara team controls the three testnet Clarion attesters.
+
+## Run locally
+
+From `web/` with Node 22.12+ (verified with Node 24):
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the printed local URL. Connect the [Adena extension](https://adena.app/)
+with its network set to **Onyx, chain ID `onyx-1`**. Returning visits handle
+Adena's `ALREADY_CONNECTED` response and still verify the current account. The network RPC is
+`https://rpc.onyx.testnets.gno.land:443`. The app checks the selected chain and
+account again before signing. Without Adena, public system information remains
+available and inputs can preview an opening trove.
+
+## Vercel dashboard settings
+
+Import **DrApkFile/Imara** in the Vercel dashboard and use exactly:
+
+| Setting | Value |
+|---|---|
+| Root Directory | `web` |
+| Framework Preset | `Vite` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Install Command | `npm ci` |
+| Node.js Version | `24.x` |
+| Environment Variables | None |
+
+These settings follow the [Vercel build configuration](https://vercel.com/docs/builds/configure-a-build)
+and [supported Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
+
+The repository is ready for the owner to import. **No Vercel login, project
+creation or deployment was run by the coding agent.** `vercel.json` rewrites SPA
+routes to `/index.html`. All config is committed under `web/`; deployment needs
+no root build configuration and no secrets.
+
+## Data and transaction behavior
+
+`src/config.ts` holds the RPC URL, chain ID, explorer, faucet and realm paths.
+Reads use browser `fetch` against RPC `abci_query` (`vm/qeval` and `vm/qrender`),
+plus `status` and `tx` for chain identity and transaction inclusion. No indexer
+or backend is needed. CORS was verified in a real Chromium browser.
+
+- Borrow opens and adjusts a trove one operation at a time; Close compares effective
+  debt minus reserve to the connected account's actual IMD balance. Claim surplus
+  is available when a redemption has left collateral for the owner.
+- Earn reads compounded SP principal and pending GNOT from the contract (no client
+  reimplementation of product/sum snapshots). Savings deposits take IMD and
+  withdrawals take sIMD shares. The realised rate is read from the realm, including
+  its 22,600-block history gate and block-time assumption.
+- Redeem previews the first 20 effective troves in on-chain index order. It mirrors
+  skip-below-MCR, system TCR, dust stopping, full closes and rounding, and sends the
+  displayed fee limit. A call can redeem less than requested.
+- System reads totals, supply, custody, unallocated fees, actual oracle availability,
+  sample ages and freshness window. Its ledger pages through 20 troves at a time.
+
+Adena uses `window.adena.AddEstablish`, `GetAccount` and `DoContract` with
+`/vm.m_call` (MsgCall), with Onyx `networkInfo`. Native `send` is allowed only for
+OpenTrove and AddColl, denominated in `ugnot`. MsgCall also carries an explicit
+`max_deposit` storage ceiling. It is capped at 10 GNOT and bounded by the current
+wallet native balance after collateral and a configured 0.1 GNOT gas buffer.
+These are transport limits, not estimates of actual fees. A tiny explicit ceiling
+is retained for zero-storage exits when the balance is low. Adena estimates and
+shows actual gas/storage costs. The current encoder was checked at commit `56b288b0b245e881437deb4bd6c013867cf9ba98`
+([source](https://github.com/onbloc/adena-wallet/blob/56b288b0b245e881437deb4bd6c013867cf9ba98/packages/adena-module/src/utils/messages.ts)). Every returned hash is displayed,
+including hashes for rejected transactions when Adena returns one. Inclusion is
+checked on the RPC before declaring confirmation. RPC confirmation failure leaves
+the hash visible and tells the user to reconcile before retrying. State refreshes
+after each transaction, on demand and every minute while idle. Account/network
+changes are verified immediately before every write; reconnect to display a changed
+wallet account. The app never signs automatically or stores keys.
+
+Fresh oracle data is required for opening, borrowing, withdrawing collateral,
+liquidation and redemption. When unavailable, the app says **Frozen: price
+unavailable**, explains why and disables these operations. Repay, AddColl, Close,
+SP and Savings work from independent account/parameter reads. A complete RPC outage
+also prevents reading the state needed to validate a transaction; this is shown as
+an error, with unavailable numbers shown as `—`.
+
+Previews use BigInt and preserve each contract rounding step. GNOT/IMD have six
+decimals; USD prices have eight. Fees round up. ICR first floors collateral value,
+then floors the ratio; savings conversions round down. Monetary displays preserve all six token/native decimals and eight price decimals,
+trimming only trailing zeros. No decimal floating-point amount is passed to a contract.
+The displayed liquidation threshold is the smallest price that still meets MCR;
+a lower price is liquidatable. The faucet link shows the minimum collateral for
+the smallest allowed borrow, including rounded fee and reserve, plus a reminder
+to leave GNOT for gas/storage. Actual transaction costs are shown by Adena.
+
+Independent RPC reads can span blocks. The footer identifies an observed block,
+not an atomic snapshot guarantee. Previews are estimates of current state; execution
+rechecks contract conditions. No stored prices or invented returns are substituted
+on failure. The manual oracle can become stale outside the scheduled window.
+
+API formats checked against [Adena transaction docs](https://docs.adena.app/integrations/transactions/sign-and-send-a-transaction)
+and [account docs](https://docs.adena.app/integrations/get-account-info), including
+the documented [connection error types](https://docs.adena.app/integrations/errors).
+
+## Validation and screenshots
+
+```sh
+npm run build
+npm run lint
+npm test
+```
+
+Shared integer fixtures are in `tests/contract-vectors.json`, generated by
+`../scripts/web-vectors.py` (seed 62419) and checked by both the actual Gno helpers
+in `gno/r/imara/v2/web_vectors_test.gno` and `tests/math.test.ts`. Separate Gno
+redemption cases exercise actual trove opens and redemption plans against the same
+TypeScript expectations. Tests cover protocol rounding, dust, traversal limits,
+overflow, malformed RPC responses, wallet account/network changes, native-send
+restrictions, rejected approvals and transaction inclusion failures.
+
+Browser QA: start `npm run dev`, then from `web/` run
+`node tests/browser-check.mjs`. It selects the real public deployer address through
+an explicitly **read-only wallet shim**. All displayed balances, prices and positions
+come from the real RPC. The shim's DoContract always throws: no test signs or broadcasts.
+The installed Chromium path can be set with `PLAYWRIGHT_CHROMIUM_EXECUTABLE`.
+Screenshots and logs are in [`evidence/web`](../evidence/web). Live and Demo desktop
+screenshots cover all four pages, plus mobile layouts and an induced RPC error.
+Browser QA does not prove a real Adena extension signature; contract writes were
+separately verified with signed Onyx test transactions in the deployment evidence.

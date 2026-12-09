@@ -12,7 +12,8 @@ from the commit history and checked repository evidence.
 | M4 Savings | Implemented locally (588b163) |
 | M4.1 Answers | Q1–Q6 applied to DECISIONS, PRD, code and tests; final verification recorded in evidence/contracts/M4.1.md |
 | M5 Price feed | Source audit passed (0.01929% difference vs fresh CoinGecko). Workflow active at DrApkFile/Imara; manual runs 48206867190 attempt 2 and 48212029200 succeeded (the latter verifies the user-updated Secrets) and post-run Clarion readback is ok=true. Initial missing-Secret failure retained, encrypted Secrets configured |
-| M6 Deployment | Reviewed DEMO2 and live v1 deployed and active. DEMO2 T01–T05 verified including real 900-block staleness; price restored. Live real-Clarion T01 passed. See evidence/M6-demo2.md and evidence/T01-live.md |
+| M6 Deployment | Live v2 and DEMO3 active. Fresh-Clarion v2 open verified; DEMO3 T01–T05 pass, including real staleness and repayment. Historical v1/demo2 retained. See evidence/M6-demo3.md and evidence/T01-live-v2.md |
+| M7 Web | Standalone Vite/React/TypeScript app implemented and validated locally; Vercel import remains with owner |
 
 M4.1: SP burns full trove debt and pays the existing reserve plus GNOT bonus; empty-SP
 redemption fees have separate custody accounting; savings shows cumulative fees and a
@@ -94,3 +95,51 @@ runs and the successful reconciliation are retained. README links now point to l
 and demo2. The new one-day warning posts prices first and fails loudly afterward;
 funding failures only skip the individual unfunded key. No additional claims or
 unrequested pool creation were attempted.
+
+## R6 and web complete — 2026-12-09
+
+R6 lower minimums committed and pushed as `78d167f`: canonical source is
+`gno/r/imara/v2`, minimum net debt 2 IMD and liquidation reserve 0.5 IMD.
+v1 remains the historical first immutable deployment with its original 500 GNOT
+trove; v2 replaces its faucet-unfriendly minimums without altering it. v2 addpkg
+height 1733352; demo3 height 1733366. All 34 deployed non-test source files match
+local bytes exactly.
+
+Live v2 opened at 200% ICR using a fresh real Clarion quorum: 133.633646 GNOT,
+2 IMD received, 2.51 IMD debt. Supply and custody match.
+[Live evidence](../evidence/T01-live-v2.md). Demo3 T01–T05 pass: actual stale
+Borrow rejection at 1734514, Repay at 1734517, price restore at 1734520.
+[Demo3 summary](../evidence/M6-demo3.md). The SP reference model passed in v2
+and demo3: seed 73981, 100 operations and 16 liquidations each. Failed attempts
+and the first price transaction's block reconciliation are retained.
+
+The funding plan was displayed before each batch. Final dev reserve is exactly
+20 GNOT; attesters have 43.562418 / 43.562418 / 43.360918 GNOT after hosted
+manual run [48301836714](https://github.com/DrApkFile/Imara/actions/runs/48301836714)
+succeeded, including ephemeral-key cleanup. Clarion readback: quorum 3, ok=true,
+0.03754476 USD/GNOT. Continuous window is December 17 12:00 UTC to December 22
+00:00 UTC, every 30 minutes, manual otherwise: 216 × 0.625 GNOT = 135 GNOT/key.
+Exact remaining scheduled-budget shortfall is 274.514246 GNOT, excluding future
+manual runs and funding fees. [Funding report](../evidence/R0-funding-final.md).
+
+The web app implements Borrow, Earn, Redeem and System against v2/demo3, with
+Adena MsgCall, explicit balance-bounded storage allowance, exact integer previews,
+six-decimal monetary displays, eight-decimal prices, frozen mode, actual oracle
+freshness, custody and paged troves. The browser check covers all four pages in
+both modes, mobile layout and RPC failure using real RPC data and a read-only
+wallet selector; it broadcasts nothing. Natural Clarion staleness also passed:
+risky actions disabled while valid AddColl/Repay/SP/Savings remain enabled.
+The close button explains the actual 0.01 IMD fee gap rather than blaming the
+oracle. Screenshots and logs: [evidence/web](../evidence/web/).
+
+Production build, lint and all 117 unit tests pass. Shared vectors are checked by
+the actual Gno helpers and TypeScript; the clean web-only install/build/lint/test
+also passes and produces byte-identical assets. Contract test suite and lint pass
+before commits. Browser transaction-inclusion code verified the real v2 open.
+A real Adena extension signature was not automated; signed CLI operations prove
+the contracts separately. Returning-wallet connections and rejected responses
+with real hashes have unit coverage.
+
+Vercel settings: Root Directory `web`, Framework `Vite`, Build `npm run build`,
+Output `dist`, no environment secrets. [Handoff](../web/README.md). No Vercel
+login, project creation or deployment was run. Hosting awaits the owner's import.

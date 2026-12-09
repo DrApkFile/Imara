@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/onbloc/adena-wallet",
+  "commit": "56b288b0b245e881437deb4bd6c013867cf9ba98",
+  "encoder": "packages/adena-module/src/utils/messages.ts",
+  "verified": "MsgCall explicitly serializes caller, func, pkg_path, args, send, max_deposit; missing max_deposit becomes an empty string",
+  "imara": "Request supplies an explicit maximum storage allowance, based on GetAccount native balance after collateral and a configured gas buffer. Native send remains empty for every action except OpenTrove/AddColl. Actual costs are estimated by Adena."
+}

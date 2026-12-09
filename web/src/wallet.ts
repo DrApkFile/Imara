@@ -1,0 +1,182 @@
+import { config, type Instance } from "./config";
+import { errorText, validAddress } from "./chain";
+export type WalletAccount = { address: string; chainId: string; coins: string };
+export type WalletResponse<T> = {
+  code: number;
+  status: string;
+  type?: string;
+  message: string;
+  data: T;
+};
+export type Call = {
+  type: "/vm.m_call";
+  value: {
+    caller: string;
+    send: string;
+    max_deposit: string;
+    pkg_path: string;
+    func: string;
+    args: string[];
+  };
+};
+export type WalletRequest = {
+  messages: Call[];
+  memo: string;
+  networkInfo: { chainId: string; rpcUrl: string };
+};
+export type Adena = {
+  AddEstablish(name: string): Promise<WalletResponse<unknown>>;
+  GetAccount(): Promise<WalletResponse<WalletAccount>>;
+  DoContract(
+    request: WalletRequest,
+  ): Promise<WalletResponse<{ hash?: string; height?: string }>>;
+};
+declare global {
+  interface Window {
+    adena?: Adena;
+  }
+}
+export function wallet() {
+  if (!window.adena)
+    throw Error("Install Adena at adena.app, then reload to connect.");
+  return window.adena;
+}
+function accepted<T>(response: WalletResponse<T>) {
+  if (response.code !== 0 || response.status !== "success")
+    throw Error(response.message || "Adena refused the request");
+  return response.data;
+}
+export async function getAccount() {
+  const a = accepted(await wallet().GetAccount());
+  if (!validAddress(a.address))
+    throw Error("Adena returned an invalid address");
+  if (a.chainId !== config.chainId)
+    throw Error("Switch Adena to Onyx (onyx-1), then connect again.");
+  return a;
+}
+export async function connect() {
+  const alreadyConnected = (value: unknown) =>
+    typeof value === "object" &&
+    value !== null &&
+    "type" in value &&
+    value.type === "ALREADY_CONNECTED";
+  try {
+    const response = await wallet().AddEstablish("Imara");
+    if (!alreadyConnected(response)) accepted(response);
+  } catch (error) {
+    if (!alreadyConnected(error)) throw error;
+  }
+  return getAccount();
+}
+export const functions = [
+  "OpenTrove",
+  "AddColl",
+  "WithdrawColl",
+  "Borrow",
+  "Repay",
+  "CloseTrove",
+  "ClaimSurplus",
+  "Liquidate",
+  "DepositSP",
+  "WithdrawSP",
+  "ClaimSPGains",
+  "DepositSavings",
+  "WithdrawSavings",
+  "Redeem",
+] as const;
+export type Action = (typeof functions)[number];
+export function storageAllowance(coins: string, send = 0n) {
+  if (
+    typeof coins !== "string" ||
+    (coins !== "" &&
+      !/^\d+[a-z][a-z0-9/._-]*(?:,\d+[a-z][a-z0-9/._-]*)*$/.test(coins))
+  )
+    throw Error("Adena native balance is unavailable");
+  const native = coins.match(/(?:^|,)(\d+)ugnot(?:,|$)/);
+  const balance = native ? BigInt(native[1]) : 0n;
+  if (send > balance) throw Error("Insufficient GNOT for collateral");
+  const left = balance - send;
+  const allowance =
+    left > config.storageGasBufferUgnot
+      ? left - config.storageGasBufferUgnot
+      : 1n;
+  return allowance < config.maxStorageDepositUgnot
+    ? allowance
+    : config.maxStorageDepositUgnot;
+}
+export function buildCall(
+  instance: Instance,
+  caller: string,
+  func: Action,
+  args: string[],
+  send = 0n,
+  maxDeposit: bigint = config.maxStorageDepositUgnot,
+): WalletRequest {
+  if (!validAddress(caller) || !functions.includes(func))
+    throw Error("Invalid contract call");
+  if (send < 0n || (send > 0n && func !== "OpenTrove" && func !== "AddColl"))
+    throw Error("Native GNOT is allowed only for OpenTrove and AddColl");
+  if ((func === "OpenTrove" || func === "AddColl") && send <= 0n)
+    throw Error("Collateral must be positive");
+  return {
+    messages: [
+      {
+        type: "/vm.m_call",
+        value: {
+          caller,
+          send: send ? send.toString() + "ugnot" : "",
+          max_deposit: maxDeposit.toString() + "ugnot",
+          pkg_path: config.realms[instance],
+          func,
+          args,
+        },
+      },
+    ],
+    memo: "Imara · " + (instance === "demo" ? "DEMO · " : "") + func,
+    networkInfo: { chainId: config.chainId, rpcUrl: config.rpc },
+  };
+}
+export async function transact(
+  instance: Instance,
+  caller: string,
+  func: Action,
+  args: string[],
+  send = 0n,
+) {
+  const current = await getAccount();
+  if (current.address !== caller)
+    throw Error("Adena account changed. Reconnect before submitting.");
+  let response: WalletResponse<{ hash?: string; height?: string }>;
+  try {
+    response = await wallet().DoContract(
+      buildCall(
+        instance,
+        caller,
+        func,
+        args,
+        send,
+        storageAllowance(current.coins, send),
+      ),
+    );
+  } catch (error) {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "data" in error &&
+      typeof error.data === "object" &&
+      error.data !== null &&
+      "hash" in error.data &&
+      typeof error.data.hash === "string"
+    )
+      return { hash: error.data.hash, error: errorText(error) };
+    throw error;
+  }
+  // A reverted transaction may still have a real hash: preserve it for display.
+  return {
+    hash: response.data?.hash ?? null,
+    error:
+      response.code === 0 && response.status === "success"
+        ? null
+        : response.message || "Transaction failed",
+  };
+}

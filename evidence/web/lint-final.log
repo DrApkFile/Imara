@@ -1,0 +1,17 @@
+
+> imara-web@0.1.0 lint
+> eslint . --max-warnings 0
+
+
+/home/kingghidorah/Documents/projects/bounties/imara/web/tests/browser-check.mjs
+   5:22  error  'process' is not defined     no-undef
+  10:34  error  'window' is not defined      no-undef
+  31:27  error  'document' is not defined    no-undef
+  42:32  error  'document' is not defined    no-undef
+  42:70  error  'innerWidth' is not defined  no-undef
+  46:32  error  'document' is not defined    no-undef
+  46:70  error  'innerWidth' is not defined  no-undef
+  55:1   error  'console' is not defined     no-undef
+
+✖ 8 problems (8 errors, 0 warnings)
+
