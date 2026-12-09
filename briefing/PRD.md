@@ -70,7 +70,7 @@ Parameters are constants in code. There is no admin setter in the live instance.
   CoinMarketCap, plus Kraken when reachable and fresh), validates asset identities and
   update timestamps, and refuses fewer than two or a spread above 3% of the lower price.
   Source age ≤300 seconds; median converted to 8 decimals by flooring; no stored-price
-  fallback. Each of the three keys submits the median. The 15-minute GitHub workflow
+  fallback. Each of the three keys submits the median. The 30-minute GitHub workflow during 2026-12-17 00:00 to 2026-12-22 00:00 UTC (manual only outside this window)
   restores mnemonic Secrets into a temporary keybase and removes it on every exit.
   Clarion active freshness is read on-chain (900 blocks at M5 verification); it can change
   under Clarion's own governance. README discloses who controls the testnet attesters.

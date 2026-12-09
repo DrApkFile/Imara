@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/home/kingghidorah/.gno/bin/gnokey",
+    "maketx",
+    "call",
+    "-insecure-password-stdin",
+    "-pkgpath",
+    "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3",
+    "-func",
+    "Submit",
+    "-args",
+    "GNOT/USD",
+    "-args",
+    "3776896",
+    "-gas-fee",
+    "20000ugnot",
+    "-gas-wanted",
+    "20000000",
+    "-max-deposit",
+    "10000000ugnot",
+    "-chainid",
+    "onyx-1",
+    "-remote",
+    "https://rpc.onyx.testnets.gno.land:443",
+    "-broadcast",
+    "imara-attester-1"
+  ],
+  "exit_code": 0,
+  "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   12940564\nHEIGHT:     1725945\nSTORAGE DELTA:  5128 bytes\nSTORAGE FEE:    512800ugnot\nTOTAL TX COST:  532800ugnot\nEVENTS:     [{\"bytes_delta\":5128,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":512800},\"pkg_path\":\"gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3\"}]\nINFO:       \nTX HASH:    tvEuIJUBuMbO80peXNzZ1nQhLnWESBRJQmQhm9ffhxY=\n"
+}

@@ -1,0 +1,60 @@
+{"event": "sources", "quotes": [{"source": "CoinGecko", "usd": "0.03777468", "updated_at": "1796785981", "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"}, {"source": "CoinMarketCap", "usd": "0.03776324588974641", "updated_at": "1796785863.136", "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"}], "errors": {"Kraken": "<urlopen error [Errno -3] Temporary failure in name resolution>"}}
+{"event": "market_consensus", "median_usd": "0.037768962944873205", "price_8_decimals": 3776896, "divergence_percent": "0.030278409559848307358525200", "rounding": "floor", "fetched_at": 1796786015}
+19999 Enter password.
+--= Error =--
+Data: insufficient fee error
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - check transaction failed: log:--= Error =--
+Data: std.InsufficientFeeError{abciError:std.abciError{}}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/std/errors.go:137 - insufficient fees; got: {Gas-Wanted: 20000000, Gas-Fee 19999ugnot}, fee required: 1ugnot/1000gas as block gas price
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/tm2/pkg/std/errors.go:137
+    2  /gnoroot/tm2/pkg/sdk/auth/ante.go:567
+    3  /gnoroot/tm2/pkg/sdk/auth/ante.go:85
+    4  /gnoroot/gno.land/pkg/gnoland/app.go:242
+    5  /gnoroot/tm2/pkg/sdk/baseapp.go:1057
+    6  /gnoroot/tm2/pkg/sdk/baseapp.go:709
+    7  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:103
+    8  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:115
+    9  /gnoroot/tm2/pkg/bft/mempool/clist_mempool.go:284
+   10  /gnoroot/tm2/pkg/bft/mempool/clist_mempool.go:214
+... 18 more lines elided
+--= /Error =--
+
+
+{"event": "sources", "quotes": [{"source": "CoinGecko", "usd": "0.03777468", "updated_at": "1796785981", "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"}, {"source": "CoinMarketCap", "usd": "0.03776324588974641", "updated_at": "1796785863.136", "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"}], "errors": {"Kraken": "<urlopen error [Errno -3] Temporary failure in name resolution>"}}
+{"event": "market_consensus", "median_usd": "0.037768962944873205", "price_8_decimals": 3776896, "divergence_percent": "0.030278409559848307358525200", "rounding": "floor", "fetched_at": 1796786042}
+20000 Enter password.
+
+
+
+OK!
+GAS WANTED: 20000000
+GAS USED:   12940564
+HEIGHT:     1725945
+STORAGE DELTA:  5128 bytes
+STORAGE FEE:    512800ugnot
+TOTAL TX COST:  532800ugnot
+EVENTS:     [{"bytes_delta":5128,"fee_delta":{"denom":"ugnot","amount":512800},"pkg_path":"gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3"}]
+INFO:       
+TX HASH:    tvEuIJUBuMbO80peXNzZ1nQhLnWESBRJQmQhm9ffhxY=
+
+{"event": "sources", "quotes": [{"source": "CoinGecko", "usd": "0.03777561", "updated_at": "1796786049", "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"}, {"source": "CoinMarketCap", "usd": "0.03776324588974641", "updated_at": "1796785863.136", "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"}], "errors": {"Kraken": "<urlopen error [Errno -3] Temporary failure in name resolution>"}}
+{"event": "market_consensus", "median_usd": "0.037769427944873205", "price_8_decimals": 3776942, "divergence_percent": "0.032741121591317287610001600", "rounding": "floor", "fetched_at": 1796786066}
+25000 Enter password.
+
+
+
+OK!
+GAS WANTED: 20000000
+GAS USED:   13713643
+HEIGHT:     1725950
+STORAGE DELTA:  5122 bytes
+STORAGE FEE:    512200ugnot
+TOTAL TX COST:  537200ugnot
+EVENTS:     [{"bytes_delta":5122,"fee_delta":{"denom":"ugnot","amount":512200},"pkg_path":"gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3"}]
+INFO:       
+TX HASH:    oFrzevks9wKMr9hIVehkuvjU6Ao3BSqmilyshrHKMwY=
+

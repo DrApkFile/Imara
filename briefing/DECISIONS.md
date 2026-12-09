@@ -76,3 +76,14 @@ resolved through the configured Git credential helper. The first hosted run show
 the declared Actions Secrets were absent; populate only the three already-authorized
 testnet mnemonic Secrets using GitHub public-key encryption, preserve the failed run,
 and verify the rerun. No mnemonic values are recorded in the repository.
+
+2026-12-09 — R0 gas runway (funding awaits user confirmation): real Submit gas used
+12,920,788 / 12,940,564 / 13,713,643. At gas-wanted 20M, 19,999ugnot rejected,
+20,000ugnot accepted; use 25,000ugnot (25% fee margin). Storage is additional:
+512,200 / 512,800 / 512,200ugnot. Budget 600,000ugnot storage per call; no assumed
+refund. Manual runs until December 17; scheduled every 30 minutes in the UTC
+half-open window [2026-12-17, 2026-12-22), then manual again. Bot refuses any
+attester below three days of total budget (90 GNOT). User prohibits transfers until
+confirming the revised plan and requires imara-dev to retain 100 GNOT. R0's code
+and measured fee boundary are complete; runway funding remains pending, not claimed.
+Evidence: evidence/review/R0. This supersedes the earlier 15-minute decision.

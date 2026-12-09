@@ -26,6 +26,10 @@ KEYS = (
     ('imara-attester-2', 'g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun'),
     ('imara-attester-3', 'g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p'),
 )
+SUBMISSION_FEE = 25000  # observed minimum 20000 at 20M gas, plus 25% margin
+STORAGE_ALLOWANCE = 600000  # measured 512200–512800; budget includes storage
+RUNS_PER_DAY = 48
+MIN_RUNWAY_DAYS = 3
 MAX_SOURCE_AGE = 300
 MAX_BATCH_AGE = 120
 MAX_DIVERGENCE = Decimal('0.03')
@@ -170,6 +174,28 @@ def ints(text):
 def clean_environment():
     return {k: v for k, v in os.environ.items() if not k.startswith('IMARA_ATTESTER_')}
 
+def require_runway(balance, name):
+    required = (SUBMISSION_FEE + STORAGE_ALLOWANCE) * RUNS_PER_DAY * MIN_RUNWAY_DAYS
+    if balance < required:
+        raise Refused(f'{name}: LOW GAS RUNWAY: {balance} ugnot; need {required} for 3 days')
+    return balance // ((SUBMISSION_FEE + STORAGE_ALLOWANCE) * RUNS_PER_DAY)
+
+def check_runways(gnokey, keybase):
+    for name, address in KEYS:
+        result = subprocess.run([gnokey, 'query', 'bank/balances/' + address,
+                                 '-home', str(keybase), '-remote', RPC],
+                                capture_output=True, text=True, timeout=25,
+                                env=clean_environment())
+        if result.returncode:
+            raise Refused(name + ': cannot verify gas balance')
+        matches = re.findall(r'(?<![0-9])([0-9]+)ugnot', result.stdout)
+        if len(matches) != 1:
+            raise Refused(name + ': invalid gas balance response')
+        balance = int(matches[0])
+        days = require_runway(balance, name)
+        emit('gas_runway', key=name, balance_ugnot=balance, days=days,
+             fee_ugnot=SUBMISSION_FEE, runs_per_day=RUNS_PER_DAY)
+
 def preflight(gnokey, keybase):
     status = fetch_json(RPC + '/status')['result']
     if status['node_info']['network'] != CHAIN or status['sync_info']['catching_up']:
@@ -191,6 +217,7 @@ def preflight(gnokey, keybase):
         state = ints(text)
         if len(state) != 4 or '(true bool)' not in text or state[0] < values[2] or state[1] != 0:
             raise Refused(name + ': stake missing, insufficient, or unbonding')
+    check_runways(gnokey, keybase)
     emit('preflight', active_params=params)
 
 def load_passwords(directory):
@@ -214,7 +241,7 @@ def submit(gnokey, keybase, passwords, quotes, fixed, started):
             raise Refused('quote batch changed')
         command = [gnokey, 'maketx', 'call', '-home', str(keybase), '-insecure-password-stdin',
                    '-pkgpath', REALM, '-func', 'Submit', '-args', SYMBOL, '-args', str(fixed),
-                   '-gas-fee', '100000ugnot', '-gas-wanted', '20000000',
+                   '-gas-fee', str(SUBMISSION_FEE) + 'ugnot', '-gas-wanted', '20000000',
                    '-max-deposit', '10000000ugnot', '-chainid', CHAIN, '-remote', RPC, '-broadcast', name]
         try:
             result = subprocess.run(command, input=passwords[name] + '\n', text=True,

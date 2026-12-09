@@ -75,7 +75,7 @@ The workflow does not need local encryption passphrases or an exchange API key.
 These three repository Secrets are configured using GitHub public-key encryption.
 Their plaintext values are never logged or committed.
 
-`.github/workflows/attester.yml` runs every 15 minutes and supports manual dispatch.
+`.github/workflows/attester.yml` runs every 30 minutes only from 2026-12-17 00:00 UTC until 2026-12-22 00:00 UTC; outside that window it requires manual dispatch and supports manual dispatch.
 Actions are pinned to verified v6 commit IDs. The workflow builds gnokey from the pinned
 Gno v1.8.1 source commit, tests safeguards, restores each
 mnemonic with `gnokey add -recover -nobackup` into a new private temporary keybase,
@@ -89,7 +89,7 @@ Runs serialize (`cancel-in-progress: false`) to avoid account-sequence races. No
 broadcast retry. Schedules require the workflow on the default branch and can be delayed;
 900 blocks is about 57 minutes at the measured testnet pace. An outage can freeze Imara.
 Check the bot logs and on-chain `GetPrice` after enabling the workflow, and monitor gas balances.
-Each run spends at least 0.1 GNOT per key plus actual storage charges; fund ongoing operation.
+Each Submit uses 25,000ugnot gas fee plus storage (512,200–512,800ugnot measured). Budget 625,000ugnot per submission, including a 600,000ugnot storage allowance. Every run refuses any attester below three days of this budget (90 GNOT at 48 runs/day).
 
 Test locally without network or keys:
 

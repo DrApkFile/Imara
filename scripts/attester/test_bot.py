@@ -163,3 +163,24 @@ class EphemeralKeyTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class R0RunwayTests(unittest.TestCase):
+    def test_R0_refuses_any_balance_below_three_days(self):
+        minimum = (bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE) * 48 * 3
+        self.assertEqual(bot.require_runway(minimum, 'attester'), 3)
+        for balance in (0, minimum - 1):
+            with self.assertRaisesRegex(bot.Refused, 'LOW GAS RUNWAY'):
+                bot.require_runway(balance, 'attester')
+
+    def test_R0_checks_all_three_and_refuses_unreadable_balances(self):
+        minimum = (bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE) * 48 * 3
+        good = subprocess.CompletedProcess([], 0, f'data: {minimum}ugnot')
+        low = subprocess.CompletedProcess([], 0, f'data: {minimum-1}ugnot')
+        with patch.object(bot.subprocess, 'run', side_effect=[good, good, low]) as run, patch('sys.stdout', new=io.StringIO()):
+            with self.assertRaisesRegex(bot.Refused, 'imara-attester-3: LOW'):
+                bot.check_runways('gnokey', Path('/tmp/keys'))
+            self.assertEqual(run.call_count, 3)
+        for result in (subprocess.CompletedProcess([], 1, ''), subprocess.CompletedProcess([], 0, 'unavailable')):
+            with patch.object(bot.subprocess, 'run', return_value=result):
+                with self.assertRaises(bot.Refused):
+                    bot.check_runways('gnokey', Path('/tmp/keys'))

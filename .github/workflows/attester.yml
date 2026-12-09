@@ -1,7 +1,7 @@
 name: Clarion attesters (Onyx testnet)
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,7 +9,22 @@ concurrency:
   group: imara-clarion-onyx-attesters
   cancel-in-progress: false
 jobs:
+  window:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.window.outputs.enabled }}
+    steps:
+      - id: window
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          now=$(date -u +%Y%m%d%H%M%S)
+          if [[ "$EVENT" = workflow_dispatch || ( "$now" -ge 20261217000000 && "$now" -lt 20261222000000 ) ]]; then
+            echo 'enabled=true' >> "$GITHUB_OUTPUT"
+          fi
   attest:
+    needs: window
+    if: needs.window.outputs.enabled == 'true' 
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

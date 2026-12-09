@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/home/kingghidorah/.gno/bin/gnokey",
+    "maketx",
+    "call",
+    "-insecure-password-stdin",
+    "-pkgpath",
+    "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3",
+    "-func",
+    "Submit",
+    "-args",
+    "GNOT/USD",
+    "-args",
+    "3776569",
+    "-gas-fee",
+    "1000ugnot",
+    "-gas-wanted",
+    "20000000",
+    "-max-deposit",
+    "10000000ugnot",
+    "-chainid",
+    "onyx-1",
+    "-remote",
+    "https://rpc.onyx.testnets.gno.land:443",
+    "-broadcast",
+    "imara-attester-1"
+  ],
+  "exit_code": 1,
+  "output": "Enter password.\n--= Error =--\nData: insufficient fee error\nMsg Traces:\n    0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - check transaction failed: log:--= Error =--\nData: std.InsufficientFeeError{abciError:std.abciError{}}\nMsg Traces:\n    0  /gnoroot/tm2/pkg/std/errors.go:137 - insufficient fees; got: {Gas-Wanted: 20000000, Gas-Fee 1000ugnot}, fee required: 1ugnot/1000gas as block gas price\nStack Trace:\n    0  /gnoroot/tm2/pkg/errors/errors.go:93\n    1  /gnoroot/tm2/pkg/std/errors.go:137\n    2  /gnoroot/tm2/pkg/sdk/auth/ante.go:567\n    3  /gnoroot/tm2/pkg/sdk/auth/ante.go:85\n    4  /gnoroot/gno.land/pkg/gnoland/app.go:242\n    5  /gnoroot/tm2/pkg/sdk/baseapp.go:1057\n    6  /gnoroot/tm2/pkg/sdk/baseapp.go:709\n    7  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:103\n    8  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:115\n    9  /gnoroot/tm2/pkg/bft/mempool/clist_mempool.go:284\n   10  /gnoroot/tm2/pkg/bft/mempool/clist_mempool.go:214\n... 18 more lines elided\n--= /Error =--\n\n"
+}
