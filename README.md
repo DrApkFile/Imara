@@ -3,7 +3,7 @@
 **Borrow dollars against your GNOT without selling it, from a contract nobody can ever change.**
 
 Imara is a GNOT-backed dollar (IMD) for Gno.land, built for the Gnome Tavern hackathon.
-Lock GNOT, mint IMD, redeem 1 IMD for $1 of GNOT at any time, and earn from the Stability Pool
+Lock GNOT, mint IMD, redeem 1 IMD for $1 of GNOT when its price feed is available, and earn from the Stability Pool
 and the Savings vault.
 
 > Status: in development. Testnet only (Onyx). Unaudited. Links, numbers and test counts appear
@@ -37,14 +37,14 @@ A separate, clearly labelled DEMO instance uses a deployer-set price.
 from CoinGecko and CoinMarketCap (plus Kraken when its public API is reachable and fresh).**
 The bot requires at least two fresh providers and refuses more than 3% disagreement.
 The first live quorum is verified in [M5 oracle evidence](evidence/M5-oracle.md).
-The 15-minute GitHub workflow is active. Its [manual verification run](https://github.com/DrApkFile/Imara/actions/runs/48206867190/attempts/2)
+The 15-minute GitHub workflow is active. Its [manual verification run](https://github.com/DrApkFile/Imara/actions/runs/48212029200)
 succeeded and Clarion returned `ok=true` afterward. The earlier missing-Secret failure is retained
 in the evidence; the three encrypted repository Secrets are now configured.
 The feed expires without new posts. See [attester setup and exact Secret names](scripts/attester/README.md).
 
 ## Local contracts
 The core, Stability Pool, redemptions and savings contracts are deployed on the clearly labelled
-DEMO instance. T01–T04 on-chain proofs pass; T05 is awaiting actual staleness. The live instance
+DEMO instance. [T01–T05 on-chain proofs](evidence/M6-demo.md) pass, including a real stale-price borrowing rejection. The live instance
 is not deployed and awaits code review. See [M4.1 validation](evidence/contracts/M4.1.md)
 for the current tests. `evidence/contracts/SUMMARY.json` retains the earlier M4 validation
 and storage estimate; it is not an estimate for the changed M4.1 sources.

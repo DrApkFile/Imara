@@ -111,3 +111,27 @@ Deduplicated source prices, computed median, transaction hashes and oracle readb
 `m5/github-manual-success-events.json`.
 Post-run on-chain query: `m5/github-manual-success-oracle-readback.json`.
 The 15-minute workflow remains active. No live protocol realm has been deployed.
+
+
+## Verification after the user's Secret updates
+
+The user's Secret updates at 2026-12-09T02:15:14Z through 02:15:18Z were detected by name
+and timestamp only (`m5/github-secret-names-user-confirmed.json`). A fresh manual run
+**48212029200** on commit **7c2a7233fc0ff7899bd950a52729abfdcd820708** completed with **success**:
+https://github.com/DrApkFile/Imara/actions/runs/48212029200 .
+
+Actual post-run GetPrice("GNOT/USD"):
+
+```text
+(3778543 int64)
+(3 int)
+(true bool)
+```
+
+Run metadata and sanitised logs: `m5/github-manual-user-secrets-success.{json,log}`.
+Post-run query: `m5/github-user-secrets-success-oracle-readback.json`.
+This verifies the user's current Secret values rather than relying solely on the earlier run.
+
+The workflow is active with a 15-minute cron on the default branch. Manual execution is
+verified above; no cron-triggered execution had been observed in the saved schedule checks
+(`m5/github-runs-scheduled-check.json` and `m5/github-schedule-watch.json`).

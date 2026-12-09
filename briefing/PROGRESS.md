@@ -11,15 +11,15 @@ from the commit history and checked repository evidence.
 | M3 Redemptions | Implemented locally (bb7c487) |
 | M4 Savings | Implemented locally (588b163) |
 | M4.1 Answers | Q1–Q6 applied to DECISIONS, PRD, code and tests; final verification recorded in evidence/contracts/M4.1.md |
-| M5 Price feed | Source audit passed (0.01929% difference vs fresh CoinGecko). Workflow active at DrApkFile/Imara; manual run 48206867190 attempt 2 succeeded and post-run Clarion readback is ok=true. Initial missing-Secret failure retained, encrypted Secrets configured |
-| M6 Deployment | DEMO deployed and active; T01–T04 verified. T05 awaits real stale height 1725416. Live path remains absent and is explicitly withheld for code review. Raw txs under evidence/m6/demo; final push pending |
+| M5 Price feed | Source audit passed (0.01929% difference vs fresh CoinGecko). Workflow active at DrApkFile/Imara; manual runs 48206867190 attempt 2 and 48212029200 succeeded (the latter verifies the user-updated Secrets) and post-run Clarion readback is ok=true. Initial missing-Secret failure retained, encrypted Secrets configured |
+| M6 Deployment | DEMO deployed and active; all T01–T05 on-chain proofs verified, including real 900-block staleness. DEMO price restored after proof. Live realm path independently confirmed absent and withheld for code review. See evidence/M6-demo.md |
 
 M4.1: SP burns full trove debt and pays the existing reserve plus GNOT bonus; empty-SP
 redemption fees have separate custody accounting; savings shows cumulative fees and a
 block-based realised annualised rate after 22,600 blocks. Demo source generation includes
 package-clause renaming. All numeric caps are specified in PRD §3.
 
-Remaining M6 proofs: demo T01 open/adjust/close, T02 liquidation and payouts, T03 redemption,
-savings deposit/fee accrual (user's M6 T04), stale-price freeze (T05), and T01-live with the
-real Clarion price. Preserve all tx hashes. The PRD's existing T04 denotes SP accounting;
-record the requested savings proof separately without overwriting that evidence.
+The revised DEMO-only M6 scope is complete. Live deployment and T01-live are deferred until
+code review, as requested. Every DEMO transaction hash is retained by acceptance ID. The
+requested savings proof is in evidence/T04-savings-demo.md; the PRD's existing T04 denotes
+SP accounting and its earlier evidence is preserved.
