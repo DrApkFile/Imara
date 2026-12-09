@@ -1,0 +1,20 @@
+ok      ./gno/p/imara/mathx 	15.13s
+ok      ./gno/r/imara/demo 	97.88s
+ok      ./gno/r/imara/v1 	89.33s
+?       ./gno/r/spikes/hello 	[no test files]
+?       ./gno/r/spikes/pricecheck 	[no test files]
+?       ./gno/r/spikes/token 	[no test files]
+ok      ./gno/r/imara/demo2 	104.56s
+ok      ./gno/r/spikes/vault 	0.19s
+--- FAIL: TestR3_exact_MCR_is_eligible (1.37s)
+boundary fixture
+--- FAIL: TestR5_close_amount_includes_pending_redistribution (0.78s)
+pending debt omitted from close requirement
+failed: "TestR3_exact_MCR_is_eligible"; failed: "TestR5_close_amount_includes_pending_redistribution"
+FAIL    ./gno/r/imara/demo3 	106.90s
+--- FAIL: TestR5_close_amount_includes_pending_redistribution (0.04s)
+pending debt omitted from close requirement
+failed: "TestR5_close_amount_includes_pending_redistribution"
+FAIL    ./gno/r/imara/v2 	22.65s
+FAIL
+FAIL: 0 build errors, 2 test errors

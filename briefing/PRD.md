@@ -30,8 +30,8 @@ Borrow dollars against your GNOT without selling it, from a contract nobody can 
 |---|---|---|
 | MCR (min collateral ratio) | 150% (15000 bps) | GNOT is young and volatile; testnet oracle is thin |
 | Borrow fee | 0.5% of the borrowed amount, one-time, added to debt | goes to Savings (P1) or Stability Pool (if Savings not shipped) |
-| Liquidation reserve | 2 IMD per trove, minted to the realm's reserve | transferred to liquidator on liquidation; burned on close or full redemption |
-| Min net debt | 10 IMD | keeps dust troves out of the index |
+| Liquidation reserve | 0.5 IMD per trove, minted to the realm's reserve | transferred to liquidator on liquidation; burned on close or full redemption |
+| Min net debt | 2 IMD | keeps dust troves out of the index |
 | Liquidator bonus | 0.5% of the trove's collateral, in GNOT | plus the liquidation reserve |
 | Redemption fee | 0.5% of GNOT redeemed | stays with the protocol and goes to SP depositors as GNOT gain |
 | Max troves touched per redemption | 20 | gas bound |
@@ -70,9 +70,9 @@ Parameters are constants in code. There is no admin setter in the live instance.
   CoinMarketCap, plus Kraken when reachable and fresh), validates asset identities and
   update timestamps, and refuses fewer than two or a spread above 3% of the lower price.
   Source age ≤300 seconds; median converted to 8 decimals by flooring; no stored-price
-  fallback. Each of the three keys submits the median. The 30-minute GitHub workflow during 2026-12-17 00:00 to 2026-12-22 00:00 UTC (manual only outside this window)
+  fallback. Each of the three keys submits the median. The 30-minute GitHub workflow during 2026-12-17 12:00 to 2026-12-22 00:00 UTC (manual only outside this window)
   restores mnemonic Secrets into a temporary keybase and removes it on every exit.
-  Funding target is 150 GNOT per attester. Below one day of estimated fees (30 GNOT),
+  Scheduled-window budget is 135 GNOT per attester (216 runs × 0.625 GNOT); manual runs and funding fees are additional. Below one day of estimated fees (30 GNOT),
   funded keys still submit and the run exits nonzero after verification. Only an
   individual key unable to pay its own gas/actual storage deposit is skipped; funded
   keys continue. Storage allowance is capped to that key's balance after gas.
@@ -96,7 +96,7 @@ account, collateral sent back.
 given price, so batch walks the index from the bottom.
 Offset: the SP's IMD absorbs the FULL trove debt (including the reserve) and is burned; the SP depositors receive the
 collateral minus the liquidator bonus as GNOT gain; the liquidator gets the 0.5% GNOT bonus
-and the existing 2 IMD reserve by transfer. The reserve is not burned again: total supply and
+and the existing 0.5 IMD reserve by transfer. The reserve is not burned again: total supply and
 aggregate trove debt both decrease by the full trove debt, preserving INV-1.
 SP offsets min(available deposits, full debt); collateral after bonus is split in that
 proportion. Remaining debt and collateral go to surviving troves via cumulative L_GNOT /
@@ -159,11 +159,11 @@ ERR_MATH, ERR_NOT_DEPLOYER, ERR_DEMO_ONLY`
 ## 9. Deployments
 | Instance | Path | Price source | Purpose |
 |---|---|---|---|
-| live | `gno.land/r/<addr>/imara/v1` | Clarion GNOT/USD | the real protocol |
-| demo | `gno.land/r/<addr>/imara/demo2` | DemoFeed | liquidation and redemption demo for the video |
+| live | `gno.land/r/<addr>/imara/v2` | Clarion GNOT/USD | the real protocol |
+| demo | `gno.land/r/<addr>/imara/demo3` | DemoFeed | liquidation and redemption demo for the video |
 | math | `gno.land/p/<addr>/imara/mathx/v1` | — | pure maths |
-Same source; `scripts/build-instances.sh` writes the two realm dirs from `gno/r/imara/v1` with a
-different `config.gno`, module metadata and mechanically renamed `demo2` package clauses;
+Same source; `scripts/build-instances.sh` writes the two realm dirs from `gno/r/imara/v2` with a
+different `config.gno`, module metadata and mechanically renamed `demo3` package clauses;
 protocol behavior stays shared.
 
 ## 10. Render pages

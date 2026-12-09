@@ -155,3 +155,19 @@ Shortfall to the user’s 150-each target is 422.532500 GNOT, excluding future t
 fees. Old demo collateral recovery and attester-1 capital transfer enabled the live
 500 GNOT position. Details and actual hashes: evidence/R0-funding-final.md. Confirmed
 funding errors (including included failures) skip only that key, without reattempting it.
+
+2026-12-09 — R6 (user requested): v2 uses minimum net debt 2,000,000 micro-IMD
+and liquidation reserve 500,000 micro-IMD. At the observed market price, one
+300 GNOT faucet claim covers a 2 IMD borrow at roughly 200% ICR plus fees.
+v1 remains the first immutable deployment with its 500 GNOT / 10 IMD requested
+trove (12.05 IMD debt); its 10 IMD minimum and 2 IMD reserve made a single
+faucet claim insufficient. v2 replaces it for the judge path, without migrating
+or deleting the historical trove. v1 sources are retained; v2 is canonical for
+new builds and demo3 is generated from it. Earlier reserve figures describe v1.
+
+Funding priority: v2 and demo3 deploys, fresh Clarion-priced small v2 trove,
+demo3 T01–T05, then attesters. Retain >=20 GNOT in imara-dev. The revised
+feed window is [2026-12-17 12:00 UTC, 2026-12-22 00:00 UTC), every 30 minutes,
+manual otherwise: 216 submissions/key at 0.625 GNOT = 135 GNOT/key (405 total),
+excluding manual runs and future transfer fees. Final liquid balances determine
+the shortfall; user will top up daily before December 17.

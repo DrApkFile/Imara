@@ -19,7 +19,7 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           now=$(date -u +%Y%m%d%H%M%S)
-          if [[ "$EVENT" = workflow_dispatch || ( "$now" -ge 20261217000000 && "$now" -lt 20261222000000 ) ]]; then
+          if [[ "$EVENT" = workflow_dispatch || ( "$now" -ge 20261217120000 && "$now" -lt 20261222000000 ) ]]; then
             echo 'enabled=true' >> "$GITHUB_OUTPUT"
           fi
   attest:

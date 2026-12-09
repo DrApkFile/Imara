@@ -75,7 +75,7 @@ The workflow does not need local encryption passphrases or an exchange API key.
 These three repository Secrets are configured using GitHub public-key encryption.
 Their plaintext values are never logged or committed.
 
-`.github/workflows/attester.yml` runs every 30 minutes only from 2026-12-17 00:00 UTC until 2026-12-22 00:00 UTC; outside that window it requires manual dispatch and supports manual dispatch.
+`.github/workflows/attester.yml` runs every 30 minutes only from 2026-12-17 12:00 UTC until 2026-12-22 00:00 UTC; outside that window it requires manual dispatch and supports manual dispatch.
 Actions are pinned to verified v6 commit IDs. The workflow builds gnokey from the pinned
 Gno v1.8.1 source commit, tests safeguards, restores each
 mnemonic with `gnokey add -recover -nobackup` into a new private temporary keybase,
