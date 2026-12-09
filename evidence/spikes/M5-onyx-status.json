@@ -1,0 +1,66 @@
+{
+  "url": "https://rpc.onyx.testnets.gno.land/status",
+  "queried_at": "2026-12-08T16:34:17.266492+00:00",
+  "status": 200,
+  "body": {
+    "jsonrpc": "2.0",
+    "id": "",
+    "result": {
+      "node_info": {
+        "version_set": [
+          {
+            "Name": "abci",
+            "Version": "v1.0.0-rc.0",
+            "Optional": false
+          },
+          {
+            "Name": "app",
+            "Version": "",
+            "Optional": false
+          },
+          {
+            "Name": "bft",
+            "Version": "v1.0.0-rc.0",
+            "Optional": false
+          },
+          {
+            "Name": "blockchain",
+            "Version": "v1.0.0-rc.0",
+            "Optional": false
+          },
+          {
+            "Name": "p2p",
+            "Version": "v1.0.0-rc.0",
+            "Optional": false
+          }
+        ],
+        "net_address": "g163vcx0v0uu2zjwlwe3udp9vsg2462dv840w6st@0.0.0.0:26656",
+        "network": "onyx-1",
+        "software": "",
+        "version": "v1.0.0-rc.0",
+        "channels": "QCAhIiMwUA==",
+        "moniker": "gno-core-rpc-public-i-0ad2014c92a6665b7",
+        "other": {
+          "tx_index": "off",
+          "rpc_address": "tcp://0.0.0.0:26657"
+        }
+      },
+      "sync_info": {
+        "latest_block_hash": "3cVJAb1UfNWeGpnKlzvt6HscZFy7xRoHGJO7TZ9udy8=",
+        "latest_app_hash": "f2pdc/n1TSYAdbkDqMEPsm0z3ykHQEvIquOhznQZJi8=",
+        "latest_block_height": "1715861",
+        "latest_block_time": "2026-12-08T16:34:16.711127333Z",
+        "catching_up": false
+      },
+      "validator_info": {
+        "address": "g1y2tdlulja9prr2h8grt0g90l36nff64pusp4wu",
+        "pub_key": {
+          "@type": "/tm.PubKeyEd25519",
+          "value": "0oiktUWaCx++15py+43tx4XArNWoR6rEz7wi2VdLjgw="
+        },
+        "voting_power": "0"
+      },
+      "build_version": "v1.8.1-rc.1"
+    }
+  }
+}

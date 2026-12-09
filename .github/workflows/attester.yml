@@ -1,0 +1,58 @@
+name: Clarion attesters (Onyx testnet)
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: imara-clarion-onyx-attesters
+  cancel-in-progress: false
+jobs:
+  attest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Select temporary key directory
+        shell: bash
+        run: |
+          printf 'IMARA_ATTESTER_TEMP=%s/imara-attester-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.25.9'
+          cache: false
+      - name: Build verified Gno v1.8.1 gnokey
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch v1.8.1 https://github.com/gnolang/gno.git "$RUNNER_TEMP/imara-gno-source"
+          test "$(git -C "$RUNNER_TEMP/imara-gno-source" rev-parse HEAD)" = '296f29ac3a70e2110bdc84c0975aa43625b31132'
+          mkdir -p "$RUNNER_TEMP/imara-bin"
+          cd "$RUNNER_TEMP/imara-gno-source"
+          go build -trimpath -o "$RUNNER_TEMP/imara-bin/gnokey" ./gno.land/cmd/gnokey
+          "$RUNNER_TEMP/imara-bin/gnokey" maketx call -help >/dev/null
+      - name: Test attester safeguards
+        run: python3 -m unittest discover -s scripts/attester -p 'test_*.py' -v
+      - name: Restore ephemeral keys and post fresh market median
+        env:
+          IMARA_ATTESTER_1_MNEMONIC: ${{ secrets.IMARA_ATTESTER_1_MNEMONIC }}
+          IMARA_ATTESTER_2_MNEMONIC: ${{ secrets.IMARA_ATTESTER_2_MNEMONIC }}
+          IMARA_ATTESTER_3_MNEMONIC: ${{ secrets.IMARA_ATTESTER_3_MNEMONIC }}
+          GNOROOT: ${{ runner.temp }}/imara-gno-source
+        run: >-
+          python3 scripts/attester/run_ci.py
+          --gnokey "$RUNNER_TEMP/imara-bin/gnokey"
+          --workdir "$IMARA_ATTESTER_TEMP"
+      - name: Remove temporary keybase on every exit
+        if: always()
+        shell: bash
+        run: |
+          if [[ -n "${IMARA_ATTESTER_TEMP:-}" ]]; then
+            rm -rf -- "$IMARA_ATTESTER_TEMP"
+          fi

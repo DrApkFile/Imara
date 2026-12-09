@@ -1,0 +1,20 @@
+test_cleanup_and_redaction_on_success_and_bot_failure (test_bot.EphemeralKeyTests.test_cleanup_and_redaction_on_success_and_bot_failure) ... ok
+test_refuses_existing_workdir_without_deleting_it (test_bot.EphemeralKeyTests.test_refuses_existing_workdir_without_deleting_it) ... ok
+test_wrong_mnemonic_address_cleans_up_and_never_starts_bot (test_bot.EphemeralKeyTests.test_wrong_mnemonic_address_cleans_up_and_never_starts_bot) ... ok
+test_coingecko_checks_actual_asset_and_official_homepage (test_bot.MarketTests.test_coingecko_checks_actual_asset_and_official_homepage) ... ok
+test_coinmarketcap_checks_identity_status_and_source_update_time (test_bot.MarketTests.test_coinmarketcap_checks_identity_status_and_source_update_time) ... ok
+test_divergence_threshold_is_strict_at_three_percent_of_lower_price (test_bot.MarketTests.test_divergence_threshold_is_strict_at_three_percent_of_lower_price) ... ok
+test_expired_in_memory_batch_never_signs (test_bot.MarketTests.test_expired_in_memory_batch_never_signs) ... ok
+test_kraken_refuses_wrong_pair_and_uses_trade_timestamp (test_bot.MarketTests.test_kraken_refuses_wrong_pair_and_uses_trade_timestamp) ... ok
+test_median_has_exact_decimal_conversion_and_rounds_down (test_bot.MarketTests.test_median_has_exact_decimal_conversion_and_rounds_down) ... ok
+test_one_failed_transaction_stops_without_retry_or_later_submissions (test_bot.MarketTests.test_one_failed_transaction_stops_without_retry_or_later_submissions) ... ok
+test_one_outlier_refuses_even_when_other_two_agree (test_bot.MarketTests.test_one_outlier_refuses_even_when_other_two_agree) ... ok
+test_requires_two_distinct_sources (test_bot.MarketTests.test_requires_two_distinct_sources) ... ok
+test_source_failure_never_reuses_a_previous_quote (test_bot.MarketTests.test_source_failure_never_reuses_a_previous_quote) ... ok
+test_stale_future_nonfinite_and_out_of_range_prices_are_refused (test_bot.MarketTests.test_stale_future_nonfinite_and_out_of_range_prices_are_refused) ... ok
+test_submission_is_not_attempted_without_a_market_quorum (test_bot.MarketTests.test_submission_is_not_attempted_without_a_market_quorum) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.253s
+
+OK

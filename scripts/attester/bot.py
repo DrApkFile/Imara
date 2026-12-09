@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""Fetch a fresh market quorum and optionally attest on Onyx. No saved-price input."""
+import argparse
+import base64
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation, ROUND_DOWN
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import re
+import select
+import subprocess
+import sys
+import time
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+RPC = 'https://rpc.onyx.testnets.gno.land:443'
+CHAIN = 'onyx-1'
+REALM = 'gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3'
+SYMBOL = 'GNOT/USD'
+KEYS = (
+    ('imara-attester-1', 'g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk'),
+    ('imara-attester-2', 'g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun'),
+    ('imara-attester-3', 'g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p'),
+)
+MAX_SOURCE_AGE = 300
+MAX_BATCH_AGE = 120
+MAX_DIVERGENCE = Decimal('0.03')
+CG = 'https://api.coingecko.com/api/v3'
+KRAKEN = 'https://api.kraken.com/0/public'
+
+class Refused(RuntimeError):
+    pass
+
+def emit(event, **data):
+    print(json.dumps({'event': event, **data}, default=str), flush=True)
+
+def fetch_json(url):
+    req = Request(url, headers={'User-Agent': 'Imara-testnet-attester/1.0',
+                               'Cache-Control': 'no-cache', 'Pragma': 'no-cache'})
+    with urlopen(req, timeout=15) as response:
+        raw = response.read(2_000_001)
+    if len(raw) > 2_000_000:
+        raise Refused('oversized API response')
+    return json.loads(raw, parse_float=Decimal)
+
+def number(value):
+    if isinstance(value, bool) or not isinstance(value, (str, int, Decimal)):
+        raise Refused('invalid number')
+    try:
+        result = Decimal(value)
+    except InvalidOperation:
+        raise Refused('invalid number') from None
+    if not result.is_finite() or result <= 0:
+        raise Refused('nonpositive or nonfinite number')
+    return result
+
+@dataclass(frozen=True)
+class Quote:
+    source: str
+    usd: Decimal
+    updated_at: Decimal
+    endpoint: str
+
+    def check_fresh(self, now):
+        age = Decimal(str(now)) - self.updated_at
+        if age > MAX_SOURCE_AGE or age < -30:
+            raise Refused(self.source + ': stale or future-dated quote')
+        number(self.usd)
+        number(self.updated_at)
+
+def coingecko(fetch=fetch_json):
+    meta = fetch(CG + '/coins/gno-land?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false')
+    if (meta.get('id'), meta.get('symbol'), meta.get('name')) != ('gno-land', 'gnot', 'Gno.land'):
+        raise Refused('CoinGecko asset identity mismatch')
+    if 'https://gno.land/' not in meta.get('links', {}).get('homepage', []):
+        raise Refused('CoinGecko official homepage mismatch')
+    url = CG + '/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true'
+    data = fetch(url)['gno-land']
+    return Quote('CoinGecko', number(data['usd']), number(data['last_updated_at']), url)
+
+def kraken(fetch=fetch_json):
+    listing = fetch(KRAKEN + '/AssetPairs?pair=GNOTUSD')
+    if listing.get('error') or len(listing.get('result', {})) != 1:
+        raise Refused('Kraken GNOT/USD listing unavailable')
+    pair, meta = next(iter(listing['result'].items()))
+    if (meta.get('wsname'), meta.get('altname'), meta.get('base'), meta.get('quote')) not in (
+        ('GNOT/USD', 'GNOTUSD', 'GNOT', 'ZUSD'), ('GNOT/USD', 'GNOTUSD', 'GNOT', 'USD')):
+        raise Refused('Kraken asset or quote identity mismatch')
+    if meta.get('status') != 'online':
+        raise Refused('Kraken market is not online')
+    url = KRAKEN + '/Trades?pair=GNOTUSD&count=1'
+    data = fetch(url)
+    if data.get('error') or pair not in data.get('result', {}):
+        raise Refused('Kraken trades unavailable')
+    trade = data['result'][pair][-1]
+    return Quote('Kraken', number(trade[0]), number(trade[2]), url)
+
+def coinmarketcap(fetch=fetch_json):
+    # CMC currency ID 2781 is USD. This public website endpoint requires no key.
+    url = 'https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781'
+    raw = fetch(url)
+    if str(raw.get('status', {}).get('error_code')) != '0':
+        raise Refused('CoinMarketCap API error')
+    data = raw['data']
+    if (data.get('id'), data.get('slug'), data.get('symbol'), data.get('name')) != (40890, 'gno-land', 'GNOT', 'Gno.land'):
+        raise Refused('CoinMarketCap asset identity mismatch')
+    if data.get('status') != 'active' or 'https://gno.land/' not in data.get('urls', {}).get('website', []):
+        raise Refused('CoinMarketCap listing inactive or homepage mismatch')
+    updated = datetime.fromisoformat(data['latestUpdateTime'].replace('Z', '+00:00'))
+    if updated.tzinfo is None:
+        raise Refused('CoinMarketCap timestamp lacks timezone')
+    return Quote('CoinMarketCap', number(data['statistics']['price']),
+                 Decimal(str(updated.timestamp())), url)
+
+def consensus(quotes, now):
+    if len(quotes) < 2 or len({q.source for q in quotes}) != len(quotes):
+        raise Refused('need at least two distinct fresh public sources')
+    for q in quotes:
+        q.check_fresh(now)
+    prices = sorted(q.usd for q in quotes)
+    if prices[-1] - prices[0] > prices[0] * MAX_DIVERGENCE:
+        raise Refused('source divergence exceeds 3% of the lower price')
+    n = len(prices)
+    median = prices[n // 2] if n % 2 else (prices[n // 2 - 1] + prices[n // 2]) / 2
+    fixed = int((median * 100_000_000).to_integral_value(rounding=ROUND_DOWN))
+    if not 10_000 <= fixed <= 1_000_000_000_000:
+        raise Refused('price outside Imara sane range')
+    return median, fixed
+
+def collect(sources=None):
+    quotes, errors = [], {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs = {pool.submit(fn): name for name, fn in (sources or {'CoinGecko': coingecko, 'CoinMarketCap': coinmarketcap, 'Kraken': kraken}).items()}
+        for job in as_completed(jobs):
+            name = jobs[job]
+            try:
+                q = job.result()
+                q.check_fresh(time.time())
+                quotes.append(q)
+            except Exception as error:
+                errors[name] = str(error)
+    quotes.sort(key=lambda q: q.source)
+    emit('sources', quotes=[q.__dict__ for q in quotes], errors=errors)
+    median, fixed = consensus(quotes, time.time())
+    emit('market_consensus', median_usd=median, price_8_decimals=fixed,
+         divergence_percent=(max(q.usd for q in quotes) / min(q.usd for q in quotes) - 1) * 100,
+         rounding='floor', fetched_at=int(time.time()))
+    return quotes, median, fixed
+
+def rpc_query(expression):
+    url = RPC + '/abci_query?' + urlencode({'path': json.dumps('vm/qeval'),
+                                          'data': '0x' + (REALM + '.' + expression).encode().hex()})
+    raw = fetch_json(url)
+    response = raw['result']['response']
+    base = response.get('ResponseBase', response)
+    if base.get('Error') or base.get('error'):
+        raise Refused('Clarion query failed')
+    encoded = base.get('Data') or base.get('data')
+    if not encoded:
+        raise Refused('empty Clarion query response')
+    return base64.b64decode(encoded, validate=True).decode()
+
+def ints(text):
+    return [int(v) for v in re.findall(r'\((-?\d+) int(?:64)?\)', text)]
+
+def clean_environment():
+    return {k: v for k, v in os.environ.items() if not k.startswith('IMARA_ATTESTER_')}
+
+def preflight(gnokey, keybase):
+    status = fetch_json(RPC + '/status')['result']
+    if status['node_info']['network'] != CHAIN or status['sync_info']['catching_up']:
+        raise Refused('RPC is on the wrong chain or catching up')
+    params = rpc_query('GetParams()')
+    values = ints(params)
+    if len(values) != 13 or values[1] != 3 or values[2] <= 0:
+        raise Refused('unexpected Clarion parameters')
+    if '(true bool)' in params:
+        raise Refused('Clarion has pending parameter changes; review before posting')
+    listing = subprocess.run([gnokey, 'list', '-home', str(keybase)], capture_output=True, text=True,
+                             timeout=15, env=clean_environment())
+    if listing.returncode:
+        raise Refused('unable to inspect keybase')
+    for name, address in KEYS:
+        if f'{name} (local) - addr: {address} ' not in listing.stdout:
+            raise Refused(name + ': key does not match expected testnet address')
+        text = rpc_query('GetAttester(' + json.dumps(address) + ')')
+        state = ints(text)
+        if len(state) != 4 or '(true bool)' not in text or state[0] < values[2] or state[1] != 0:
+            raise Refused(name + ': stake missing, insufficient, or unbonding')
+    emit('preflight', active_params=params)
+
+def load_passwords(directory):
+    passwords = {}
+    for name, _ in KEYS:
+        p = directory / (name + '.passphrase')
+        if not p.is_file() or p.is_symlink() or p.stat().st_mode & 0o077:
+            raise Refused('passphrase files must be private regular files')
+        value = p.read_text().strip()
+        if not value or '\n' in value:
+            raise Refused('empty or invalid key passphrase')
+        passwords[name] = value
+    return passwords
+
+def submit(gnokey, keybase, passwords, quotes, fixed, started):
+    for name, _ in KEYS:
+        if time.monotonic() - started > MAX_BATCH_AGE:
+            raise Refused('in-memory quote batch expired; fetch again')
+        _, current = consensus(quotes, time.time())
+        if fixed != current:
+            raise Refused('quote batch changed')
+        command = [gnokey, 'maketx', 'call', '-home', str(keybase), '-insecure-password-stdin',
+                   '-pkgpath', REALM, '-func', 'Submit', '-args', SYMBOL, '-args', str(fixed),
+                   '-gas-fee', '100000ugnot', '-gas-wanted', '20000000',
+                   '-max-deposit', '10000000ugnot', '-chainid', CHAIN, '-remote', RPC, '-broadcast', name]
+        try:
+            result = subprocess.run(command, input=passwords[name] + '\n', text=True,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                    timeout=60, env=clean_environment())
+        except subprocess.TimeoutExpired:
+            raise Refused(name + ': transaction timed out; reconcile on-chain before retrying') from None
+        output = result.stdout
+        for secret in passwords.values():
+            output = output.replace(secret, '[REDACTED]')
+        match = re.search(r'TX HASH:\s*(\S+)', output)
+        emit('submit', key=name, price_8_decimals=fixed, output=output,
+             tx_hash=match.group(1) if match else None, exit_code=result.returncode)
+        if result.returncode or 'OK!' not in output or match is None:
+            raise Refused(name + ': transaction not confirmed; no automatic retry')
+
+def verify(fixed):
+    text = rpc_query('GetPrice("GNOT/USD")')
+    submissions = rpc_query('GetSubmissions("GNOT/USD")')
+    emit('oracle_result', get_price=text, get_submissions=submissions)
+    values = ints(text)
+    if len(values) != 2 or values[0] <= 0 or values[1] < 3 or '(true bool)' not in text:
+        raise Refused('Clarion does not report a price with at least three fresh attesters')
+    for _, address in KEYS:
+        if not re.search(re.escape(address) + '=' + str(fixed) + r'@\d+#\d+', submissions):
+            raise Refused('our attester missing from fresh submissions')
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--submit', action='store_true', help='fetch fresh data and submit from all three keys')
+    parser.add_argument('--review', action='store_true', help='wait up to 60 seconds for SUBMIT on stdin after printing prices')
+    parser.add_argument('--gnokey', default='gnokey')
+    parser.add_argument('--keybase', type=Path, default=Path.home() / '.config/gno')
+    parser.add_argument('--password-dir', type=Path, default=Path.home() / '.config/imara-onyx/attesters')
+    args = parser.parse_args(argv)
+    try:
+        if args.review and not args.submit:
+            raise Refused('--review requires --submit')
+        if args.submit:
+            preflight(args.gnokey, args.keybase)
+        started = time.monotonic()
+        quotes, _, fixed = collect()
+        if args.submit:
+            if args.review:
+                emit('review_required', instruction='Enter SUBMIT within 60 seconds; no price posted yet')
+                if not select.select([sys.stdin], [], [], 60)[0] or sys.stdin.readline().strip() != 'SUBMIT':
+                    raise Refused('review gate not satisfied')
+            passwords = load_passwords(args.password_dir)
+            submit(args.gnokey, args.keybase, passwords, quotes, fixed, started)
+            verify(fixed)
+        else:
+            emit('dry_run', submitted=False)
+        return 0
+    except Exception as error:
+        emit('refused', reason=str(error))
+        return 1
+
+if __name__ == '__main__':
+    sys.exit(main())

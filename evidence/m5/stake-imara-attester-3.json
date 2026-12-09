@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-09T00:41:38.086736+00:00",
+  "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -pkgpath gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3 -func Stake -send 10000000ugnot -max-deposit 10000000ugnot -insecure-password-stdin -gas-fee 100000ugnot -gas-wanted 20000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-attester-3",
+  "stdin": "private passphrase omitted",
+  "exit_code": 0,
+  "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   6287545\nHEIGHT:     1723565\nSTORAGE DELTA:  3089 bytes\nSTORAGE FEE:    308900ugnot\nTOTAL TX COST:  408900ugnot\nEVENTS:     [{\"from\":\"g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p\",\"to\":\"g1qsz67pvzahkyv5yafgph9n2ld8aca3hrpggzhy\",\"coins\":[{\"denom\":\"ugnot\",\"amount\":10000000}]},{\"bytes_delta\":3089,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":308900},\"pkg_path\":\"gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3\"}]\nINFO:       \nTX HASH:    VEhgGP8ZyAguNjf+OOQBXZSQ2DMHyymR6ki4rpFWBqo=\n",
+  "tx_hash": "VEhgGP8ZyAguNjf+OOQBXZSQ2DMHyymR6ki4rpFWBqo=",
+  "ok": true
+}

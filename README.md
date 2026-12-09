@@ -30,7 +30,15 @@ and the Savings vault.
 
 ## Price oracle
 Imara reads GNOT/USD from Clarion (another Gnome Tavern project) and stops price-dependent
-actions when no fresh price is available. The team plans to run Clarion's three attesters on Onyx with a scheduled bot posting the real market price. The live instance reads Clarion only and has no admin price. The live spike found no GNOT/USD feed; it stays frozen until a fresh quorum exists. A separate, clearly labelled DEMO instance uses a deployer-set price. No attester bot is deployed by this contracts task.
+actions when no fresh price is available. The live instance reads Clarion only and has no admin price.
+A separate, clearly labelled DEMO instance uses a deployer-set price.
+
+**On testnet, the Imara team runs Clarion's three attesters, posting the median real market price
+from CoinGecko and CoinMarketCap (plus Kraken when its public API is reachable and fresh).**
+The bot requires at least two fresh providers and refuses more than 3% disagreement.
+The first live quorum is verified in [M5 oracle evidence](evidence/M5-oracle.md).
+The GitHub workflow is prepared but awaits the user's Secrets; recurring posting is not active yet.
+The feed expires without new posts. See [attester setup and exact Secret names](scripts/attester/README.md).
 
 ## Local contracts
 The core, Stability Pool, redemptions and savings contracts are implemented locally. No protocol

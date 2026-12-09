@@ -1,0 +1,13 @@
+{
+  "test": "actual gnokey mnemonic restoration into an ephemeral keybase followed by a bot dry run",
+  "restored_keys": [
+    "imara-attester-1",
+    "imara-attester-2",
+    "imara-attester-3"
+  ],
+  "exit_code": 0,
+  "temporary_directory_removed": true,
+  "mnemonic_values_logged": false,
+  "price_submissions": 0,
+  "public_output": "{\"event\": \"sources\", \"quotes\": [{\"source\": \"CoinGecko\", \"usd\": \"0.03777587\", \"updated_at\": \"1796777460\", \"endpoint\": \"https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true\"}, {\"source\": \"CoinMarketCap\", \"usd\": \"0.037765975691940026\", \"updated_at\": \"1796777493.204\", \"endpoint\": \"https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781\"}], \"errors\": {\"Kraken\": \"<urlopen error [Errno -3] Temporary failure in name resolution>\"}}\n{\"event\": \"market_consensus\", \"median_usd\": \"0.037770922845970013\", \"price_8_decimals\": 3777092, \"divergence_percent\": \"0.026199000234186012588932900\", \"rounding\": \"floor\", \"fetched_at\": 1796777514}\n{\"event\": \"dry_run\", \"submitted\": false}\n"
+}

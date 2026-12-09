@@ -65,6 +65,15 @@ Parameters are constants in code. There is no admin setter in the live instance.
 `type PriceSource interface { Price() (price uint64, ok bool, source string) }`
 - Live instance: Clarion v3 `GetPrice("GNOT/USD")`; ok only if Clarion ok, attesters ≥ 3,
   price in sane range.
+- Attester operations (testnet): the Imara team runs three Clarion attesters. Every bot run
+  fetches fresh real GNOT/USD prices from at least two public providers (CoinGecko,
+  CoinMarketCap, plus Kraken when reachable and fresh), validates asset identities and
+  update timestamps, and refuses fewer than two or a spread above 3% of the lower price.
+  Source age ≤300 seconds; median converted to 8 decimals by flooring; no stored-price
+  fallback. Each of the three keys submits the median. The 15-minute GitHub workflow
+  restores mnemonic Secrets into a temporary keybase and removes it on every exit.
+  Clarion active freshness is read on-chain (900 blocks at M5 verification); it can change
+  under Clarion's own governance. README discloses who controls the testnet attesters.
 - Demo instance: DemoFeed with a deployer-set price and the block height it was set; ok only if
   set within the last 900 blocks.
 - **Frozen mode** when !ok: OpenTrove, Borrow, WithdrawColl, Liquidate, Redeem revert with

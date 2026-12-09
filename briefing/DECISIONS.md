@@ -52,3 +52,19 @@ package/path validation (Q6). Only generated metadata differs; protocol logic st
   the enforced bounds in PRD §3. Overflow fails closed, with no approximation or wraparound.
 - Q6: Accept mechanical package-clause renaming to `demo` in generated demo sources;
   the realm logic remains shared.
+
+2026-12-09 — M5 attester operations (user authorised funding and first real submissions):
+
+- Send 20 GNOT from imara-attester-1 to each of keys 2 and 3 on Onyx; show commands first.
+  Stake 10 GNOT from each. Clarion v3 has no separate Register API: Stake creates the
+  attester and Submit associates it with GNOT/USD.
+- Public sources: CoinGecko and CoinMarketCap, both verified as Gno.land/GNOT; Kraken
+  is an additional provider when its API answers freshly. Kraken/KuCoin DNS failures
+  remain evidence, never synthetic quotes or a reason to accept fewer than two sources.
+- Every bot run fetches anew. Source timestamps must be within 300 seconds (30 seconds
+  future tolerance). All accepted quotes must differ by no more than 3% of the lower
+  price. Median uses Decimal; convert to 8 decimals by flooring. Quotes stay in memory
+  for at most 120 seconds; no saved-price input or automatic transaction retry.
+- Run every 15 minutes with a pinned gnokey source build. Restore three mnemonic Secrets
+  only into a new temporary keybase; remove it on success, failure or cancellation.
+  No remote workflow activation or M6 deployment before the requested Secrets stop.

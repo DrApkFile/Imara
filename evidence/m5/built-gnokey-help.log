@@ -1,0 +1,28 @@
+USAGE
+  call [flags] <key-name or address>
+
+executes a realm function call.
+
+FLAGS
+  -args ...                             arguments to contract
+  -broadcast=true                       sign, simulate and broadcast
+  -chainid dev                          chainid to sign for (only useful with --broadcast)
+  -config ...                           config file (optional)
+  -func ...                             contract to call (required)
+  -gas-fee ...                          gas payment fee
+  -gas-fee-margin 5                     percent to increase the simulated gas fee (only useful with -simulate only)
+  -gas-wanted 0                         gas requested for tx
+  -home /home/kingghidorah/.config/gno  home directory
+  -insecure-password-stdin=false        WARNING! take password from stdin
+  -master ...                           session account master's key name or bech32 address (optional)
+  -max-deposit ...                      max storage deposit
+  -memo ...                             any descriptive text
+  -pkgpath ...                          package path (required)
+  -quiet=false                          suppress output during execution
+  -remote 127.0.0.1:26657               remote node URL
+  -send ...                             send amount
+  -simulate test                        select how to simulate the transaction (only useful with --broadcast); valid options are
+                                          - test: attempts simulating the transaction, and if successful performs broadcasting (default)
+                                          - skip: avoids performing transaction simulation
+                                          - only: avoids broadcasting transaction (ie. dry run)
+

@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-09T00:56:52.197567+00:00",
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s scripts/attester -p 'test_*.py' -v",
+      "exit_code": 0,
+      "tests_passed": 15,
+      "log": "attester-tests-final.log"
+    },
+    {
+      "command": "gno test -v ./gno/...",
+      "exit_code": 0,
+      "passing_test_executions": 87,
+      "log": "contracts-tests.log"
+    },
+    {
+      "command": "go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 .github/workflows/attester.yml",
+      "exit_code": 0,
+      "log": "workflow-validation-pinned.log"
+    },
+    {
+      "command": "go build -trimpath -o /tmp/imara-m5-built-gnokey ./gno.land/cmd/gnokey",
+      "cwd": "/home/kingghidorah/.gno/src",
+      "source_commit": "296f29ac3a70e2110bdc84c0975aa43625b31132",
+      "exit_code": 0,
+      "log": "gnokey-source-build.log"
+    },
+    {
+      "command": "/tmp/imara-m5-built-gnokey maketx call -help",
+      "exit_code": 0,
+      "log": "built-gnokey-help.log"
+    }
+  ],
+  "ephemeral_key_restore": "ci-key-restore-check.json",
+  "secret_content_scan": "passed; no actual mnemonic/passphrase values in task artifacts",
+  "hosted_workflow_run": false,
+  "stop": "user must add the three repository Actions mnemonic Secrets",
+  "source_sha256": {
+    "scripts/attester/bot.py": "b3111749ca0588419871389eb40bba62b16d3065cc8a49e73eeb55eab78db2f2",
+    "scripts/attester/run_ci.py": "a42692c7f0968e98a14e71fa1f32fb60c9d6cf690bac064186b0d0d0db6830df",
+    "scripts/attester/test_bot.py": "cd057d7382a8bff963a55f62d25fcfc425c1496d10e53360723028a97c7d3df0",
+    ".github/workflows/attester.yml": "33a05bb6cfa10c7d2cc5cd7e2cb5d04c69649769db45da139b68b17d2bc1dcea"
+  }
+}
