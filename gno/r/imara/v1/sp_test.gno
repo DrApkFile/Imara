@@ -306,26 +306,32 @@ func TestSP_fixed_width_sum_division_and_gain_are_exact(t *testing.T) {
 	}
 }
 
-func TestSP_precision_guard_refuses_oversized_new_snapshot_without_touching_existing_funds(cur realm, t *testing.T) {
+func TestR2_large_deposit_after_scale_change_is_withdrawable(cur realm, t *testing.T) {
 	fixture(cross(cur))
 	testing.SetRealm(testing.NewUserRealm(alice))
-	fundNative(10000000000000)
-	OpenTrove(cross(cur), 1000000000000)
+	fundNative(4000000000000000000)
+	OpenTrove(cross(cur), 1000000000000000000)
 	testing.SetOriginSend(chain.Coins{})
-	DepositSP(cross(cur), 102500002)
+	DepositSP(cross(cur), 100502000001)
 	testing.SetRealm(testing.NewUserRealm(bob))
-	fundNative(200000000)
-	OpenTrove(cross(cur), 100000000)
+	fundNative(200000000000)
+	OpenTrove(cross(cur), 100000000000)
 	testing.SetOriginSend(chain.Coins{})
 	priceSource = testFeed{50000000, true}
 	Liquidate(cross(cur), bob)
 	testing.SetRealm(testing.NewUserRealm(alice))
 	before, balance := SPDepositOf(alice), BalanceOf(alice)
-	expect(t, ErrMath, func() { DepositSP(cross(cur), spP+1) })
-	if SPDepositOf(alice) != before || BalanceOf(alice) != balance {
-		t.Fatal("precision rejection mutated funds")
+	if spScale == 0 {
+		t.Fatal("fixture must exercise a scale change")
 	}
-	ClaimSPGains(cross(cur))
+	amount := spP + 1
+	DepositSP(cross(cur), amount)
+	if SPDepositOf(alice) != before+amount || BalanceOf(alice) != balance-amount {
+		t.Fatal("large deposit not credited")
+	}
+	if WithdrawSP(cross(cur), amount) != amount || SPDepositOf(alice) != before {
+		t.Fatal("large deposit not withdrawable")
+	}
 	assertCustody(t)
 }
 

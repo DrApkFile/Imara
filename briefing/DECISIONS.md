@@ -96,3 +96,9 @@ receives rounding dust on touch. No recipient exists for a final underfunded liq
 so it still fails closed. Snapshot total stakes and collateral after each liquidation;
 new stakes use collateral * stake snapshot / collateral snapshot. Fixed-point remainders
 remain assigned to the redistribution pool, preserving exact supply and native custody.
+
+2026-12-09 — R2: remove the refreshed SP deposit <= P cap. There is no concrete
+overflow: checked 128-bit sums / 192-bit payout products already support the signed
+amount domain; compounded principal remains rounded down. Amount and aggregate caps
+stay MaxInt64. Regression deposits more than P after a real scale change and withdraws
+it, checking balances and custody. Supersedes Q5's account precision cap.

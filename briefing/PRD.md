@@ -46,7 +46,7 @@ Enforced numeric bounds (Q5):
 | Native/token amounts, trove collateral/debt, aggregate collateral/debt, SP deposits/gains, surplus and unallocated redemption fees, savings assets/shares | 0 to 9,223,372,036,854,775,807 base units (MaxInt64); nonzero entry points reject zero |
 | Checked unsigned intermediates, savings virtual additions and cumulative fee counter | 0 to 18,446,744,073,709,551,615 (MaxUint64); overflow is `ERR_MATH` |
 | SP product P | uint64, initially 1e18; partial offsets rescale by 1e9 until P ≥ 1e9 (at most three rescalings per offset); full depletion resets P and starts a new epoch |
-| New/refreshed SP deposit snapshot | compounded principal + addition ≤ current P, also subject to amount/aggregate caps; `ERR_MATH` otherwise; existing withdrawals and claims remain available |
+| New/refreshed SP deposit snapshot | compounded principal + addition and aggregate deposits ≤ MaxInt64; checked wide arithmetic, no cap tied to P |
 | SP sum S / payout intermediates | checked unsigned 128-bit S and 192-bit products; out-of-domain results fail with `ERR_MATH`; fixed-point remainders stay in SP custody |
 | SP gain traversal | current plus five later scales; from the sixth later scale the maximum representable entitlement is zero |
 | Savings display history | launch block to current block; no rate below 22,600 elapsed blocks; unrepresentable display rate is explicitly unavailable |

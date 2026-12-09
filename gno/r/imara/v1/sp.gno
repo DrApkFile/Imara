@@ -189,11 +189,6 @@ func DepositSP(cur realm, amount uint64) {
 	requireIMD(who, amount)
 	deposit, gain := SPDepositOf(who), SPGainOf(who)
 	next := add(deposit, amount)
-	// Keep each snapshot's exposure per P unit <= 1 base unit. Existing
-	// withdrawals and claims stay available at every product value.
-	if next > spP {
-		panic(ErrMath)
-	}
 	total := add(spTotal, amount)
 	if gain > spCollateral {
 		panic(ErrMath)
