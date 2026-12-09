@@ -67,3 +67,16 @@ INFO:
 TX HASH:    xVjXirJbtIkiNMTX+RlxSV2/JpWpytK5GcN2uW3vmuI=
 PKGPATH:    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/spikes/vault/v1
 ```
+## 2026-12-09T01:34:13Z gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo
+```
+Enter password.
+
+OK!
+GAS WANTED: 200000000
+GAS USED:   105024825
+HEIGHT:     1724388
+EVENTS:     []
+INFO:       
+TX HASH:    FhFhS7WZ0Hj0JPQet80M4ClDNX3DotTkl6bev/qwcwo=
+PKGPATH:    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo
+```

@@ -11,8 +11,8 @@ from the commit history and checked repository evidence.
 | M3 Redemptions | Implemented locally (bb7c487) |
 | M4 Savings | Implemented locally (588b163) |
 | M4.1 Answers | Q1–Q6 applied to DECISIONS, PRD, code and tests; final verification recorded in evidence/contracts/M4.1.md |
-| M5 Price feed | Funding transfers, all three 10 GNOT stakes, GNOT/USD submissions and fresh `(3777106, 3, true)` readback verified. Bot safeguards (15 tests), contracts (87 passing executions), workflow lint and temporary-key restoration pass; 15-minute workflow built; STOPPED for the three GitHub mnemonic Secrets. See evidence/M5-oracle.md; recurring posting not active |
-| M6 Deployment | Not started: user requested STOP at the M5 GitHub Secrets checkpoint. Quorum verified at the recorded height; recheck freshness before any deployment |
+| M5 Price feed | Source audit passed (0.01929% difference vs fresh CoinGecko). Workflow active at DrApkFile/Imara; manual run 48206867190 attempt 2 succeeded and post-run Clarion readback is ok=true. Initial missing-Secret failure retained, encrypted Secrets configured |
+| M6 Deployment | DEMO deployed and active; T01–T04 verified. T05 awaits real stale height 1725416. Live path remains absent and is explicitly withheld for code review. Raw txs under evidence/m6/demo; final push pending |
 
 M4.1: SP burns full trove debt and pays the existing reserve plus GNOT bonus; empty-SP
 redemption fees have separate custody accounting; savings shows cumulative fees and a

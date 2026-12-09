@@ -1,0 +1,63 @@
+[
+  {
+    "event": "preflight",
+    "active_params": "(struct{(900 int64),(3 int),(10000000 int64),(1000 int64),(5000 int64),(2000 int64)} gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.Params)\n(struct{(0 int64),(0 int),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.Params)\n(false bool)\n(0 int64)"
+  },
+  {
+    "event": "sources",
+    "quotes": [
+      {
+        "source": "CoinGecko",
+        "usd": "0.03777861",
+        "updated_at": "1796780781",
+        "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"
+      },
+      {
+        "source": "CoinMarketCap",
+        "usd": "0.03777217790670042",
+        "updated_at": "1796780778.203",
+        "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"
+      }
+    ],
+    "errors": {
+      "Kraken": "Kraken: stale or future-dated quote"
+    }
+  },
+  {
+    "event": "market_consensus",
+    "median_usd": "0.03777539395335021",
+    "price_8_decimals": 3777539,
+    "divergence_percent": "0.017028653511766417615985300",
+    "rounding": "floor",
+    "fetched_at": 1796780786
+  },
+  {
+    "event": "submit",
+    "key": "imara-attester-1",
+    "price_8_decimals": 3777539,
+    "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   10241450\nHEIGHT:     1724580\nSTORAGE DELTA:  5118 bytes\nSTORAGE FEE:    511800ugnot\nTOTAL TX COST:  611800ugnot\nEVENTS:     [{\"bytes_delta\":5118,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":511800},\"pkg_path\":\"gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3\"}]\nINFO:       \nTX HASH:    AbhXnuDQqUGjmjCwI7vx7y8IPJlU6qb3UzjcWl3h2Es=\n",
+    "tx_hash": "AbhXnuDQqUGjmjCwI7vx7y8IPJlU6qb3UzjcWl3h2Es=",
+    "exit_code": 0
+  },
+  {
+    "event": "submit",
+    "key": "imara-attester-2",
+    "price_8_decimals": 3777539,
+    "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   10661852\nHEIGHT:     1724581\nSTORAGE DELTA:  5131 bytes\nSTORAGE FEE:    513100ugnot\nTOTAL TX COST:  613100ugnot\nEVENTS:     [{\"bytes_delta\":5131,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":513100},\"pkg_path\":\"gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3\"}]\nINFO:       \nTX HASH:    bSS0EXPEOLhSgh9km3371M5jCQva+a6Sau4sZk04l6g=\n",
+    "tx_hash": "bSS0EXPEOLhSgh9km3371M5jCQva+a6Sau4sZk04l6g=",
+    "exit_code": 0
+  },
+  {
+    "event": "submit",
+    "key": "imara-attester-3",
+    "price_8_decimals": 3777539,
+    "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   11998007\nHEIGHT:     1724582\nSTORAGE DELTA:  5132 bytes\nSTORAGE FEE:    513200ugnot\nTOTAL TX COST:  613200ugnot\nEVENTS:     [{\"bytes_delta\":5132,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":513200},\"pkg_path\":\"gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3\"}]\nINFO:       \nTX HASH:    /ZXnrmpWufAwimQ8wd7OSQkxKvtrWU4y2uwxaXHlfJs=\n",
+    "tx_hash": "/ZXnrmpWufAwimQ8wd7OSQkxKvtrWU4y2uwxaXHlfJs=",
+    "exit_code": 0
+  },
+  {
+    "event": "oracle_result",
+    "get_price": "(3777539 int64)\n(3 int)\n(true bool)",
+    "get_submissions": "(\"g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun=3777539@1724581#10000000,g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk=3777539@1724580#10000000,g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p=3777539@1724582#10000000\" string)\n(true bool)"
+  }
+]

@@ -68,3 +68,11 @@ package/path validation (Q6). Only generated metadata differs; protocol logic st
 - Run every 15 minutes with a pinned gnokey source build. Restore three mnemonic Secrets
   only into a new temporary keybase; remove it on success, failure or cancellation.
   No remote workflow activation or M6 deployment before the requested Secrets stop.
+
+2026-12-09 — Revised deployment scope: user requests DEMO only with T01–T05 proofs and
+GitHub push. Do not deploy the live realm; it is withheld for a separate code review.
+Price-source audit passed the user's 5% CoinGecko comparison guard. GitHub access was
+resolved through the configured Git credential helper. The first hosted run showed that
+the declared Actions Secrets were absent; populate only the three already-authorized
+testnet mnemonic Secrets using GitHub public-key encryption, preserve the failed run,
+and verify the rerun. No mnemonic values are recorded in the repository.

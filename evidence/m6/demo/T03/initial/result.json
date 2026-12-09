@@ -1,0 +1,76 @@
+{
+  "acceptance": "T03",
+  "at": "2026-12-09T01:41:58.338914+00:00",
+  "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo",
+  "verified": true,
+  "summary": "10 IMD burned at DemoFeed $1/GNOT; redeemer received 9.95 GNOT, worth $9.95 at that price. The 0.05 GNOT fee was credited to and claimed by the SP depositor.",
+  "transactions": [
+    {
+      "at": "2026-12-09T01:41:33.249918+00:00",
+      "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo -func SetDemoPrice -args 100000000 -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+      "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo",
+      "exit_code": 0,
+      "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   3856969\nHEIGHT:     1724502\nEVENTS:     [{\"type\":\"demo_price\",\"attrs\":[{\"key\":\"price\",\"value\":\"100000000\"},{\"key\":\"height\",\"value\":\"1724502\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo\"}]\nINFO:       \nTX HASH:    8i/6cyYcs1MkSvAWphzDelXvDSHCuR2w6FS+FMUVyZ4=\n",
+      "tx_hash": "8i/6cyYcs1MkSvAWphzDelXvDSHCuR2w6FS+FMUVyZ4=",
+      "height": 1724502,
+      "expected_error": null,
+      "verified": true
+    },
+    {
+      "at": "2026-12-09T01:41:39.987673+00:00",
+      "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo -func Redeem -args 10000000 -args 50 -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-attester-1",
+      "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo",
+      "exit_code": 0,
+      "output": "Enter password.\n(10000000 uint64)\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   15684140\nHEIGHT:     1724504\nSTORAGE DELTA:  -10 bytes\nSTORAGE REFUND: 1000ugnot\nTOTAL TX COST:  99000ugnot\nEVENTS:     [{\"type\":\"trove_redeem\",\"attrs\":[{\"key\":\"owner\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"redeemer\",\"value\":\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\"},{\"key\":\"amount\",\"value\":\"10000000\"},{\"key\":\"gross_ugnot\",\"value\":\"10000000\"},{\"key\":\"full\",\"value\":\"false\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo\"},{\"type\":\"Transfer\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo.IMD.0000000\"},{\"key\":\"from\",\"value\":\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\"},{\"key\":\"to\",\"value\":\"\"},{\"key\":\"value\",\"value\":\"10000000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"type\":\"redeem\",\"attrs\":[{\"key\":\"redeemer\",\"value\":\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\"},{\"key\":\"requested\",\"value\":\"10000000\"},{\"key\":\"redeemed\",\"value\":\"10000000\"},{\"key\":\"gross_ugnot\",\"value\":\"10000000\"},{\"key\":\"fee_ugnot\",\"value\":\"50000\"},{\"key\":\"troves\",\"value\":\"1\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo\"},{\"from\":\"g1ghtaxev4qgycst0n244uyz7cydm6enpeg6ur09\",\"to\":\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\",\"coins\":[{\"denom\":\"ugnot\",\"amount\":9950000}]},{\"bytes_delta\":-10,\"fee_refund\":{\"denom\":\"ugnot\",\"amount\":1000},\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo\",\"refund_withheld\":false}]\nINFO:       \nTX HASH:    AMWG1zb/DFqjbctNeEJGiDtGr3xvvJ05pmkWuq1e1cs=\n",
+      "tx_hash": "AMWG1zb/DFqjbctNeEJGiDtGr3xvvJ05pmkWuq1e1cs=",
+      "height": 1724504,
+      "expected_error": null,
+      "verified": true
+    },
+    {
+      "at": "2026-12-09T01:41:52.216947+00:00",
+      "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo -func ClaimSPGains -gas-fee 100000ugnot -gas-wanted 20000000 -max-deposit 10000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+      "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo",
+      "exit_code": 0,
+      "output": "Enter password.\n(50000 uint64)\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   9236398\nHEIGHT:     1724508\nEVENTS:     [{\"type\":\"sp_claim\",\"attrs\":[{\"key\":\"owner\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"amount\",\"value\":\"0\"},{\"key\":\"gain_ugnot\",\"value\":\"50000\"},{\"key\":\"total\",\"value\":\"2900000\"},{\"key\":\"epoch\",\"value\":\"0\"},{\"key\":\"scale\",\"value\":\"0\"},{\"key\":\"P\",\"value\":\"116000000000000000\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo\"},{\"from\":\"g1ghtaxev4qgycst0n244uyz7cydm6enpeg6ur09\",\"to\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\",\"coins\":[{\"denom\":\"ugnot\",\"amount\":50000}]}]\nINFO:       \nTX HASH:    VuVHOKYGCSDmKCB98OwmT2JPTM4wImB52H5VxQjP+Hw=\n",
+      "tx_hash": "VuVHOKYGCSDmKCB98OwmT2JPTM4wImB52H5VxQjP+Hw=",
+      "height": 1724508,
+      "expected_error": null,
+      "verified": true
+    }
+  ],
+  "observations": [
+    {
+      "expression": "Render(\":params\")",
+      "decoded": "(\"# Imara\\n\\nTestnet only. Unaudited.\\n\\n**DEMO \u2014 deployer-set price; not a market oracle.**\\n\\nMCR bps: 15000; borrow fee bps: 50; redemption fee bps: 50; liquidation bonus bps: 50; reserve micro-IMD: 2000000; minimum net debt: 10000000.\\n\\nRedemption limit: 20; batch liquidation limit: 10; quorum: 3; demo freshness: 900 blocks. Oracle price range (8 decimals): 10000 to 1000000000000; savings virtual offset: 1000000.\\n\\nUnallocatedRedemptionFees (ugnot): 0. Future SP depositors cannot claim past unallocated fees.\\n\\nP0: liquidation requires SP coverage of full trove debt including the reserve. Liquidator receives the existing 2 IMD reserve and 0.5% GNOT bonus. Live oracle has no admin setter.\\n\\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo$help&func=SetDemoPrice)\" string)"
+    },
+    {
+      "expression": "BalanceOf(\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\")",
+      "decoded": "(19900000 uint64)"
+    },
+    {
+      "expression": "GetTrove(\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\").Collateral",
+      "decoded": "(100000000 uint64)"
+    },
+    {
+      "expression": "GetTrove(\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\").Debt",
+      "decoded": "(52250000 uint64)"
+    },
+    {
+      "expression": "BalanceOf(\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\")",
+      "decoded": "(9900000 uint64)"
+    },
+    {
+      "expression": "GetTrove(\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\").Collateral",
+      "decoded": "(90000000 uint64)"
+    },
+    {
+      "expression": "GetTrove(\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\").Debt",
+      "decoded": "(42250000 uint64)"
+    },
+    {
+      "expression": "SPGainOf(\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\")",
+      "decoded": "(50000 uint64)"
+    }
+  ]
+}

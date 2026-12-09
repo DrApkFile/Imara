@@ -61,7 +61,7 @@ median of at least max(2, Quorum−1) other attesters' latest samples within ±F
 Anyone can report and receive the slashed GNOT. Full details and retained source research:
 [evidence/M5-preparation.md](../../evidence/M5-preparation.md).
 
-## GitHub Actions setup — user checkpoint
+## GitHub Actions setup
 
 Add these **repository Actions secrets** (names only):
 
@@ -72,7 +72,8 @@ Add these **repository Actions secrets** (names only):
 Values come from the matching local `.mnemonic` files in
 `~/.config/imara-onyx/attesters/`; do not paste them into chat, commits, issues or logs.
 The workflow does not need local encryption passphrases or an exchange API key.
-No secrets have been uploaded by this task.
+These three repository Secrets are configured using GitHub public-key encryption.
+Their plaintext values are never logged or committed.
 
 `.github/workflows/attester.yml` runs every 15 minutes and supports manual dispatch.
 Actions are pinned to verified v6 commit IDs. The workflow builds gnokey from the pinned
@@ -96,5 +97,8 @@ Test locally without network or keys:
 python3 -m unittest discover -s scripts/attester -p 'test_*.py' -v
 ```
 
-The workflow is prepared locally. STOP for the user to add the three Secrets before
-continuing to any workflow activation or M6 deployment.
+The workflow is active at [DrApkFile/Imara](https://github.com/DrApkFile/Imara).
+[Manual run 48206867190, attempt 2](https://github.com/DrApkFile/Imara/actions/runs/48206867190/attempts/2)
+passed, including temporary-key cleanup and a fresh Clarion quorum. The initial missing-Secret
+failure is retained in evidence/M5-oracle.md. The live protocol realm is withheld for code review;
+only the DEMO instance has been deployed.

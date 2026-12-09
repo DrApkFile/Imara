@@ -11,8 +11,8 @@ and the Savings vault.
 
 | | |
 |---|---|
-| Live realm (Onyx) | — |
-| Demo realm (Onyx) | — |
+| Live realm (Onyx) | Not deployed; awaiting code review |
+| Demo realm (Onyx) | [Imara DEMO](https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo) |
 | Web app | — |
 | Demo video | — |
 
@@ -37,12 +37,15 @@ A separate, clearly labelled DEMO instance uses a deployer-set price.
 from CoinGecko and CoinMarketCap (plus Kraken when its public API is reachable and fresh).**
 The bot requires at least two fresh providers and refuses more than 3% disagreement.
 The first live quorum is verified in [M5 oracle evidence](evidence/M5-oracle.md).
-The GitHub workflow is prepared but awaits the user's Secrets; recurring posting is not active yet.
+The 15-minute GitHub workflow is active. Its [manual verification run](https://github.com/DrApkFile/Imara/actions/runs/48206867190/attempts/2)
+succeeded and Clarion returned `ok=true` afterward. The earlier missing-Secret failure is retained
+in the evidence; the three encrypted repository Secrets are now configured.
 The feed expires without new posts. See [attester setup and exact Secret names](scripts/attester/README.md).
 
 ## Local contracts
-The core, Stability Pool, redemptions and savings contracts are implemented locally. No protocol
-instance has been deployed by this task. See [M4.1 validation](evidence/contracts/M4.1.md)
+The core, Stability Pool, redemptions and savings contracts are deployed on the clearly labelled
+DEMO instance. T01–T04 on-chain proofs pass; T05 is awaiting actual staleness. The live instance
+is not deployed and awaits code review. See [M4.1 validation](evidence/contracts/M4.1.md)
 for the current tests. `evidence/contracts/SUMMARY.json` retains the earlier M4 validation
 and storage estimate; it is not an estimate for the changed M4.1 sources.
 
