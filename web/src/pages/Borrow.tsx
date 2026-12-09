@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDownUp, ShieldCheck, Leaf } from "lucide-react";
 import { config } from "../config";
+import { errorText, parseParams, render, system } from "../chain";
 import {
   add,
   attempt,
@@ -19,7 +20,8 @@ import type { PageProps } from "./types";
 import { AccountStatus } from "./shared";
 
 export function Borrow(props: PageProps) {
-  const { state, address, busy, submit, connect } = props;
+  const { state, address, busy, submit, connect, instance, changeInstance } =
+    props;
   const { data: a } = state.account,
     { data: p } = state.params,
     { data: s } = state.system;
@@ -27,6 +29,15 @@ export function Borrow(props: PageProps) {
   const [borrow, setBorrow] = useState("2");
   const [adjust, setAdjust] = useState("");
   const [action, setAction] = useState<Action>("AddColl");
+  const [edited, setEdited] = useState({
+    coll: false,
+    borrow: false,
+    adjust: false,
+  });
+  const [demoMinimum, setDemoMinimum] = useState<{
+    value: bigint | null;
+    note: string;
+  }>({ value: null, note: "Reading Demo minimum…" });
   const open = !!a?.debt;
   const c = units(coll),
     b = units(borrow),
@@ -80,6 +91,48 @@ export function Borrow(props: PageProps) {
           minCollateral(borrowDebt(minimumBorrow(p), p), s.price, p.mcr),
         )
       : null;
+  const expensiveLive =
+    instance === "live" && min !== null && min > 50_000_000n;
+  useEffect(() => {
+    if (!expensiveLive) return;
+    const controller = new AbortController();
+    void Promise.all([
+      system("demo", controller.signal),
+      render("demo", "params", controller.signal).then(parseParams),
+    ])
+      .then(([demo, params]) => {
+        if (controller.signal.aborted) return;
+        if (!demo.available) {
+          setDemoMinimum({
+            value: null,
+            note: "Demo is frozen: " + demo.source,
+          });
+          return;
+        }
+        const value = attempt(() =>
+          minCollateral(
+            borrowDebt(minimumBorrow(params), params),
+            demo.price,
+            params.mcr,
+          ),
+        );
+        setDemoMinimum({
+          value,
+          note:
+            value === null
+              ? "Demo minimum unavailable."
+              : "Plus gas and storage costs.",
+        });
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted)
+          setDemoMinimum({
+            value: null,
+            note: "Demo minimum unavailable: " + errorText(error),
+          });
+      });
+    return () => controller.abort();
+  }, [expensiveLive, s?.height]);
   let reason: string | null = !address
     ? "Connect Adena to continue"
     : !a || !p
@@ -123,6 +176,9 @@ export function Borrow(props: PageProps) {
       <div className="page-heading">
         <div>
           <span className="eyebrow">YOUR ASSETS, MORE POSSIBILITY</span>
+          <p className="hero-intro">
+            Lock GNOT, mint IMD — a dollar-pegged stablecoin on Gno.land.
+          </p>
           <h1>
             Keep your GNOT.
             <br />
@@ -142,6 +198,7 @@ export function Borrow(props: PageProps) {
       </div>
       <div className="two-col borrow-grid">
         <Panel
+          id="trove"
           title={open ? "Adjust your trove" : "Make room for more"}
           eyebrow={open ? "YOUR BORROWING POSITION" : "OPEN A TROVE"}
         >
@@ -157,6 +214,7 @@ export function Borrow(props: PageProps) {
                   onChange={(e) => {
                     setAction(e.target.value as Action);
                     setAdjust("");
+                    setEdited((value) => ({ ...value, adjust: false }));
                   }}
                 >
                   <option value="AddColl">Add collateral</option>
@@ -174,7 +232,10 @@ export function Borrow(props: PageProps) {
                       : "IMD amount"
                   }
                   value={adjust}
-                  onChange={setAdjust}
+                  onChange={(value) => {
+                    setAdjust(value);
+                    setEdited((previous) => ({ ...previous, adjust: true }));
+                  }}
                   unit={
                     action === "AddColl" || action === "WithdrawColl"
                       ? "GNOT"
@@ -189,7 +250,10 @@ export function Borrow(props: PageProps) {
               <Amount
                 label="Your collateral"
                 value={coll}
-                onChange={setColl}
+                onChange={(value) => {
+                  setColl(value);
+                  setEdited((previous) => ({ ...previous, coll: true }));
+                }}
                 unit="GNOT"
                 id="open-collateral"
               />
@@ -199,7 +263,10 @@ export function Borrow(props: PageProps) {
               <Amount
                 label="You borrow"
                 value={borrow}
-                onChange={setBorrow}
+                onChange={(value) => {
+                  setBorrow(value);
+                  setEdited((previous) => ({ ...previous, borrow: true }));
+                }}
                 unit="IMD"
                 id="open-borrow"
               />
@@ -219,7 +286,13 @@ export function Borrow(props: PageProps) {
               </Row>
             )}
           </div>
-          {reason && address && <p className="form-hint">{reason}</p>}
+          {reason &&
+            address &&
+            (open
+              ? action === "CloseTrove" || edited.adjust
+              : edited.coll && (borrow !== "" || edited.borrow)) && (
+              <p className="form-hint">{reason}</p>
+            )}
           <button
             className="primary full"
             disabled={busy || state.loading || (!!address && !!reason)}
@@ -303,6 +376,21 @@ export function Borrow(props: PageProps) {
               costs.
             </p>
             <Outside href={config.faucet}>Get test GNOT</Outside>
+            {expensiveLive && (
+              <div className="demo-suggestion">
+                <p>
+                  Try it cheaply in Demo (min ~{fmt(demoMinimum.value)} GNOT)
+                </p>
+                <button
+                  className="secondary"
+                  disabled={busy}
+                  onClick={() => changeInstance("demo")}
+                >
+                  Switch to Demo
+                </button>
+                <p className="fine-print">{demoMinimum.note}</p>
+              </div>
+            )}
             <p className="fine-print">
               The minimum includes borrowing fee and reserve at the chain price.
               Keep a buffer above {p ? fmt(p.mcr, 2, 0) : "—"}%.

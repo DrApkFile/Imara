@@ -6,6 +6,14 @@ Live uses immutable **imara/v2** with Clarion; Demo uses **imara/demo3** with a
 clearly labelled deployer-set DemoFeed. Balances and oracle availability are real
 chain reads. The Imara team controls the three testnet Clarion attesters.
 
+Hosted app: [imara-omega.vercel.app](https://imara-omega.vercel.app/).
+
+The dismissible Start here strip links to the faucet, trove, Stability Pool and
+Savings sections. Dismissal is remembered locally when browser storage is
+available. The wallet dropdown reads GNOT and the selected instance's IMD from
+Onyx, copies the public address, and disconnects the app session. Disconnecting
+does not revoke the site's permission in the Adena extension.
+
 ## Run locally
 
 From `web/` with Node 22.12+ (verified with Node 24):
@@ -130,3 +138,21 @@ Screenshots and logs are in [`evidence/web`](../evidence/web). Live and Demo des
 screenshots cover all four pages, plus mobile layouts and an induced RPC error.
 Browser QA does not prove a real Adena extension signature; contract writes were
 separately verified with signed Onyx test transactions in the deployment evidence.
+
+R7 regression and screenshot matrix: with the app running, use
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium node tests/r7-check.mjs`
+(omit the executable override when using Playwright's bundled Chromium).
+It covers onboarding and blocked localStorage, untouched inputs, wallet controls,
+all four pages on desktop/mobile, actual oracle freezes and an induced RPC outage.
+`IMARA_WEB_URL` can select a different app origin. `polish.test.tsx` uses isolated
+render fixtures to check the 50 GNOT shortcut boundary and rate display; those
+fixtures never supply screenshot data or chain evidence.
+
+For the manual extension check, open `/borrow?instance=demo` on the hosted app,
+connect Adena on Onyx with an existing Demo trove and at least 2 IMD plus GNOT
+for collateral and transaction costs. Add 1 GNOT collateral, deposit 1 IMD to SP,
+deposit 1 IMD to Savings, then withdraw the sIMD shares minted by that deposit.
+Wait for confirmation and refreshed balances between calls. Review every action,
+amount, gas and storage cost in Adena before approving. These operations remain
+available while DemoFeed is stale. Save each returned hash and confirmation
+screenshot; extension signing is not proven by the read-only QA shim.

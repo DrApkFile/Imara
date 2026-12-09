@@ -1,5 +1,39 @@
 # Web verification evidence
 
+## R7 — 2026-12-09
+
+The R7 captures supersede the root-level screenshots from R6. Historical images
+under `first-verified-captures/` remain unchanged. Both Live and Demo were actually
+frozen at capture time; no oracle prices were written or substituted.
+
+Validation: 127 web tests in four files (`r7-tests-polish.log`), 243 Gno tests
+(`r7-gno-tests.log`), lint and production build. `r7-browser-check.json` records
+the current screenshot manifest, six browser regression groups and zero page
+errors/broadcasts. `r7-frozen-check.log` and `natural-frozen-check.json` independently
+verify that actual Clarion expiry blocks risk increases while funded AddColl,
+Repay, SP and Savings remain enabled. Render fixtures are confined to unit tests.
+Failed and interrupted attempts remain in the R7 logs and first/second manifests.
+
+Current screenshot set (37 files; every page is Borrow, Earn, Redeem or System):
+
+- `live-{borrow,earn,redeem,system}.png`
+- `demo-{borrow,earn,redeem,system}.png`
+- `mobile-live-{borrow,earn,redeem,system}.png`
+- `mobile-demo-{borrow,earn,redeem,system}.png`
+- `frozen-live-{borrow,earn,redeem,system}.png`
+- `frozen-demo-{borrow,earn,redeem,system}.png`
+- `mobile-frozen-live-{borrow,earn,redeem,system}.png`
+- `mobile-frozen-demo-{borrow,earn,redeem,system}.png`
+- `initial-live-borrow.png`, `wallet-dropdown.png`, `mobile-wallet-dropdown.png`
+- `rpc-error-state.png`, `mobile-rpc-error-state.png` (intentionally blocked RPC)
+
+Actual Adena signing on [the hosted app](https://imara-omega.vercel.app/) is pending
+the owner's manual check. No new transaction hashes are claimed for R7. The four
+manual hashes and screenshots will be recorded in `evidence/DEPLOYMENTS.md` after
+the owner supplies them.
+
+## R6 evidence retained below
+
 The eight desktop captures `live-{borrow,earn,redeem,system}.png` and
 `demo-{borrow,earn,redeem,system}.png` show the actual deployed v2/demo3 realms.
 `browser-check.json` records their timestamps, visible text and zero page errors.

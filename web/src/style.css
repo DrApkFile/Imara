@@ -56,6 +56,12 @@ button:not(:disabled):hover {
 }
 .app-shell {
   min-height: 100vh;
+  --sidebar-width: 240px;
+  background: linear-gradient(
+    to right,
+    #efeee6 var(--sidebar-width),
+    var(--sand) var(--sidebar-width)
+  );
 }
 .sidebar {
   width: 240px;
@@ -206,9 +212,6 @@ nav > a:not([aria-current]):hover {
   font-weight: 500;
   color: #3d4b3f;
 }
-.breadcrumb > span {
-  color: #b4b8ab;
-}
 .topbar-actions {
   display: flex;
   gap: 24px;
@@ -352,6 +355,89 @@ main {
   background: #eeeee1;
   border-radius: 125px 125px 8px 8px;
 }
+.page-heading .hero-intro {
+  margin-top: 14px;
+  max-width: 40em;
+  color: #3d5548;
+}
+.start-here {
+  margin-top: 22px;
+  padding: 17px 20px;
+  border: 1px solid #dfe4d6;
+  border-radius: 9px;
+  background: #f0f2e8;
+}
+.start-here-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.start-here ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin: 12px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.start-here a {
+  text-underline-offset: 3px;
+}
+.wallet-control {
+  position: relative;
+}
+.wallet-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: min(330px, calc(100vw - 32px));
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 12px 35px #173f3620;
+  z-index: 40;
+}
+.wallet-address {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.wallet-dropdown dl {
+  font-size: 12px;
+  margin: 20px 0;
+}
+.wallet-dropdown dl > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.wallet-dropdown dd {
+  margin: 0;
+  font-weight: 600;
+}
+.wallet-dropdown > .text-button {
+  display: flex;
+  margin-top: 10px;
+}
+.demo-suggestion {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.demo-suggestion button {
+  margin: 10px 0;
+}
+.rate-note {
+  text-align: left;
+}
+section[id] {
+  scroll-margin-top: 96px;
+}
 .art-sun {
   width: 60px;
   height: 60px;
@@ -399,7 +485,7 @@ main {
   text-align: center;
   font-size: 9px;
   color: #65745f;
-  letter-spacing: 0.45px;
+  letter-spacing: normal;
   z-index: 2;
 }
 .two-col {
@@ -1142,6 +1228,9 @@ footer small {
   }
 }
 @media (max-width: 1150px) {
+  .app-shell {
+    --sidebar-width: 204px;
+  }
   .sidebar {
     width: 204px;
     padding: 35px 20px 24px;
@@ -1194,6 +1283,13 @@ footer small {
   }
 }
 @media (max-width: 850px) {
+  .app-shell {
+    --sidebar-width: 175px;
+  }
+  .start-here ol {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 10px;
+  }
   .sidebar {
     width: 175px;
     padding: 32px 14px 22px;
@@ -1288,6 +1384,9 @@ footer small {
   }
 }
 @media (max-width: 560px) {
+  .app-shell {
+    --sidebar-width: 0px;
+  }
   .sidebar {
     display: none;
     top: 76px;

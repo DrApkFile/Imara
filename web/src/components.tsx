@@ -8,6 +8,7 @@ export function Panel({
   className = "",
   loading = false,
   error = null,
+  id,
 }: {
   title: string;
   eyebrow?: string;
@@ -15,9 +16,14 @@ export function Panel({
   className?: string;
   loading?: boolean;
   error?: string | null;
+  id?: string;
 }) {
   return (
-    <section className={"panel " + className} aria-busy={loading || undefined}>
+    <section
+      id={id}
+      className={"panel " + className}
+      aria-busy={loading || undefined}
+    >
       <header className="panel-head">
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
         <h2>{title}</h2>

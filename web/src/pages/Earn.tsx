@@ -14,6 +14,7 @@ import { AccountStatus } from "./shared";
 export function Earn({ state, address, busy, submit, connect }: PageProps) {
   const a = state.account.data,
     vault = state.savings.data;
+  const rate = vault?.rate.match(/^(\d+(?:\.\d+)?%)/)?.[1];
   const [spMode, setSPMode] = useState("deposit"),
     [spAmount, setSPAmount] = useState("");
   const [saveMode, setSaveMode] = useState("deposit"),
@@ -56,6 +57,7 @@ export function Earn({ state, address, busy, submit, connect }: PageProps) {
       <AccountStatus state={state} address={address} />
       <div className="two-col">
         <Panel
+          id="stability-pool"
           title="The Stability Pool"
           eyebrow="STABILITY, TOGETHER"
           loading={state.loading}
@@ -149,6 +151,7 @@ export function Earn({ state, address, busy, submit, connect }: PageProps) {
           </button>
         </Panel>
         <Panel
+          id="savings"
           title="Savings, simply"
           eyebrow="THE sIMD VAULT"
           loading={state.loading}
@@ -178,9 +181,15 @@ export function Earn({ state, address, busy, submit, connect }: PageProps) {
           <div className="details">
             <Row label="Vault assets">{fmt(vault?.assets)} IMD</Row>
             <Row label="Borrow fees to savers">{fmt(vault?.fees)} IMD</Row>
-            <Row label="Realised annualised rate">
-              <span className="rate">{vault?.rate ?? "—"}</span>
-            </Row>
+            <Row label="Realised annualised rate">{rate ?? "—"}</Row>
+            <p className="fine-print rate-note">
+              {!rate &&
+                (vault?.rate.split(";")[0] ??
+                  "Rate unavailable: waiting for chain data") + ". "}
+              Realised, not a promise. Simple rate since launch; 22,600
+              estimated blocks/day, 8,249,000/year. Block times vary. Includes
+              rounding and donations. No rate is shown before 22,600 blocks.
+            </p>
           </div>
           {a && a.shares === 0n && (
             <Message>No savings shares yet. Deposit IMD to begin.</Message>
@@ -238,11 +247,6 @@ export function Earn({ state, address, busy, submit, connect }: PageProps) {
                 : "Withdraw from savings"
               : "Connect Adena"}
           </button>
-          <p className="fine-print">
-            Realised, not a promise. Simple rate since launch; 22,600 estimated
-            blocks/day, 8,249,000/year. Block times vary. Includes rounding and
-            donations. No rate is shown before 22,600 blocks.
-          </p>
         </Panel>
       </div>
       <div className="info-strip">

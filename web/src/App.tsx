@@ -19,10 +19,12 @@ import {
   transactionLink,
 } from "./chain";
 import { attempt, fmt } from "./math";
-import { Message, Outside, shortAddress } from "./components";
+import { Message, Outside } from "./components";
 import { Borrow, Earn, Redeem, System, type PageProps } from "./pages";
 import { connect, transact, type Action } from "./wallet";
 import { useChain } from "./useChain";
+import { WalletButton } from "./WalletButton";
+import { StartHere } from "./StartHere";
 const pages = ["borrow", "earn", "redeem", "system"] as const;
 type Page = (typeof pages)[number];
 const details = {
@@ -56,7 +58,7 @@ export default function App() {
   const state = useChain(instance, address, revision);
   useEffect(() => {
     const path = "/" + page + (instance === "demo" ? "?instance=demo" : "");
-    history.replaceState(null, "", path);
+    history.replaceState(null, "", path + location.hash);
     document.title =
       details[page].name + " · Imara" + (instance === "demo" ? " DEMO" : "");
   }, [page, instance]);
@@ -177,6 +179,7 @@ export default function App() {
     busy,
     submit,
     connect: doConnect,
+    changeInstance: setInstance,
   };
   const s = state.system.data;
   const txLink = tx?.hash ? attempt(() => transactionLink(tx.hash!)) : null;
@@ -256,7 +259,6 @@ export default function App() {
             {menu ? <X /> : <Menu />}
           </button>
           <div className="breadcrumb">
-            Workspace <span>/</span>
             <strong>{details[page].name}</strong>
           </div>
           <div className="topbar-actions">
@@ -280,18 +282,17 @@ export default function App() {
               <i />
               Onyx testnet
             </span>
-            <button
-              className="wallet-button"
-              disabled={busy}
-              onClick={() => void doConnect()}
-            >
-              <Wallet size={16} />
-              {busy
-                ? "Please wait…"
-                : address
-                  ? shortAddress(address)
-                  : "Connect Adena"}
-            </button>
+            <WalletButton
+              key={address}
+              address={address}
+              busy={busy}
+              account={state.account}
+              connect={doConnect}
+              disconnect={() => {
+                setAddress(null);
+                setWalletError(null);
+              }}
+            />
           </div>
         </header>
         <main id="main" tabIndex={-1}>
@@ -342,6 +343,7 @@ export default function App() {
             </div>
           )}
           {walletError && <Message error>{walletError}</Message>}
+          <StartHere instance={instance} />
           {tx && (
             <div
               className={"transaction " + (tx.error ? "error" : "")}

@@ -9,4 +9,5 @@ export type PageProps = {
   busy: boolean;
   submit: (fn: Action, args?: string[], send?: bigint) => Promise<void>;
   connect: () => Promise<void>;
+  changeInstance: (instance: Instance) => void;
 };

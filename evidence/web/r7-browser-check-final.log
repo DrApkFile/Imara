@@ -1,0 +1,17 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('link', { name: 'System', exact: true })[22m
+
+    at navigate (/home/kingghidorah/Documents/projects/bounties/imara/web/tests/r7-check.mjs:67:55)
+    at async file:///home/kingghidorah/Documents/projects/bounties/imara/web/tests/r7-check.mjs:157:9 {
+  log: [
+    "  - waiting for getByRole('link', { name: 'System', exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.19.0
