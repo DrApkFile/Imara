@@ -113,12 +113,6 @@ func TestLiquidation_batch_preflights_coverage_is_bounded_and_frozen(cur realm, 
 	testing.SetRealm(testing.NewUserRealm(alice))
 	testing.SetOriginSend(chain.Coins{})
 	priceSource = testFeed{50000000, true}
-	oldDebt, oldColl, oldP := totalDebt, totalCollateral, spP
-	expect(t, ErrSPInsufficient, func() { LiquidateBatch(cross(cur), 2) })
-	if totalDebt != oldDebt || totalCollateral != oldColl || spP != oldP {
-		t.Fatal("insufficient batch mutated state")
-	}
-	DepositSP(cross(cur), 30000000)
 	priceSource = testFeed{0, false}
 	expect(t, ErrOracleUnavailable, func() { Liquidate(cross(cur), bob) })
 	expect(t, ErrOracleUnavailable, func() { LiquidateBatch(cross(cur), 10) })
@@ -374,35 +368,6 @@ func failSum(cur realm, subtract bool) {
 	} else {
 		sumAdd(spSum128{1<<64 - 1, 1<<64 - 1}, spSum128{1, 0})
 	}
-}
-
-func TestT02_liquidation_refuses_net_only_coverage_and_exact_full_debt_depletes_SP(cur realm, t *testing.T) {
-	fixture(cross(cur))
-	testing.SetRealm(testing.NewUserRealm(alice))
-	fundNative(1000000000)
-	OpenTrove(cross(cur), 100000000)
-	testing.SetOriginSend(chain.Coins{})
-	DepositSP(cross(cur), 20100000)
-	testing.SetRealm(testing.NewUserRealm(bob))
-	fundNative(40000000)
-	OpenTrove(cross(cur), 20000000)
-	testing.SetOriginSend(chain.Coins{})
-	priceSource = testFeed{50000000, true}
-	old := GetTrove(bob)
-	supply, reserve, reward := TotalSupply(), BalanceOf(reserveAddress), BalanceOf(bob)
-	expect(t, ErrSPInsufficient, func() { Liquidate(cross(cur), bob) })
-	expect(t, ErrSPInsufficient, func() { LiquidateBatch(cross(cur), 1) })
-	if GetTrove(bob) != old || TotalSupply() != supply || BalanceOf(reserveAddress) != reserve || BalanceOf(bob) != reward || spTotal != 20100000 {
-		t.Fatal("net-only SP coverage must fail before any state change or reward")
-	}
-	assertCustody(t)
-	testing.SetRealm(testing.NewUserRealm(alice))
-	DepositSP(cross(cur), LiquidationReserve)
-	Liquidate(cross(cur), bob)
-	if spTotal != 0 || spEpoch != 1 || TotalSupply() != supply-old.Debt || BalanceOf(alice) != 79900000 {
-		t.Fatal("full-debt burn and reserve reward on exact depletion")
-	}
-	assertCustody(t)
 }
 
 func TestINV1_supply_equals_debt_after_every_seeded_full_debt_liquidation(cur realm, t *testing.T) {

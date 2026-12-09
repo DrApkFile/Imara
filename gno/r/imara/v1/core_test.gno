@@ -29,6 +29,10 @@ func fixture(cur realm) {
 		sendGNOT(cur, alice, uint64(balance))
 	}
 	troves, troveIndex = avl.Tree{}, avl.Tree{}
+	rewardSnapshots = avl.Tree{}
+	totalStakes, totalStakesSnapshot, totalCollateralSnapshot = 0, 0, 0
+	lGNOT, lIMD = spSum128{}, spSum128{}
+	redistributedCollateral, redistributedDebt = 0, 0
 	spP, spEpoch, spScale = spPrecision, 0, 0
 	spTotal, spCollateral, unallocatedRedemptionFees = 0, 0, 0
 	spSums, spDepositors = avl.Tree{}, avl.Tree{}
@@ -68,6 +72,8 @@ func assertCore(t *testing.T) {
 			t.Fatal("dust trove")
 		}
 	}
+	debt += redistributedDebt
+	coll += redistributedCollateral
 	if debt != TotalSupply() || debt != totalDebt || coll != totalCollateral || troveIndex.Size() != troves.Size() {
 		t.Fatal("INV-1 debt/supply/index mismatch")
 	}

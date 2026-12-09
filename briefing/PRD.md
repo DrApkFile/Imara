@@ -11,14 +11,14 @@ Borrow dollars against your GNOT without selling it, from a contract nobody can 
 | P0 | IMD token (GRC20, 6 decimals), mint authority private to the Imara realm | registered in `gno.land/r/nt/grc20reg/v0` |
 | P0 | Troves: open, add/withdraw collateral, borrow more, repay, close | one trove per address |
 | P0 | Oracle adapter: Clarion `GNOT/USD` (live instance) / DemoFeed (demo instance) | fail closed |
-| P0 | Liquidation against the Stability Pool | P0 requires SP coverage, see §6 |
+| P0 | Liquidation against the Stability Pool | SP first, then redistribution; see §6 |
 | P0 | Stability Pool: deposit, withdraw, claim GNOT gains | Liquity P/S/epoch/scale accounting |
 | P0 | Redemptions: 1 IMD → $1 of GNOT from the lowest-NICR troves | sorted trove index |
 | P0 | Render dashboard (gnoweb) | home, trove, SP, savings, troves list, params |
 | P1 | Savings vault (sIMD), fed by borrow fees | feature 2 from the pitch |
 | P1 | Web app (Adena) | Borrow, Earn, Redeem, System pages |
 | P1 | IMD/GNOT pool on GnoSwap, created by script | feature 3; needs 100 GNS fee (S3) |
-| P2 | Redistribution when the SP is empty | Liquity L_GNOT/L_IMD pending rewards |
+| P0 | Redistribution when SP coverage is insufficient | Liquity L_GNOT/L_IMD pending rewards |
 | P2 | AI yield autopilot | only if P0+P1 are live by day 6 |
 | — | Recovery mode, borrower-set rates, multi-collateral | ROADMAP only |
 
@@ -94,8 +94,14 @@ Offset: the SP's IMD absorbs the FULL trove debt (including the reserve) and is 
 collateral minus the liquidator bonus as GNOT gain; the liquidator gets the 0.5% GNOT bonus
 and the existing 2 IMD reserve by transfer. The reserve is not burned again: total supply and
 aggregate trove debt both decrease by the full trove debt, preserving INV-1.
-P0 rule: if SP IMD < full debt, revert with `ERR_SP_INSUFFICIENT` (fail closed, documented).
-P2 replaces this with Liquity-style redistribution.
+SP offsets min(available deposits, full debt); collateral after bonus is split in that
+proportion. Remaining debt and collateral go to surviving troves via cumulative L_GNOT /
+L_IMD per normalized stake. Pending rewards apply on every trove touch; views include them.
+Stake = collateral * totalStakesSnapshot / totalCollateralSnapshot after a liquidation;
+snapshot both totals after each liquidation. Pending pools are included in aggregate debt
+and collateral. Fixed-point dust stays assigned to those pools; the final survivor receives
+all remaining dust. With no surviving recipient, insufficient SP coverage remains refused.
+
 
 **Redeem(amount, maxFeeBps).** Burns `amount` IMD from the caller and pays GNOT worth `amount`
 at the oracle price minus the redemption fee, taken from troves in ascending NICR order,
@@ -128,8 +134,8 @@ compounding; disclose when a display value cannot be represented.
 to coll or debt. NICR does not change with price, so the order stays valid.
 
 ## 7. Invariants (each one has a test, see AGENTS.md)
-- **INV-1 Supply.** IMD total supply == Σ trove debt. (Every IMD minted is someone's debt.)
-- **INV-2 Custody.** Realm ugnot balance == Σ trove coll + SP unclaimed gains + surplus + dust
+- **INV-1 Supply.** IMD total supply == Σ stored trove debt + pending redistribution debt. (Every IMD minted is someone's debt.)
+- **INV-2 Custody.** Realm ugnot balance == Σ stored trove coll + pending redistribution collateral + SP unclaimed gains + surplus + dust
   counter + UnallocatedRedemptionFees. Never less.
 - **INV-3 Safety.** After Open/Borrow/WithdrawColl, the trove's ICR ≥ MCR.
 - **INV-4 Mint/burn paths.** Only Open/Borrow (+fee/reserve) mint. Only Repay/Close/Redeem/

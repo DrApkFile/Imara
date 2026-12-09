@@ -9,7 +9,7 @@ func Liquidate(cur realm, who address) {
 	if icr(t.Collateral, t.Debt, price) >= MCRBps {
 		panic(ErrNotLiquidatable)
 	}
-	if spTotal < t.Debt {
+	if spTotal < t.Debt && troves.Size() == 1 {
 		panic(ErrSPInsufficient)
 	}
 	liquidateTrove(cur, who, cur.Previous().Address())
@@ -18,10 +18,19 @@ func Liquidate(cur realm, who address) {
 func liquidateTrove(cur realm, who, liquidator address) {
 	t := ownedTrove(who)
 	bonus := mulDiv(t.Collateral, LiquidatorBonusBps, 10000)
-	offsetSP(t.Debt, t.Collateral-bonus)
+	offset := t.Debt
+	if offset > spTotal {
+		offset = spTotal
+	}
+	spColl := mulDiv(t.Collateral-bonus, offset, t.Debt)
 	putTrove(who, Trove{})
+	if offset > 0 {
+		offsetSP(offset, spColl)
+	}
+	redistribute(t.Collateral-bonus-spColl, t.Debt-offset)
+	totalStakesSnapshot, totalCollateralSnapshot = totalStakes, totalCollateral
 	moveIMD(reserveAddress, liquidator, LiquidationReserve)
-	chain.Emit("trove_liquidate", "owner", string(who), "liquidator", string(liquidator), "debt_offset", u(t.Debt), "sp_collateral", u(t.Collateral-bonus), "bonus_ugnot", u(bonus), "reserve_paid", u(LiquidationReserve))
+	chain.Emit("trove_liquidate", "owner", string(who), "liquidator", string(liquidator), "debt_offset", u(offset), "sp_collateral", u(spColl), "debt_redistributed", u(t.Debt-offset), "bonus_ugnot", u(bonus), "reserve_paid", u(LiquidationReserve))
 	sendGNOT(cur, liquidator, bonus)
 }
 
@@ -34,29 +43,22 @@ func LiquidateBatch(cur realm, n int) int {
 	if n > MaxLiquidationsPerCall {
 		n = MaxLiquidationsPerCall
 	}
-	var owners [MaxLiquidationsPerCall]address
 	count := 0
-	needed := uint64(0)
-	// Preflight full SP coverage before changing any trove.
-	for i := 0; i < n && i < troveIndex.Size(); i++ {
-		_, value := troveIndex.GetByIndex(i)
+	for i := 0; i < n && troveIndex.Size() > 0; i++ {
+		_, value := troveIndex.GetByIndex(0)
 		who := value.(address)
 		t := GetTrove(who)
 		if icr(t.Collateral, t.Debt, price) >= MCRBps {
 			break
 		}
-		needed = add(needed, t.Debt)
-		owners[count] = who
+		if spTotal < t.Debt && troves.Size() == 1 {
+			break
+		}
+		liquidateTrove(cur, who, cur.Previous().Address())
 		count++
 	}
 	if count == 0 {
 		panic(ErrNotLiquidatable)
-	}
-	if spTotal < needed {
-		panic(ErrSPInsufficient)
-	}
-	for i := 0; i < count; i++ {
-		liquidateTrove(cur, owners[i], cur.Previous().Address())
 	}
 	return count
 }

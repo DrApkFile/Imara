@@ -87,3 +87,12 @@ attester below three days of total budget (90 GNOT). User prohibits transfers un
 confirming the revised plan and requires imara-dev to retain 100 GNOT. R0's code
 and measured fee boundary are complete; runway funding remains pending, not claimed.
 Evidence: evidence/review/R0. This supersedes the earlier 15-minute decision.
+
+2026-12-09 — R1: promote redistribution into required scope. Liquidations offset min(SP,
+full debt), allocate remaining collateral proportionally after bonus, then distribute the
+rest through L_GNOT/L_IMD per normalized stake with per-owner snapshots. Aggregate totals
+include unapplied rewards; all mutations and getters use effective balances. Final survivor
+receives rounding dust on touch. No recipient exists for a final underfunded liquidation,
+so it still fails closed. Snapshot total stakes and collateral after each liquidation;
+new stakes use collateral * stake snapshot / collateral snapshot. Fixed-point remainders
+remain assigned to the redistribution pool, preserving exact supply and native custody.
