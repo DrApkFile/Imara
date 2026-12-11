@@ -98,7 +98,9 @@ files under a mode-0700 temporary directory. Cleanup runs in `finally` and an Ac
 `if: always()` step removes the temporary directory on failure/cancellation as well.
 
 Runs serialize (`cancel-in-progress: false`) to avoid account-sequence races. No automatic
-broadcast retry. Schedules require the workflow on the default branch and can be delayed;
+broadcast retry. Read-only RPC requests retry three times with 1s/2s backoff;
+status, params and all three attester records are fetched concurrently and fully
+validated before signing. Schedules require the workflow on the default branch and can be delayed;
 the December 11 measurement put 900 blocks at 54m06s, leaving 9m06s over the
 requested cadence. This is an observation, not an uptime guarantee. An outage can freeze Imara.
 Check the bot logs and on-chain `GetPrice` after enabling the workflow, and monitor gas balances.

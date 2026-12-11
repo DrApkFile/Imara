@@ -216,3 +216,10 @@ plus 0.025 GNOT fee; command and amount displayed first. Confirmed at height
 This changes the projected dev balance after attester funding to 221.010754 GNOT;
 attester targets and approved testnet windows remain as above. Initial unknown
 outcome and the pre-retry on-chain reconciliation are retained in evidence.
+
+2026-12-11 — First early hosted run 48885455009 refused during RPC preflight
+with a read timeout, before any submission. Retain that failure. Retry read-only
+RPC requests up to three times with 1s/2s backoff; fetch status, parameters and
+the three attester records concurrently. Validate every result before signing.
+Provider quote rules and transaction broadcasting are unchanged: no retry of an
+unknown broadcast, and every new round must collect a new market quorum.

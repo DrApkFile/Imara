@@ -76,6 +76,8 @@ Parameters are constants in code. There is no admin setter in the live instance.
   2026-12-19 00:00 UTC (December 17–18). Both automatic and dispatched runs refuse
   submissions outside these windows, including a per-submission cutoff check.
   It restores mnemonic Secrets into a temporary keybase and removes it on every exit.
+  Read-only RPC requests retry up to three times with backoff; preflight reads run
+  concurrently. No unknown transaction broadcast is automatically retried.
   Final judging targets mainnet per the user's December 11 update; these attester
   windows and funds are testnet-only. No mainnet deployment is part of this task.
   Budget at most 0.625 GNOT/call (0.025 gas + enforced 0.6 storage cap), 32 calls/day:

@@ -15,6 +15,7 @@ import subprocess
 import sys
 import time
 from urllib.parse import urlencode
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 import schedule
@@ -157,10 +158,20 @@ def collect(sources=None):
          rounding='floor', fetched_at=int(time.time()))
     return quotes, median, fixed
 
+def rpc_read(path, label):
+    for attempt in range(3):
+        try:
+            return fetch_json(RPC + path)
+        except (OSError, URLError) as error:
+            emit('rpc_read_failed', request=label, attempt=attempt + 1, reason=str(error))
+            if attempt == 2:
+                raise Refused(label + ': Onyx RPC read failed after three attempts') from None
+            time.sleep(2 ** attempt)
+
 def rpc_query(expression):
-    url = RPC + '/abci_query?' + urlencode({'path': json.dumps('vm/qeval'),
-                                          'data': '0x' + (REALM + '.' + expression).encode().hex()})
-    raw = fetch_json(url)
+    path = '/abci_query?' + urlencode({'path': json.dumps('vm/qeval'),
+                                       'data': '0x' + (REALM + '.' + expression).encode().hex()})
+    raw = rpc_read(path, expression)
     response = raw['result']['response']
     base = response.get('ResponseBase', response)
     if base.get('Error') or base.get('error'):
@@ -213,10 +224,16 @@ def check_runways(gnokey, keybase, allow_low=False):
     return balances
 
 def preflight(gnokey, keybase):
-    status = fetch_json(RPC + '/status')['result']
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        status_job = pool.submit(rpc_read, '/status', 'chain status')
+        params_job = pool.submit(rpc_query, 'GetParams()')
+        attester_jobs = {name: pool.submit(rpc_query, 'GetAttester(' + json.dumps(address) + ')')
+                         for name, address in KEYS}
+        status = status_job.result()['result']
+        params = params_job.result()
+        attesters = {name: job.result() for name, job in attester_jobs.items()}
     if status['node_info']['network'] != CHAIN or status['sync_info']['catching_up']:
         raise Refused('RPC is on the wrong chain or catching up')
-    params = rpc_query('GetParams()')
     values = ints(params)
     if len(values) != 13 or values[1] != 3 or values[2] <= 0:
         raise Refused('unexpected Clarion parameters')
@@ -229,7 +246,7 @@ def preflight(gnokey, keybase):
     for name, address in KEYS:
         if f'{name} (local) - addr: {address} ' not in listing.stdout:
             raise Refused(name + ': key does not match expected testnet address')
-        text = rpc_query('GetAttester(' + json.dumps(address) + ')')
+        text = attesters[name]
         state = ints(text)
         if len(state) != 4 or '(true bool)' not in text or state[0] < values[2] or state[1] != 0:
             raise Refused(name + ': stake missing, insufficient, or unbonding')

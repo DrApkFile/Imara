@@ -1,0 +1,38 @@
+# Early Onyx attester operation — December 11
+
+User-approved schedule: 45-minute cadence through December 16 at 13:00 UTC,
+then pause; fallback December 17 at 12:00 through December 19 at 00:00 UTC.
+Market median only, at least two distinct fresh sources, maximum 3% spread.
+No protocol changes or mainnet operations.
+
+## Funding and validation
+
+`balances-before.json` records the 620-GNOT dev balance and three attester balances
+shown to the user. `funding-plan.json` uses 149 primary + 48 fallback + 32 reserve
+rounds at a maximum 0.625 GNOT each. The three `*-funding.json` files record the
+confirmed transfers and verified balance deltas; `balances-after-funding.json`
+shows 143.125 GNOT per attester and 221.010754 GNOT in dev after the additional
+user-requested 100 GNOT transfer. Its initial timeout, on-chain reconciliation
+and successful retry are retained separately. No uncertain transaction was
+repeated without reconciliation.
+
+`freshness-before.json` measures the actual 900-block window at 54m06s. The
+requested 45-minute cadence leaves 9m06s at that observed block rate; hosted
+schedules can be delayed and are not a guarantee of uninterrupted availability.
+
+Initial verification: 34 attester tests, 243 Gno tests, 146 web tests; lint and
+build pass. Read-retry follow-up: 38 attester tests and 243 Gno tests pass.
+Raw logs and exact commands/counts are in `verification.json`.
+
+## Retained first attempt and market preview
+
+[Hosted attempt 48885455009](https://github.com/DrApkFile/Imara/actions/runs/48885455009)
+passed the window gate and safeguard tests, then refused on an RPC preflight
+read timeout before collecting quotes or submitting prices. Cleanup succeeded.
+`first-run-status.json` and `first-run-failure.log` retain the public result.
+The follow-up adds three attempts with 1s/2s backoff for read-only RPC requests
+and fetches status, params and attester records in parallel. Broadcasts retain
+no automatic retry after an uncertain outcome.
+
+`market-preview.log` is a fresh read-only preview that refused source spread
+above 3%. It submitted nothing; no guard or source was bypassed.
