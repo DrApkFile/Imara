@@ -14,6 +14,31 @@ available. The wallet dropdown reads GNOT and the selected instance's IMD from
 Onyx, copies the public address, and disconnects the app session. Disconnecting
 does not revoke the site's permission in the Adena extension.
 
+## Returning wallets and independent reads
+
+The URL (`?instance=demo` or `?instance=live`) wins over the saved instance.
+Page paths and unfinished Borrow, Earn and Redeem inputs survive reloads;
+drafts are separate for each instance and page, and clear only after an included
+successful transaction. Storage failures are caught so the current visit works.
+Only the connection flag and public address are remembered. Returning sessions
+wait up to three seconds for Adena and call `GetAccount` silently. The same
+address on `onyx-1` is required; a locked, missing, changed or revoked wallet
+clears the remembered connection without a popup or error. Disconnect clears it.
+
+New wallets normally have no trove and zero IMD, SP and sIMD balances. Each field
+updates independently; a failed field stays `—` with the exact read in a small
+Details line. Oracle health is independent of aggregate dashboard totals. Reads
+are limited to four in flight, with price, parameters and GNOT balance queued
+first. Optional SP, savings and IMD reads do not disable Open. A missing price,
+parameter or native balance is identified explicitly. After transaction inclusion,
+the client waits for a later block before refreshing all reads automatically.
+
+At a fresh Demo price of $1, borrowing 3 IMD adds a 0.015 IMD fee and 0.5 IMD
+reserve. The 150% minimum therefore needs **5.2725 GNOT**, plus transaction
+costs: 5 GNOT / 3 IMD is below MCR; 6 GNOT / 3 IMD is valid. A stale DemoFeed
+still correctly blocks price-dependent actions. It is separate from missing
+position data.
+
 ## Run locally
 
 From `web/` with Node 22.12+ (verified with Node 24):

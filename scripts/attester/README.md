@@ -133,3 +133,19 @@ R6 final verification: [manual run 48301836714](https://github.com/DrApkFile/Ima
 passed under the prior December 9 funding plan, preserved in
 [funding history](../../evidence/attester-start-forward/funding-before.md).
 The December 11 plan supersedes that schedule and shortfall.
+
+## Automatic Vercel price proof
+
+After a successful market-only round and keybase cleanup, the workflow checks
+`https://imara-omega.vercel.app/system?instance=live` against real RPC responses.
+It requires an available price and 3/3 fresh samples, then captures System and
+Borrow desktop screenshots and a Borrow mobile screenshot. The pinned artifact
+action retains `imara-live-price-<run-id>-<attempt>` for seven days, with
+`vercel-live-price.json` and `live-price-vercel-*.png`. Browser verification has
+no wallet or signing capability. A failed public-site check retains its diagnostic
+screenshot and marks the run failed; it never changes a price or resubmits a tx.
+
+The December 11 third attempt passed funded-key/RPC preflight but refused
+CoinGecko/CMC disagreement over 3%. The workflow remains armed and collects new
+quotes each round. Until a batch passes and the three keys submit successfully,
+there is no new live price proof to claim. Raw runs: `evidence/attester-start-forward/`.

@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-11T22:55:44.894143+00:00",
+  "checks": {
+    "web_lint": {
+      "exit_code": 0
+    },
+    "web_build": {
+      "exit_code": 0
+    },
+    "web_tests": {
+      "exit_code": 0,
+      "passed": 165
+    },
+    "gno_tests": {
+      "exit_code": 0,
+      "passed": 243
+    },
+    "attester_tests": {
+      "exit_code": 0,
+      "passed": 38
+    }
+  },
+  "browser_scenarios": {
+    "chromium": {
+      "scenarios": 11,
+      "real_broadcasts": 0
+    },
+    "firefox": {
+      "scenarios": 11,
+      "real_broadcasts": 0
+    },
+    "webkit": {
+      "scenarios": 11,
+      "real_broadcasts": 0
+    }
+  },
+  "production_verification": "Recorded separately after Vercel deployment; local browser scenarios use explicit fixtures."
+}

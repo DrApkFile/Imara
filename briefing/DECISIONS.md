@@ -223,3 +223,28 @@ RPC requests up to three times with 1s/2s backoff; fetch status, parameters and
 the three attester records concurrently. Validate every result before signing.
 Provider quote rules and transaction broadcasting are unchanged: no retry of an
 unknown broadcast, and every new round must collect a new market quorum.
+
+2026-12-11 — User-requested fresh-account and reload fixes (web only): reproduce
+with the newly funded g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf address.
+Direct Demo3 reads confirm 100 GNOT, BalanceOf=0 and GetTrove={0,0}; params
+parse normally. Multiple other account reads time out intermittently. The UI's
+all-or-nothing account Promise.all discards good fields on any failure. Preserve
+each field independently, keep unavailable fields unknown, and show exact failed
+reads in small details. Open validation depends on fresh price, params and native
+balance; optional SP/savings/IMD reads do not disable it. Isolate oracle health
+from aggregate dashboard reads and bound browser RPC concurrency.
+
+Persist instance (URL first, then localStorage), page drafts and the connection
+flag/address only, with storage exceptions handled. Silent restore calls only
+GetAccount after up to 3s injection wait; matching Onyx address required. No
+popup or error on failed restore; disconnect clears it. Clear the relevant form
+only after confirmed successful transaction and a subsequent observed block,
+then refresh every chain read. No keys or signing approvals are persisted.
+
+2026-12-11 — The third early attester run passes RPC preflight but refuses fresh
+CoinGecko/CMC spread above 3%; retain the refusal and do not loosen that guard.
+After a successful round, remove the ephemeral keybase first, then automatically
+verify the public Live Vercel page and capture desktop/mobile screenshots. Upload
+the read-only proof as a seven-day Actions artifact; no browser wallet or signing
+capability is involved. This records the requested price proof even if the first
+acceptable market batch occurs after this interactive session.

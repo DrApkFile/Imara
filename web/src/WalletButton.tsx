@@ -81,6 +81,14 @@ export function WalletButton({
             </div>
           </dl>
           {account.error && <p className="fine-print">{account.error}</p>}
+          {(["native", "balance"] as const).map(
+            (field) =>
+              account.data?.errors?.[field] && (
+                <p className="fine-print read-details" key={field}>
+                  Read details: {account.data.errors[field]}
+                </p>
+              ),
+          )}
           <button className="text-button" onClick={() => void copy()}>
             <Copy size={15} />
             Copy address

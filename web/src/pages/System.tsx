@@ -40,7 +40,8 @@ export function System({ state, instance, address, busy, submit }: PageProps) {
         ? page.reading
         : { data: null, error: null };
   const s = state.system.data,
-    p = state.params.data;
+    p = state.params.data,
+    o = state.oracle.data;
   const tcr = s?.available
     ? attempt(() => ratio(s.collateral, s.debt, s.price))
     : null;
@@ -65,9 +66,9 @@ export function System({ state, instance, address, busy, submit }: PageProps) {
       <div className="metrics-grid">
         <Stat
           label="GNOT / USD"
-          value={s?.available ? "$" + fmt(s.price, 8, 8) : "—"}
+          value={o?.available ? "$" + fmt(o.price, 8, 8) : "—"}
           note={
-            s?.available
+            o?.available
               ? "Freshness enforced by the oracle"
               : "Fresh price unavailable"
           }
@@ -88,12 +89,12 @@ export function System({ state, instance, address, busy, submit }: PageProps) {
           title="The source of truth"
           eyebrow="ORACLE & PARAMETERS"
           loading={state.loading}
-          error={state.params.error || state.system.error}
+          error={state.params.error || state.oracle.error}
         >
           <Row label="Price source">
-            <span className="rate">{s?.source ?? "—"}</span>
+            <span className="rate">{o?.source ?? "—"}</span>
           </Row>
-          <Row label="Observed block">{s?.height ?? "—"}</Row>
+          <Row label="Observed block">{o?.height ?? "—"}</Row>
           <Row label="Fresh samples">
             {state.freshness.data
               ? state.freshness.data.fresh +

@@ -1,5 +1,6 @@
 import { config, type Instance } from "./config";
 import { errorText, validAddress } from "./chain";
+import { store, stored, walletKey } from "./persistence";
 export type WalletAccount = { address: string; chainId: string; coins: string };
 export type WalletResponse<T> = {
   code: number;
@@ -108,7 +109,42 @@ export async function connect() {
   } catch (error) {
     if (!alreadyConnected(error)) throw error;
   }
-  return getAccount();
+  const account = await getAccount();
+  rememberConnection(account.address);
+  return account;
+}
+export function rememberConnection(address: string) {
+  store(walletKey, { connected: true, address });
+}
+export function forgetConnection() {
+  store(walletKey, null);
+}
+export async function restoreConnection(
+  isCurrent = () => true,
+): Promise<WalletAccount | null> {
+  const saved = stored(walletKey);
+  if (
+    !saved ||
+    typeof saved !== "object" ||
+    !("connected" in saved) ||
+    saved.connected !== true ||
+    !("address" in saved) ||
+    typeof saved.address !== "string" ||
+    !validAddress(saved.address)
+  ) {
+    forgetConnection();
+    return null;
+  }
+  try {
+    await waitForAdena();
+    if (!isCurrent()) return null;
+    const current = await getAccount();
+    if (isCurrent() && current.address === saved.address) return current;
+  } catch {
+    /* A silent restore must never open a connection prompt or show an error. */
+  }
+  if (isCurrent()) forgetConnection();
+  return null;
 }
 export const functions = [
   "OpenTrove",

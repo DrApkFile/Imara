@@ -1,7 +1,7 @@
-import type { Freshness, Reading, System } from "./chain";
+import type { Freshness, Oracle, Reading } from "./chain";
 import { fmt } from "./math";
 
-export function chainStatus(system: Reading<System>) {
+export function chainStatus(system: Reading<Oracle>) {
   return system.error
     ? "unreachable"
     : system.data
@@ -18,8 +18,8 @@ export function ChainNotice({
   sourceLabel = "GNOT/USD",
   retry,
 }: {
-  system: Reading<System>;
-  cached?: System | null;
+  system: Reading<Oracle>;
+  cached?: Oracle | null;
   freshness?: Reading<Freshness>;
   sourceLabel?: string;
   retry: () => void;
@@ -39,11 +39,10 @@ export function ChainNotice({
           <p>{system.error}. Oracle status could not be verified.</p>
           {cached && (
             <p>
-              Last successful snapshot · block {cached.height}:{" "}
-              {fmt(cached.collateral)} GNOT collateral, {fmt(cached.debt)} IMD
-              debt. Historical price:{" "}
-              {cached.available ? "$" + fmt(cached.price, 8, 8) : "—"}. Cached
-              data is for reference; transaction previews require fresh reads.
+              Last successful snapshot · block {cached.height}: Historical
+              price: {cached.available ? "$" + fmt(cached.price, 8, 8) : "—"}.
+              Cached data is for reference; transaction previews require fresh
+              reads.
             </p>
           )}
           <button className="secondary" onClick={retry}>

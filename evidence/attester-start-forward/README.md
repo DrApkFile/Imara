@@ -36,3 +36,19 @@ no automatic retry after an uncertain outcome.
 
 `market-preview.log` is a fresh read-only preview that refused source spread
 above 3%. It submitted nothing; no guard or source was bypassed.
+
+## Subsequent attempts
+
+The second hosted attempt (48886862712) exhausted read-only RPC retries before
+posting; `second-run-*` retains its result. The third (48889975572) passed all
+preflight checks with 143.125 GNOT per key, then refused fresh CoinGecko/CMC
+spread above 3%; Kraken's latest trade was stale. `third-run-*` retains those
+quotes, timestamps and refusal. No submission event occurred in these attempts.
+The enforced market guard is unchanged. The workflow now captures a public
+Vercel price proof after successful submission and after deleting temporary keys;
+the seven-day Actions artifact is named `imara-live-price-<run-id>-<attempt>`.
+
+The auxiliary transfer-readback checker encountered RPC timeouts and an initial
+hash-format comparison error; these diagnostics are separate from the successful
+CLI transfer confirmations and verified bank balance deltas. No funds moved in
+those additional read-only checks.

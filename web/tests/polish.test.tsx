@@ -15,6 +15,9 @@ function fixture(): PageProps {
     submit: async () => {},
     changeInstance: () => {},
     state: {
+      get oracle(): PageProps["state"]["oracle"] {
+        return this.system;
+      },
       loading: false,
       params: {
         error: null,

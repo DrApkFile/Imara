@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowDownUp, ShieldCheck, Leaf } from "lucide-react";
 import { config } from "../config";
+import { useDraft } from "../persistence";
 import { errorText, parseParams, render, system } from "../chain";
 import {
   add,
@@ -24,15 +25,29 @@ export function Borrow(props: PageProps) {
     props;
   const { data: a } = state.account,
     { data: p } = state.params,
-    { data: s } = state.system;
-  const [coll, setColl] = useState("");
-  const [borrow, setBorrow] = useState("2");
-  const [adjust, setAdjust] = useState("");
-  const [action, setAction] = useState<Action>("AddColl");
+    { data: s } = state.oracle;
+  const [draft, setDraft] = useDraft("borrow", instance, {
+    coll: "",
+    borrow: "2",
+    adjust: "",
+    action: "AddColl",
+  });
+  const { coll, borrow, adjust } = draft;
+  const action = (
+    ["AddColl", "WithdrawColl", "Borrow", "Repay", "CloseTrove"].includes(
+      draft.action,
+    )
+      ? draft.action
+      : "AddColl"
+  ) as Action;
+  const setColl = (coll: string) => setDraft({ coll });
+  const setBorrow = (borrow: string) => setDraft({ borrow });
+  const setAdjust = (adjust: string) => setDraft({ adjust });
+  const setAction = (action: Action) => setDraft({ action });
   const [edited, setEdited] = useState({
-    coll: false,
-    borrow: false,
-    adjust: false,
+    coll: coll !== "",
+    borrow: borrow !== "2",
+    adjust: adjust !== "",
   });
   const [demoMinimum, setDemoMinimum] = useState<{
     value: bigint | null;
@@ -50,7 +65,7 @@ export function Borrow(props: PageProps) {
       return c !== null && b !== null && b > 0n
         ? { collateral: c, debt: borrowDebt(b, p), charge: fee(b, p.borrowFee) }
         : null;
-    if (!a) return null;
+    if (!a || a.collateral === null || a.debt === null) return null;
     let collateral = a.collateral,
       debt = a.debt;
     if (action === "CloseTrove")
@@ -63,7 +78,8 @@ export function Borrow(props: PageProps) {
     }
     if (action === "Borrow") debt = add(debt, add(n, fee(n, p.borrowFee)));
     if (action === "Repay") {
-      if (n > debt - p.reserve || n > a.balance) return null;
+      if (a.balance === null || n > debt - p.reserve || n > a.balance)
+        return null;
       debt -= n;
     }
     return {
@@ -80,11 +96,14 @@ export function Borrow(props: PageProps) {
     preview && p
       ? attempt(() => liquidationPrice(preview.collateral, preview.debt, p.mcr))
       : null;
+  const collateral = a?.collateral,
+    debt = a?.debt;
   const currentICR =
-    a && s?.available
-      ? attempt(() => ratio(a.collateral, a.debt, s.price))
+    collateral != null && debt != null && s?.available
+      ? attempt(() => ratio(collateral, debt, s.price))
       : null;
-  const needed = a && p && a.debt ? a.debt - p.reserve : 0n;
+  const needed =
+    a?.debt != null && p ? (a.debt ? a.debt - p.reserve : 0n) : null;
   const min =
     s?.available && p
       ? attempt(() =>
@@ -135,11 +154,13 @@ export function Borrow(props: PageProps) {
   }, [expensiveLive, s?.height]);
   let reason: string | null = !address
     ? "Connect Adena to continue"
-    : !a || !p
-      ? "Position or parameters unavailable"
-      : !preview
-        ? "Enter a valid positive amount (up to 6 decimals)"
-        : null;
+    : !p
+      ? "Parameters unavailable — retry the chain read"
+      : a?.native == null
+        ? "GNOT balance unavailable — retry the chain read"
+        : !preview
+          ? "Enter a valid positive amount (up to 6 decimals)"
+          : null;
   if (!reason && preview && p && a) {
     if ((!open || risky) && !s)
       reason = "Price could not be verified. Retry the Onyx connection.";
@@ -152,11 +173,27 @@ export function Borrow(props: PageProps) {
     else if ((!open || risky) && (icr === null || icr < p.mcr))
       reason =
         "Collateral ratio must meet the " + fmt(p.mcr, 2, 0) + "% minimum";
-    else if (open && action === "CloseTrove" && a.balance < needed)
+    else if (
+      open &&
+      (action === "CloseTrove" || action === "Repay") &&
+      a.balance === null
+    )
+      reason = "IMD balance unavailable — retry the chain read";
+    else if (
+      open &&
+      action === "CloseTrove" &&
+      a.balance !== null &&
+      needed !== null &&
+      a.balance < needed
+    )
       reason = "You need " + fmt(needed - a.balance) + " more IMD to close";
     else if (
-      (!open && c !== null && c > a.native) ||
-      (open && action === "AddColl" && n !== null && n > a.native)
+      (!open && c !== null && a.native !== null && c > a.native) ||
+      (open &&
+        action === "AddColl" &&
+        n !== null &&
+        a.native !== null &&
+        n > a.native)
     )
       reason = "Insufficient GNOT for collateral";
   }
@@ -205,7 +242,14 @@ export function Borrow(props: PageProps) {
           eyebrow={open ? "YOUR BORROWING POSITION" : "OPEN A TROVE"}
         >
           <AccountStatus state={state} address={address} />
-          {state.params.error && <Message error>{state.params.error}</Message>}
+          {state.params.error && (
+            <>
+              <Message error>Parameters unavailable.</Message>
+              <p className="fine-print read-details">
+                Read details: {state.params.error}
+              </p>
+            </>
+          )}
           {open ? (
             <>
               <label className="select-label" htmlFor="adjust-action">
@@ -297,7 +341,7 @@ export function Borrow(props: PageProps) {
             )}
           <button
             className="primary full"
-            disabled={busy || state.loading || (!!address && !!reason)}
+            disabled={busy || (!!address && !!reason)}
             onClick={() => void go()}
           >
             {busy
@@ -341,25 +385,23 @@ export function Borrow(props: PageProps) {
                   ? fmt(currentICR, 2, 2) + "%"
                   : "—"}
               </Row>
-              <Row label="IMD needed to close">
-                {a && p ? fmt(needed) : "—"} IMD
-              </Row>
+              <Row label="IMD needed to close">{fmt(needed)} IMD</Row>
               <Row label="Your IMD balance">{fmt(a?.balance)} IMD</Row>
               <Row label="Shortfall to close">
-                {a && p
+                {needed !== null && a?.balance != null
                   ? fmt(needed > a.balance ? needed - a.balance : 0n)
                   : "—"}{" "}
                 IMD
               </Row>
               <Row label="Available GNOT">{fmt(a?.native)} GNOT</Row>
             </div>
-            {a && p && needed > a.balance && (
+            {needed !== null && a?.balance != null && needed > a.balance && (
               <Message>
                 The borrowing fee is part of your debt. Obtain the additional
                 IMD before closing.
               </Message>
             )}
-            {a && a.surplus > 0n && (
+            {a?.surplus != null && a.surplus > 0n && (
               <button
                 className="secondary full"
                 disabled={busy}

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { ArrowDownUp } from "lucide-react";
 import { realmLink } from "../config";
 import { errorText } from "../chain";
@@ -13,6 +12,7 @@ import {
 } from "../components";
 import type { PageProps } from "./types";
 import { AccountStatus } from "./shared";
+import { useDraft } from "../persistence";
 
 export function Redeem({
   state,
@@ -22,7 +22,9 @@ export function Redeem({
   connect,
   instance,
 }: PageProps) {
-  const [amount, setAmount] = useState("");
+  const [draft, setDraft] = useDraft("redeem", instance, { amount: "" });
+  const amount = draft.amount;
+  const setAmount = (amount: string) => setDraft({ amount });
   const n = units(amount);
   const s = state.system.data,
     p = state.params.data,
@@ -37,7 +39,10 @@ export function Redeem({
     problem = errorText(e);
   }
   const valid =
-    !!preview && preview.actual > 0n && !!a && a.balance >= preview.actual;
+    !!preview &&
+    preview.actual > 0n &&
+    a?.balance != null &&
+    a.balance >= preview.actual;
   return (
     <>
       <div className="page-heading compact">
@@ -86,14 +91,12 @@ export function Redeem({
               minimum debt, eligibility or the 20-trove limit.
             </Message>
           )}
-          {preview && a && a.balance < preview.actual && (
+          {preview && a?.balance != null && a.balance < preview.actual && (
             <Message error>Insufficient IMD balance.</Message>
           )}
           <button
             className="primary full"
-            disabled={
-              busy || state.loading || !s?.available || (!!address && !valid)
-            }
+            disabled={busy || !s?.available || (!!address && !valid)}
             onClick={() =>
               address
                 ? n !== null &&

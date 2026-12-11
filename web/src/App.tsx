@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDownUp,
   BookOpen,
@@ -17,11 +17,19 @@ import {
   errorText,
   hashHex,
   transactionLink,
+  waitForNextBlock,
 } from "./chain";
 import { attempt, fmt } from "./math";
 import { Message, Outside } from "./components";
 import { Borrow, Earn, Redeem, System, type PageProps } from "./pages";
-import { connect, transact, type Action } from "./wallet";
+import {
+  connect,
+  forgetConnection,
+  restoreConnection,
+  transact,
+  type Action,
+} from "./wallet";
+import { clearDraft, initialInstance, instanceKey, store } from "./persistence";
 import { useChain } from "./useChain";
 import { WalletButton } from "./WalletButton";
 import { ChainNotice, chainStatus } from "./ChainNotice";
@@ -41,10 +49,10 @@ function initialPage(): Page {
 export default function App() {
   const [page, setPage] = useState<Page>(initialPage);
   const [instance, setInstance] = useState<Instance>(() =>
-    new URLSearchParams(location.search).get("instance") === "demo"
-      ? "demo"
-      : "live",
+    initialInstance(location.search),
   );
+  const walletEpoch = useRef(0);
+  const [formVersions, setFormVersions] = useState<Record<string, number>>({});
   const [address, setAddress] = useState<string | null>(null),
     [revision, setRevision] = useState(0),
     [busy, setBusy] = useState(false),
@@ -58,7 +66,8 @@ export default function App() {
   } | null>(null);
   const state = useChain(instance, address, revision);
   useEffect(() => {
-    const path = "/" + page + (instance === "demo" ? "?instance=demo" : "");
+    const path = "/" + page + "?instance=" + instance;
+    store(instanceKey, instance);
     history.replaceState(null, "", path + location.hash);
     document.title =
       details[page].name + " · Imara" + (instance === "demo" ? " DEMO" : "");
@@ -66,14 +75,21 @@ export default function App() {
   useEffect(() => {
     const restore = () => {
       setPage(initialPage());
-      setInstance(
-        new URLSearchParams(location.search).get("instance") === "demo"
-          ? "demo"
-          : "live",
-      );
+      setInstance(initialInstance(location.search));
     };
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
+  }, []);
+  useEffect(() => {
+    let cancelled = false;
+    const epoch = walletEpoch.current;
+    const current = () => !cancelled && walletEpoch.current === epoch;
+    void restoreConnection(current).then((user) => {
+      if (current() && user) setAddress(user.address);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
   useEffect(() => {
     const timer = setInterval(() => {
@@ -82,6 +98,7 @@ export default function App() {
     return () => clearInterval(timer);
   }, [busy]);
   const doConnect = useCallback(async () => {
+    walletEpoch.current++;
     setWalletError(null);
     setBusy(true);
     try {
@@ -97,6 +114,7 @@ export default function App() {
     async (fn: Action, args: string[] = [], send = 0n) => {
       if (!address || busy) return;
       const selected = instance;
+      const formPage = page;
       setBusy(true);
       setWalletError(null);
       setTx({
@@ -120,18 +138,12 @@ export default function App() {
             "Adena returned no transaction hash. Check wallet history before retrying.",
           );
         hashHex(result.hash);
-        let confirmed = false,
+        let confirmedHeight: string | null = null,
           lastError = "";
         for (let attempt = 0; attempt < 12; attempt++) {
           try {
             const height = await confirmTransaction(result.hash);
-            setTx({
-              hash: result.hash,
-              status: "Confirmed at block " + height + ".",
-              instance: selected,
-              error: false,
-            });
-            confirmed = true;
+            confirmedHeight = height;
             break;
           } catch (e) {
             lastError = errorText(e);
@@ -139,7 +151,46 @@ export default function App() {
             await new Promise((r) => setTimeout(r, 2000));
           }
         }
-        if (!confirmed)
+        if (confirmedHeight) {
+          clearDraft(formPage, selected);
+          const form = selected + ":" + formPage;
+          setFormVersions((previous) => ({
+            ...previous,
+            [form]: (previous[form] ?? 0) + 1,
+          }));
+          setTx({
+            hash: result.hash,
+            status:
+              "Confirmed at block " +
+              confirmedHeight +
+              ". Waiting for the next block to refresh balances…",
+            instance: selected,
+            error: false,
+          });
+          try {
+            await waitForNextBlock(confirmedHeight);
+            setTx({
+              hash: result.hash,
+              status:
+                "Confirmed at block " +
+                confirmedHeight +
+                ". Automatic balance refresh requested.",
+              instance: selected,
+              error: false,
+            });
+          } catch (error) {
+            setTx({
+              hash: result.hash,
+              status:
+                "Confirmed at block " +
+                confirmedHeight +
+                ". " +
+                errorText(error),
+              instance: selected,
+              error: false,
+            });
+          }
+        } else
           setTx({
             hash: result.hash,
             status:
@@ -161,15 +212,11 @@ export default function App() {
         setBusy(false);
       }
     },
-    [address, busy, instance],
+    [address, busy, instance, page],
   );
   const changePage = (p: Page) => {
     if (p !== page)
-      history.pushState(
-        null,
-        "",
-        "/" + p + (instance === "demo" ? "?instance=demo" : ""),
-      );
+      history.pushState(null, "", "/" + p + "?instance=" + instance);
     setPage(p);
     setMenu(false);
   };
@@ -182,8 +229,9 @@ export default function App() {
     connect: doConnect,
     changeInstance: setInstance,
   };
-  const s = state.system.data;
-  const health = chainStatus(state.system);
+  const s = state.oracle.data;
+  const health = chainStatus(state.oracle);
+  const formKey = instance + ":" + (formVersions[instance + ":" + page] ?? 0);
   const txLink = tx?.hash ? attempt(() => transactionLink(tx.hash!)) : null;
   return (
     <div className="app-shell">
@@ -216,7 +264,7 @@ export default function App() {
             return (
               <a
                 key={p}
-                href={"/" + p + (instance === "demo" ? "?instance=demo" : "")}
+                href={"/" + p + "?instance=" + instance}
                 onClick={(e) => {
                   e.preventDefault();
                   changePage(p);
@@ -291,6 +339,8 @@ export default function App() {
               account={state.account}
               connect={doConnect}
               disconnect={() => {
+                walletEpoch.current++;
+                forgetConnection();
                 setAddress(null);
                 setWalletError(null);
               }}
@@ -333,8 +383,8 @@ export default function App() {
           <ChainNotice
             freshness={state.freshness}
             sourceLabel={instance === "demo" ? "DemoFeed" : "GNOT/USD"}
-            system={state.system}
-            cached={state.cached?.system.data}
+            system={state.oracle}
+            cached={state.cached?.oracle.data}
             retry={() => setRevision((value) => value + 1)}
           />
           {walletError && <Message error>{walletError}</Message>}
@@ -363,11 +413,11 @@ export default function App() {
             </div>
           )}
           {page === "borrow" ? (
-            <Borrow {...props} />
+            <Borrow key={formKey} {...props} />
           ) : page === "earn" ? (
-            <Earn {...props} />
+            <Earn key={formKey} {...props} />
           ) : page === "redeem" ? (
-            <Redeem {...props} />
+            <Redeem key={formKey} {...props} />
           ) : (
             <System key={instance} {...props} />
           )}
@@ -379,9 +429,9 @@ export default function App() {
             <span>
               {s?.height
                 ? "Observed block " + s.height
-                : state.cached?.system.data
+                : state.cached?.oracle.data
                   ? "Last successful snapshot · block " +
-                    state.cached.system.data.height
+                    state.cached.oracle.data.height
                   : "Awaiting chain data"}{" "}
               · {instance === "demo" ? "DEMO3" : "LIVE V2"}
               <br />

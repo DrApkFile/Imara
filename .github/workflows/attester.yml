@@ -71,3 +71,23 @@ jobs:
           if [[ -n "${IMARA_ATTESTER_TEMP:-}" ]]; then
             rm -rf -- "$IMARA_ATTESTER_TEMP"
           fi
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install public web verification tools
+        run: npm ci --prefix web
+      - name: Verify Live price on Vercel and capture screenshots
+        id: live-verification
+        env:
+          IMARA_PRICE_OUTPUT: ${{ runner.temp }}/imara-live-price
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: node web/tests/verify-live-price.mjs
+      - name: Retain public Vercel price proof
+        if: always() && steps.live-verification.outcome != 'skipped'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: imara-live-price-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/imara-live-price
+          if-no-files-found: error
+          retention-days: 7

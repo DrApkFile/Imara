@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Droplets, Leaf, ShieldCheck } from "lucide-react";
 import {
   assetsForShares,
@@ -10,15 +9,32 @@ import {
 import { Amount, Message, Panel, Row, Stat } from "../components";
 import type { PageProps } from "./types";
 import { AccountStatus } from "./shared";
+import { useDraft } from "../persistence";
 
-export function Earn({ state, address, busy, submit, connect }: PageProps) {
+export function Earn({
+  state,
+  address,
+  busy,
+  submit,
+  connect,
+  instance,
+}: PageProps) {
   const a = state.account.data,
     vault = state.savings.data;
   const rate = vault?.rate.match(/^(\d+(?:\.\d+)?%)/)?.[1];
-  const [spMode, setSPMode] = useState("deposit"),
-    [spAmount, setSPAmount] = useState("");
-  const [saveMode, setSaveMode] = useState("deposit"),
-    [saveAmount, setSaveAmount] = useState("");
+  const [draft, setDraft] = useDraft("earn", instance, {
+    spMode: "deposit",
+    spAmount: "",
+    saveMode: "deposit",
+    saveAmount: "",
+  });
+  const { spAmount, saveAmount } = draft;
+  const spMode = draft.spMode === "withdraw" ? "withdraw" : "deposit";
+  const saveMode = draft.saveMode === "withdraw" ? "withdraw" : "deposit";
+  const setSPMode = (spMode: string) => setDraft({ spMode });
+  const setSPAmount = (spAmount: string) => setDraft({ spAmount });
+  const setSaveMode = (saveMode: string) => setDraft({ saveMode });
+  const setSaveAmount = (saveAmount: string) => setDraft({ saveAmount });
   const sp = units(spAmount),
     sv = units(saveAmount);
   const shares =
@@ -33,14 +49,18 @@ export function Earn({ state, address, busy, submit, connect }: PageProps) {
     !!a &&
     sp !== null &&
     sp > 0n &&
-    (spMode === "deposit" ? sp <= a.balance : a.spDeposit > 0n);
+    (spMode === "deposit"
+      ? a.balance !== null && sp <= a.balance
+      : a.spDeposit !== null && a.spDeposit > 0n);
   const svValid =
     !!a &&
     !!vault &&
     sv !== null &&
     sv > 0n &&
     shares !== null &&
-    (saveMode === "deposit" ? sv <= a.balance && shares > 0n : sv <= a.shares);
+    (saveMode === "deposit"
+      ? a.balance !== null && sv <= a.balance && shares > 0n
+      : a.shares !== null && sv <= a.shares);
   return (
     <>
       <div className="page-heading compact">
@@ -125,7 +145,7 @@ export function Earn({ state, address, busy, submit, connect }: PageProps) {
           </p>
           <button
             className="primary full"
-            disabled={busy || state.loading || (!!address && !spValid)}
+            disabled={busy || (!!address && !spValid)}
             onClick={() =>
               address
                 ? sp !== null &&
@@ -144,7 +164,7 @@ export function Earn({ state, address, busy, submit, connect }: PageProps) {
           </button>
           <button
             className="secondary full"
-            disabled={busy || !a || a.spGain === 0n}
+            disabled={busy || a?.spGain == null || a.spGain === 0n}
             onClick={() => void submit("ClaimSPGains")}
           >
             Claim GNOT gains
@@ -228,7 +248,7 @@ export function Earn({ state, address, busy, submit, connect }: PageProps) {
           </Row>
           <button
             className="primary full"
-            disabled={busy || state.loading || (!!address && !svValid)}
+            disabled={busy || (!!address && !svValid)}
             onClick={() =>
               address
                 ? sv !== null &&

@@ -23,6 +23,31 @@ export async function reading<T>(fn: () => Promise<T>): Promise<Reading<T>> {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type RpcResult = any;
 const requests = new WeakMap<AbortSignal, Map<string, Promise<RpcResult>>>();
+let activeReads = 0;
+const waitingReads: (() => void)[] = [];
+function readSlot(signal?: AbortSignal): Promise<() => void> {
+  return new Promise((resolve, reject) => {
+    const abort = () => {
+      const index = waitingReads.indexOf(start);
+      if (index >= 0) waitingReads.splice(index, 1);
+      reject(signal?.reason);
+    };
+    const start = () => {
+      signal?.removeEventListener("abort", abort);
+      activeReads++;
+      resolve(() => {
+        activeReads--;
+        waitingReads.shift()?.();
+      });
+    };
+    if (signal?.aborted) return reject(signal.reason);
+    if (activeReads < 4) start();
+    else {
+      waitingReads.push(start);
+      signal?.addEventListener("abort", abort, { once: true });
+    }
+  });
+}
 export function rpc(
   method: string,
   params: Record<string, string> = {},
@@ -41,18 +66,23 @@ export function rpc(
     for (let attempt = 0; ; attempt++) {
       signal?.throwIfAborted();
       try {
-        const timeout = AbortSignal.timeout(15000);
-        const res = await fetch(url, {
-          signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-          cache: "no-store",
-        });
-        if (!res.ok) throw Error("Onyx RPC returned HTTP " + res.status);
-        const raw = await res.json();
-        if (raw.error)
-          throw Error(
-            raw.error.message + (raw.error.data ? ": " + raw.error.data : ""),
-          );
-        return raw.result;
+        const release = await readSlot(signal);
+        try {
+          const timeout = AbortSignal.timeout(15000);
+          const res = await fetch(url, {
+            signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+            cache: "no-store",
+          });
+          if (!res.ok) throw Error("Onyx RPC returned HTTP " + res.status);
+          const raw = await res.json();
+          if (raw.error)
+            throw Error(
+              raw.error.message + (raw.error.data ? ": " + raw.error.data : ""),
+            );
+          return raw.result;
+        } finally {
+          release();
+        }
       } catch (error) {
         if (signal?.aborted || attempt === 2) throw error;
         await new Promise<void>((resolve, reject) => {
@@ -79,29 +109,33 @@ export function rpc(
 }
 export async function query(path: string, data: string, signal?: AbortSignal) {
   const bytes = new TextEncoder().encode(data);
-  const result = await rpc(
-    "abci_query",
-    {
-      path: JSON.stringify(path),
-      data:
-        "0x" +
-        Array.from(bytes, (v) => v.toString(16).padStart(2, "0")).join(""),
-    },
-    signal,
-  );
-  const response = result.response.ResponseBase ?? result.response;
-  if (response.Error || response.error || response.code)
-    throw Error(
-      "Chain read failed: " +
-        (response.Log ||
-          response.log ||
-          JSON.stringify(response.Error || response.error)),
+  try {
+    const result = await rpc(
+      "abci_query",
+      {
+        path: JSON.stringify(path),
+        data:
+          "0x" +
+          Array.from(bytes, (v) => v.toString(16).padStart(2, "0")).join(""),
+      },
+      signal,
     );
-  const encoded = response.Data ?? response.data;
-  if (typeof encoded !== "string") throw Error("Chain returned no data");
-  return new TextDecoder().decode(
-    Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0)),
-  );
+    const response = result.response.ResponseBase ?? result.response;
+    if (response.Error || response.error || response.code)
+      throw Error(
+        "Chain read failed: " +
+          (response.Log ||
+            response.log ||
+            JSON.stringify(response.Error || response.error)),
+      );
+    const encoded = response.Data ?? response.data;
+    if (typeof encoded !== "string") throw Error("Chain returned no data");
+    return new TextDecoder().decode(
+      Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0)),
+    );
+  } catch (error) {
+    throw Error(path + (data ? " " + data : "") + ": " + errorText(error));
+  }
 }
 export const qeval = (
   instance: Instance,
@@ -139,6 +173,15 @@ export function parseParams(text: string): Params {
     minDebt: field(text, "minimum net debt (micro-IMD):"),
   };
 }
+export async function parameters(instance: Instance, signal?: AbortSignal) {
+  const label = "vm/qrender " + config.realms[instance] + ":params";
+  try {
+    return parseParams(await render(instance, "params", signal));
+  } catch (error) {
+    const message = errorText(error);
+    throw Error(message.includes(label) ? message : label + ": " + message);
+  }
+}
 export function parseTroves(text: string): Trove[] {
   if (!text.includes("Troves (ascending NICR)"))
     throw Error("Trove ledger format unavailable");
@@ -151,7 +194,13 @@ export function parseTroves(text: string): Trove[] {
   if (rows.length !== count) throw Error("Unrecognised trove ledger row");
   return rows;
 }
-export type System = {
+export type Oracle = {
+  price: bigint;
+  available: boolean;
+  source: string;
+  height: string;
+};
+export type System = Oracle & {
   collateral: bigint;
   debt: bigint;
   count: bigint;
@@ -161,10 +210,6 @@ export type System = {
   sp: bigint;
   unallocated: bigint;
   supply: bigint;
-  price: bigint;
-  available: boolean;
-  source: string;
-  height: string;
 };
 export function validateNodeStatus(status: unknown) {
   if (!status || typeof status !== "object")
@@ -192,23 +237,38 @@ export function validateNodeStatus(status: unknown) {
   if (syncing !== false && syncing !== "false")
     throw Error("Onyx RPC returned an unrecognised sync status");
 }
-export async function system(
+export async function oracle(
   instance: Instance,
   signal?: AbortSignal,
-): Promise<System> {
-  const [home, params, price, status, supply] = await Promise.all([
-    render(instance, "", signal),
-    render(instance, "params", signal),
+): Promise<Oracle> {
+  const [price, status] = await Promise.all([
     qeval(instance, "OraclePrice()", signal),
     rpc("status", {}, signal),
-    qeval(instance, "TotalSupply()", signal),
   ]);
   validateNodeStatus(status);
   const p = ints(price)[0];
   const sourceMatch = price.match(/\("((?:[^"\\]|\\.)*)" string\)/);
   if (p === undefined || !sourceMatch || !/\((?:true|false) bool\)/.test(price))
-    throw Error("Invalid oracle response");
+    throw Error("Invalid oracle response: OraclePrice()");
   return {
+    price: p,
+    available: price.includes("(true bool)"),
+    source: JSON.parse('"' + sourceMatch[1] + '"'),
+    height: String(status.sync_info.latest_block_height),
+  };
+}
+export async function system(
+  instance: Instance,
+  signal?: AbortSignal,
+): Promise<System> {
+  const [home, params, price, supply] = await Promise.all([
+    render(instance, "", signal),
+    render(instance, "params", signal),
+    oracle(instance, signal),
+    qeval(instance, "TotalSupply()", signal),
+  ]);
+  return {
+    ...price,
     collateral: field(home, "Total collateral (ugnot):"),
     debt: field(home, "debt (micro-IMD):"),
     count: field(home, "troves:"),
@@ -218,10 +278,6 @@ export async function system(
     sp: field(home, "SP deposits (micro-IMD):"),
     unallocated: field(params, "UnallocatedRedemptionFees (ugnot):"),
     supply: scalar(supply),
-    price: p,
-    available: price.includes("(true bool)"),
-    source: JSON.parse('"' + sourceMatch[1] + '"'),
-    height: status.sync_info.latest_block_height,
   };
 }
 export type Savings = {
@@ -253,70 +309,113 @@ export async function savings(
     rate,
   };
 }
+export type AccountField =
+  | "trove"
+  | "balance"
+  | "native"
+  | "spDeposit"
+  | "spGain"
+  | "shares"
+  | "surplus";
 export type Account = {
   address: string;
-  collateral: bigint;
-  debt: bigint;
-  balance: bigint;
-  native: bigint;
-  spDeposit: bigint;
-  spGain: bigint;
-  shares: bigint;
-  surplus: bigint;
+  collateral: bigint | null;
+  debt: bigint | null;
+  balance: bigint | null;
+  native: bigint | null;
+  spDeposit: bigint | null;
+  spGain: bigint | null;
+  shares: bigint | null;
+  surplus: bigint | null;
+  errors?: Partial<Record<AccountField, string>>;
 };
 export function validAddress(s: string) {
   return /^g1[023456789acdefghjklmnpqrstuvwxyz]{38}$/.test(s);
 }
-export async function account(
-  instance: Instance,
-  address: string,
-  signal?: AbortSignal,
-): Promise<Account> {
-  if (!validAddress(address)) throw Error("Invalid wallet address");
-  const expressions = [
-    "GetTrove",
-    "BalanceOf",
-    "SPDepositOf",
-    "SPGainOf",
-    "SavingsSharesOf",
-    "SurplusOf",
-  ];
-  const [trove, balance, spDeposit, spGain, shares, surplus, native] =
-    await Promise.all([
-      ...expressions.map((fn) =>
-        qeval(
-          instance,
-          fn + "(address(" + JSON.stringify(address) + "))",
-          signal,
-        ),
-      ),
-      query("bank/balances/" + address, "", signal),
-    ]);
-  // GetTrove is a value struct with Collateral and Debt, emitted in field order.
-  const tr = ints(trove);
-  if (tr.length !== 2) throw Error("Unrecognised trove response: " + trove);
-  const coin = native.match(/(\d+)ugnot/);
+export function parseNative(native: string) {
+  const coin = native.match(/(?:^|[",])(\d+)ugnot(?=[",]|$)/);
   if (
     !coin &&
     !/^\s*(?:""|(?:"?\d+[a-z0-9]+(?:,\d+[a-z0-9]+)*"?))?\s*$/.test(native)
   )
     throw Error("Unrecognised native balance");
-  const values = [balance, spDeposit, spGain, shares, surplus].map((v) => {
-    const n = ints(v);
-    if (n.length !== 1) throw Error("Invalid account response");
-    return n[0];
-  });
-  return {
+  return coin ? BigInt(coin[1]) : 0n;
+}
+export function parseTrove(text: string) {
+  const values = ints(text);
+  if (values.length !== 2 || values.some((n) => n < 0n))
+    throw Error("Unrecognised trove response: " + text);
+  return { collateral: values[0], debt: values[1] };
+}
+export async function account(
+  instance: Instance,
+  address: string,
+  signal?: AbortSignal,
+  update?: (value: Account) => void,
+): Promise<Account> {
+  if (!validAddress(address)) throw Error("Invalid wallet address");
+  const value: Account = {
     address,
-    collateral: tr[0],
-    debt: tr[1],
-    balance: values[0],
-    native: coin ? BigInt(coin[1]) : 0n,
-    spDeposit: values[1],
-    spGain: values[2],
-    shares: values[3],
-    surplus: values[4],
+    collateral: null,
+    debt: null,
+    balance: null,
+    native: null,
+    spDeposit: null,
+    spGain: null,
+    shares: null,
+    surplus: null,
+    errors: {},
   };
+  const publish = () => update?.({ ...value, errors: { ...value.errors } });
+  publish();
+  const expression = (fn: string) =>
+    fn + "(address(" + JSON.stringify(address) + "))";
+  const jobs: [AccountField, string, () => Promise<Partial<Account>>][] = [
+    [
+      "native",
+      "bank/balances/" + address,
+      async () => ({
+        native: parseNative(
+          await query("bank/balances/" + address, "", signal),
+        ),
+      }),
+    ],
+    [
+      "trove",
+      expression("GetTrove"),
+      async () =>
+        parseTrove(await qeval(instance, expression("GetTrove"), signal)),
+    ],
+    ...(
+      [
+        ["balance", "BalanceOf"],
+        ["shares", "SavingsSharesOf"],
+        ["spDeposit", "SPDepositOf"],
+        ["spGain", "SPGainOf"],
+        ["surplus", "SurplusOf"],
+      ] as const
+    ).map(
+      ([key, fn]) =>
+        [
+          key,
+          expression(fn),
+          async () => ({
+            [key]: scalar(await qeval(instance, expression(fn), signal)),
+          }),
+        ] as [AccountField, string, () => Promise<Partial<Account>>],
+    ),
+  ];
+  await Promise.all(
+    jobs.map(async ([key, label, job]) => {
+      try {
+        Object.assign(value, await job());
+      } catch (error) {
+        value.errors![key] = label + ": " + errorText(error);
+      }
+      publish();
+    }),
+  );
+  return value;
 }
 export function hashHex(hash: string) {
   if (/^[a-fA-F0-9]{64}$/.test(hash)) return hash.toUpperCase();
@@ -339,6 +438,20 @@ export async function confirmTransaction(hash: string) {
   if (!result.height || result.height === "0")
     throw Error("Transaction is not included yet");
   return String(result.height);
+}
+export async function waitForNextBlock(height: string, signal?: AbortSignal) {
+  if (!/^\d+$/.test(height) || BigInt(height) === 0n)
+    throw Error("Invalid transaction height");
+  for (let attempt = 0; attempt < 30; attempt++) {
+    signal?.throwIfAborted();
+    const status = await rpc("status", {}, signal);
+    validateNodeStatus(status);
+    if (BigInt(status.sync_info.latest_block_height) > BigInt(height)) return;
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+  }
+  throw Error(
+    "Transaction confirmed; waiting for a later Onyx block. Refresh to read the latest balances",
+  );
 }
 export type Freshness = {
   window: bigint;

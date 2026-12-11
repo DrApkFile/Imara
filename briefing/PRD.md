@@ -184,6 +184,15 @@ The trove page shows IMD needed to close (effective debt minus reserve), the own
 IMD balance, and any shortfall.
 Every action has a gnoweb call link (`p/moul/txlink`) so the app works without our web UI.
 
+Web state: no-trove and zero token/share balances are normal. Read fields fail
+independently with exact request details; Open validates fresh price, params and
+GNOT balance without depending on optional SP/savings reads. URL instance wins
+over localStorage. Unfinished page forms persist with guarded storage access,
+cleared after confirmed success. Remember only connected flag/address; silent
+GetAccount restores only the same address on Onyx, with no connection popup.
+After an included successful transaction, wait for a later chain height and
+refresh all reads. No transaction is resubmitted by this polling.
+
 ## 11. Acceptance (rubric → test/evidence IDs)
 | ID | Criterion | Proof |
 |---|---|---|
