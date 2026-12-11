@@ -19,6 +19,10 @@ are retained failed diagnostic experiments, not a working extension fix.
 Client validation: 142 web tests, 243 Gno tests, clean lint and a production
 build. `browser-compat-{chromium,firefox,webkit}.json` and matching logs record
 nine scenarios in each engine (27 total), with no page errors or broadcasts.
+`browser-hosted-{chromium,firefox,webkit}.json` and matching logs repeat all
+27 checks against https://imara-omega.vercel.app after matching its production
+asset `index-D1bsoTCb.js` to the local build.
+
 These use explicit read-only provider/RPC fixtures and do not prove actual
 extension signing. WebKit's Ubuntu runtime dependencies were extracted into a
 temporary directory on this Arch host, without changing system libraries.
