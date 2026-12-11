@@ -36,12 +36,19 @@ declare global {
     adena?: Adena;
   }
 }
+export const walletUnavailableMessage =
+  "Adena isn't available in this tab. If it is installed and enabled, its browser extension may have failed to start. Reload the tab or check Adena's extension errors.";
 export function wallet() {
-  if (!window.adena)
-    throw Error(
-      "Adena not detected. Check it's unlocked and that its Site access is 'On all sites', then reload.",
-    );
+  if (!window.adena) throw Error(walletUnavailableMessage);
   return window.adena;
+}
+function connectionProvider() {
+  const provider = window.adena;
+  return provider &&
+    typeof provider.AddEstablish === "function" &&
+    typeof provider.GetAccount === "function"
+    ? provider
+    : null;
 }
 function accepted<T>(response: WalletResponse<T>) {
   if (response.code !== 0 || response.status !== "success")
@@ -57,22 +64,22 @@ export async function getAccount() {
   return a;
 }
 export async function waitForAdena(): Promise<Adena> {
-  if (window.adena) return window.adena;
+  const ready = connectionProvider();
+  if (ready) return ready;
   return new Promise((resolve, reject) => {
     const check = () => {
-      if (window.adena) {
+      const provider = connectionProvider();
+      if (provider) {
         cleanup();
-        resolve(window.adena);
+        resolve(provider);
       }
     };
     const interval = setInterval(check, 100);
     const timeout = setTimeout(() => {
       cleanup();
-      try {
-        resolve(wallet());
-      } catch (error) {
-        reject(error);
-      }
+      const provider = connectionProvider();
+      if (provider) resolve(provider);
+      else reject(Error(walletUnavailableMessage));
     }, 3000);
     const cleanup = () => {
       clearInterval(interval);

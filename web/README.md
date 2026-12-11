@@ -162,8 +162,8 @@ screenshot; extension signing is not proven by the read-only QA shim.
 Connection is click-only: there is no mount-time auto-connect. A missing Adena
 provider is polled every 100 ms for up to three seconds after Connect; the window
 load event also triggers a check. Adena's current injection source assigns
-`window.adena` without emitting a dedicated ready event. Detection failure gives
-unlock/site-access guidance instead of assuming the extension is uninstalled.
+`window.adena` without emitting a dedicated ready event. Detection failure gives browser-neutral extension-startup guidance instead of
+assuming the extension is uninstalled or referring to Chrome-only settings.
 
 Reads use a 15-second timeout per attempt, with at most three attempts and
 300/600 ms backoff. Cancellation stops obsolete requests and retries. Identical
@@ -182,3 +182,36 @@ three price/connection states, retry recovery and cached block labels. Set
 `IMARA_WEB_URL=https://imara-omega.vercel.app` to run against deployed assets.
 Its RPC responses are explicit isolated test fixtures, not live chain evidence;
 no transaction can be signed or broadcast by the injected QA wallet.
+
+
+## Browser compatibility
+
+The client uses the same Adena API in Firefox and Chromium; no Chrome extension
+APIs are used by the website. A partially injected provider is polled until its
+connection methods are ready. To run regression checks in a specific engine:
+
+```sh
+IMARA_BROWSER=firefox node tests/connection-browser.mjs
+IMARA_BROWSER=chromium node tests/connection-browser.mjs
+IMARA_BROWSER=webkit node tests/connection-browser.mjs
+```
+
+Install the corresponding Playwright browsers/dependencies first. These checks
+use a simulated, read-only provider to verify client behavior in each engine.
+They do not prove that a user's installed extension starts, unlocks or signs.
+Wallet operations require an Adena extension that injects its provider into that
+browser. Public protocol views work without an extension.
+
+A separate check of the installed Adena 1.24.0 Firefox package in a fresh native
+Firefox 157.0.1 profile reproduced a provider-injection failure on the hosted
+app. Its content-script dependency throws `EvalError: call to Function() blocked
+by CSP` in `assets/lib.esm-CMbs6j4G.js`. That error occurs within the add-on;
+website code cannot repair the extension's content-script bundle. No security
+preferences or installed add-on files were changed. See `evidence/web` for the
+native-extension evidence and the separate simulated-provider browser matrix.
+
+To check the actual extension separately, install Selenium in a temporary Python
+environment and run `ADENA_XPI=/path/to/adena.xpi python tests/firefox-addon.py`
+from `web/`. It uses an empty Firefox profile, installs only extension code and
+records startup errors; it never copies an existing profile or requests signing.
+An undefined provider is a failed extension check, not a successful wallet test.

@@ -1,12 +1,19 @@
-import { chromium, expect } from "@playwright/test";
+import { chromium, firefox, webkit, expect } from "@playwright/test";
 import fs from "node:fs";
 const base = process.env.IMARA_WEB_URL ?? "http://127.0.0.1:5173";
 const output =
   process.env.IMARA_CHECK_OUTPUT ?? "../evidence/web/connection-browser.json";
-const browser = await chromium.launch({
-  executablePath:
-    process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ?? "/usr/bin/chromium",
-});
+const engine = process.env.IMARA_BROWSER ?? "chromium";
+const browserType = { chromium, firefox, webkit }[engine];
+if (!browserType) throw Error("Unknown browser engine: " + engine);
+const browser = await browserType.launch(
+  engine === "chromium"
+    ? {
+        executablePath:
+          process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ?? "/usr/bin/chromium",
+      }
+    : {},
+);
 const errors = [],
   checks = [];
 let mode = "available",
@@ -36,8 +43,18 @@ await page.route("https://rpc.onyx.testnets.gno.land/**", async (route) => {
     return route.fulfill({
       json: {
         result: {
-          node_info: { network: "onyx-1" },
-          sync_info: { catching_up: false, latest_block_height: "123" },
+          node_info: {
+            network: mode === "wrong-network" ? "wrong-chain" : "onyx-1",
+          },
+          sync_info: {
+            catching_up:
+              mode === "syncing"
+                ? true
+                : mode === "string-false"
+                  ? "false"
+                  : false,
+            latest_block_height: "123",
+          },
         },
       },
     });
@@ -74,7 +91,7 @@ try {
   checks.push("No wallet access or error on mount; price OK state");
   await page.locator(".wallet-button").click();
   await expect(page.getByRole("alert")).toContainText(
-    "Adena not detected. Check it's unlocked and that its Site access is 'On all sites', then reload.",
+    "Adena isn't available in this tab. If it is installed and enabled, its browser extension may have failed to start. Reload the tab or check Adena's extension errors.",
     { timeout: 10000 },
   );
   checks.push(
@@ -148,6 +165,31 @@ try {
   );
   await expect(page.locator(".frozen-banner")).toHaveCount(0);
   checks.push("Fresh positive price clears frozen state");
+  await expect(
+    page.getByRole("button", { name: "Refresh", exact: true }),
+  ).toBeEnabled();
+  mode = "syncing";
+  await page.getByRole("button", { name: "Refresh", exact: true }).click();
+  await expect(
+    page.getByText("Onyx node is syncing — Retry", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".connection-error")).toContainText("block 123");
+  checks.push("Syncing node is identified separately from an unreachable node");
+  mode = "wrong-network";
+  await page.getByRole("button", { name: "Retry", exact: true }).click();
+  await expect(page.locator(".connection-error")).toContainText(
+    "expected onyx-1, received wrong-chain",
+  );
+  checks.push("Wrong network names the expected and actual chains");
+  mode = "string-false";
+  await page.getByRole("button", { name: "Retry", exact: true }).click();
+  await expect(page.locator(".workspace-meta")).toContainText(
+    "price available",
+  );
+  await expect(page.locator(".connection-error")).toHaveCount(0);
+  checks.push(
+    "Explicit string false sync status is accepted without a false alarm",
+  );
   expect(errors).toEqual([]);
 } finally {
   fs.writeFileSync(
@@ -156,6 +198,7 @@ try {
       {
         at: new Date().toISOString(),
         base,
+        engine,
         checks,
         errors,
         connections,

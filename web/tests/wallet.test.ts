@@ -186,13 +186,11 @@ it("waits for delayed Adena injection after a connect click", async () => {
   const target = new EventTarget();
   const adena = {
     AddEstablish: vi.fn().mockResolvedValue({ code: 0, status: "success" }),
-    GetAccount: vi
-      .fn()
-      .mockResolvedValue({
-        code: 0,
-        status: "success",
-        data: { address: caller, chainId: "onyx-1" },
-      }),
+    GetAccount: vi.fn().mockResolvedValue({
+      code: 0,
+      status: "success",
+      data: { address: caller, chainId: "onyx-1" },
+    }),
   };
   const browser = Object.assign(target, {
     adena: undefined as typeof adena | undefined,
@@ -215,11 +213,37 @@ it("gives site-access guidance only after the full detection window", async () =
   vi.stubGlobal("window", new EventTarget());
   try {
     const result = expect(connect()).rejects.toThrow(
-      "Adena not detected. Check it's unlocked and that its Site access is 'On all sites', then reload.",
+      "Adena isn't available in this tab. If it is installed and enabled, its browser extension may have failed to start. Reload the tab or check Adena's extension errors.",
     );
     await vi.advanceTimersByTimeAsync(3000);
     await result;
     expect(vi.getTimerCount()).toBe(0);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("waits for both connection methods when a provider object appears before initialization", async () => {
+  vi.useFakeTimers();
+  const target = new EventTarget();
+  const provider = {
+    AddEstablish: vi.fn().mockResolvedValue({ code: 0, status: "success" }),
+    GetAccount: undefined as unknown,
+  };
+  vi.stubGlobal("window", Object.assign(target, { adena: provider }));
+  try {
+    const result = connect();
+    await vi.advanceTimersByTimeAsync(200);
+    expect(provider.AddEstablish).not.toHaveBeenCalled();
+    provider.GetAccount = vi
+      .fn()
+      .mockResolvedValue({
+        code: 0,
+        status: "success",
+        data: { address: caller, chainId: "onyx-1" },
+      });
+    await vi.advanceTimersByTimeAsync(100);
+    await expect(result).resolves.toMatchObject({ address: caller });
   } finally {
     vi.useRealTimers();
   }

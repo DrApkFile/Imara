@@ -166,6 +166,32 @@ export type System = {
   source: string;
   height: string;
 };
+export function validateNodeStatus(status: unknown) {
+  if (!status || typeof status !== "object")
+    throw Error("Onyx RPC returned an invalid status response");
+  const node = status as {
+    node_info?: { network?: unknown };
+    sync_info?: { catching_up?: unknown; latest_block_height?: unknown };
+  };
+  const network = node.node_info?.network;
+  if (network !== config.chainId)
+    throw Error(
+      "RPC network mismatch: expected " +
+        config.chainId +
+        ", received " +
+        (typeof network === "string" ? network : "an unrecognised network") +
+        ". This is the app's RPC connection, not your wallet setting",
+    );
+  const syncing = node.sync_info?.catching_up;
+  if (syncing === true || syncing === "true")
+    throw Error(
+      "Onyx RPC is syncing at block " +
+        String(node.sync_info?.latest_block_height ?? "—") +
+        ". Please retry shortly",
+    );
+  if (syncing !== false && syncing !== "false")
+    throw Error("Onyx RPC returned an unrecognised sync status");
+}
 export async function system(
   instance: Instance,
   signal?: AbortSignal,
@@ -177,11 +203,7 @@ export async function system(
     rpc("status", {}, signal),
     qeval(instance, "TotalSupply()", signal),
   ]);
-  if (
-    status.node_info.network !== config.chainId ||
-    status.sync_info.catching_up
-  )
-    throw Error("RPC is on the wrong chain or catching up");
+  validateNodeStatus(status);
   const p = ints(price)[0];
   const sourceMatch = price.match(/\("((?:[^"\\]|\\.)*)" string\)/);
   if (p === undefined || !sourceMatch || !/\((?:true|false) bool\)/.test(price))

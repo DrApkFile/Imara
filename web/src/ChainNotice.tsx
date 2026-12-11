@@ -25,7 +25,13 @@ export function ChainNotice({
     return (
       <div className="frozen-banner connection-error" role="status">
         <div>
-          <strong>Can't reach Onyx right now — Retry</strong>
+          <strong>
+            {system.error?.startsWith("RPC network mismatch")
+              ? "RPC network mismatch — Retry"
+              : system.error?.startsWith("Onyx RPC is syncing")
+                ? "Onyx node is syncing — Retry"
+                : "Can't reach Onyx right now — Retry"}
+          </strong>
           <p>{system.error}. Oracle status could not be verified.</p>
           {cached && (
             <p>

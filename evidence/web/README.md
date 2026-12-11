@@ -1,5 +1,36 @@
 # Web verification evidence
 
+## Firefox investigation — 2026-12-11
+
+`firefox-native-addon.json` and `.log` record native Firefox 157.0.1 with a code-only
+copy of the active Adena 1.24.0 package installed temporarily in a fresh profile.
+No wallet/profile data was copied and no signing or broadcasts occurred. The
+page provider remained undefined after 20 seconds. `firefox-addon-csp-error.log`
+contains the extension's startup failure: `call to Function() blocked by CSP`
+in `assets/lib.esm-CMbs6j4G.js`. Its Lodash global-detection fallback attempts a
+Function constructor in Firefox's extension content-script context.
+
+An isolated diagnostic package replacing that one fallback with globalThis was
+also tried, without modifying the installed add-on or changing CSP. It got past
+that error but exposed another dependency failure, `n.for is not a function` in
+`assets/auto-lock-timer-DzTzO2bK.js`; the provider still remained undefined. These
+are retained failed diagnostic experiments, not a working extension fix.
+
+Client validation: 142 web tests, 243 Gno tests, clean lint and a production
+build. `browser-compat-{chromium,firefox,webkit}.json` and matching logs record
+nine scenarios in each engine (27 total), with no page errors or broadcasts.
+These use explicit read-only provider/RPC fixtures and do not prove actual
+extension signing. WebKit's Ubuntu runtime dependencies were extracted into a
+temporary directory on this Arch host, without changing system libraries.
+
+Imara now uses browser-neutral detection guidance and waits for connection
+methods on partially initialized providers. Node status checks report the exact
+chain mismatch or syncing block; boolean/string false sync flags are handled
+explicitly, and unknown status values still fail closed. Cross-engine client
+checks and real extension startup are separate evidence sets. No claim of a
+successful Firefox extension connection or transaction is made.
+
+
 ## Connection fixes — 2026-12-11
 
 Implementation commit: `478c9f7`. Production Vercel assets matched the local

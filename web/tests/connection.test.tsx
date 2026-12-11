@@ -91,3 +91,37 @@ it("cancels obsolete retries immediately", async () => {
   await vi.advanceTimersByTimeAsync(1000);
   expect(fetch).toHaveBeenCalledTimes(1);
 });
+
+it.each([false, "false"])(
+  "accepts a synced Onyx node with an explicit false flag (%s)",
+  async (catching_up) => {
+    const { validateNodeStatus } = await import("../src/chain");
+    expect(() =>
+      validateNodeStatus({
+        node_info: { network: "onyx-1" },
+        sync_info: { catching_up },
+      }),
+    ).not.toThrow();
+  },
+);
+it.each([true, "true"])(
+  "reports syncing explicitly (%s)",
+  async (catching_up) => {
+    const { validateNodeStatus } = await import("../src/chain");
+    expect(() =>
+      validateNodeStatus({
+        node_info: { network: "onyx-1" },
+        sync_info: { catching_up, latest_block_height: "123" },
+      }),
+    ).toThrow("syncing at block 123");
+  },
+);
+it("reports the actual wrong network and rejects an unknown sync flag", async () => {
+  const { validateNodeStatus } = await import("../src/chain");
+  expect(() =>
+    validateNodeStatus({ node_info: { network: "wrong-chain" } }),
+  ).toThrow("expected onyx-1, received wrong-chain");
+  expect(() =>
+    validateNodeStatus({ node_info: { network: "onyx-1" }, sync_info: {} }),
+  ).toThrow("unrecognised sync status");
+});
