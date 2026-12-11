@@ -1,5 +1,42 @@
 # Web verification evidence
 
+## Connection fixes — 2026-12-11
+
+Implementation commit: `478c9f7`. Production Vercel assets matched the local
+build (`index-DI_6vMbw.js`). Lint/build passed; 136 web tests and 243 Gno tests
+passed. The Gno suite was rerun before recording this evidence.
+
+`connection-browser-hosted.json` and `.log` record all six browser scenarios
+against https://imara-omega.vercel.app: click-only wallet detection, three-second
+missing-provider guidance, delayed injection, RPC failure/retries with a cached
+block label, true oracle freeze, and recovery to an available price. These
+scenarios use explicitly isolated RPC fixtures and a read-only wallet shim.
+They made zero broadcasts and produced zero page errors.
+
+`connection-live-hosted.json`, `.log` and `.png` are a separate, unmodified Live
+check of the deployed URL. All nine actual RPC reads completed in approximately
+5.86–5.96 seconds. The actual Clarion-backed oracle reported unavailable and the
+app correctly displayed Frozen; no wallet error appeared on load. No manually
+submitted oracle prices, signing keys or transaction broadcasts were involved.
+
+Diagnosis: the old UI equated every absent system response with a protocol
+freeze. It also gated display of completed reads on the slowest optional read,
+and fetched params/status twice (Demo also fetched OraclePrice twice). The fix
+separates read failure from a negative oracle response, publishes reads as they
+finish, shares duplicate requests, retries transport failures with 300/600 ms
+backoff and a 15-second timeout per attempt, and retains the last successful
+snapshot in memory for reference only. Cached prices never drive transactions.
+These measurements do not establish the cause of the original user's network
+timeout or identify Clarion qeval as uniquely slow; the earlier CLI probe timed
+out even on status, whereas the subsequent hosted browser reads succeeded.
+
+Adena's injection source assigns window.adena without a dedicated ready event
+(https://github.com/onbloc/adena-wallet/blob/main/packages/adena-extension/src/inject.ts).
+Detection polls every 100 ms after Connect and also checks at window load.
+There was no auto-connect on mount in this client; connection remains click-only.
+Failed local harness attempts are retained alongside successful runs.
+
+
 ## R7 — 2026-12-09
 
 The R7 captures supersede the root-level screenshots from R6. Historical images

@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-11T20:42:42.473Z",
+  "base": "https://imara-omega.vercel.app",
+  "mockedRPC": false,
+  "broadcasts": 0,
+  "unreachable": false,
+  "status": "Clarion · price unavailable\nRefresh",
+  "notices": [
+    "Frozen: price unavailableClarion: unavailable, insufficient fresh attesters, or price out of range. Borrowing, collateral withdrawal, liquidation and redemption are paused. Repay, Add collateral, Close, Stability Pool and Savings remain available."
+  ],
+  "requests": [
+    {
+      "path": "/status",
+      "expression": "",
+      "milliseconds": 5863.36
+    },
+    {
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.GetParams()",
+      "milliseconds": 5869.668
+    },
+    {
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.TotalSupply()",
+      "milliseconds": 5918.491
+    },
+    {
+      "path": "\"vm/qrender\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2:troves",
+      "milliseconds": 5907.978
+    },
+    {
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.GetSubmissions(\"GNOT/USD\")",
+      "milliseconds": 5864.843
+    },
+    {
+      "path": "\"vm/qrender\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2:savings",
+      "milliseconds": 5903.526
+    },
+    {
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.OraclePrice()",
+      "milliseconds": 5943.567
+    },
+    {
+      "path": "\"vm/qrender\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2:",
+      "milliseconds": 5960.707
+    },
+    {
+      "path": "\"vm/qrender\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2:params",
+      "milliseconds": 5956.964
+    }
+  ],
+  "errors": []
+}
