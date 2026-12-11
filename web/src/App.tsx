@@ -331,6 +331,8 @@ export default function App() {
             </div>
           )}
           <ChainNotice
+            freshness={state.freshness}
+            sourceLabel={instance === "demo" ? "DemoFeed" : "GNOT/USD"}
             system={state.system}
             cached={state.cached?.system.data}
             retry={() => setRevision((value) => value + 1)}

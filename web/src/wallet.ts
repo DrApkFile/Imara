@@ -25,7 +25,10 @@ export type WalletRequest = {
   networkInfo: { chainId: string; rpcUrl: string };
 };
 export type Adena = {
-  AddEstablish(name: string): Promise<WalletResponse<unknown>>;
+  AddEstablish(
+    name: string,
+    chainIds?: string | string[],
+  ): Promise<WalletResponse<unknown>>;
   GetAccount(): Promise<WalletResponse<WalletAccount>>;
   DoContract(
     request: WalletRequest,
@@ -100,7 +103,7 @@ export async function connect() {
     "type" in value &&
     value.type === "ALREADY_CONNECTED";
   try {
-    const response = await wallet().AddEstablish("Imara");
+    const response = await wallet().AddEstablish("Imara", [config.chainId]);
     if (!alreadyConnected(response)) accepted(response);
   } catch (error) {
     if (!alreadyConnected(error)) throw error;

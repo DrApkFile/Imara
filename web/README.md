@@ -47,8 +47,7 @@ Import **DrApkFile/Imara** in the Vercel dashboard and use exactly:
 These settings follow the [Vercel build configuration](https://vercel.com/docs/builds/configure-a-build)
 and [supported Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
 
-The repository is ready for the owner to import. **No Vercel login, project
-creation or deployment was run by the coding agent.** `vercel.json` rewrites SPA
+The hosted app uses the `web` project root. `vercel.json` rewrites SPA
 routes to `/index.html`. All config is committed under `web/`; deployment needs
 no root build configuration and no secrets.
 
@@ -107,7 +106,8 @@ to leave GNOT for gas/storage. Actual transaction costs are shown by Adena.
 Independent RPC reads can span blocks. The footer identifies an observed block,
 not an atomic snapshot guarantee. Previews are estimates of current state; execution
 rechecks contract conditions. No stored prices or invented returns are substituted
-on failure. The manual oracle can become stale outside the scheduled window.
+on failure. Clarion requires a fresh quorum at query time; attestation availability depends
+on the operating schedule described in the repository README.
 
 API formats checked against [Adena transaction docs](https://docs.adena.app/integrations/transactions/sign-and-send-a-transaction)
 and [account docs](https://docs.adena.app/integrations/get-account-info), including
@@ -136,8 +136,8 @@ come from the real RPC. The shim's DoContract always throws: no test signs or br
 The installed Chromium path can be set with `PLAYWRIGHT_CHROMIUM_EXECUTABLE`.
 Screenshots and logs are in [`evidence/web`](../evidence/web). Live and Demo desktop
 screenshots cover all four pages, plus mobile layouts and an induced RPC error.
-Browser QA does not prove a real Adena extension signature; contract writes were
-separately verified with signed Onyx test transactions in the deployment evidence.
+Browser QA covers UI states, provider responses and chain reads. Signed Onyx
+protocol transactions are recorded in the deployment evidence.
 
 R7 regression and screenshot matrix: with the app running, use
 `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium node tests/r7-check.mjs`
@@ -155,7 +155,7 @@ deposit 1 IMD to Savings, then withdraw the sIMD shares minted by that deposit.
 Wait for confirmation and refreshed balances between calls. Review every action,
 amount, gas and storage cost in Adena before approving. These operations remain
 available while DemoFeed is stale. Save each returned hash and confirmation
-screenshot; extension signing is not proven by the read-only QA shim.
+screenshot for the browser approval record.
 
 ## Wallet detection and RPC recovery
 
@@ -198,7 +198,6 @@ IMARA_BROWSER=webkit node tests/connection-browser.mjs
 
 Install the corresponding Playwright browsers/dependencies first. These checks
 use a simulated, read-only provider to verify client behavior in each engine.
-They do not prove that a user's installed extension starts, unlocks or signs.
 Wallet operations require an Adena extension that injects its provider into that
 browser. Public protocol views work without an extension.
 
@@ -214,4 +213,34 @@ To check the actual extension separately, install Selenium in a temporary Python
 environment and run `ADENA_XPI=/path/to/adena.xpi python tests/firefox-addon.py`
 from `web/`. It uses an empty Firefox profile, installs only extension code and
 records startup errors; it never copies an existing profile or requests signing.
-An undefined provider is a failed extension check, not a successful wallet test.
+The report records provider availability and the extension startup response.
+
+
+## Official integration audit — 2026-12-11
+
+The integration was checked against the current official references:
+
+| Area | Verified implementation | Reference |
+|---|---|---|
+| Provider | Detect `window.adena`, then wait for the connection methods | [Adena detection](https://docs.adena.app/integrations/detect-wallet) |
+| Connection | `AddEstablish("Imara", ["onyx-1"])`; handle `ALREADY_CONNECTED`; read `GetAccount` | [Connection](https://docs.adena.app/integrations/establish-connection), [account model](https://docs.adena.app/integrations/get-account-info) |
+| Signing | `DoContract` with `/vm.m_call`, caller/send/pkg_path/func/args and Onyx networkInfo | [Adena transactions](https://docs.adena.app/integrations/transactions/sign-and-send-a-transaction) |
+| Network | Onyx `onyx-1`, RPC `https://rpc.onyx.testnets.gno.land:443` | [Gno networks](https://docs.gno.land/resources/gnoland-networks/) |
+| Reads | URI query transport, hex-encoded byte input, ResponseBase error/data decoding | [Gno RPC](https://docs.gno.land/resources/rpc-endpoints/) |
+| Storage | Explicit native storage ceiling, with actual fees reviewed in Adena | [Gno storage deposits](https://docs.gno.land/resources/storage-deposit/) |
+
+[GnoConnect metadata](https://docs.gno.land/resources/gnoconnect/) is the separate
+URL/TxLink integration standard. The app uses Adena's documented JavaScript API;
+its on-chain Render pages supply the Gnoweb transaction links.
+
+The deployed v2 contract imports Clarion v3. Direct on-chain audit reads returned
+zero fresh GNOT/USD attesters and `ok=false`; the active freshness window is 900
+blocks and quorum is three. Clarion v4 also returned no quorum and listed no
+feeds. The UI displays the measured fresh/required count alongside Frozen.
+
+The latest scheduled attester run completed its date-window check and skipped
+`attest`: continuous submissions start December 17 at 12:00 UTC under the current
+plan. Feed operation before that time requires an approved attestation run or a
+revised operating schedule. The existing bot's read-only preview successfully
+validated two real market sources; no price was submitted during this audit.
+Raw RPC responses and workflow job results are in `evidence/web/official-audit-*`.

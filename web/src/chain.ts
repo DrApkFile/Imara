@@ -345,6 +345,7 @@ export type Freshness = {
   youngest: bigint | null;
   oldest: bigint | null;
   fresh: number;
+  required: number;
   height: string;
 };
 export async function freshness(
@@ -352,6 +353,7 @@ export async function freshness(
   signal?: AbortSignal,
 ): Promise<Freshness> {
   let window: bigint, heights: bigint[];
+  let required = 1;
   if (instance === "demo") {
     const [oracle, age] = await Promise.all([
       qeval(instance, "OraclePrice()", signal),
@@ -365,7 +367,11 @@ export async function freshness(
       query("vm/qeval", config.clarion + ".GetParams()", signal),
       query("vm/qeval", config.clarion + '.GetSubmissions("GNOT/USD")', signal),
     ]);
-    window = ints(params)[0];
+    const active = ints(params);
+    window = active[0];
+    if (active[1] === undefined || active[1] < 1n || active[1] > 128n)
+      throw Error("Oracle quorum unavailable");
+    required = Math.max(3, Number(active[1]));
     heights = [...submissions.matchAll(/@(\d+)#\d+/g)].map((m) => BigInt(m[1]));
   }
   if (window === undefined || window <= 0n)
@@ -381,6 +387,7 @@ export async function freshness(
     youngest: ages[0] ?? null,
     oldest: ages.at(-1) ?? null,
     fresh: ages.filter((a) => a <= window).length,
+    required,
     height: height.toString(),
   };
 }

@@ -95,7 +95,12 @@ export function System({ state, instance, address, busy, submit }: PageProps) {
           </Row>
           <Row label="Observed block">{s?.height ?? "—"}</Row>
           <Row label="Fresh samples">
-            {state.freshness.data ? state.freshness.data.fresh : "—"}
+            {state.freshness.data
+              ? state.freshness.data.fresh +
+                " / " +
+                state.freshness.data.required +
+                " required"
+              : "—"}
           </Row>
           <Row label="Freshness window">
             {state.freshness.data

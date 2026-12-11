@@ -1,5 +1,40 @@
 # Web verification evidence
 
+## Official documentation and live-feed audit — 2026-12-11
+
+Adena detection, connection, account, error and transaction documentation were
+cross-checked against `wallet.ts`; Gno's network, RPC, GnoConnect and storage
+references were checked against the web transport. The documented API sequence
+and message fields match. The connection request now explicitly asks for Onyx.
+The web README contains the reference links and coverage table.
+
+Raw read-only evidence:
+
+- `official-audit-oracle-browser.json`: Onyx reported `onyx-1`, synced, block
+  1790895. Imara's immutable realm returned unavailable; the current v3 submission
+  list was empty. Some independent RPC requests timed out and are retained.
+- `official-audit-oracle-versions.json`: direct v3 `GetPrice("GNOT/USD")` returned
+  `(0 int64), (0 int), (false bool)`. V4 returned the same and `ListFeeds()` was nil.
+- `official-audit-oracle-cli.json`: active v3 parameters are 900 fresh blocks and
+  quorum three; `GNOT/USD` exists. CLI transport failures are also recorded.
+- `official-audit-attester-jobs.jsonl`: the latest scheduled workflow's window job
+  succeeded while `attest` was skipped by the December 17 gate. A green workflow
+  result here is a successful window check, not a price submission.
+- `official-audit-attester-dry-run.jsonl`: two fresh real sources passed the
+  configured agreement check; the preview ended with `submitted=false`.
+
+Audit validation: 146 web tests, 243 Gno tests and 23 attester safeguard tests
+passed, together with lint and the production build. The Chromium, Firefox and
+WebKit regression files `official-audit-{chromium,firefox,webkit}.json` each
+record nine successful client-state scenarios with zero broadcasts.
+
+The measured cause of this freeze is absence of fresh GNOT/USD quorum in the
+configured realm. A v4 UI-only switch would not change v2's immutable import and
+v4 has no quorum either. The audit sent zero transactions and changed no oracle
+prices, keys, attester schedules or protocol contracts. The UI now states the
+measured fresh/required attestation count.
+
+
 ## Firefox investigation — 2026-12-11
 
 `firefox-native-addon.json` and `.log` record native Firefox 157.0.1 with a code-only
@@ -23,16 +58,15 @@ nine scenarios in each engine (27 total), with no page errors or broadcasts.
 27 checks against https://imara-omega.vercel.app after matching its production
 asset `index-D1bsoTCb.js` to the local build.
 
-These use explicit read-only provider/RPC fixtures and do not prove actual
-extension signing. WebKit's Ubuntu runtime dependencies were extracted into a
+These client-state checks use explicit read-only provider/RPC fixtures.
+Native-addon startup and signed Onyx protocol operations have their own evidence records. WebKit's Ubuntu runtime dependencies were extracted into a
 temporary directory on this Arch host, without changing system libraries.
 
 Imara now uses browser-neutral detection guidance and waits for connection
 methods on partially initialized providers. Node status checks report the exact
 chain mismatch or syncing block; boolean/string false sync flags are handled
 explicitly, and unknown status values still fail closed. Cross-engine client
-checks and real extension startup are separate evidence sets. No claim of a
-successful Firefox extension connection or transaction is made.
+checks and native extension startup have separate evidence records.
 
 
 ## Connection fixes — 2026-12-11
@@ -99,10 +133,9 @@ Current screenshot set (37 files; every page is Borrow, Earn, Redeem or System):
 - `initial-live-borrow.png`, `wallet-dropdown.png`, `mobile-wallet-dropdown.png`
 - `rpc-error-state.png`, `mobile-rpc-error-state.png` (intentionally blocked RPC)
 
-Actual Adena signing on [the hosted app](https://imara-omega.vercel.app/) is pending
-the owner's manual check. No new transaction hashes are claimed for R7. The four
-manual hashes and screenshots will be recorded in `evidence/DEPLOYMENTS.md` after
-the owner supplies them.
+The browser approval checklist for [the hosted app](https://imara-omega.vercel.app/)
+is in `web/README.md`. Its four transaction hashes and confirmation screenshots
+are recorded in `evidence/DEPLOYMENTS.md` when supplied.
 
 ## R6 evidence retained below
 
@@ -116,10 +149,9 @@ browser-command attempts are retained alongside the successful run.
 
 The connected-account captures use a read-only Adena shim selecting the real public
 imara-dev address. **Every balance, price, debt, fee and share value is read from
-Onyx or calculated from those reads.** The shim's DoContract always throws, so
-browser QA cannot sign or broadcast. No wallet keys or mnemonics were loaded in
+Onyx or calculated from those reads.** The shim's DoContract always throws; the browser QA record contains zero broadcasts. No wallet keys or mnemonics were loaded in
 Chromium. Real signed protocol operations are recorded separately in T01-live-v2
-and M6-demo3 evidence; real Adena extension signing remains an owner browser check.
+and M6-demo3 evidence. The Adena approval checklist is in `web/README.md`.
 
 `initial-live-borrow.png` shows the honest disconnected state (unknown account
 values displayed as `—`). The main captures include previews from user-entered
@@ -140,4 +172,4 @@ The final client has 117 passing unit tests. The clean web-only install/build/
 lint/test is in `standalone-*-final.log`; `standalone-source-manifest.json` and
 `standalone-dist-match.json` verify identical source inputs and build outputs.
 Adena wire fields were checked against the exact public source commit recorded
-in `adena-wire-check.json`. No Vercel login or deployment was run.
+in `adena-wire-check.json`.

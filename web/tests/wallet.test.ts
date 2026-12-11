@@ -147,6 +147,7 @@ it.each(["resolved", "rejected"])(
       chainId: "onyx-1",
     });
     expect(GetAccount).toHaveBeenCalledOnce();
+    expect(AddEstablish).toHaveBeenCalledWith("Imara", ["onyx-1"]);
   },
 );
 it("retains a real hash in a rejected wallet response", async () => {
@@ -235,13 +236,11 @@ it("waits for both connection methods when a provider object appears before init
     const result = connect();
     await vi.advanceTimersByTimeAsync(200);
     expect(provider.AddEstablish).not.toHaveBeenCalled();
-    provider.GetAccount = vi
-      .fn()
-      .mockResolvedValue({
-        code: 0,
-        status: "success",
-        data: { address: caller, chainId: "onyx-1" },
-      });
+    provider.GetAccount = vi.fn().mockResolvedValue({
+      code: 0,
+      status: "success",
+      data: { address: caller, chainId: "onyx-1" },
+    });
     await vi.advanceTimersByTimeAsync(100);
     await expect(result).resolves.toMatchObject({ address: caller });
   } finally {

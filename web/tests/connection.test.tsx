@@ -125,3 +125,67 @@ it("reports the actual wrong network and rejects an unknown sync flag", async ()
     validateNodeStatus({ node_info: { network: "onyx-1" }, sync_info: {} }),
   ).toThrow("unrecognised sync status");
 });
+
+it("shows the measured oracle quorum instead of making the user guess why it is frozen", () => {
+  const html = renderToStaticMarkup(
+    <ChainNotice
+      system={{ data: { ...snapshot, available: false }, error: null }}
+      freshness={{
+        data: {
+          window: 900n,
+          required: 3,
+          fresh: 0,
+          youngest: null,
+          oldest: null,
+          height: "123",
+        },
+        error: null,
+      }}
+      retry={() => {}}
+    />,
+  );
+  expect(html).toContain("0 of 3 required fresh attestations");
+  expect(html).toContain("900");
+});
+
+it.each([
+  [3, 3],
+  [2, 3],
+  [5, 5],
+])(
+  "reads the live required quorum from Clarion params (%s)",
+  async (quorum, required) => {
+    const { freshness } = await import("../src/chain");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: URL) => {
+        const url = new URL(input);
+        if (url.pathname === "/status")
+          return {
+            ok: true,
+            json: async () => ({
+              result: { sync_info: { latest_block_height: "123" } },
+            }),
+          };
+        const expression = Buffer.from(
+          (url.searchParams.get("data") ?? "").slice(2),
+          "hex",
+        ).toString();
+        const text = expression.includes("GetParams")
+          ? `(900 int64),(${quorum} int)`
+          : "( string)\n(true bool)";
+        return {
+          ok: true,
+          json: async () => ({
+            result: { response: { ResponseBase: { Data: btoa(text) } } },
+          }),
+        };
+      }),
+    );
+    await expect(freshness("live")).resolves.toMatchObject({
+      window: 900n,
+      fresh: 0,
+      required,
+    });
+  },
+);

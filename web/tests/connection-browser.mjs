@@ -64,7 +64,7 @@ await page.route("https://rpc.onyx.testnets.gno.land/**", async (route) => {
   else if (expression.endsWith(":")) text = home;
   else if (expression.includes("OraclePrice()"))
     text = `(100000000 uint64)\n(${mode === "frozen" ? "false" : "true"} bool)\n("test fixture" string)`;
-  else if (expression.includes("GetParams()")) text = "(900 int64)";
+  else if (expression.includes("GetParams()")) text = "(900 int64),(3 int)";
   else if (expression.includes("GetSubmissions")) text = "";
   else if (expression.includes("GetTrove")) text = "(0 uint64),(0 uint64)";
   else if ((url.searchParams.get("path") ?? "").includes("bank/balances"))

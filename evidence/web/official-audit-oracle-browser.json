@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-11T21:22:06.627Z",
+  "readOnly": true,
+  "broadcasts": 0,
+  "queries": {
+    "status": {
+      "seconds": 0.6243999999985099,
+      "expression": null,
+      "result": {
+        "network": "onyx-1",
+        "sync": {
+          "latest_block_hash": "/owjnyyk1danFJ9DlXy7WfR/8bNJqLoF+WwIezWjFuA=",
+          "latest_app_hash": "dV5+jIypwXdgHB6nY9I5Qjj2U5te1W4HKfKCcQDCM+A=",
+          "latest_block_height": "1790895",
+          "latest_block_time": "2026-12-11T21:22:00.388855121Z",
+          "catching_up": false
+        }
+      }
+    },
+    "imaraOracle": {
+      "seconds": 0.8094000000022352,
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.OraclePrice()",
+      "result": {
+        "data": "(0 uint64)\n(false bool)\n(\"Clarion: unavailable, insufficient fresh attesters, or price out of range\" string)",
+        "error": null,
+        "log": ""
+      }
+    },
+    "clarionPrice": {
+      "seconds": 20.003,
+      "expression": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.GetPrice(\"GNOT/USD\")",
+      "error": "TimeoutError: signal timed out"
+    },
+    "clarionParams": {
+      "seconds": 20.003199999999254,
+      "expression": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.GetParams()",
+      "error": "TimeoutError: signal timed out"
+    },
+    "clarionSubmissions": {
+      "seconds": 0.6415,
+      "expression": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.GetSubmissions(\"GNOT/USD\")",
+      "result": {
+        "data": "( string)\n(true bool)",
+        "error": null,
+        "log": ""
+      }
+    },
+    "feeds": {
+      "seconds": 0.625699999999255,
+      "expression": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.ListFeeds()",
+      "result": {
+        "data": "(slice[(\"GNOT/USD\" string)] []string)",
+        "error": null,
+        "log": ""
+      }
+    }
+  }
+}

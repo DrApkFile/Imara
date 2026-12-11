@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-11T21:23:54.113Z",
+  "readOnly": true,
+  "broadcasts": 0,
+  "queries": {
+    "v3price": {
+      "expression": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.GetPrice(\"GNOT/USD\")",
+      "attempts": [
+        {
+          "data": "(0 int64)\n(0 int)\n(false bool)",
+          "log": ""
+        }
+      ]
+    },
+    "v4price": {
+      "expression": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v4.GetPrice(\"GNOT/USD\")",
+      "attempts": [
+        {
+          "error": "TimeoutError: signal timed out"
+        },
+        {
+          "data": "(0 int64)\n(0 int)\n(false bool)",
+          "log": ""
+        }
+      ]
+    },
+    "v4feeds": {
+      "expression": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v4.ListFeeds()",
+      "attempts": [
+        {
+          "error": "TimeoutError: signal timed out"
+        },
+        {
+          "data": "(nil []string)",
+          "log": ""
+        }
+      ]
+    }
+  }
+}

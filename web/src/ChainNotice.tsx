@@ -1,4 +1,4 @@
-import type { Reading, System } from "./chain";
+import type { Freshness, Reading, System } from "./chain";
 import { fmt } from "./math";
 
 export function chainStatus(system: Reading<System>) {
@@ -14,10 +14,14 @@ export function chainStatus(system: Reading<System>) {
 export function ChainNotice({
   system,
   cached,
+  freshness,
+  sourceLabel = "GNOT/USD",
   retry,
 }: {
   system: Reading<System>;
   cached?: System | null;
+  freshness?: Reading<Freshness>;
+  sourceLabel?: string;
   retry: () => void;
 }) {
   const status = chainStatus(system);
@@ -53,6 +57,13 @@ export function ChainNotice({
     <div className="frozen-banner" role="status">
       <div>
         <strong>Frozen: price unavailable</strong>
+        {freshness?.data && (
+          <p>
+            {sourceLabel}: {freshness.data.fresh} of {freshness.data.required}{" "}
+            required fresh attestations. Freshness window:{" "}
+            {freshness.data.window.toString()} blocks.
+          </p>
+        )}
         <p>
           {system.data!.source}. Borrowing, collateral withdrawal, liquidation
           and redemption are paused. Repay, Add collateral, Close, Stability

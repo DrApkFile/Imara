@@ -13,7 +13,7 @@ and the Savings vault.
 |---|---|
 | Live realm (Onyx) | [Imara live](https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2) |
 | Demo realm (Onyx) | [Imara DEMO3](https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3) |
-| Web app | [Local app / Vercel import settings](web/README.md) (hosting pending owner import) |
+| Web app | [Open Imara](https://imara-omega.vercel.app/) · [Web documentation](web/README.md) |
 | Demo video | — |
 
 ## How it works
