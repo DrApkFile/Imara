@@ -1,0 +1,50 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toHaveCount(expected) failed
+
+Locator:  getByRole('alert')
+Expected: 0
+Received: 2
+Timeout:  5000ms
+
+Call log:
+  - Expect "toHaveCount" getByRole('alert') with timeout 5000ms
+  - waiting for getByRole('alert')
+    14 × locator resolved to 2 elements
+       - unexpected value "2"
+
+    at captureRawStack (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright-core/lib/coreBundle.js:9551:17)
+    at callMatcherAsStep (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright/lib/matchers/expect.js:13342:57)
+    at Object.toHaveCount (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright/lib/matchers/expect.js:13334:23)
+    at /home/kingghidorah/Documents/projects/bounties/imara/web/tests/connection-browser.mjs:108:41 {
+  matcherResult: {
+    actual: 2,
+    expected: 0,
+    message: 'expect(locator).toHaveCount(expected) failed\n' +
+      '\n' +
+      "Locator:  getByRole('alert')\n" +
+      'Expected: 0\n' +
+      'Received: 2\n' +
+      'Timeout:  5000ms\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toHaveCount" getByRole('alert') with timeout 5000ms\n` +
+      "  - waiting for getByRole('alert')\n" +
+      '    14 × locator resolved to 2 elements\n' +
+      '       - unexpected value "2"\n',
+    name: 'toHaveCount',
+    pass: false,
+    log: [
+      `  - Expect "toHaveCount" getByRole('alert') with timeout 5000ms`,
+      "  - waiting for getByRole('alert')",
+      '    14 × locator resolved to 2 elements',
+      '       - unexpected value "2"'
+    ],
+    timeout: 5000,
+    ariaSnapshot: undefined
+  }
+}
+
+Node.js v24.19.0

@@ -1,0 +1,174 @@
+import { chromium, expect } from "@playwright/test";
+import fs from "node:fs";
+const base = process.env.IMARA_WEB_URL ?? "http://127.0.0.1:5173";
+const output =
+  process.env.IMARA_CHECK_OUTPUT ?? "../evidence/web/connection-browser.json";
+const browser = await chromium.launch({
+  executablePath:
+    process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ?? "/usr/bin/chromium",
+});
+const errors = [],
+  checks = [];
+let mode = "available",
+  calls = 0,
+  connections = 0;
+const page = await browser.newPage();
+page.on("pageerror", (error) => errors.push(String(error)));
+await page.exposeFunction("connected", () => {
+  connections++;
+});
+const params =
+  "MCR bps: 15000 borrow fee bps: 50 redemption fee bps: 50 reserve micro-IMD: 500000 minimum net debt (micro-IMD): 2000000 UnallocatedRedemptionFees (ugnot): 0";
+const home =
+  "Total collateral (ugnot): 0 debt (micro-IMD): 0 troves: 0 Native custody (ugnot): 0 assigned: 0 protocol dust and unsolicited transfers: 0 SP deposits (micro-IMD): 0";
+const savings =
+  "Vault assets (micro-IMD): 0 shares: 0 virtual assets and shares: 1000000 Share price (micro-IMD per 1e6 shares, including virtual offset): 1000000 Total fees to savers (micro-IMD): 0 Realised annualised rate since launch: not enough history. Estimate:";
+await page.route("https://rpc.onyx.testnets.gno.land/**", async (route) => {
+  calls++;
+  if (mode === "unreachable") return route.abort("failed");
+  const url = new URL(route.request().url());
+  const expression = Buffer.from(
+    (url.searchParams.get("data") ?? "").replace(/^0x/, ""),
+    "hex",
+  ).toString();
+  let text;
+  if (url.pathname === "/status")
+    return route.fulfill({
+      json: {
+        result: {
+          node_info: { network: "onyx-1" },
+          sync_info: { catching_up: false, latest_block_height: "123" },
+        },
+      },
+    });
+  if (expression.endsWith(":params")) text = params;
+  else if (expression.endsWith(":troves")) text = "Troves (ascending NICR)";
+  else if (expression.endsWith(":savings")) text = savings;
+  else if (expression.endsWith(":")) text = home;
+  else if (expression.includes("OraclePrice()"))
+    text = `(100000000 uint64)\n(${mode === "frozen" ? "false" : "true"} bool)\n("test fixture" string)`;
+  else if (expression.includes("GetParams()")) text = "(900 int64)";
+  else if (expression.includes("GetSubmissions")) text = "";
+  else if (expression.includes("GetTrove")) text = "(0 uint64),(0 uint64)";
+  else if ((url.searchParams.get("path") ?? "").includes("bank/balances"))
+    text = "";
+  else text = "(0 uint64)";
+  await route.fulfill({
+    json: {
+      result: {
+        response: {
+          ResponseBase: { Data: Buffer.from(text).toString("base64") },
+        },
+      },
+    },
+  });
+});
+try {
+  await page.goto(base + "/borrow", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".workspace-meta")).toContainText(
+    "price available",
+    { timeout: 15000 },
+  );
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  expect(connections).toBe(0);
+  checks.push("No wallet access or error on mount; price OK state");
+  await page.locator(".wallet-button").click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Adena not detected. Check it's unlocked and that its Site access is 'On all sites', then reload.",
+    { timeout: 10000 },
+  );
+  checks.push(
+    "Missing provider produces site-access guidance only after clicking Connect",
+  );
+  await page.locator(".wallet-button").click();
+  await page.evaluate(() => {
+    setTimeout(() => {
+      window.adena = {
+        AddEstablish: async () => {
+          await window.connected();
+          return { code: 0, status: "success" };
+        },
+        GetAccount: async () => ({
+          code: 0,
+          status: "success",
+          data: {
+            address: "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh",
+            chainId: "onyx-1",
+            coins: "",
+          },
+        }),
+        DoContract: async () => {
+          throw Error("Read-only QA: signing forbidden");
+        },
+      };
+    }, 1400);
+  });
+  await expect(page.locator(".wallet-button")).toContainText("g1t8yrk", {
+    timeout: 10000,
+  });
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  expect(connections).toBe(1);
+  checks.push(
+    "Provider injected 1.4 seconds after click connects successfully",
+  );
+  await expect(
+    page.getByRole("button", { name: "Refresh", exact: true }),
+  ).toBeEnabled();
+  mode = "unreachable";
+  const before = calls;
+  await page.getByRole("button", { name: "Refresh", exact: true }).click();
+  await expect(page.locator(".connection-error")).toContainText(
+    "Can't reach Onyx right now",
+    { timeout: 15000 },
+  );
+  await expect(page.locator(".connection-error")).toContainText("block 123");
+  await expect(
+    page.getByText("Frozen: price unavailable", { exact: true }),
+  ).toHaveCount(0);
+  expect(calls - before).toBeGreaterThan(3);
+  checks.push(
+    "RPC failure retries, reports connectivity, and retains labelled block-123 snapshot",
+  );
+  mode = "frozen";
+  await page.getByRole("button", { name: "Retry", exact: true }).click();
+  await expect(
+    page.getByText("Frozen: price unavailable", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".connection-error")).toHaveCount(0);
+  checks.push(
+    "Retry recovers connectivity and correctly identifies true oracle freeze",
+  );
+  await expect(
+    page.getByRole("button", { name: "Refresh", exact: true }),
+  ).toBeEnabled();
+  mode = "available";
+  await page.getByRole("button", { name: "Refresh", exact: true }).click();
+  await expect(page.locator(".workspace-meta")).toContainText(
+    "price available",
+  );
+  await expect(page.locator(".frozen-banner")).toHaveCount(0);
+  checks.push("Fresh positive price clears frozen state");
+  expect(errors).toEqual([]);
+} finally {
+  fs.writeFileSync(
+    output,
+    JSON.stringify(
+      {
+        at: new Date().toISOString(),
+        base,
+        checks,
+        errors,
+        connections,
+        calls,
+        broadcasts: 0,
+        rpc: "Isolated explicit test fixtures; these numbers are not on-chain evidence",
+      },
+      null,
+      2,
+    ) + "\n",
+  );
+  await browser.close();
+}
+console.log(
+  `PASS: ${checks.length} browser scenarios against ${base}; zero broadcasts`,
+);

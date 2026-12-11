@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   account,
   freshness,
@@ -38,6 +38,8 @@ export function useChain(
   address: string | null,
   revision: number,
 ) {
+  const cache = useRef(new Map<string, Snapshot>());
+  const scope = instance + ":" + address;
   const [state, setState] = useState<{
     key: string;
     value: Snapshot;
@@ -47,39 +49,43 @@ export function useChain(
   useEffect(() => {
     const controller = new AbortController();
     const signal = controller.signal;
-    const load = async () => {
-      const [sys, params, troves, vault, user, age] = await Promise.all([
-        reading(() => system(instance, signal)),
-        reading(async () =>
-          parseParams(await render(instance, "params", signal)),
-        ),
-        reading(async () =>
-          parseTroves(await render(instance, "troves", signal)),
-        ),
-        reading(() => savings(instance, signal)),
-        address
-          ? reading(() => account(instance, address, signal))
-          : Promise.resolve(emptyReading<Account>()),
-        reading(() => freshness(instance, signal)),
-      ]);
-      if (!signal.aborted)
-        setState({
-          key,
-          value: {
-            system: sys,
-            freshness: age,
-            params,
-            troves,
-            savings: vault,
-            account: user,
-          },
-          loading: false,
-        });
+    const value = blank();
+    const jobs = {
+      system: () => system(instance, signal),
+      params: async () => parseParams(await render(instance, "params", signal)),
+      troves: async () => parseTroves(await render(instance, "troves", signal)),
+      savings: () => savings(instance, signal),
+      account: () =>
+        address ? account(instance, address, signal) : Promise.resolve(null),
+      freshness: () => freshness(instance, signal),
     };
-    void load();
+    let pending = Object.keys(jobs).length;
+    const run = async <K extends keyof Snapshot>(
+      name: K,
+      job: () => Promise<NonNullable<Snapshot[K]["data"]> | null>,
+    ) => {
+      const result = await reading(job);
+      if (signal.aborted) return;
+      Object.assign(value, { [name]: result });
+      pending--;
+      if (
+        pending === 0 &&
+        value.system.data &&
+        value.params.data &&
+        Object.values(value).every((entry) => !entry.error)
+      )
+        cache.current.set(scope, { ...value });
+      setState({ key, value: { ...value }, loading: pending > 0 });
+    };
+    for (const name of Object.keys(jobs) as (keyof Snapshot)[]) {
+      // Each result is assigned only to the matching reading above.
+      void run(name, jobs[name]);
+    }
     return () => controller.abort();
-  }, [instance, address, revision, key]);
-  return state.key === key
-    ? { ...state.value, loading: state.loading }
-    : { ...blank(), loading: true };
+  }, [instance, address, revision, key, scope]);
+  const current =
+    state.key === key
+      ? { ...state.value, loading: state.loading }
+      : { ...blank(), loading: true };
+  return { ...current, cached: cache.current.get(scope) ?? null };
 }

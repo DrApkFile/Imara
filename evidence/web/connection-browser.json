@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-11T20:40:04.872Z",
+  "base": "http://127.0.0.1:5173",
+  "checks": [
+    "No wallet access or error on mount; price OK state",
+    "Missing provider produces site-access guidance only after clicking Connect",
+    "Provider injected 1.4 seconds after click connects successfully",
+    "RPC failure retries, reports connectivity, and retains labelled block-123 snapshot",
+    "Retry recovers connectivity and correctly identifies true oracle freeze",
+    "Fresh positive price clears frozen state"
+  ],
+  "errors": [],
+  "connections": 1,
+  "calls": 105,
+  "broadcasts": 0,
+  "rpc": "Isolated explicit test fixtures; these numbers are not on-chain evidence"
+}

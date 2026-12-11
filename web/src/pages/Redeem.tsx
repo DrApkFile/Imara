@@ -118,7 +118,11 @@ export function Redeem({
             <Message>Reading eligible troves…</Message>
           ) : state.troves.error ? (
             <Message error>{state.troves.error}</Message>
-          ) : !s?.available ? (
+          ) : !s ? (
+            <Message>
+              Price could not be verified. Retry the Onyx connection.
+            </Message>
+          ) : !s.available ? (
             <Message>
               Frozen: price unavailable. A redemption needs a fresh oracle
               price.

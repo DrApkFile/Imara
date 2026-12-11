@@ -19,26 +19,63 @@ export async function reading<T>(fn: () => Promise<T>): Promise<Reading<T>> {
     return { data: null, error: errorText(e) };
   }
 }
-export async function rpc(
+// RPC envelopes vary by Tendermint method; parsers below validate their fields.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type RpcResult = any;
+const requests = new WeakMap<AbortSignal, Map<string, Promise<RpcResult>>>();
+export function rpc(
   method: string,
   params: Record<string, string> = {},
   signal?: AbortSignal,
-) {
+): Promise<RpcResult> {
   const url = new URL(config.rpc + "/" + method);
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
-  const res = await fetch(url, {
-    signal: signal
-      ? AbortSignal.any([signal, AbortSignal.timeout(20000)])
-      : AbortSignal.timeout(20000),
-    cache: "no-store",
-  });
-  if (!res.ok) throw Error("Onyx RPC returned HTTP " + res.status);
-  const raw = await res.json();
-  if (raw.error)
-    throw Error(
-      raw.error.message + (raw.error.data ? ": " + raw.error.data : ""),
-    );
-  return raw.result;
+  let scope = signal ? requests.get(signal) : undefined;
+  if (signal && !scope) {
+    scope = new Map();
+    requests.set(signal, scope);
+  }
+  const existing = scope?.get(url.href);
+  if (existing) return existing;
+  const request = (async () => {
+    for (let attempt = 0; ; attempt++) {
+      signal?.throwIfAborted();
+      try {
+        const timeout = AbortSignal.timeout(15000);
+        const res = await fetch(url, {
+          signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+          cache: "no-store",
+        });
+        if (!res.ok) throw Error("Onyx RPC returned HTTP " + res.status);
+        const raw = await res.json();
+        if (raw.error)
+          throw Error(
+            raw.error.message + (raw.error.data ? ": " + raw.error.data : ""),
+          );
+        return raw.result;
+      } catch (error) {
+        if (signal?.aborted || attempt === 2) throw error;
+        await new Promise<void>((resolve, reject) => {
+          const abort = () => {
+            clearTimeout(timer);
+            reject(signal?.reason);
+          };
+          const timer = setTimeout(
+            () => {
+              signal?.removeEventListener("abort", abort);
+              resolve();
+            },
+            300 * 2 ** attempt,
+          );
+          signal?.addEventListener("abort", abort, { once: true });
+          if (signal?.aborted) abort();
+        });
+      }
+    }
+  })();
+  scope?.set(url.href, request);
+  void request.catch(() => scope?.delete(url.href));
+  return request;
 }
 export async function query(path: string, data: string, signal?: AbortSignal) {
   const bytes = new TextEncoder().encode(data);

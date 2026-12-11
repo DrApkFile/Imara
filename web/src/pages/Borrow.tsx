@@ -42,7 +42,7 @@ export function Borrow(props: PageProps) {
   const c = units(coll),
     b = units(borrow),
     n = units(adjust);
-  const frozen = !s?.available;
+  const frozen = s?.available === false;
   const risky = action === "Borrow" || action === "WithdrawColl";
   const preview = attempt(() => {
     if (!p) return null;
@@ -141,7 +141,9 @@ export function Borrow(props: PageProps) {
         ? "Enter a valid positive amount (up to 6 decimals)"
         : null;
   if (!reason && preview && p && a) {
-    if ((!open || risky) && frozen) reason = "Frozen: price unavailable";
+    if ((!open || risky) && !s)
+      reason = "Price could not be verified. Retry the Onyx connection.";
+    else if ((!open || risky) && frozen) reason = "Frozen: price unavailable";
     else if (
       (!open || action !== "CloseTrove") &&
       preview.debt - p.reserve < p.minDebt

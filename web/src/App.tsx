@@ -24,6 +24,7 @@ import { Borrow, Earn, Redeem, System, type PageProps } from "./pages";
 import { connect, transact, type Action } from "./wallet";
 import { useChain } from "./useChain";
 import { WalletButton } from "./WalletButton";
+import { ChainNotice, chainStatus } from "./ChainNotice";
 import { StartHere } from "./StartHere";
 const pages = ["borrow", "earn", "redeem", "system"] as const;
 type Page = (typeof pages)[number];
@@ -182,6 +183,7 @@ export default function App() {
     changeInstance: setInstance,
   };
   const s = state.system.data;
+  const health = chainStatus(state.system);
   const txLink = tx?.hash ? attempt(() => transactionLink(tx.hash!)) : null;
   return (
     <div className="app-shell">
@@ -302,11 +304,13 @@ export default function App() {
                 className={"health-dot " + (s?.available ? "available" : "")}
               />
               {instance === "demo" ? "DemoFeed" : "Clarion"}{" "}
-              {state.loading
+              {health === "loading"
                 ? "· reading chain…"
-                : s?.available
-                  ? "· price available"
-                  : "· price unavailable"}
+                : health === "unreachable"
+                  ? "· connection unavailable"
+                  : s?.available
+                    ? "· price available"
+                    : "· price unavailable"}
             </span>
             <button
               className="text-button refresh"
@@ -326,22 +330,11 @@ export default function App() {
               </span>
             </div>
           )}
-          {!state.loading && !s?.available && (
-            <div className="frozen-banner" role="status">
-              <ShieldCheck size={21} />
-              <div>
-                <strong>Frozen: price unavailable</strong>
-                <p>
-                  {s?.source ??
-                    state.system.error ??
-                    "The chain could not provide a fresh price."}{" "}
-                  Borrowing, collateral withdrawal, liquidation and redemption
-                  are paused. Repay, Add collateral, Close, Stability Pool and
-                  Savings remain available.
-                </p>
-              </div>
-            </div>
-          )}
+          <ChainNotice
+            system={state.system}
+            cached={state.cached?.system.data}
+            retry={() => setRevision((value) => value + 1)}
+          />
           {walletError && <Message error>{walletError}</Message>}
           <StartHere instance={instance} />
           {tx && (
@@ -382,7 +375,12 @@ export default function App() {
               little more possibility.
             </span>
             <span>
-              {s?.height ? "Observed block " + s.height : "Awaiting chain data"}{" "}
+              {s?.height
+                ? "Observed block " + s.height
+                : state.cached?.system.data
+                  ? "Last successful snapshot · block " +
+                    state.cached.system.data.height
+                  : "Awaiting chain data"}{" "}
               · {instance === "demo" ? "DEMO3" : "LIVE V2"}
               <br />
               <small>

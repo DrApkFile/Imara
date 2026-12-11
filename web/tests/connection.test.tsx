@@ -1,0 +1,93 @@
+import { afterEach, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { ChainNotice, chainStatus } from "../src/ChainNotice";
+import { rpc, type System } from "../src/chain";
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
+const snapshot: System = {
+  available: true,
+  price: 100000000n,
+  height: "123",
+  source: "test fixture",
+  collateral: 1000000n,
+  debt: 0n,
+  count: 0n,
+  bank: 0n,
+  assigned: 0n,
+  dust: 0n,
+  sp: 0n,
+  unallocated: 0n,
+  supply: 0n,
+};
+it.each([true, false])(
+  "only freezes on a successful negative oracle response (%s)",
+  (available) => {
+    const system = { data: { ...snapshot, available }, error: null };
+    expect(chainStatus(system)).toBe(available ? "available" : "frozen");
+    expect(
+      renderToStaticMarkup(
+        <ChainNotice system={system} retry={() => {}} />,
+      ).includes("Frozen:"),
+    ).toBe(!available);
+  },
+);
+it("distinguishes a timeout from frozen and marks cached values as historical", () => {
+  const system = { data: null, error: "The operation timed out." };
+  expect(chainStatus(system)).toBe("unreachable");
+  const html = renderToStaticMarkup(
+    <ChainNotice system={system} cached={snapshot} retry={() => {}} />,
+  );
+  expect(html).toContain("Can&#x27;t reach Onyx right now");
+  expect(html).toContain("block 123");
+  expect(html).not.toContain("Frozen:");
+  expect(html).not.toContain("are paused");
+});
+it("does not call a pending read frozen", () => {
+  expect(chainStatus({ data: null, error: null })).toBe("loading");
+});
+it("retries transient RPC failure with backoff and shares identical snapshot reads", async () => {
+  vi.useFakeTimers();
+  const fetch = vi
+    .fn()
+    .mockRejectedValueOnce(Error("timeout"))
+    .mockRejectedValueOnce(Error("timeout"))
+    .mockResolvedValue({
+      ok: true,
+      json: async () => ({ result: { healthy: true } }),
+    });
+  vi.stubGlobal("fetch", fetch);
+  const signal = new AbortController().signal;
+  const first = rpc("status", {}, signal),
+    second = rpc("status", {}, signal);
+  expect(first).toBe(second);
+  await vi.advanceTimersByTimeAsync(299);
+  expect(fetch).toHaveBeenCalledTimes(1);
+  await vi.advanceTimersByTimeAsync(1);
+  expect(fetch).toHaveBeenCalledTimes(2);
+  await vi.advanceTimersByTimeAsync(600);
+  await expect(first).resolves.toEqual({ healthy: true });
+  expect(fetch).toHaveBeenCalledTimes(3);
+});
+it("stops after three failed RPC attempts", async () => {
+  vi.useFakeTimers();
+  const fetch = vi.fn().mockRejectedValue(Error("unreachable"));
+  vi.stubGlobal("fetch", fetch);
+  const result = expect(rpc("status")).rejects.toThrow("unreachable");
+  await vi.advanceTimersByTimeAsync(900);
+  await result;
+  expect(fetch).toHaveBeenCalledTimes(3);
+});
+it("cancels obsolete retries immediately", async () => {
+  vi.useFakeTimers();
+  const fetch = vi.fn().mockRejectedValue(Error("timeout"));
+  vi.stubGlobal("fetch", fetch);
+  const controller = new AbortController();
+  const result = expect(rpc("status", {}, controller.signal)).rejects.toThrow();
+  await vi.advanceTimersByTimeAsync(0);
+  controller.abort();
+  await result;
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(fetch).toHaveBeenCalledTimes(1);
+});

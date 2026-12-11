@@ -180,3 +180,47 @@ it("bounds storage allowance using the wallet's current native balance", () => {
     "balance is unavailable",
   );
 });
+
+it("waits for delayed Adena injection after a connect click", async () => {
+  vi.useFakeTimers();
+  const target = new EventTarget();
+  const adena = {
+    AddEstablish: vi.fn().mockResolvedValue({ code: 0, status: "success" }),
+    GetAccount: vi
+      .fn()
+      .mockResolvedValue({
+        code: 0,
+        status: "success",
+        data: { address: caller, chainId: "onyx-1" },
+      }),
+  };
+  const browser = Object.assign(target, {
+    adena: undefined as typeof adena | undefined,
+  });
+  vi.stubGlobal("window", browser);
+  try {
+    const result = connect();
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(adena.AddEstablish).not.toHaveBeenCalled();
+    browser.adena = adena;
+    await vi.advanceTimersByTimeAsync(100);
+    await expect(result).resolves.toMatchObject({ address: caller });
+    expect(vi.getTimerCount()).toBe(0);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+it("gives site-access guidance only after the full detection window", async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal("window", new EventTarget());
+  try {
+    const result = expect(connect()).rejects.toThrow(
+      "Adena not detected. Check it's unlocked and that its Site access is 'On all sites', then reload.",
+    );
+    await vi.advanceTimersByTimeAsync(3000);
+    await result;
+    expect(vi.getTimerCount()).toBe(0);
+  } finally {
+    vi.useRealTimers();
+  }
+});

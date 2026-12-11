@@ -38,7 +38,9 @@ declare global {
 }
 export function wallet() {
   if (!window.adena)
-    throw Error("Install Adena at adena.app, then reload to connect.");
+    throw Error(
+      "Adena not detected. Check it's unlocked and that its Site access is 'On all sites', then reload.",
+    );
   return window.adena;
 }
 function accepted<T>(response: WalletResponse<T>) {
@@ -54,7 +56,37 @@ export async function getAccount() {
     throw Error("Switch Adena to Onyx (onyx-1), then connect again.");
   return a;
 }
+export async function waitForAdena(): Promise<Adena> {
+  if (window.adena) return window.adena;
+  return new Promise((resolve, reject) => {
+    const check = () => {
+      if (window.adena) {
+        cleanup();
+        resolve(window.adena);
+      }
+    };
+    const interval = setInterval(check, 100);
+    const timeout = setTimeout(() => {
+      cleanup();
+      try {
+        resolve(wallet());
+      } catch (error) {
+        reject(error);
+      }
+    }, 3000);
+    const cleanup = () => {
+      clearInterval(interval);
+      clearTimeout(timeout);
+      window.removeEventListener("load", check);
+    };
+    // Adena documents window.adena, without a dedicated ready event.
+    // Also check at window load for extensions injected during page startup.
+    window.addEventListener("load", check);
+    check();
+  });
+}
 export async function connect() {
+  await waitForAdena();
   const alreadyConnected = (value: unknown) =>
     typeof value === "object" &&
     value !== null &&

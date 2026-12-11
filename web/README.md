@@ -156,3 +156,29 @@ Wait for confirmation and refreshed balances between calls. Review every action,
 amount, gas and storage cost in Adena before approving. These operations remain
 available while DemoFeed is stale. Save each returned hash and confirmation
 screenshot; extension signing is not proven by the read-only QA shim.
+
+## Wallet detection and RPC recovery
+
+Connection is click-only: there is no mount-time auto-connect. A missing Adena
+provider is polled every 100 ms for up to three seconds after Connect; the window
+load event also triggers a check. Adena's current injection source assigns
+`window.adena` without emitting a dedicated ready event. Detection failure gives
+unlock/site-access guidance instead of assuming the extension is uninstalled.
+
+Reads use a 15-second timeout per attempt, with at most three attempts and
+300/600 ms backoff. Cancellation stops obsolete requests and retries. Identical
+requests share a promise within each snapshot, removing duplicate params/status
+reads (and Demo's duplicate oracle read). Independent reading results appear as
+they finish, so optional freshness details do not hold back the status display.
+
+A successful oracle read reporting `available=false` is Frozen. An incomplete or
+failed system read is a connection/read failure with Retry, never a claimed
+protocol pause. The last complete successful snapshot is cached in memory per
+instance and connected address, and shown with its block height during a failure.
+Cached prices are explicitly historical and never drive transaction previews.
+
+`node tests/connection-browser.mjs` tests missing/delayed wallet injection, all
+three price/connection states, retry recovery and cached block labels. Set
+`IMARA_WEB_URL=https://imara-omega.vercel.app` to run against deployed assets.
+Its RPC responses are explicit isolated test fixtures, not live chain evidence;
+no transaction can be signed or broadcast by the injected QA wallet.
