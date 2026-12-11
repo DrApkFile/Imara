@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-11T21:57:30.893963+00:00",
+  "command": [
+    "gnokey",
+    "maketx",
+    "send",
+    "-insecure-password-stdin",
+    "-to",
+    "g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf",
+    "-send",
+    "100000000ugnot",
+    "-gas-fee",
+    "25000ugnot",
+    "-gas-wanted",
+    "2000000",
+    "-chainid",
+    "onyx-1",
+    "-remote",
+    "https://rpc.onyx.testnets.gno.land:443",
+    "-broadcast",
+    "imara-dev"
+  ],
+  "state": "unknown outcome; do not retry",
+  "output": "Enter password.\n",
+  "exit_code": 124,
+  "tx_hash": null,
+  "height": null
+}

@@ -7,6 +7,14 @@ news coverage (wowtale.net 2026-11-24, coinfomania); public entrant repos on Git
 The DoraHacks page itself could not be fetched (client error), so the
 pasted rules are the primary source.
 
+## December 11 user update
+
+The user confirms final judging is now on mainnet. Mainnet is the final-judging
+target; the Onyx operational plan is early testing through December 16 at 13:00
+UTC plus a reduced December 17–18 fallback. This task does not authorize or claim
+a mainnet deployment. The original December 8 research below is retained as
+historical context; this update supersedes its final-judging network assumption.
+
 ## At a glance
 | Item | Detail |
 |---|---|

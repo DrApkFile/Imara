@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 from bot import KEYS, clean_environment
+import schedule
 
 SECRET_NAMES = tuple(f'IMARA_ATTESTER_{i}_MNEMONIC' for i in range(1, 4))
 
@@ -21,6 +22,7 @@ def redact(text, values):
 
 def execute(gnokey, workdir, mnemonics, run=subprocess.run):
     """The workdir must be new; never touch a user's existing keybase."""
+    schedule.require_window()
     if len(mnemonics) != 3 or any(len(m.split()) != 24 for m in mnemonics):
         raise ValueError('all three 24-word mnemonic secrets are required')
     workdir.mkdir(mode=0o700, parents=False, exist_ok=False)
@@ -30,6 +32,7 @@ def execute(gnokey, workdir, mnemonics, run=subprocess.run):
         keybase, password_dir = workdir / 'keybase', workdir / 'passwords'
         password_dir.mkdir(mode=0o700)
         for (name, address), mnemonic, password in zip(KEYS, mnemonics, passwords):
+            schedule.require_window()
             result = run([gnokey, 'add', '-home', str(keybase), '-recover', '-nobackup',
                           '-insecure-password-stdin', name], input=mnemonic + '\n' + password + '\n' + password + '\n',
                          text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

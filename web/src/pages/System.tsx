@@ -133,10 +133,10 @@ export function System({ state, instance, address, busy, submit }: PageProps) {
           </Row>
           <p className="fine-print">
             Live prices: Clarion, with at least three fresh attesters. The Imara
-            team runs three testnet attesters. Manual updates outside December
-            17, 12:00 UTC–December 22, 00:00 UTC; every 30 minutes during that
-            window. DemoFeed expires after 900 blocks. Oracle reads enforce
-            freshness at query time.
+            team runs three testnet attesters every 45 minutes until December
+            16, 13:00 UTC, then pauses. Onyx fallback: December 17, 12:00
+            UTC–December 19, 00:00 UTC. DemoFeed expires after 900 blocks.
+            Oracle reads enforce freshness at query time.
           </p>
         </Panel>
         <Panel

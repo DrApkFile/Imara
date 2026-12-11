@@ -1,63 +1,85 @@
-# R0 final funding — R6
+# Current funding — early Onyx attesters
 
-Updated 2026-12-09. Final verified balances after deployment, proofs, transfers and manual price refresh.
+Updated 2026-12-11. This plan supersedes the December 9 plan, retained in
+[funding history](attester-start-forward/funding-before.md). All amounts are Onyx
+**testnet GNOT**. Existing collateral and Clarion stakes are excluded and untouched.
 
-The prior 150-GNOT/key report is preserved in [historical funding](r6/funding-before-R6.md).
+## Approved windows and budget
 
-Continuous window: **2026-12-17 12:00 UTC to 2026-12-22 00:00 UTC**,
-every 30 minutes, half-open interval; manual otherwise. This is 108 hours and
-**216 submissions per attester**. At 25,000ugnot gas + 600,000ugnot storage
-allowance, budget **135 GNOT per key, 405 GNOT total**. Manual runs and future
-funding fees are additional. The user will top up daily before December 17;
-unreceived future faucet claims have not been counted.
+- Start at the December 11 approval; initiate no further submissions from
+  **2026-12-16 13:00 UTC**. Pause until the fallback window.
+- Reduced fallback: **2026-12-17 12:00 UTC to 2026-12-19 00:00 UTC**, covering
+  December 17–18. Both ends are enforced by the workflow and bot; stop is exclusive.
+- Every 45 minutes, 32 calls/day/key. The bot fetches a fresh market median from
+  at least two distinct providers, refuses spread >3%, and never accepts a saved
+  or manually entered price. Source freshness remains 300 seconds.
+- **Maximum per call: 0.625 GNOT** (0.025 gas + enforced 0.6 storage ceiling).
+  **20 GNOT/day/key; 60 total/day.** Actual storage can cost less; no refund or
+  future fee decrease is assumed. Below 20 GNOT, funded keys still post/verify
+  and the workflow exits nonzero with a runway warning.
+- Fund up to **149 primary rounds** (148 UTC cron slots plus the immediate
+  first round), **48 fallback rounds**, and **32 reserve rounds**: 229 × 0.625
+  = **143.125 GNOT/key**, covering 7.15625 active posting days at the ceiling.
+  Unscheduled extra runs consume this reserve. Bank transfer fees are additional.
+- Final judging now targets mainnet per the user's update. This budget and
+  workflow remain Onyx-only; they authorize no mainnet transaction or deployment.
 
-Priority: v2 + demo3 deploys, fresh real-price small live v2 trove, demo3
-T01–T05, then attesters; retain **at least 20 GNOT in imara-dev**.
+The actual Clarion parameters were quorum 3 and freshness 900 blocks. At
+21:48 UTC, the latest 900 blocks spanned **54m06s**, giving **9m06s** over the
+requested cadence. GitHub schedules are best effort and can be delayed; this
+measurement does not guarantee continuous freshness through queue/RPC outages.
+[Raw freshness sample](attester-start-forward/freshness-before.json).
 
-Balances were checked before broadcasting: dev 100 GNOT; attesters
-309.155834 / 9.155833 / 9.155833 GNOT. The 300 GNOT top-up was confirmed.
-The displayed 200 GNOT attester-1 → dev transfer cost 0.025 GNOT and is verified
-at height 1733319. Both realms are active. Live v2 locked 133.633646 GNOT at
-200% ICR for a 2 IMD borrow. Demo3 retains 90 GNOT after its proofs. v1 and
-its 500 GNOT collateral remain untouched. Collateral and Clarion stake are
-excluded from liquid gas balances.
+## Balances shown before starting
 
-| Account | Verified GNOT | Target GNOT | Shortfall GNOT |
+[Checked at 21:48 UTC](attester-start-forward/balances-before.json):
+
+| Account | GNOT before transfers | Coverage at maximum daily cost | Funding to attester |
 |---|---:|---:|---:|
-| imara-dev | 20.000000 | 20.000000 | 0.000000 |
-| imara-attester-1 | 43.562418 | 135.000000 | 91.437582 |
-| imara-attester-2 | 43.562418 | 135.000000 | 91.437582 |
-| imara-attester-3 | 43.360918 | 135.000000 | 91.639082 |
+| imara-dev | 620.000000 | — | source |
+| imara-attester-1 | 43.562418 | 2.1781209 days | 99.562582 |
+| imara-attester-2 | 43.562418 | 2.1781209 days | 99.562582 |
+| imara-attester-3 | 43.360918 | 2.1680459 days | 99.764082 |
 
-**Exact remaining attester shortfall: 274.514246 GNOT.**
-This excludes future native funding transfer fees and manual price submissions.
+The original balances would run out before December 16. The displayed funding
+plan transfers **298.889246 GNOT** from dev, with **0.075 GNOT** total fees.
+All three targets become 143.125 GNOT. No additional funding is needed for the
+approved rounds and reserve at this ceiling.
 
-Snapshot: [balances-final.json](r6/balances-final.json), read at 2026-12-09T12:29:52.425755+00:00.
-The retained 0.625 GNOT/call allowance is conservative. The manual run before
-live open measured 0.3363 / 0.3363 / 0.5378 GNOT per submission, including actual
-storage deposits; no future cost decrease or storage refund is assumed.
+The user separately requested **100 GNOT** to
+`g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf`, with **0.025 GNOT** fee.
+That transfer was confirmed at block 1791557 with hash
+`rCI4uCpDk5A/4+giHZB/tIvqCguzxrCdO/QxyVs4Aj0=`. The first timed-out command and reconciliation
+are retained; a retry was made only after confirming no sender debit, recipient
+credit or matching pending transaction. [Confirmed result](attester-start-forward/requested-wallet-transfer-attempt2.json).
 
-The bot posts funded keys and verifies fresh quorum before a loud failure below
-one day of estimated runway (30 GNOT). The first R6 manual run did this correctly
-for keys 2/3. Exact source timestamps, medians, hashes, fees and storage deposits:
-[manual oracle log](r6/manual-oracle-before-open.log).
+After that transfer and the three planned top-ups, dev retains **221.010754
+GNOT**, above the 20-GNOT minimum reserve. No future faucet claim is counted.
 
-All final funding commands were displayed before broadcasting; each transfer and
-the hosted manual refresh are preserved in `evidence/r6/`. Funding targets cover
-the scheduled window only. Keep topping up to cover remaining manual runs as well.
+## Displayed top-up commands
 
-## Final funding transfers
+Private signing input is supplied only through stdin. Each bank transfer uses
+25,000ugnot gas fee and 2,000,000 gas wanted. These commands were displayed
+before execution:
 
-| From → to | GNOT | Height | Transaction |
+```sh
+gnokey maketx send -insecure-password-stdin -to g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk -send 99562582ugnot -gas-fee 25000ugnot -gas-wanted 2000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev
+gnokey maketx send -insecure-password-stdin -to g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun -send 99562582ugnot -gas-fee 25000ugnot -gas-wanted 2000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev
+gnokey maketx send -insecure-password-stdin -to g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p -send 99764082ugnot -gas-fee 25000ugnot -gas-wanted 2000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev
+```
+
+Funding plan and raw public results are retained in
+[attester-start-forward](attester-start-forward/). First-round quotes,
+submission hashes and the Vercel price verification are recorded after the run.
+
+## Confirmed top-ups
+
+| Transfer | GNOT | Block | Transaction |
 |---|---:|---:|---|
-| imara-attester-1 → imara-attester-2 | 33.513016 | 1734553 | `zd2oCBBc7RBbltmF9my8d1Jf6LRVR6D8s+rhI3KFjn0=` |
-| imara-dev → imara-attester-2 | 1.566169 | 1734556 | `yBzwAvsyAOUSEWAI6Ff5Kwn+L4T6P9PY8ptYIuFeDww=` |
-| imara-dev → imara-attester-3 | 35.280685 | 1734559 | `Jd8Q83GMgSMOwVTsMjRIXxgUb83bgP+CKT2KboB83VE=` |
+| dev → attester 1 | 99.562582 | 1791570 | `e76G3PmZgQkgs2pZQfnp4jwTeekwCAZjEpQ8yhHCD4s=` |
+| dev → attester 2 | 99.562582 | 1791576 | `3hDMYE65DwPC+yYPKAixb43mhgX+mmOW0peYwswyddk=` |
+| dev → attester 3 | 99.764082 | 1791578 | `A5tXpqh+pCmk+OP0sQIBq7Fc1kMFV5kP3ztuhOOTUoE=` |
 
-Three 0.025 GNOT transfer fees (0.075 total) were included in the displayed plan.
-All three attesters had 43.898718 GNOT after equalization. The subsequent hosted
-manual run cost 0.3363 / 0.3363 / 0.5378 GNOT, explaining the final balances.
-[Hosted run 48301836714](https://github.com/DrApkFile/Imara/actions/runs/48301836714)
-succeeded, including temporary-key cleanup; the [on-chain readback](r6/hosted-refresh-readback.json)
-reports quorum 3 and `ok=true` at 0.03754476 USD/GNOT. Exact public quote timestamps
-and submission hashes are retained in [the hosted log](r6/hosted-refresh.log).
+[Verified after funding](attester-start-forward/balances-after-funding.json):
+all three attesters **143.125000 GNOT**, dev **221.010754 GNOT**.
+Each target covers **7.15625 active posting days** at the enforced cost ceiling.

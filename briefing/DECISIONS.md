@@ -180,3 +180,39 @@ manual refresh. After that run their liquid balances are 43.562418 / 43.562418 /
 43.360918 GNOT; shortfall to the revised 135/key budget is 274.514246 GNOT,
 excluding future manual runs and funding fees. See evidence/M6-demo3.md,
 evidence/T01-live-v2.md and evidence/R0-funding-final.md.
+
+
+2026-12-11 — User-authorized early Onyx attestation and shorter fallback:
+start now (approval recorded at 21:47 UTC), post every 45 minutes, and stop initiating
+submissions at 2026-12-16 13:00 UTC. Pause until the reduced fallback window,
+[2026-12-17 12:00 UTC, 2026-12-19 00:00 UTC), covering December 17–18; retain the
+previous fallback start hour. No manual-dispatch bypass outside those windows.
+Final judging is now a mainnet target per the user's update; this task funds and
+runs only the existing Onyx attesters and does not deploy or transact on mainnet.
+
+Use the existing market-only bot, fresh median from at least two independent
+providers, maximum 3% spread, no cached or manually entered prices. Actual Clarion
+params are 900 fresh blocks and quorum three. At the initial check, 900 blocks
+spanned 54m06s, leaving 9m06s over the requested cadence. GitHub timers remain
+best effort: no promise of uninterrupted freshness through queue/network outages.
+Use proper 45-minute UTC cron slots (not */45, which alternates 45/15 minutes)
+and enforce the pause before each submission as well as in the workflow gate.
+
+Budget: 32 calls/day/key, 25,000ugnot gas + at most 600,000ugnot storage per call:
+20 GNOT/day/key, 60 total. Enforce that storage cap rather than the previous
+10-GNOT maximum, still capped to the key's balance after gas. One-day warning is
+20 GNOT/key. Fund up to 149 primary rounds + 48 fallback rounds + 32 buffer rounds:
+143.125 GNOT per attester. This is a conservative bound that includes the initial
+round outside the fixed cron slots. Dev balance checked at 620 GNOT; attesters at
+43.562418 / 43.562418 / 43.360918. Displayed transfers are 99.562582 / 99.562582 /
+99.764082 GNOT from imara-dev, with three 0.025 GNOT fees, leaving 321.035754 GNOT
+in dev. User authorized necessary funding; commands and amounts were shown before
+execution. Existing protocol collateral and Clarion stakes are untouched.
+
+2026-12-11 — Additional user-directed transfer during attester setup:
+100 GNOT from imara-dev to g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf,
+plus 0.025 GNOT fee; command and amount displayed first. Confirmed at height
+1791557 with hash rCI4uCpDk5A/4+giHZB/tIvqCguzxrCdO/QxyVs4Aj0=.
+This changes the projected dev balance after attester funding to 221.010754 GNOT;
+attester targets and approved testnet windows remain as above. Initial unknown
+outcome and the pre-retry on-chain reconciliation are retained in evidence.

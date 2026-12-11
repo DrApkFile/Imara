@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-11T22:03:59.459553+00:00",
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s scripts/attester -p test_*.py -v",
+      "exit_code": 0,
+      "tests_passed": 34
+    },
+    {
+      "command": "GNOROOT=$HOME/.gno/src $HOME/.gno/bin/gno test -v ./gno/...",
+      "exit_code": 0,
+      "tests_passed": 243
+    },
+    {
+      "command": "npm run lint (web/)",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run build (web/)",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test (web/)",
+      "exit_code": 0,
+      "tests_passed": 146
+    }
+  ]
+}

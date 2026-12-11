@@ -238,9 +238,11 @@ zero fresh GNOT/USD attesters and `ok=false`; the active freshness window is 900
 blocks and quorum is three. Clarion v4 also returned no quorum and listed no
 feeds. The UI displays the measured fresh/required count alongside Frozen.
 
-The latest scheduled attester run completed its date-window check and skipped
-`attest`: continuous submissions start December 17 at 12:00 UTC under the current
-plan. Feed operation before that time requires an approved attestation run or a
-revised operating schedule. The existing bot's read-only preview successfully
+At the audit, the scheduled attester run completed its date-window check and
+skipped `attest` under the then-current December 17 start. The user subsequently
+approved the December 11 early start: every 45 minutes until December 16 at
+13:00 UTC, then pause; Onyx fallback December 17 at 12:00 through December 19
+at 00:00 UTC. See [the current funding plan](../evidence/R0-funding-final.md).
+The audit's read-only preview successfully
 validated two real market sources; no price was submitted during this audit.
 Raw RPC responses and workflow job results are in `evidence/web/official-audit-*`.

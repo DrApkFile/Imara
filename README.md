@@ -37,13 +37,19 @@ A separate, clearly labelled DEMO instance uses a deployer-set price.
 from CoinGecko and CoinMarketCap (plus Kraken when its public API is reachable and fresh).**
 The bot requires at least two fresh providers and refuses more than 3% disagreement.
 The first live quorum is verified in [M5 oracle evidence](evidence/M5-oracle.md).
-The workflow is manual only before December 17, scheduled every 30 minutes from
-2026-12-17 12:00 UTC until 2026-12-22 00:00 UTC, then manual again.
-The [funding report](evidence/R0-funding-final.md) and [measured fee budget](evidence/review/R0/costs.md) includes a one-day
-runway warning: funded keys submit, then the workflow fails loudly below 30 GNOT.
-The scheduled-window budget is 135 GNOT per attester (216 runs × 0.625 GNOT); manual runs and transfers are additional. Deployment and proofs take priority. Its [latest manual verification run](https://github.com/DrApkFile/Imara/actions/runs/48301836714)
-succeeded and Clarion returned `ok=true` afterward. The earlier missing-Secret failure is retained
-in the evidence; the three encrypted repository Secrets are now configured.
+The workflow posts every 45 minutes from the December 11 approval until
+**2026-12-16 13:00 UTC**, then pauses. The reduced Onyx fallback window is
+**2026-12-17 12:00 UTC to 2026-12-19 00:00 UTC** (December 17–18). Automatic
+and dispatched runs both enforce these cutoffs before each submission. Final
+judging now targets mainnet per the user's update; this operation remains Onyx-only.
+The [funding report](evidence/R0-funding-final.md) budgets at most 0.625 GNOT/call
+(0.025 gas + enforced 0.6 storage ceiling): **20 GNOT/day per attester, 60 total**.
+The target is 143.125 GNOT/key for up to 149 primary rounds, 48 fallback rounds
+and 32 reserve rounds. Below 20 GNOT, funded keys submit and verify, then fail
+the workflow loudly. Transfer fees are additional.
+The earlier [R6 verification run](https://github.com/DrApkFile/Imara/actions/runs/48301836714)
+succeeded with `ok=true`. Earlier failures are retained in the evidence; all three
+encrypted repository Secrets are configured.
 The feed expires without new posts. See [attester setup and exact Secret names](scripts/attester/README.md).
 
 ## Local contracts

@@ -17,6 +17,8 @@ import time
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+import schedule
+
 RPC = 'https://rpc.onyx.testnets.gno.land:443'
 CHAIN = 'onyx-1'
 REALM = 'gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3'
@@ -28,7 +30,7 @@ KEYS = (
 )
 SUBMISSION_FEE = 25000  # observed minimum 20000 at 20M gas, plus 25% margin
 STORAGE_ALLOWANCE = 600000  # measured 512200–512800; budget includes storage
-RUNS_PER_DAY = 48
+RUNS_PER_DAY = schedule.RUNS_PER_DAY
 MIN_RUNWAY_DAYS = 1
 MAX_SOURCE_AGE = 300
 MAX_BATCH_AGE = 120
@@ -249,6 +251,10 @@ def load_passwords(directory):
 
 def submit(gnokey, keybase, passwords, quotes, fixed, started, balances=None):
     for name, _ in KEYS:
+        try:
+            schedule.require_window()
+        except schedule.Paused as error:
+            raise Refused(str(error)) from None
         balance = balances.get(name) if balances is not None else None
         if balance is not None and balance < SUBMISSION_FEE:
             emit('submission_skipped', key=name, reason='balance cannot pay this submission gas fee')
@@ -261,9 +267,9 @@ def submit(gnokey, keybase, passwords, quotes, fixed, started, balances=None):
         command = [gnokey, 'maketx', 'call', '-home', str(keybase), '-insecure-password-stdin',
                    '-pkgpath', REALM, '-func', 'Submit', '-args', SYMBOL, '-args', str(fixed),
                    '-gas-fee', str(SUBMISSION_FEE) + 'ugnot', '-gas-wanted', '20000000',
-                   '-max-deposit', '10000000ugnot', '-chainid', CHAIN, '-remote', RPC, '-broadcast', name]
+                   '-max-deposit', str(STORAGE_ALLOWANCE) + 'ugnot', '-chainid', CHAIN, '-remote', RPC, '-broadcast', name]
         if balance is not None:
-            deposit_limit = min(10000000, balance - SUBMISSION_FEE)
+            deposit_limit = min(STORAGE_ALLOWANCE, balance - SUBMISSION_FEE)
             command[command.index('-max-deposit') + 1] = str(deposit_limit) + 'ugnot' if deposit_limit else ''
         try:
             result = subprocess.run(command, input=passwords[name] + '\n', text=True,
@@ -308,6 +314,7 @@ def main(argv=None):
         if args.review and not args.submit:
             raise Refused('--review requires --submit')
         if args.submit:
+            schedule.require_window()
             balances = preflight(args.gnokey, args.keybase) or {}
             threshold = (SUBMISSION_FEE + STORAGE_ALLOWANCE) * RUNS_PER_DAY * MIN_RUNWAY_DAYS
             low_runway = [name for name, balance in balances.items() if balance < threshold]

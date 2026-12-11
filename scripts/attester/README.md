@@ -75,7 +75,19 @@ The workflow does not need local encryption passphrases or an exchange API key.
 These three repository Secrets are configured using GitHub public-key encryption.
 Their plaintext values are never logged or committed.
 
-`.github/workflows/attester.yml` runs every 30 minutes only from 2026-12-17 12:00 UTC until 2026-12-22 00:00 UTC; outside that window it requires manual dispatch and supports manual dispatch.
+`.github/workflows/attester.yml` runs every 45 minutes in two approved UTC windows:
+
+- Primary: December 11 approval (2026-12-11 21:47 UTC) to **2026-12-16 13:00 UTC**.
+- Onyx fallback: **2026-12-17 12:00 UTC to 2026-12-19 00:00 UTC**, covering December 17–18.
+
+Both windows include their start and exclude their end. The bot pauses between
+and after them. Dispatch does not bypass the schedule: the workflow, key restoration,
+and every submission enforce the window using `schedule.py`. A read-only preview
+remains available outside the windows. Final judging targets mainnet per the
+user's December 11 update; these keys and this workflow remain testnet-only.
+The three cron expressions enumerate 32 slots/day, exactly 45 minutes apart
+(00:00, 00:45, 01:30, 02:15, then repeat every three hours). `*/45` would instead
+alternate 45- and 15-minute gaps.
 Actions are pinned to verified v6 commit IDs. The workflow builds gnokey from the pinned
 Gno v1.8.1 source commit, tests safeguards, restores each
 mnemonic with `gnokey add -recover -nobackup` into a new private temporary keybase,
@@ -87,9 +99,16 @@ files under a mode-0700 temporary directory. Cleanup runs in `finally` and an Ac
 
 Runs serialize (`cancel-in-progress: false`) to avoid account-sequence races. No automatic
 broadcast retry. Schedules require the workflow on the default branch and can be delayed;
-900 blocks is about 57 minutes at the measured testnet pace. An outage can freeze Imara.
+the December 11 measurement put 900 blocks at 54m06s, leaving 9m06s over the
+requested cadence. This is an observation, not an uptime guarantee. An outage can freeze Imara.
 Check the bot logs and on-chain `GetPrice` after enabling the workflow, and monitor gas balances.
-Each Submit uses 25,000ugnot gas fee plus storage (512,200–512,800ugnot measured). Budget 625,000ugnot per submission, including a 600,000ugnot storage allowance. At less than one day of budget (30 GNOT), submit fresh prices and verify, then fail the workflow loudly. Only an individual key unable to pay for its actual submission is skipped; funded keys continue. Storage is capped to each balance after gas.
+Each Submit uses 25,000ugnot gas fee plus storage (512,200–512,800ugnot measured
+initially). Enforce at most 600,000ugnot storage: 625,000ugnot per submission,
+20 GNOT/day/key, 60 GNOT/day total. At less than one day of budget (20 GNOT),
+submit fresh prices and verify, then fail the workflow loudly. Only an individual
+key unable to pay for its actual submission is skipped; funded keys continue.
+Storage is also capped to each balance after gas. If actual storage exceeds the
+ceiling, the transaction is refused rather than raising the budget automatically.
 
 Test locally without network or keys:
 
@@ -102,11 +121,13 @@ The workflow is active at [DrApkFile/Imara](https://github.com/DrApkFile/Imara).
 passed, including temporary-key cleanup and a fresh Clarion quorum. The initial missing-Secret
 failure is retained in evidence/M5-oracle.md. The reviewed live v2 and DEMO3 realms are now deployed; see
 [evidence/M6-demo3.md](../../evidence/M6-demo3.md) and the
-[live proof](../../evidence/T01-live-v2.md). The scheduled-window budget is 135 GNOT per key (216 submissions at 0.625 GNOT), plus manual runs and funding transfer fees.
-Current balances and the exact remaining shortfall are in
+[live proof](../../evidence/T01-live-v2.md). The current target is **143.125 GNOT/key**:
+149 primary rounds (including the immediate first round), 48 fallback rounds and
+one day of reserve (32 rounds), at 0.625 GNOT/call. Funding fees are additional;
+unscheduled extra runs consume the reserve. Balances and transfers are in
 [evidence/R0-funding-final.md](../../evidence/R0-funding-final.md).
 
 R6 final verification: [manual run 48301836714](https://github.com/DrApkFile/Imara/actions/runs/48301836714)
-passed after the new funding plan. The active window starts December 17 at
-12:00 UTC. The 135 GNOT/key scheduled-window target and remaining 274.514246
-GNOT shortfall are detailed in the funding report above.
+passed under the prior December 9 funding plan, preserved in
+[funding history](../../evidence/attester-start-forward/funding-before.md).
+The December 11 plan supersedes that schedule and shortfall.

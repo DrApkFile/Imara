@@ -132,3 +132,20 @@ INFO:
 TX HASH:    9yBhnh7nq9F11XlGoUBcGZjh1fKZe19LgHQGW1Cz5ak=
 PKGPATH:    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3
 ```
+
+## 2026-12-11 — Onyx operations: early attester funding
+
+These are bank transfers, with commands and amounts displayed before broadcast.
+No realm deployment or protocol change. Each transaction paid 0.025 GNOT gas.
+
+| Transfer | GNOT | Block | Transaction |
+|---|---:|---:|---|
+| dev → `g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf` (user request) | 100.000000 | 1791557 | `rCI4uCpDk5A/4+giHZB/tIvqCguzxrCdO/QxyVs4Aj0=` |
+| dev → attester 1 | 99.562582 | 1791570 | `e76G3PmZgQkgs2pZQfnp4jwTeekwCAZjEpQ8yhHCD4s=` |
+| dev → attester 2 | 99.562582 | 1791576 | `3hDMYE65DwPC+yYPKAixb43mhgX+mmOW0peYwswyddk=` |
+| dev → attester 3 | 99.764082 | 1791578 | `A5tXpqh+pCmk+OP0sQIBq7Fc1kMFV5kP3ztuhOOTUoE=` |
+
+After these operations: dev 221.010754 GNOT; attesters 143.125000 each.
+Raw commands, public results, balances and the reconciled initial transfer timeout:
+[`attester-start-forward/`](attester-start-forward/). Schedule and budget:
+[`R0-funding-final.md`](R0-funding-final.md).

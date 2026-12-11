@@ -9,6 +9,16 @@ from unittest.mock import patch
 
 import bot
 import run_ci
+import schedule
+from datetime import datetime, timezone
+
+def setUpModule():
+    global clock
+    clock = patch.object(schedule, "utcnow", return_value=datetime(2026, 12, 12, tzinfo=timezone.utc))
+    clock.start()
+
+def tearDownModule():
+    clock.stop()
 
 class MarketTests(unittest.TestCase):
     def quote(self, source, price, age=0):
@@ -164,14 +174,14 @@ class EphemeralKeyTests(unittest.TestCase):
 
 class R0RunwayTests(unittest.TestCase):
     def test_R0_warns_below_one_day(self):
-        minimum = (bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE) * 48 * bot.MIN_RUNWAY_DAYS
+        minimum = (bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE) * bot.RUNS_PER_DAY * bot.MIN_RUNWAY_DAYS
         self.assertEqual(bot.require_runway(minimum, 'attester'), 1)
         for balance in (0, minimum - 1):
             with self.assertRaisesRegex(bot.Refused, 'LOW GAS RUNWAY'):
                 bot.require_runway(balance, 'attester')
 
     def test_R0_checks_all_three_and_refuses_unreadable_balances(self):
-        minimum = (bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE) * 48 * bot.MIN_RUNWAY_DAYS
+        minimum = (bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE) * bot.RUNS_PER_DAY * bot.MIN_RUNWAY_DAYS
         good = subprocess.CompletedProcess([], 0, f'data: {minimum}ugnot')
         low = subprocess.CompletedProcess([], 0, f'data: {minimum-1}ugnot')
         with patch.object(bot.subprocess, 'run', side_effect=[good, good, low]) as run, patch('sys.stdout', new=io.StringIO()):

@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-11T22:02:32.792589+00:00",
+  "chain_id": "onyx-1",
+  "gas_ugnot_per_submit": 25000,
+  "storage_cap_ugnot": 600000,
+  "runs_per_day": 32,
+  "daily_cost_per_key_ugnot": 20000000,
+  "primary_rounds_max": 149,
+  "fallback_rounds": 48,
+  "reserve_rounds": 32,
+  "target_ugnot_per_key": 143125000,
+  "balances_before_topups_ugnot": {
+    "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh": 519975000,
+    "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk": 43562418,
+    "g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun": 43562418,
+    "g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p": 43360918
+  },
+  "transfers": [
+    {
+      "from": "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh",
+      "to": "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk",
+      "key": "imara-attester-1",
+      "amount_ugnot": 99562582,
+      "fee_ugnot": 25000
+    },
+    {
+      "from": "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh",
+      "to": "g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun",
+      "key": "imara-attester-2",
+      "amount_ugnot": 99562582,
+      "fee_ugnot": 25000
+    },
+    {
+      "from": "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh",
+      "to": "g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p",
+      "key": "imara-attester-3",
+      "amount_ugnot": 99764082,
+      "fee_ugnot": 25000
+    }
+  ]
+}

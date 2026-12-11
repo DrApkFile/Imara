@@ -70,9 +70,18 @@ Parameters are constants in code. There is no admin setter in the live instance.
   CoinMarketCap, plus Kraken when reachable and fresh), validates asset identities and
   update timestamps, and refuses fewer than two or a spread above 3% of the lower price.
   Source age ≤300 seconds; median converted to 8 decimals by flooring; no stored-price
-  fallback. Each of the three keys submits the median. The 30-minute GitHub workflow during 2026-12-17 12:00 to 2026-12-22 00:00 UTC (manual only outside this window)
-  restores mnemonic Secrets into a temporary keybase and removes it on every exit.
-  Scheduled-window budget is 135 GNOT per attester (216 runs × 0.625 GNOT); manual runs and funding fees are additional. Below one day of estimated fees (30 GNOT),
+  fallback. Each of the three keys submits the median. The 45-minute GitHub workflow
+  runs from the user's 2026-12-11 21:47 UTC approval until 2026-12-16 13:00 UTC,
+  then pauses. The reduced Onyx fallback window is 2026-12-17 12:00 UTC through
+  2026-12-19 00:00 UTC (December 17–18). Both automatic and dispatched runs refuse
+  submissions outside these windows, including a per-submission cutoff check.
+  It restores mnemonic Secrets into a temporary keybase and removes it on every exit.
+  Final judging targets mainnet per the user's December 11 update; these attester
+  windows and funds are testnet-only. No mainnet deployment is part of this task.
+  Budget at most 0.625 GNOT/call (0.025 gas + enforced 0.6 storage cap), 32 calls/day:
+  20 GNOT/day/key, 60 total. Fund 149 primary rounds + 48 fallback rounds + one day
+  of reserve (32 rounds): 143.125 GNOT/key. Funding transfers are additional.
+  Below one day of estimated fees (20 GNOT),
   funded keys still submit and the run exits nonzero after verification. Only an
   individual key unable to pay its own gas/actual storage deposit is skipped; funded
   keys continue. Storage allowance is capped to that key's balance after gas.
