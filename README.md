@@ -125,8 +125,7 @@ Failed runs and timeouts are kept beside the successful ones on purpose.
 1. **Mainnet launch** on `gnoland-1`, following the runbook.
 2. **IMD/GNOT pool on GnoSwap**, so IMD trades from day one.
 3. **IMD lending market:** lend and borrow IMD and GNOT.
-4. **Pay with IMD:** a payments kit that other realms import to accept IMD.
-5. **Savings circles:** group savings in IMD where members take turns getting paid out.
+4. **Pay with IMD:** a payments kit other realms import to accept IMD, with payment requests and checkout links.
 
 ## Run it
 
