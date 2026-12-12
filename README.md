@@ -127,6 +127,8 @@ Failed runs and timeouts are kept beside the successful ones on purpose.
 3. **IMD lending market:** lend and borrow IMD and GNOT.
 4. **Pay with IMD:** a payments kit other realms import to accept IMD, with payment requests and checkout links.
 
+All of these are already in the works, and will be pushed properly once the mainnet funds from the initial screening arrive.
+
 ## Run it
 
 The hosted app is the quickest way to try Imara. To work on it yourself:
