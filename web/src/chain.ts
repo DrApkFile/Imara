@@ -457,8 +457,11 @@ export async function confirmTransaction(hash: string) {
     if (hashHex(result.hash) !== hashHex(hash)) throw Error("RPC returned a different transaction hash");
     const response = result.tx_result ?? result.TxResult;
     const delivery = response?.ResponseBase ?? response;
-    if (!delivery || delivery.Error || delivery.error || Number(delivery.code ?? 0) !== 0)
-      throw Error("Mainnet transaction reverted or its receipt is unavailable");
+    if (!delivery || typeof delivery !== "object" ||
+      !("Error" in delivery || "error" in delivery || "code" in delivery))
+      throw Error("Mainnet transaction receipt is unavailable");
+    if (delivery.Error || delivery.error || Number(delivery.code ?? 0) !== 0)
+      throw Error("Mainnet transaction reverted");
     if (!/^\d+$/.test(String(result.height)) || BigInt(result.height) <= 0n)
       throw Error("Invalid mainnet transaction height");
     return String(result.height);

@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-12T12:13:30.863Z",
+  "origin": "https://imara-omega.vercel.app",
+  "realRPC": true,
+  "walletConnected": false,
+  "errors": [],
+  "failure": "Error: expect(locator).toContainText(expected) failed\n\nLocator: locator('.workspace-meta')\nExpected substring: \"Clarion · price available\"\nReceived string:    \"Clarion · connection unavailableRefresh\"\nTimeout: 90000ms\n\nCall log:\n  - Expect \"toContainText\" locator('.workspace-meta') with timeout 90000ms\n  - waiting for locator('.workspace-meta')\n    93 × locator resolved to <div class=\"workspace-meta\">…</div>\n       - unexpected value \"Clarion · reading chain…Refresh\"\n    85 × locator resolved to <div class=\"workspace-meta\">…</div>\n       - unexpected value \"Clarion · connection unavailableRefresh\"\n",
+  "observations": [
+    {
+      "at": "2026-12-12T12:13:30.800Z",
+      "url": "https://imara-omega.vercel.app/system?instance=live",
+      "viewport": "current viewport",
+      "screenshot": "live-price-vercel-verification-failed.png",
+      "text": "Clarion · connection unavailable\nRefresh\nCan't reach Onyx right now — Retry\n\nvm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.OraclePrice(): signal timed out. Oracle status could not be verified.\n\nRetry\nStart here\nGet test GNOT\nOpen a trove\nDeposit IMD to the Stability Pool\nEarn in Savings\nOPEN RULES. OPEN BOOKS.\nTrust starts\nwith a clear view.\n\nEvery total, every trove, every unit in custody. Read directly fromOnyx testnet.\n\nExplore the realm\n\nvm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.OraclePrice(): signal timed out\n\nGNOT / USD\n—\n\nFresh price unavailable\n\nSystem collateral ratio\n—\nCollateral locked\n— GNOT\nOutstanding debt\n— IMD\nORACLE & PARAMETERS\nThe source of truth\n\nvm/qrender gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2:params: signal timed out\n\nPrice source\n—\nObserved block\n—\nFresh samples\n—\nFreshness window\n—\nYoungest / oldest sample age\n—\n\nFreshness detail unavailable: vm/qeval gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.GetParams(): signal timed out\n\nMinimum collateral ratio\n—\nMinimum net debt\n— IMD\nLiquidation reserve\n— IMD\nBorrow / redemption fee\n—\n\nLive prices: Clarion, with at least three fresh attesters. The Imara team operates three testnet attesters. Automated checks run every 20 minutes; posts depend on market moves and a block-height heartbeat. Posting pauses December 16, 13:00 UTC. Onyx fallback: December 17, 12:00 UTC–December 19, 00:00 UTC. DemoFeed expires after 900 blocks. Oracle reads enforce freshness at query time.\n\nCUSTODY & SUPPLY\nEvery unit accounted for\n\nvm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.OraclePrice(): signal timed out\n\nRealm bank balance\n— GNOT\nAssigned collateral & gains\n— GNOT\nDust / unsolicited transfers\n— GNOT\nUnallocated redemption fees\n— GNOT\nIMD total supply\n— IMD\nStability Pool deposits\n— IMD\n\nUnallocated fees are included in assigned custody. Future SP depositors cannot claim fees earned while the pool was empty.\n\nASCENDING NOMINAL COLLATERAL RATIO\nThe trove ledger\n\nvm/qrender gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2:troves: signal timed out\n\nPrevious\nPage 1 · Up to 20 troves per read\nNext\ni.\nA little more certainty. A little more possibility.\nAwaiting chain data · LIVE V2\nPrice — ·Testnet only. Unaudited."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /home/kingghidorah/.cache/ms-playwright/webkit-2388/pw_run.sh --inspector-pipe --headless --no-startup-window
+<launched> pid=107074
+[pid=107074][err] /home/kingghidorah/.cache/ms-playwright/webkit-2388/minibrowser-wpe/bin/MiniBrowser: error while loading shared libraries: libicudata.so.74: cannot open shared object file: No such file or directory
+Call log:
+[2m  - <launching> /home/kingghidorah/.cache/ms-playwright/webkit-2388/pw_run.sh --inspector-pipe --headless --no-startup-window[22m
+[2m  - <launched> pid=107074[22m
+[2m  - [pid=107074][err] /home/kingghidorah/.cache/ms-playwright/webkit-2388/minibrowser-wpe/bin/MiniBrowser: error while loading shared libraries: libicudata.so.74: cannot open shared object file: No such file or directory[22m
+[2m  - [pid=107074] <gracefully close start>[22m
+[2m  - [pid=107074] <kill>[22m
+[2m  - [pid=107074] <will force kill>[22m
+[2m  - [pid=107074] exception while trying to kill process: Error: kill ESRCH[22m
+[2m  - [pid=107074] <process did exit: exitCode=127, signal=null>[22m
+[2m  - [pid=107074] starting temporary directories cleanup[22m
+[2m  - [pid=107074] finished temporary directories cleanup[22m
+[2m  - [pid=107074] <gracefully close end>[22m
+
+    at /home/kingghidorah/Documents/projects/bounties/imara/web/tests/fresh-account-browser.mjs:8:61
+    at async node:internal/modules/esm/loader:643:26 {
+  log: [
+    '  - <launching> /home/kingghidorah/.cache/ms-playwright/webkit-2388/pw_run.sh --inspector-pipe --headless --no-startup-window',
+    '  - <launched> pid=107074',
+    '  - [pid=107074][err] /home/kingghidorah/.cache/ms-playwright/webkit-2388/minibrowser-wpe/bin/MiniBrowser: error while loading shared libraries: libicudata.so.74: cannot open shared object file: No such file or directory',
+    '  - [pid=107074] <gracefully close start>',
+    '  - [pid=107074] <kill>',
+    '  - [pid=107074] <will force kill>',
+    '  - [pid=107074] exception while trying to kill process: Error: kill ESRCH',
+    '  - [pid=107074] <process did exit: exitCode=127, signal=null>',
+    '  - [pid=107074] starting temporary directories cleanup',
+    '  - [pid=107074] finished temporary directories cleanup',
+    '  - [pid=107074] <gracefully close end>'
+  ]
+}
+
+Node.js v24.19.0

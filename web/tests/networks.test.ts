@@ -84,6 +84,8 @@ test("mainnet receipts reject nested chain errors and link to gnoland-1 without 
   expect(String(fetcher.mock.calls[0][0])).toContain("https://rpc.gno.land/tx");
   response.tx_result.ResponseBase.Error={message:"reverted"} as unknown as null;
   await expect(confirmTransaction(hash)).rejects.toThrow("reverted");
+  response.tx_result=undefined as unknown as typeof response.tx_result;
+  await expect(confirmTransaction(hash)).rejects.toThrow("receipt is unavailable");
 });
 test("a forced undeployed mainnet URL is blocked explicitly instead of silently opening Onyx", async () => {
   vi.resetModules(); vi.stubGlobal("fetch",reader({missing:0}));
