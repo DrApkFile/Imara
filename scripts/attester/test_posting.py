@@ -96,8 +96,19 @@ class PostingTests(unittest.TestCase):
     def test_verification_refuses_missing_or_stale_own_sample_despite_another_quorum(self):
         for samples in ({}, self.samples(at=1)):
             with patch.object(bot, 'rpc_query', return_value='(100000000 int64)\n(3 int)\n(true bool)'), \
-                 patch.object(bot, 'read_posting_state', return_value=(1000, samples)), patch('sys.stdout', new=io.StringIO()):
+                 patch.object(bot, 'read_posting_state', return_value=(1000, samples)), patch.object(bot.time, 'sleep'), patch('sys.stdout', new=io.StringIO()):
                 with self.assertRaises(bot.Refused):bot.verify(100000000)
+
+    def test_confirmed_last_post_can_appear_on_a_later_read_without_resigning(self):
+        partial = self.samples()
+        del partial[bot.KEYS[2][1]]
+        with patch.object(bot, 'rpc_query', return_value='(100000000 int64)\n(3 int)\n(true bool)'), \
+             patch.object(bot, 'read_posting_state', side_effect=[(110, partial), (111, self.samples())]), \
+             patch.object(bot.time, 'sleep') as delay, patch.object(bot.subprocess, 'run') as sign, \
+             patch('sys.stdout', new=io.StringIO()):
+            bot.verify(100000000)
+            delay.assert_called_once_with(2)
+            sign.assert_not_called()
 
     def test_failed_post_stops_without_retrying_after_skipped_keys(self):
         samples = self.samples();del samples[bot.KEYS[1][1]]

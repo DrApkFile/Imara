@@ -1,0 +1,754 @@
+=== RUN   TestMulDiv_matches_plain_maths_when_no_overflow
+--- PASS: TestMulDiv_matches_plain_maths_when_no_overflow (0.01s)
+--- GAS:  521448
+=== RUN   TestMulDiv_handles_products_beyond_64_bits
+--- PASS: TestMulDiv_handles_products_beyond_64_bits (0.00s)
+--- GAS:  405214
+=== RUN   TestMulDiv_refuses_division_by_zero_and_overflowing_results
+--- PASS: TestMulDiv_refuses_division_by_zero_and_overflowing_results (0.00s)
+--- GAS:  366353
+=== RUN   TestMulDivUp_rounds_up_only_when_there_is_a_remainder
+--- PASS: TestMulDivUp_rounds_up_only_when_there_is_a_remainder (0.00s)
+--- GAS:  423718
+=== RUN   TestICRBps_example_from_PRD
+--- PASS: TestICRBps_example_from_PRD (0.00s)
+--- GAS:  391287
+=== RUN   TestNICR_does_not_depend_on_price
+--- PASS: TestNICR_does_not_depend_on_price (0.00s)
+--- GAS:  388988
+=== RUN   TestGnotForUsd_never_pays_more_than_a_dollar_per_IMD
+--- PASS: TestGnotForUsd_never_pays_more_than_a_dollar_per_IMD (0.00s)
+--- GAS:  388937
+=== RUN   TestCheckedAddSub
+--- PASS: TestCheckedAddSub (0.00s)
+--- GAS:  358808
+ok      ./gno/p/imara/mathx 	14.22s
+=== RUN   TestINV1_supply_equals_trove_debt_after_seeded_adjustments
+--- PASS: TestINV1_supply_equals_trove_debt_after_seeded_adjustments (6.19s)
+--- GAS:  162641428
+=== RUN   TestINV3_risk_increasing_operations_preserve_MCR
+--- PASS: TestINV3_risk_increasing_operations_preserve_MCR (5.59s)
+--- GAS:  169780612
+=== RUN   TestT01_open_adjust_close_burns_debt_and_returns_collateral
+--- PASS: TestT01_open_adjust_close_burns_debt_and_returns_collateral (1.17s)
+--- GAS:  8726366
+=== RUN   TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero
+--- PASS: TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero (0.09s)
+--- GAS:  3210778
+=== RUN   TestT06_dust_minimum_debt_MCR_and_overflow_refused
+--- PASS: TestT06_dust_minimum_debt_MCR_and_overflow_refused (0.08s)
+--- GAS:  3436876
+=== RUN   TestINV7_other_callers_cannot_adjust_an_owners_trove
+--- PASS: TestINV7_other_callers_cannot_adjust_an_owners_trove (0.26s)
+--- GAS:  23407431
+=== RUN   TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works
+--- PASS: TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works (0.69s)
+--- GAS:  39242102
+=== RUN   TestOracle_quorum_range_staleness_and_live_admin_refused
+--- PASS: TestOracle_quorum_range_staleness_and_live_admin_refused (0.15s)
+--- GAS:  1576279
+=== RUN   TestIndex_zero_padded_numeric_order_ties_and_rekey
+--- PASS: TestIndex_zero_padded_numeric_order_ties_and_rekey (0.03s)
+--- GAS:  1345017
+=== RUN   TestToken_registry_key_and_authenticated_allowances
+--- PASS: TestToken_registry_key_and_authenticated_allowances (0.17s)
+--- GAS:  3419575
+=== RUN   TestRender_all_pages_disclose_frozen_and_demo_modes
+--- PASS: TestRender_all_pages_disclose_frozen_and_demo_modes (0.16s)
+--- GAS:  12632514
+=== RUN   TestT03_redemption_partial_full_surplus_and_SP_fee
+--- PASS: TestT03_redemption_partial_full_surplus_and_SP_fee (0.41s)
+--- GAS:  9265852
+=== RUN   TestRedemption_skips_ICR_below_one_hundred_and_enforces_fee_balance_and_freeze
+--- PASS: TestRedemption_skips_ICR_below_one_hundred_and_enforces_fee_balance_and_freeze (0.10s)
+--- GAS:  7135013
+=== RUN   TestINV8_T03_redeemer_never_gets_above_dollar_value_after_seeded_redemptions
+--- PASS: TestINV8_T03_redeemer_never_gets_above_dollar_value_after_seeded_redemptions (6.93s)
+--- GAS:  269087103
+=== RUN   TestRedemption_walk_counts_skipped_troves_and_stops_after_twenty
+--- PASS: TestRedemption_walk_counts_skipped_troves_and_stops_after_twenty (1.73s)
+--- GAS:  61939479
+=== RUN   TestT03_empty_SP_fees_are_unallocated_visible_and_unclaimable_by_later_depositors
+--- PASS: TestT03_empty_SP_fees_are_unallocated_visible_and_unclaimable_by_later_depositors (0.28s)
+--- GAS:  10048419
+=== RUN   TestSavings_pure_conversions_round_against_depositor_and_withdrawer
+--- PASS: TestSavings_pure_conversions_round_against_depositor_and_withdrawer (0.00s)
+--- GAS:  594805
+=== RUN   TestINV5_savings_share_price_never_decreases_over_seeded_operations
+--- PASS: TestINV5_savings_share_price_never_decreases_over_seeded_operations (5.75s)
+--- GAS:  200318378
+=== RUN   TestT06_first_depositor_inflation_attack_cannot_profit_or_steal_victim_assets
+--- PASS: TestT06_first_depositor_inflation_attack_cannot_profit_or_steal_victim_assets (0.43s)
+--- GAS:  6812382
+=== RUN   TestINV7_savings_and_SP_actions_change_only_the_callers_position
+--- PASS: TestINV7_savings_and_SP_actions_change_only_the_callers_position (1.67s)
+--- GAS:  58387964
+=== RUN   TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD
+--- PASS: TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD (9.19s)
+--- GAS:  287220335
+=== RUN   TestNativeCustody_unsolicited_transfers_are_visible_as_dust
+--- PASS: TestNativeCustody_unsolicited_transfers_are_visible_as_dust (0.08s)
+--- GAS:  901041
+=== RUN   TestSavings_realised_annualised_rate_uses_share_price_and_elapsed_blocks
+--- PASS: TestSavings_realised_annualised_rate_uses_share_price_and_elapsed_blocks (0.00s)
+--- GAS:  478877
+=== RUN   TestSavings_page_shows_fees_share_price_and_history_from_launch
+--- PASS: TestSavings_page_shows_fees_share_price_and_history_from_launch (0.54s)
+--- GAS:  16336266
+=== RUN   TestT02_liquidation_offsets_full_debt_and_pays_IMD_reserve_plus_GNOT_bonus
+--- PASS: TestT02_liquidation_offsets_full_debt_and_pays_IMD_reserve_plus_GNOT_bonus (0.41s)
+--- GAS:  11109572
+=== RUN   TestSP_epoch_depletion_preserves_gains_and_new_deposits_get_no_past_gain
+--- PASS: TestSP_epoch_depletion_preserves_gains_and_new_deposits_get_no_past_gain (0.17s)
+--- GAS:  9376087
+=== RUN   TestLiquidation_batch_preflights_coverage_is_bounded_and_frozen
+--- PASS: TestLiquidation_batch_preflights_coverage_is_bounded_and_frozen (0.17s)
+--- GAS:  10811486
+=== RUN   TestSP_pure_scale_rescaling_keeps_remainders_and_old_epoch_is_zero
+--- PASS: TestSP_pure_scale_rescaling_keeps_remainders_and_old_epoch_is_zero (0.00s)
+--- GAS:  1010369
+=== RUN   TestT04_product_sum_matches_naive_seeded_model
+T04: seed 73981, 100 operations, 14 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestT04_product_sum_matches_naive_seeded_model (9.37s)
+--- GAS:  341950599
+=== RUN   TestINV2_custody_after_every_seeded_pool_operation
+T04: seed 73981, 100 operations, 14 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestINV2_custody_after_every_seeded_pool_operation (12.09s)
+--- GAS:  341951730
+=== RUN   TestSP_real_offset_crosses_scale_and_keeps_claims_bounded
+--- PASS: TestSP_real_offset_crosses_scale_and_keeps_claims_bounded (0.28s)
+--- GAS:  8535524
+=== RUN   TestLiquidateBatch_never_touches_more_than_ten_troves
+--- PASS: TestLiquidateBatch_never_touches_more_than_ten_troves (0.61s)
+--- GAS:  37911102
+=== RUN   TestSP_low_oracle_price_liquidation_handles_GNOT_sum_above_uint64
+--- PASS: TestSP_low_oracle_price_liquidation_handles_GNOT_sum_above_uint64 (0.12s)
+--- GAS:  7913730
+=== RUN   TestSP_fixed_width_sum_division_and_gain_are_exact
+--- PASS: TestSP_fixed_width_sum_division_and_gain_are_exact (0.01s)
+--- GAS:  2190640
+=== RUN   TestSP_precision_guard_refuses_oversized_new_snapshot_without_touching_existing_funds
+--- PASS: TestSP_precision_guard_refuses_oversized_new_snapshot_without_touching_existing_funds (0.54s)
+--- GAS:  8024231
+=== RUN   TestSP_wide_division_matches_independent_integer_vectors
+--- PASS: TestSP_wide_division_matches_independent_integer_vectors (0.13s)
+--- GAS:  6729523
+=== RUN   TestT02_liquidation_refuses_net_only_coverage_and_exact_full_debt_depletes_SP
+--- PASS: TestT02_liquidation_refuses_net_only_coverage_and_exact_full_debt_depletes_SP (0.63s)
+--- GAS:  8556448
+=== RUN   TestINV1_supply_equals_debt_after_every_seeded_full_debt_liquidation
+T04: seed 73981, 100 operations, 14 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestINV1_supply_equals_debt_after_every_seeded_full_debt_liquidation (10.04s)
+--- GAS:  341952162
+ok      ./gno/r/imara/demo 	103.47s
+=== RUN   TestINV1_supply_equals_trove_debt_after_seeded_adjustments
+--- PASS: TestINV1_supply_equals_trove_debt_after_seeded_adjustments (5.75s)
+--- GAS:  182026974
+=== RUN   TestINV3_risk_increasing_operations_preserve_MCR
+--- PASS: TestINV3_risk_increasing_operations_preserve_MCR (6.98s)
+--- GAS:  205203782
+=== RUN   TestT01_open_adjust_close_burns_debt_and_returns_collateral
+--- PASS: TestT01_open_adjust_close_burns_debt_and_returns_collateral (0.20s)
+--- GAS:  9742987
+=== RUN   TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero
+--- PASS: TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero (0.25s)
+--- GAS:  3264974
+=== RUN   TestT06_dust_minimum_debt_MCR_and_overflow_refused
+--- PASS: TestT06_dust_minimum_debt_MCR_and_overflow_refused (0.25s)
+--- GAS:  3613358
+=== RUN   TestINV7_other_callers_cannot_adjust_an_owners_trove
+--- PASS: TestINV7_other_callers_cannot_adjust_an_owners_trove (0.81s)
+--- GAS:  25171489
+=== RUN   TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works
+--- PASS: TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works (0.44s)
+--- GAS:  39897462
+=== RUN   TestOracle_quorum_range_staleness_and_live_admin_refused
+--- PASS: TestOracle_quorum_range_staleness_and_live_admin_refused (0.03s)
+--- GAS:  1584127
+=== RUN   TestIndex_zero_padded_numeric_order_ties_and_rekey
+--- PASS: TestIndex_zero_padded_numeric_order_ties_and_rekey (0.00s)
+--- GAS:  1345017
+=== RUN   TestToken_registry_key_and_authenticated_allowances
+--- PASS: TestToken_registry_key_and_authenticated_allowances (0.04s)
+--- GAS:  3421803
+=== RUN   TestRender_all_pages_disclose_frozen_and_demo_modes
+--- PASS: TestRender_all_pages_disclose_frozen_and_demo_modes (0.08s)
+--- GAS:  12577896
+=== RUN   TestT03_redemption_partial_full_surplus_and_SP_fee
+--- PASS: TestT03_redemption_partial_full_surplus_and_SP_fee (0.16s)
+--- GAS:  10209791
+=== RUN   TestR3_redemption_skips_ICR_below_MCR_and_enforces_fee_balance_and_freeze
+--- PASS: TestR3_redemption_skips_ICR_below_MCR_and_enforces_fee_balance_and_freeze (0.46s)
+--- GAS:  8133376
+=== RUN   TestINV8_T03_redeemer_never_gets_above_dollar_value_after_seeded_redemptions
+--- PASS: TestINV8_T03_redeemer_never_gets_above_dollar_value_after_seeded_redemptions (7.99s)
+--- GAS:  299396904
+=== RUN   TestRedemption_walk_counts_skipped_troves_and_stops_after_twenty
+--- PASS: TestRedemption_walk_counts_skipped_troves_and_stops_after_twenty (2.23s)
+--- GAS:  74644864
+=== RUN   TestT03_empty_SP_fees_are_unallocated_visible_and_unclaimable_by_later_depositors
+--- PASS: TestT03_empty_SP_fees_are_unallocated_visible_and_unclaimable_by_later_depositors (0.19s)
+--- GAS:  10316734
+=== RUN   TestR3_TCR_below_MCR_refuses_redemption_without_changes
+--- PASS: TestR3_TCR_below_MCR_refuses_redemption_without_changes (0.03s)
+--- GAS:  2597241
+=== RUN   TestR3_exact_MCR_is_eligible
+--- PASS: TestR3_exact_MCR_is_eligible (0.05s)
+--- GAS:  3692702
+=== RUN   TestR1_INV1_INV2_seeded_partial_and_empty_SP_redistribution
+--- PASS: TestR1_INV1_INV2_seeded_partial_and_empty_SP_redistribution (8.89s)
+--- GAS:  307748478
+=== RUN   TestR1_pending_rewards_are_visible_and_new_stakes_do_not_inherit_history
+--- PASS: TestR1_pending_rewards_are_visible_and_new_stakes_do_not_inherit_history (0.23s)
+--- GAS:  14193293
+=== RUN   TestR4_custody_deficit_renders_warning_without_panic_or_wraparound
+--- PASS: TestR4_custody_deficit_renders_warning_without_panic_or_wraparound (0.06s)
+--- GAS:  4636515
+=== RUN   TestR4_unrepresentable_display_ratio_is_unavailable
+--- PASS: TestR4_unrepresentable_display_ratio_is_unavailable (0.03s)
+--- GAS:  3488145
+=== RUN   TestR5_trove_shows_net_close_debt_against_owner_balance
+--- PASS: TestR5_trove_shows_net_close_debt_against_owner_balance (0.09s)
+--- GAS:  7250581
+=== RUN   TestR5_close_amount_includes_pending_redistribution
+--- PASS: TestR5_close_amount_includes_pending_redistribution (0.34s)
+--- GAS:  7064876
+=== RUN   TestSavings_pure_conversions_round_against_depositor_and_withdrawer
+--- PASS: TestSavings_pure_conversions_round_against_depositor_and_withdrawer (0.01s)
+--- GAS:  594805
+=== RUN   TestINV5_savings_share_price_never_decreases_over_seeded_operations
+--- PASS: TestINV5_savings_share_price_never_decreases_over_seeded_operations (7.46s)
+--- GAS:  209031020
+=== RUN   TestT06_first_depositor_inflation_attack_cannot_profit_or_steal_victim_assets
+--- PASS: TestT06_first_depositor_inflation_attack_cannot_profit_or_steal_victim_assets (0.40s)
+--- GAS:  6844214
+=== RUN   TestINV7_savings_and_SP_actions_change_only_the_callers_position
+--- PASS: TestINV7_savings_and_SP_actions_change_only_the_callers_position (2.11s)
+--- GAS:  59003867
+=== RUN   TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD
+--- PASS: TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD (9.72s)
+--- GAS:  305750545
+=== RUN   TestNativeCustody_unsolicited_transfers_are_visible_as_dust
+--- PASS: TestNativeCustody_unsolicited_transfers_are_visible_as_dust (0.01s)
+--- GAS:  908825
+=== RUN   TestSavings_realised_annualised_rate_uses_share_price_and_elapsed_blocks
+--- PASS: TestSavings_realised_annualised_rate_uses_share_price_and_elapsed_blocks (0.00s)
+--- GAS:  478877
+=== RUN   TestSavings_page_shows_fees_share_price_and_history_from_launch
+--- PASS: TestSavings_page_shows_fees_share_price_and_history_from_launch (0.18s)
+--- GAS:  16447338
+=== RUN   TestT02_liquidation_offsets_full_debt_and_pays_IMD_reserve_plus_GNOT_bonus
+--- PASS: TestT02_liquidation_offsets_full_debt_and_pays_IMD_reserve_plus_GNOT_bonus (0.53s)
+--- GAS:  11405791
+=== RUN   TestSP_epoch_depletion_preserves_gains_and_new_deposits_get_no_past_gain
+--- PASS: TestSP_epoch_depletion_preserves_gains_and_new_deposits_get_no_past_gain (0.74s)
+--- GAS:  9697948
+=== RUN   TestLiquidation_batch_preflights_coverage_is_bounded_and_frozen
+--- PASS: TestLiquidation_batch_preflights_coverage_is_bounded_and_frozen (0.53s)
+--- GAS:  11269927
+=== RUN   TestSP_pure_scale_rescaling_keeps_remainders_and_old_epoch_is_zero
+--- PASS: TestSP_pure_scale_rescaling_keeps_remainders_and_old_epoch_is_zero (0.00s)
+--- GAS:  1010369
+=== RUN   TestT04_product_sum_matches_naive_seeded_model
+T04: seed 73981, 100 operations, 14 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestT04_product_sum_matches_naive_seeded_model (11.31s)
+--- GAS:  347774876
+=== RUN   TestINV2_custody_after_every_seeded_pool_operation
+T04: seed 73981, 100 operations, 14 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestINV2_custody_after_every_seeded_pool_operation (10.75s)
+--- GAS:  347774972
+=== RUN   TestSP_real_offset_crosses_scale_and_keeps_claims_bounded
+--- PASS: TestSP_real_offset_crosses_scale_and_keeps_claims_bounded (0.20s)
+--- GAS:  8813553
+=== RUN   TestLiquidateBatch_never_touches_more_than_ten_troves
+--- PASS: TestLiquidateBatch_never_touches_more_than_ten_troves (2.70s)
+--- GAS:  43767659
+=== RUN   TestSP_low_oracle_price_liquidation_handles_GNOT_sum_above_uint64
+--- PASS: TestSP_low_oracle_price_liquidation_handles_GNOT_sum_above_uint64 (0.18s)
+--- GAS:  8172714
+=== RUN   TestSP_fixed_width_sum_division_and_gain_are_exact
+--- PASS: TestSP_fixed_width_sum_division_and_gain_are_exact (0.03s)
+--- GAS:  2190640
+=== RUN   TestR2_large_deposit_after_scale_change_is_withdrawable
+--- PASS: TestR2_large_deposit_after_scale_change_is_withdrawable (0.21s)
+--- GAS:  8998335
+=== RUN   TestSP_wide_division_matches_independent_integer_vectors
+--- PASS: TestSP_wide_division_matches_independent_integer_vectors (0.04s)
+--- GAS:  6729045
+=== RUN   TestINV1_supply_equals_debt_after_every_seeded_full_debt_liquidation
+T04: seed 73981, 100 operations, 14 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestINV1_supply_equals_debt_after_every_seeded_full_debt_liquidation (13.26s)
+--- GAS:  347775404
+ok      ./gno/r/imara/demo2 	124.03s
+?       ./gno/r/spikes/hello 	[no test files]
+?       ./gno/r/spikes/pricecheck 	[no test files]
+?       ./gno/r/spikes/token 	[no test files]
+=== RUN   TestINV1_supply_equals_trove_debt_after_seeded_adjustments
+--- PASS: TestINV1_supply_equals_trove_debt_after_seeded_adjustments (6.91s)
+--- GAS:  182005176
+=== RUN   TestINV3_risk_increasing_operations_preserve_MCR
+--- PASS: TestINV3_risk_increasing_operations_preserve_MCR (6.49s)
+--- GAS:  205181984
+=== RUN   TestT01_open_adjust_close_burns_debt_and_returns_collateral
+--- PASS: TestT01_open_adjust_close_burns_debt_and_returns_collateral (0.20s)
+--- GAS:  9729043
+=== RUN   TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero
+--- PASS: TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero (0.18s)
+--- GAS:  3251744
+=== RUN   TestT06_dust_minimum_debt_MCR_and_overflow_refused
+--- PASS: TestT06_dust_minimum_debt_MCR_and_overflow_refused (0.26s)
+--- GAS:  3600128
+=== RUN   TestINV7_other_callers_cannot_adjust_an_owners_trove
+--- PASS: TestINV7_other_callers_cannot_adjust_an_owners_trove (0.84s)
+--- GAS:  25158259
+=== RUN   TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works
+--- PASS: TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works (0.49s)
+--- GAS:  39617069
+=== RUN   TestOracle_quorum_range_staleness_and_live_admin_refused
+--- PASS: TestOracle_quorum_range_staleness_and_live_admin_refused (0.02s)
+--- GAS:  1289174
+=== RUN   TestIndex_zero_padded_numeric_order_ties_and_rekey
+--- PASS: TestIndex_zero_padded_numeric_order_ties_and_rekey (0.00s)
+--- GAS:  1345017
+=== RUN   TestToken_registry_key_and_authenticated_allowances
+--- PASS: TestToken_registry_key_and_authenticated_allowances (0.06s)
+--- GAS:  3408486
+=== RUN   TestRender_all_pages_disclose_frozen_and_demo_modes
+--- PASS: TestRender_all_pages_disclose_frozen_and_demo_modes (0.06s)
+--- GAS:  9190314
+=== RUN   TestT03_redemption_partial_full_surplus_and_SP_fee
+--- PASS: TestT03_redemption_partial_full_surplus_and_SP_fee (0.18s)
+--- GAS:  10286511
+=== RUN   TestR3_redemption_skips_ICR_below_MCR_and_enforces_fee_balance_and_freeze
+--- PASS: TestR3_redemption_skips_ICR_below_MCR_and_enforces_fee_balance_and_freeze (0.51s)
+--- GAS:  8121296
+=== RUN   TestINV8_T03_redeemer_never_gets_above_dollar_value_after_seeded_redemptions
+--- PASS: TestINV8_T03_redeemer_never_gets_above_dollar_value_after_seeded_redemptions (7.78s)
+--- GAS:  297146590
+=== RUN   TestRedemption_walk_counts_skipped_troves_and_stops_after_twenty
+--- PASS: TestRedemption_walk_counts_skipped_troves_and_stops_after_twenty (2.17s)
+--- GAS:  73458514
+=== RUN   TestT03_empty_SP_fees_are_unallocated_visible_and_unclaimable_by_later_depositors
+--- PASS: TestT03_empty_SP_fees_are_unallocated_visible_and_unclaimable_by_later_depositors (0.16s)
+--- GAS:  10119347
+=== RUN   TestR3_TCR_below_MCR_refuses_redemption_without_changes
+--- PASS: TestR3_TCR_below_MCR_refuses_redemption_without_changes (0.05s)
+--- GAS:  2587671
+=== RUN   TestR3_exact_MCR_is_eligible
+--- PASS: TestR3_exact_MCR_is_eligible (0.06s)
+--- GAS:  3683006
+=== RUN   TestR1_INV1_INV2_seeded_partial_and_empty_SP_redistribution
+--- PASS: TestR1_INV1_INV2_seeded_partial_and_empty_SP_redistribution (8.94s)
+--- GAS:  306935626
+=== RUN   TestR1_pending_rewards_are_visible_and_new_stakes_do_not_inherit_history
+--- PASS: TestR1_pending_rewards_are_visible_and_new_stakes_do_not_inherit_history (0.21s)
+--- GAS:  14167691
+=== RUN   TestR4_custody_deficit_renders_warning_without_panic_or_wraparound
+--- PASS: TestR4_custody_deficit_renders_warning_without_panic_or_wraparound (0.03s)
+--- GAS:  3923188
+=== RUN   TestR4_unrepresentable_display_ratio_is_unavailable
+--- PASS: TestR4_unrepresentable_display_ratio_is_unavailable (0.02s)
+--- GAS:  3178068
+=== RUN   TestR5_trove_shows_net_close_debt_against_owner_balance
+--- PASS: TestR5_trove_shows_net_close_debt_against_owner_balance (0.06s)
+--- GAS:  6212255
+=== RUN   TestR5_close_amount_includes_pending_redistribution
+--- PASS: TestR5_close_amount_includes_pending_redistribution (0.11s)
+--- GAS:  6780807
+=== RUN   TestSavings_pure_conversions_round_against_depositor_and_withdrawer
+--- PASS: TestSavings_pure_conversions_round_against_depositor_and_withdrawer (0.00s)
+--- GAS:  594805
+=== RUN   TestINV5_savings_share_price_never_decreases_over_seeded_operations
+--- PASS: TestINV5_savings_share_price_never_decreases_over_seeded_operations (7.08s)
+--- GAS:  208545170
+=== RUN   TestT06_first_depositor_inflation_attack_cannot_profit_or_steal_victim_assets
+--- PASS: TestT06_first_depositor_inflation_attack_cannot_profit_or_steal_victim_assets (0.59s)
+--- GAS:  6826552
+=== RUN   TestINV7_savings_and_SP_actions_change_only_the_callers_position
+--- PASS: TestINV7_savings_and_SP_actions_change_only_the_callers_position (2.50s)
+--- GAS:  59322749
+=== RUN   TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD
+--- PASS: TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD (9.86s)
+--- GAS:  304272903
+=== RUN   TestNativeCustody_unsolicited_transfers_are_visible_as_dust
+--- PASS: TestNativeCustody_unsolicited_transfers_are_visible_as_dust (0.03s)
+--- GAS:  895805
+=== RUN   TestSavings_realised_annualised_rate_uses_share_price_and_elapsed_blocks
+--- PASS: TestSavings_realised_annualised_rate_uses_share_price_and_elapsed_blocks (0.00s)
+--- GAS:  478877
+=== RUN   TestSavings_page_shows_fees_share_price_and_history_from_launch
+--- PASS: TestSavings_page_shows_fees_share_price_and_history_from_launch (0.14s)
+--- GAS:  14761084
+=== RUN   TestT02_liquidation_offsets_full_debt_and_pays_IMD_reserve_plus_GNOT_bonus
+--- PASS: TestT02_liquidation_offsets_full_debt_and_pays_IMD_reserve_plus_GNOT_bonus (0.23s)
+--- GAS:  11381774
+=== RUN   TestSP_epoch_depletion_preserves_gains_and_new_deposits_get_no_past_gain
+--- PASS: TestSP_epoch_depletion_preserves_gains_and_new_deposits_get_no_past_gain (0.28s)
+--- GAS:  9675508
+=== RUN   TestLiquidation_batch_preflights_coverage_is_bounded_and_frozen
+--- PASS: TestLiquidation_batch_preflights_coverage_is_bounded_and_frozen (0.77s)
+--- GAS:  11332300
+=== RUN   TestSP_pure_scale_rescaling_keeps_remainders_and_old_epoch_is_zero
+--- PASS: TestSP_pure_scale_rescaling_keeps_remainders_and_old_epoch_is_zero (0.01s)
+--- GAS:  1010369
+=== RUN   TestT04_product_sum_matches_naive_seeded_model
+T04: seed 73981, 100 operations, 14 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestT04_product_sum_matches_naive_seeded_model (11.87s)
+--- GAS:  346294143
+=== RUN   TestINV2_custody_after_every_seeded_pool_operation
+T04: seed 73981, 100 operations, 14 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestINV2_custody_after_every_seeded_pool_operation (10.81s)
+--- GAS:  346294239
+=== RUN   TestSP_real_offset_crosses_scale_and_keeps_claims_bounded
+--- PASS: TestSP_real_offset_crosses_scale_and_keeps_claims_bounded (0.25s)
+--- GAS:  8876973
+=== RUN   TestLiquidateBatch_never_touches_more_than_ten_troves
+--- PASS: TestLiquidateBatch_never_touches_more_than_ten_troves (2.68s)
+--- GAS:  43984522
+=== RUN   TestSP_low_oracle_price_liquidation_handles_GNOT_sum_above_uint64
+--- PASS: TestSP_low_oracle_price_liquidation_handles_GNOT_sum_above_uint64 (0.21s)
+--- GAS:  8239992
+=== RUN   TestSP_fixed_width_sum_division_and_gain_are_exact
+--- PASS: TestSP_fixed_width_sum_division_and_gain_are_exact (0.01s)
+--- GAS:  2190640
+=== RUN   TestR2_large_deposit_after_scale_change_is_withdrawable
+--- PASS: TestR2_large_deposit_after_scale_change_is_withdrawable (0.17s)
+--- GAS:  9067409
+=== RUN   TestSP_wide_division_matches_independent_integer_vectors
+--- PASS: TestSP_wide_division_matches_independent_integer_vectors (0.08s)
+--- GAS:  6729045
+=== RUN   TestINV1_supply_equals_debt_after_every_seeded_full_debt_liquidation
+T04: seed 73981, 100 operations, 14 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestINV1_supply_equals_debt_after_every_seeded_full_debt_liquidation (13.43s)
+--- GAS:  346294671
+ok      ./gno/r/imara/v1 	109.76s
+=== RUN   TestL6_withdraw_returns_only_the_callers_deposit
+--- PASS: TestL6_withdraw_returns_only_the_callers_deposit (0.11s)
+--- GAS:  1021894
+=== RUN   TestL6_indirect_realm_deposit_is_refused
+--- PASS: TestL6_indirect_realm_deposit_is_refused (0.01s)
+--- GAS:  550848
+=== RUN   TestL6_empty_wrong_denom_multiple_coins_and_zero_are_refused
+--- PASS: TestL6_empty_wrong_denom_multiple_coins_and_zero_are_refused (0.01s)
+--- GAS:  979281
+ok      ./gno/r/spikes/vault 	1.05s
+=== RUN   TestINV1_supply_equals_trove_debt_after_seeded_adjustments
+--- PASS: TestINV1_supply_equals_trove_debt_after_seeded_adjustments (6.46s)
+--- GAS:  181965929
+=== RUN   TestINV3_risk_increasing_operations_preserve_MCR
+--- PASS: TestINV3_risk_increasing_operations_preserve_MCR (7.48s)
+--- GAS:  205142737
+=== RUN   TestT01_open_adjust_close_burns_debt_and_returns_collateral
+--- PASS: TestT01_open_adjust_close_burns_debt_and_returns_collateral (0.61s)
+--- GAS:  9726723
+=== RUN   TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero
+--- PASS: TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero (0.05s)
+--- GAS:  3261227
+=== RUN   TestT06_dust_minimum_debt_MCR_and_overflow_refused
+--- PASS: TestT06_dust_minimum_debt_MCR_and_overflow_refused (0.08s)
+--- GAS:  3609611
+=== RUN   TestINV7_other_callers_cannot_adjust_an_owners_trove
+--- PASS: TestINV7_other_callers_cannot_adjust_an_owners_trove (0.22s)
+--- GAS:  25168220
+=== RUN   TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works
+--- PASS: TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works (0.67s)
+--- GAS:  39883120
+=== RUN   TestOracle_quorum_range_staleness_and_live_admin_refused
+--- PASS: TestOracle_quorum_range_staleness_and_live_admin_refused (0.15s)
+--- GAS:  1584605
+=== RUN   TestIndex_zero_padded_numeric_order_ties_and_rekey
+--- PASS: TestIndex_zero_padded_numeric_order_ties_and_rekey (0.03s)
+--- GAS:  1345017
+=== RUN   TestToken_registry_key_and_authenticated_allowances
+--- PASS: TestToken_registry_key_and_authenticated_allowances (0.21s)
+--- GAS:  3425641
+=== RUN   TestRender_all_pages_disclose_frozen_and_demo_modes
+--- PASS: TestRender_all_pages_disclose_frozen_and_demo_modes (0.36s)
+--- GAS:  12574092
+=== RUN   TestR6_T01_single_faucet_claim_opens_two_IMD_at_200_percent
+--- PASS: TestR6_T01_single_faucet_claim_opens_two_IMD_at_200_percent (0.11s)
+--- GAS:  10768521
+=== RUN   TestT03_redemption_partial_full_surplus_and_SP_fee
+--- PASS: TestT03_redemption_partial_full_surplus_and_SP_fee (0.21s)
+--- GAS:  10282262
+=== RUN   TestR3_redemption_skips_ICR_below_MCR_and_enforces_fee_balance_and_freeze
+--- PASS: TestR3_redemption_skips_ICR_below_MCR_and_enforces_fee_balance_and_freeze (0.12s)
+--- GAS:  8105230
+=== RUN   TestINV8_T03_redeemer_never_gets_above_dollar_value_after_seeded_redemptions
+--- PASS: TestINV8_T03_redeemer_never_gets_above_dollar_value_after_seeded_redemptions (7.86s)
+--- GAS:  296838191
+=== RUN   TestRedemption_walk_counts_skipped_troves_and_stops_after_twenty
+--- PASS: TestRedemption_walk_counts_skipped_troves_and_stops_after_twenty (2.37s)
+--- GAS:  74451110
+=== RUN   TestT03_empty_SP_fees_are_unallocated_visible_and_unclaimable_by_later_depositors
+--- PASS: TestT03_empty_SP_fees_are_unallocated_visible_and_unclaimable_by_later_depositors (0.36s)
+--- GAS:  10465573
+=== RUN   TestR3_TCR_below_MCR_refuses_redemption_without_changes
+--- PASS: TestR3_TCR_below_MCR_refuses_redemption_without_changes (0.05s)
+--- GAS:  2608796
+=== RUN   TestR3_exact_MCR_is_eligible
+--- PASS: TestR3_exact_MCR_is_eligible (0.07s)
+--- GAS:  3716023
+=== RUN   TestR1_INV1_INV2_seeded_partial_and_empty_SP_redistribution
+--- PASS: TestR1_INV1_INV2_seeded_partial_and_empty_SP_redistribution (9.31s)
+--- GAS:  306365894
+=== RUN   TestR1_pending_rewards_are_visible_and_new_stakes_do_not_inherit_history
+--- PASS: TestR1_pending_rewards_are_visible_and_new_stakes_do_not_inherit_history (0.41s)
+--- GAS:  14180112
+=== RUN   TestR4_custody_deficit_renders_warning_without_panic_or_wraparound
+--- PASS: TestR4_custody_deficit_renders_warning_without_panic_or_wraparound (0.09s)
+--- GAS:  4632233
+=== RUN   TestR4_unrepresentable_display_ratio_is_unavailable
+--- PASS: TestR4_unrepresentable_display_ratio_is_unavailable (0.02s)
+--- GAS:  3488145
+=== RUN   TestR5_trove_shows_net_close_debt_against_owner_balance
+--- PASS: TestR5_trove_shows_net_close_debt_against_owner_balance (0.12s)
+--- GAS:  7253372
+=== RUN   TestR5_close_amount_includes_pending_redistribution
+--- PASS: TestR5_close_amount_includes_pending_redistribution (0.12s)
+--- GAS:  7047265
+=== RUN   TestSavings_pure_conversions_round_against_depositor_and_withdrawer
+--- PASS: TestSavings_pure_conversions_round_against_depositor_and_withdrawer (0.00s)
+--- GAS:  594805
+=== RUN   TestINV5_savings_share_price_never_decreases_over_seeded_operations
+--- PASS: TestINV5_savings_share_price_never_decreases_over_seeded_operations (6.93s)
+--- GAS:  210895819
+=== RUN   TestT06_first_depositor_inflation_attack_cannot_profit_or_steal_victim_assets
+--- PASS: TestT06_first_depositor_inflation_attack_cannot_profit_or_steal_victim_assets (0.60s)
+--- GAS:  6883113
+=== RUN   TestINV7_savings_and_SP_actions_change_only_the_callers_position
+--- PASS: TestINV7_savings_and_SP_actions_change_only_the_callers_position (2.57s)
+--- GAS:  58586502
+=== RUN   TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD
+--- PASS: TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD (10.03s)
+--- GAS:  302871733
+=== RUN   TestNativeCustody_unsolicited_transfers_are_visible_as_dust
+--- PASS: TestNativeCustody_unsolicited_transfers_are_visible_as_dust (0.02s)
+--- GAS:  908825
+=== RUN   TestSavings_realised_annualised_rate_uses_share_price_and_elapsed_blocks
+--- PASS: TestSavings_realised_annualised_rate_uses_share_price_and_elapsed_blocks (0.00s)
+--- GAS:  478877
+=== RUN   TestSavings_page_shows_fees_share_price_and_history_from_launch
+--- PASS: TestSavings_page_shows_fees_share_price_and_history_from_launch (0.16s)
+--- GAS:  16417079
+=== RUN   TestT02_liquidation_offsets_full_debt_and_pays_IMD_reserve_plus_GNOT_bonus
+--- PASS: TestT02_liquidation_offsets_full_debt_and_pays_IMD_reserve_plus_GNOT_bonus (0.84s)
+--- GAS:  11386138
+=== RUN   TestSP_epoch_depletion_preserves_gains_and_new_deposits_get_no_past_gain
+--- PASS: TestSP_epoch_depletion_preserves_gains_and_new_deposits_get_no_past_gain (0.83s)
+--- GAS:  9703434
+=== RUN   TestLiquidation_batch_preflights_coverage_is_bounded_and_frozen
+--- PASS: TestLiquidation_batch_preflights_coverage_is_bounded_and_frozen (0.47s)
+--- GAS:  11289663
+=== RUN   TestSP_pure_scale_rescaling_keeps_remainders_and_old_epoch_is_zero
+--- PASS: TestSP_pure_scale_rescaling_keeps_remainders_and_old_epoch_is_zero (0.00s)
+--- GAS:  1010369
+=== RUN   TestT04_product_sum_matches_naive_seeded_model
+T04: seed 73981, 100 operations, 16 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestT04_product_sum_matches_naive_seeded_model (10.82s)
+--- GAS:  353423348
+=== RUN   TestINV2_custody_after_every_seeded_pool_operation
+T04: seed 73981, 100 operations, 16 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestINV2_custody_after_every_seeded_pool_operation (14.22s)
+--- GAS:  353423444
+=== RUN   TestSP_real_offset_crosses_scale_and_keeps_claims_bounded
+--- PASS: TestSP_real_offset_crosses_scale_and_keeps_claims_bounded (0.24s)
+--- GAS:  8896089
+=== RUN   TestLiquidateBatch_never_touches_more_than_ten_troves
+--- PASS: TestLiquidateBatch_never_touches_more_than_ten_troves (2.38s)
+--- GAS:  44120710
+=== RUN   TestSP_low_oracle_price_liquidation_handles_GNOT_sum_above_uint64
+--- PASS: TestSP_low_oracle_price_liquidation_handles_GNOT_sum_above_uint64 (0.63s)
+--- GAS:  8255420
+=== RUN   TestSP_fixed_width_sum_division_and_gain_are_exact
+--- PASS: TestSP_fixed_width_sum_division_and_gain_are_exact (0.01s)
+--- GAS:  2190640
+=== RUN   TestR2_large_deposit_after_scale_change_is_withdrawable
+--- PASS: TestR2_large_deposit_after_scale_change_is_withdrawable (0.28s)
+--- GAS:  9108049
+=== RUN   TestSP_wide_division_matches_independent_integer_vectors
+--- PASS: TestSP_wide_division_matches_independent_integer_vectors (0.05s)
+--- GAS:  6729045
+=== RUN   TestINV1_supply_equals_debt_after_every_seeded_full_debt_liquidation
+T04: seed 73981, 100 operations, 16 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestINV1_supply_equals_debt_after_every_seeded_full_debt_liquidation (10.62s)
+--- GAS:  353423876
+=== RUN   TestWeb_redemption_plan_matches_TypeScript_cases
+--- PASS: TestWeb_redemption_plan_matches_TypeScript_cases (0.31s)
+--- GAS:  13330824
+=== RUN   TestWeb_mulDiv_matches_shared_integer_vectors
+--- PASS: TestWeb_mulDiv_matches_shared_integer_vectors (0.00s)
+--- GAS:  1200612
+=== RUN   TestWeb_mulDivUp_matches_shared_integer_vectors
+--- PASS: TestWeb_mulDivUp_matches_shared_integer_vectors (0.01s)
+--- GAS:  1216088
+=== RUN   TestWeb_ratio_matches_shared_integer_vectors
+--- PASS: TestWeb_ratio_matches_shared_integer_vectors (0.01s)
+--- GAS:  1984482
+=== RUN   TestWeb_sharesForDeposit_matches_shared_integer_vectors
+--- PASS: TestWeb_sharesForDeposit_matches_shared_integer_vectors (0.00s)
+--- GAS:  1266488
+=== RUN   TestWeb_assetsForShares_matches_shared_integer_vectors
+--- PASS: TestWeb_assetsForShares_matches_shared_integer_vectors (0.01s)
+--- GAS:  1266464
+ok      ./gno/r/imara/demo3 	127.92s
+=== RUN   TestINV1_supply_equals_trove_debt_after_seeded_adjustments
+--- PASS: TestINV1_supply_equals_trove_debt_after_seeded_adjustments (9.48s)
+--- GAS:  182044075
+=== RUN   TestINV3_risk_increasing_operations_preserve_MCR
+--- PASS: TestINV3_risk_increasing_operations_preserve_MCR (9.22s)
+--- GAS:  205220883
+=== RUN   TestT01_open_adjust_close_burns_debt_and_returns_collateral
+--- PASS: TestT01_open_adjust_close_burns_debt_and_returns_collateral (0.16s)
+--- GAS:  9718545
+=== RUN   TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero
+--- PASS: TestT06_native_deposit_refuses_non_user_wrong_denom_two_coins_and_zero (0.04s)
+--- GAS:  3247306
+=== RUN   TestT06_dust_minimum_debt_MCR_and_overflow_refused
+--- PASS: TestT06_dust_minimum_debt_MCR_and_overflow_refused (0.04s)
+--- GAS:  3595690
+=== RUN   TestINV7_other_callers_cannot_adjust_an_owners_trove
+--- PASS: TestINV7_other_callers_cannot_adjust_an_owners_trove (0.17s)
+--- GAS:  25154299
+=== RUN   TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works
+--- PASS: TestINV6_T05_frozen_calls_leave_state_and_risk_reduction_works (0.25s)
+--- GAS:  39606571
+=== RUN   TestOracle_quorum_range_staleness_and_live_admin_refused
+--- PASS: TestOracle_quorum_range_staleness_and_live_admin_refused (0.01s)
+--- GAS:  1289174
+=== RUN   TestIndex_zero_padded_numeric_order_ties_and_rekey
+--- PASS: TestIndex_zero_padded_numeric_order_ties_and_rekey (0.00s)
+--- GAS:  1345017
+=== RUN   TestToken_registry_key_and_authenticated_allowances
+--- PASS: TestToken_registry_key_and_authenticated_allowances (0.03s)
+--- GAS:  3404526
+=== RUN   TestRender_all_pages_disclose_frozen_and_demo_modes
+--- PASS: TestRender_all_pages_disclose_frozen_and_demo_modes (0.04s)
+--- GAS:  9186032
+=== RUN   TestR6_T01_single_faucet_claim_opens_two_IMD_at_200_percent
+--- PASS: TestR6_T01_single_faucet_claim_opens_two_IMD_at_200_percent (0.07s)
+--- GAS:  9781855
+=== RUN   TestT03_redemption_partial_full_surplus_and_SP_fee
+--- PASS: TestT03_redemption_partial_full_surplus_and_SP_fee (0.11s)
+--- GAS:  10293361
+=== RUN   TestR3_redemption_skips_ICR_below_MCR_and_enforces_fee_balance_and_freeze
+--- PASS: TestR3_redemption_skips_ICR_below_MCR_and_enforces_fee_balance_and_freeze (0.08s)
+--- GAS:  8122477
+=== RUN   TestINV8_T03_redeemer_never_gets_above_dollar_value_after_seeded_redemptions
+--- PASS: TestINV8_T03_redeemer_never_gets_above_dollar_value_after_seeded_redemptions (2.79s)
+--- GAS:  297136092
+=== RUN   TestRedemption_walk_counts_skipped_troves_and_stops_after_twenty
+--- PASS: TestRedemption_walk_counts_skipped_troves_and_stops_after_twenty (0.53s)
+--- GAS:  73775872
+=== RUN   TestT03_empty_SP_fees_are_unallocated_visible_and_unclaimable_by_later_depositors
+--- PASS: TestT03_empty_SP_fees_are_unallocated_visible_and_unclaimable_by_later_depositors (0.07s)
+--- GAS:  10153887
+=== RUN   TestR3_TCR_below_MCR_refuses_redemption_without_changes
+--- PASS: TestR3_TCR_below_MCR_refuses_redemption_without_changes (0.02s)
+--- GAS:  2583711
+=== RUN   TestR3_exact_MCR_is_eligible
+--- PASS: TestR3_exact_MCR_is_eligible (0.03s)
+--- GAS:  3679046
+=== RUN   TestR1_INV1_INV2_seeded_partial_and_empty_SP_redistribution
+--- PASS: TestR1_INV1_INV2_seeded_partial_and_empty_SP_redistribution (2.63s)
+--- GAS:  306330076
+=== RUN   TestR1_pending_rewards_are_visible_and_new_stakes_do_not_inherit_history
+--- PASS: TestR1_pending_rewards_are_visible_and_new_stakes_do_not_inherit_history (0.13s)
+--- GAS:  14145464
+=== RUN   TestR4_custody_deficit_renders_warning_without_panic_or_wraparound
+--- PASS: TestR4_custody_deficit_renders_warning_without_panic_or_wraparound (0.01s)
+--- GAS:  3918906
+=== RUN   TestR4_unrepresentable_display_ratio_is_unavailable
+--- PASS: TestR4_unrepresentable_display_ratio_is_unavailable (0.01s)
+--- GAS:  3178068
+=== RUN   TestR5_trove_shows_net_close_debt_against_owner_balance
+--- PASS: TestR5_trove_shows_net_close_debt_against_owner_balance (0.02s)
+--- GAS:  6208295
+=== RUN   TestR5_close_amount_includes_pending_redistribution
+--- PASS: TestR5_close_amount_includes_pending_redistribution (0.05s)
+--- GAS:  6764640
+=== RUN   TestSavings_pure_conversions_round_against_depositor_and_withdrawer
+--- PASS: TestSavings_pure_conversions_round_against_depositor_and_withdrawer (0.00s)
+--- GAS:  594805
+=== RUN   TestINV5_savings_share_price_never_decreases_over_seeded_operations
+--- PASS: TestINV5_savings_share_price_never_decreases_over_seeded_operations (1.68s)
+--- GAS:  209854511
+=== RUN   TestT06_first_depositor_inflation_attack_cannot_profit_or_steal_victim_assets
+--- PASS: TestT06_first_depositor_inflation_attack_cannot_profit_or_steal_victim_assets (0.08s)
+--- GAS:  6853441
+=== RUN   TestINV7_savings_and_SP_actions_change_only_the_callers_position
+--- PASS: TestINV7_savings_and_SP_actions_change_only_the_callers_position (0.49s)
+--- GAS:  58041414
+=== RUN   TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD
+--- PASS: TestINV4_only_borrow_mints_and_only_repay_close_redeem_offset_burn_IMD (2.23s)
+--- GAS:  302392438
+=== RUN   TestNativeCustody_unsolicited_transfers_are_visible_as_dust
+--- PASS: TestNativeCustody_unsolicited_transfers_are_visible_as_dust (0.01s)
+--- GAS:  895805
+=== RUN   TestSavings_realised_annualised_rate_uses_share_price_and_elapsed_blocks
+--- PASS: TestSavings_realised_annualised_rate_uses_share_price_and_elapsed_blocks (0.00s)
+--- GAS:  478877
+=== RUN   TestSavings_page_shows_fees_share_price_and_history_from_launch
+--- PASS: TestSavings_page_shows_fees_share_price_and_history_from_launch (0.05s)
+--- GAS:  14787398
+=== RUN   TestT02_liquidation_offsets_full_debt_and_pays_IMD_reserve_plus_GNOT_bonus
+--- PASS: TestT02_liquidation_offsets_full_debt_and_pays_IMD_reserve_plus_GNOT_bonus (0.10s)
+--- GAS:  11390937
+=== RUN   TestSP_epoch_depletion_preserves_gains_and_new_deposits_get_no_past_gain
+--- PASS: TestSP_epoch_depletion_preserves_gains_and_new_deposits_get_no_past_gain (0.06s)
+--- GAS:  9659341
+=== RUN   TestLiquidation_batch_preflights_coverage_is_bounded_and_frozen
+--- PASS: TestLiquidation_batch_preflights_coverage_is_bounded_and_frozen (0.07s)
+--- GAS:  11301511
+=== RUN   TestSP_pure_scale_rescaling_keeps_remainders_and_old_epoch_is_zero
+--- PASS: TestSP_pure_scale_rescaling_keeps_remainders_and_old_epoch_is_zero (0.00s)
+--- GAS:  1010369
+=== RUN   TestT04_product_sum_matches_naive_seeded_model
+T04: seed 73981, 100 operations, 16 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestT04_product_sum_matches_naive_seeded_model (2.79s)
+--- GAS:  353223220
+=== RUN   TestINV2_custody_after_every_seeded_pool_operation
+T04: seed 73981, 100 operations, 16 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestINV2_custody_after_every_seeded_pool_operation (2.94s)
+--- GAS:  353223316
+=== RUN   TestSP_real_offset_crosses_scale_and_keeps_claims_bounded
+--- PASS: TestSP_real_offset_crosses_scale_and_keeps_claims_bounded (0.06s)
+--- GAS:  8878168
+=== RUN   TestLiquidateBatch_never_touches_more_than_ten_troves
+--- PASS: TestLiquidateBatch_never_touches_more_than_ten_troves (0.28s)
+--- GAS:  43769474
+=== RUN   TestSP_low_oracle_price_liquidation_handles_GNOT_sum_above_uint64
+--- PASS: TestSP_low_oracle_price_liquidation_handles_GNOT_sum_above_uint64 (0.07s)
+--- GAS:  8243095
+=== RUN   TestSP_fixed_width_sum_division_and_gain_are_exact
+--- PASS: TestSP_fixed_width_sum_division_and_gain_are_exact (0.01s)
+--- GAS:  2190640
+=== RUN   TestR2_large_deposit_after_scale_change_is_withdrawable
+--- PASS: TestR2_large_deposit_after_scale_change_is_withdrawable (0.09s)
+--- GAS:  9070512
+=== RUN   TestSP_wide_division_matches_independent_integer_vectors
+--- PASS: TestSP_wide_division_matches_independent_integer_vectors (0.02s)
+--- GAS:  6729045
+=== RUN   TestINV1_supply_equals_debt_after_every_seeded_full_debt_liquidation
+T04: seed 73981, 100 operations, 16 liquidations; tolerance <= one base unit per operation, entitlements <= custody
+--- PASS: TestINV1_supply_equals_debt_after_every_seeded_full_debt_liquidation (2.56s)
+--- GAS:  353223748
+=== RUN   TestWeb_redemption_plan_matches_TypeScript_cases
+--- PASS: TestWeb_redemption_plan_matches_TypeScript_cases (0.12s)
+--- GAS:  13261688
+=== RUN   TestWeb_mulDiv_matches_shared_integer_vectors
+--- PASS: TestWeb_mulDiv_matches_shared_integer_vectors (0.00s)
+--- GAS:  1200612
+=== RUN   TestWeb_mulDivUp_matches_shared_integer_vectors
+--- PASS: TestWeb_mulDivUp_matches_shared_integer_vectors (0.00s)
+--- GAS:  1216088
+=== RUN   TestWeb_ratio_matches_shared_integer_vectors
+--- PASS: TestWeb_ratio_matches_shared_integer_vectors (0.00s)
+--- GAS:  1984482
+=== RUN   TestWeb_sharesForDeposit_matches_shared_integer_vectors
+--- PASS: TestWeb_sharesForDeposit_matches_shared_integer_vectors (0.00s)
+--- GAS:  1266488
+=== RUN   TestWeb_assetsForShares_matches_shared_integer_vectors
+--- PASS: TestWeb_assetsForShares_matches_shared_integer_vectors (0.00s)
+--- GAS:  1266464
+ok      ./gno/r/imara/v2 	44.08s

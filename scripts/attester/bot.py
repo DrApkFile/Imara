@@ -365,7 +365,7 @@ def read_posting_state():
         raise Refused('invalid posting decision chain height')
     return height, samples
 
-def verify(fixed, decisions=None):
+def verify_snapshot(fixed, decisions=None):
     with ThreadPoolExecutor(max_workers=2) as pool:
         price_job = pool.submit(rpc_query, 'GetPrice("GNOT/USD")')
         state_job = pool.submit(read_posting_state)
@@ -383,6 +383,20 @@ def verify(fixed, decisions=None):
             raise Refused(name + ': expected attestation missing from fresh submissions')
         if decisions and decisions[name]['decision'] == 'skip' and sample.height != decisions[name]['sample_height']:
             raise Refused(name + ': skipped attestation changed during verification')
+
+
+def verify(fixed, decisions=None):
+    # A confirmed broadcast can precede the RPC's next queryable state snapshot.
+    # Retry reads only; never repeat a transaction to repair a delayed read.
+    for attempt in range(3):
+        try:
+            verify_snapshot(fixed, decisions=decisions)
+            return
+        except Refused as error:
+            if attempt == 2:
+                raise
+            emit('verification_read_retry', attempt=attempt + 1, reason=str(error))
+            time.sleep(2 ** (attempt + 1))
 
 
 def main(argv=None):
