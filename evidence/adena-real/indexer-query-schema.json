@@ -1,0 +1,97 @@
+{
+  "url": "https://indexer.onyx.testnets.gno.land/graphql/query",
+  "response": {
+    "data": {
+      "__schema": {
+        "queryType": {
+          "fields": [
+            {
+              "name": "latestBlockHeight",
+              "args": []
+            },
+            {
+              "name": "getSupply",
+              "args": [
+                {
+                  "name": "denom",
+                  "type": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "String"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "getBlocks",
+              "args": [
+                {
+                  "name": "where",
+                  "type": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "INPUT_OBJECT",
+                      "name": "FilterBlock"
+                    }
+                  }
+                },
+                {
+                  "name": "order",
+                  "type": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "BlockOrder",
+                    "ofType": null
+                  }
+                },
+                {
+                  "name": "limit",
+                  "type": {
+                    "kind": "SCALAR",
+                    "name": "Int",
+                    "ofType": null
+                  }
+                }
+              ]
+            },
+            {
+              "name": "getTransactions",
+              "args": [
+                {
+                  "name": "where",
+                  "type": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "INPUT_OBJECT",
+                      "name": "FilterTransaction"
+                    }
+                  }
+                },
+                {
+                  "name": "order",
+                  "type": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "TransactionOrder",
+                    "ofType": null
+                  }
+                },
+                {
+                  "name": "limit",
+                  "type": {
+                    "kind": "SCALAR",
+                    "name": "Int",
+                    "ofType": null
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -173,3 +173,13 @@ lint/test is in `standalone-*-final.log`; `standalone-source-manifest.json` and
 `standalone-dist-match.json` verify identical source inputs and build outputs.
 Adena wire fields were checked against the exact public source commit recorded
 in `adena-wire-check.json`.
+
+
+## Real Adena signing and balance/receipt fix — December12
+
+The user's native Chromium/Adena run produced five successful Demo3 calls from
+`g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf`, independently verified through the
+official Onyx indexer. See [DEPLOYMENTS.md](../DEPLOYMENTS.md) for the exact
+transactions and [adena-real](../adena-real/) for the full raw scan, real position
+read, browser regressions and deployed Vercel verification. This supersedes the
+earlier manual-check status; the earlier evidence remains dated as collected.

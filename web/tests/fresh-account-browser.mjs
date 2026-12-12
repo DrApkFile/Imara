@@ -6,7 +6,8 @@ const output =
   process.env.IMARA_CHECK_OUTPUT ??
   "../evidence/web/fresh-account/browser-" + engine + ".json";
 const browser = await { chromium, firefox, webkit }[engine].launch(
-  engine === "chromium" ? { executablePath: "/usr/bin/chromium" } : {},
+  engine === "chromium" ? { executablePath: "/usr/bin/chromium" } :
+    process.env.IMARA_BROWSER_EXECUTABLE ? { executablePath: process.env.IMARA_BROWSER_EXECUTABLE } : {},
 );
 const address = "g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf";
 const other = "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk";
@@ -148,6 +149,19 @@ await context.route("**/rpc/**", async (route) => {
     },
   });
 });
+await context.route("**/api/position?**", async (route) => {
+  const owner = new URL(route.request().url()).searchParams.get("address");
+  const hasTrove = pendingTx && advanced;
+  return route.fulfill({ contentType: "text/plain", body: `# Imara\nOwner: ${owner}\nCollateral (ugnot): ${hasTrove ? 6000000 : 0}; debt (micro-IMD): ${hasTrove ? 3515000 : 0}\nIMD needed to close (micro-IMD): ${hasTrove ? 3015000 : 0}; owner's IMD balance (micro-IMD): ${hasTrove ? 3000000 : 0}\nSurplus (ugnot): 0` });
+});
+await context.route("**/indexer", async (route) => {
+  const query = route.request().postDataJSON().query;
+  if (query.includes("getTransactions")) return route.fulfill({ json: { data: {
+    getTransactions: [{ hash, block_height: 300, success: true, response: { error: null, log: "" } }],
+  } } });
+  if (pendingTx) polls++;
+  return route.fulfill({ json: { data: { latestBlockHeight: advanced ? 301 : 300 } } });
+});
 const refresh = () =>
   page.getByRole("button", { name: "Refresh", exact: true });
 const open = () =>
@@ -163,6 +177,7 @@ try {
   await expect(page.locator(".wallet-button")).toHaveText("Connect Adena");
   expect(accounts).toBe(0);
   expect(grants).toBe(0);
+  await expect(refresh()).toBeEnabled();
   await page.locator(".wallet-button").click();
   await expect(page.locator(".wallet-button")).toContainText("g18m7y7");
   await expect(row("Available GNOT")).toContainText("100 GNOT");
@@ -181,7 +196,7 @@ try {
   failures = new Set(["SavingsSharesOf", "TotalSupply"]);
   await expect(refresh()).toBeEnabled();
   await refresh().click();
-  await expect(page.locator(".read-details")).toContainText("SavingsSharesOf");
+  await expect(page.locator(".read-details").filter({ hasText: "SavingsSharesOf" })).toContainText("SavingsSharesOf");
   await expect(open()).toBeEnabled();
   await expect(page.locator(".workspace-meta")).toContainText(
     "price available",
@@ -191,6 +206,7 @@ try {
   );
   const beforeReloadGrants = grants,
     beforeReloadAccounts = accounts;
+  await expect(refresh()).toBeEnabled();
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator(".wallet-button")).toContainText("g18m7y7");
   await expect(page.locator("#open-collateral")).toHaveValue("6");
@@ -211,24 +227,30 @@ try {
     page.getByRole("button", { name: "Live", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#open-collateral")).toHaveValue("");
+  await expect(refresh()).toBeEnabled();
   await page.getByRole("button", { name: "Demo", exact: true }).click();
   await expect(page.locator("#open-collateral")).toHaveValue("6");
   checks.push(
     "URL instance overrides stored preference; drafts are separate by instance",
   );
+  await expect(refresh()).toBeEnabled();
   await page.getByRole("link", { name: "Earn", exact: true }).click();
   await page.locator("#sp-amount").fill("1");
   await page.locator("#savings-amount").fill("2");
+  await expect(refresh()).toBeEnabled();
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#sp-amount")).toHaveValue("1");
   await expect(page.locator("#savings-amount")).toHaveValue("2");
   expect(new URL(page.url()).pathname).toBe("/earn");
+  await expect(refresh()).toBeEnabled();
   await page.getByRole("link", { name: "Redeem", exact: true }).click();
   await page.locator("#redeem-amount").fill("0.5");
+  await expect(refresh()).toBeEnabled();
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#redeem-amount")).toHaveValue("0.5");
   checks.push("Earn and Redeem drafts and page paths survive reloads");
   user = other;
+  await expect(refresh()).toBeEnabled();
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator(".wallet-button")).toHaveText("Connect Adena");
   await expect
@@ -239,11 +261,14 @@ try {
   checks.push(
     "Changed address on reload clears remembered connection silently",
   );
+  await expect(refresh()).toBeEnabled();
   await page.locator(".wallet-button").click();
   await expect(page.locator(".wallet-button")).toContainText("g1ad2t");
+  await expect(refresh()).toBeEnabled();
   await page.locator(".wallet-button").click();
   await page.getByRole("button", { name: "Disconnect", exact: true }).click();
   const beforeDisconnectAccounts = accounts;
+  await expect(refresh()).toBeEnabled();
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForTimeout(1100);
   await expect(page.locator(".wallet-button")).toHaveText("Connect Adena");
@@ -253,7 +278,9 @@ try {
   );
   user = address;
   failures = new Set();
+  await expect(refresh()).toBeEnabled();
   await page.getByRole("link", { name: "Borrow", exact: true }).click();
+  await expect(refresh()).toBeEnabled();
   await page.locator(".wallet-button").click();
   await expect(page.locator(".wallet-button")).toContainText("g18m7y7");
   await page.locator("#open-collateral").fill("6");
@@ -261,7 +288,7 @@ try {
   await expect(refresh()).toBeEnabled();
   await expect(open()).toBeEnabled();
   await open().click();
-  await expect(page.locator(".transaction")).toContainText(
+  await expect(page.locator(".transaction-receipt").first()).toContainText(
     "Confirmed at block 300",
   );
   expect(accountReadsAfterTx).toBe(0);
@@ -285,7 +312,7 @@ try {
   await page
     .getByRole("button", { name: "Confirm adjustment", exact: true })
     .click();
-  await expect(page.locator(".transaction")).toContainText(
+  await expect(page.locator(".transaction-receipt").first()).toContainText(
     "fixture transaction refused",
   );
   await expect(page.locator("#adjust-amount")).toHaveValue("1");
@@ -293,6 +320,18 @@ try {
   checks.push(
     "Failed fixture transaction preserves unfinished input and does not clear the draft",
   );
+  await expect(page.locator(".transaction-receipt").first()).toContainText(hash);
+  await expect(page.locator(".transaction-receipt").first().getByRole("link", { name: "View on GnoScan" })).toHaveAttribute("href", /chainId=onyx-1/);
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { configurable: true,
+    value: { writeText: async (value) => { window.qaCopiedHash = value; } } }));
+  await page.locator(".transaction-receipt").first().getByRole("button", { name: "Copy transaction hash" }).click();
+  expect(await page.evaluate(() => window.qaCopiedHash)).toBe(hash);
+  await expect(refresh()).toBeEnabled();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator(".recent-activity .transaction-receipt")).toHaveCount(2);
+  await expect(page.locator(".recent-activity")).toContainText("fixture transaction refused");
+  await expect(page.locator(".recent-activity")).toContainText("Confirmed at block 300");
+  checks.push("Receipts retain action, amount, failed hash, copy and explorer controls; two entries survive reload for the connected address");
   const noProvider = await context.newPage();
   const beforeMissing = accounts;
   await noProvider.goto(base + "/borrow?instance=demo", {

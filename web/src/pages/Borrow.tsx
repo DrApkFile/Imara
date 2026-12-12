@@ -103,7 +103,7 @@ export function Borrow(props: PageProps) {
       ? attempt(() => ratio(collateral, debt, s.price))
       : null;
   const needed =
-    a?.debt != null && p ? (a.debt ? a.debt - p.reserve : 0n) : null;
+    a?.neededToClose ?? (a?.debt != null && p ? (a.debt ? a.debt - p.reserve : 0n) : null);
   const min =
     s?.available && p
       ? attempt(() =>

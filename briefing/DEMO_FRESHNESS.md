@@ -1,7 +1,10 @@
 # Keeping Demo fresh without giving CI the deployer key
 
-December 12, 2026. Options only; **no replacement realm, feeder key or timer has
-been deployed/created**. imara-dev was never exported or uploaded to GitHub.
+December 12, 2026. **Selected: existing Demo3 with a local systemd user timer.**
+The timer is installed and enabled; no replacement realm or feeder key was made.
+imara-dev was never exported or uploaded to GitHub. Longer freshness is deferred
+until after mainnet if time and funds remain. The other options below remain
+estimates, not authorized deployments.
 All options below are **Onyx testnet only**. Mainnet remains the separate MN0
 read-only plan. Nothing here authorizes a deployment or a mainnet transaction.
 
@@ -34,9 +37,9 @@ The old 100-GNOT max-deposit was a cap, not measured storage expense.
 
 | Option | One-time Onyx budget | Ongoing Onyx cost | Engineering time estimate | Consequence |
 |---|---:|---:|---|---|
-| Existing Demo3, local timer | No deployment; normal refresh fee only | Measured **1.2 GNOT/day**, capped **1.68/day**, at 48 refreshes/day | **15–30 min** for local timer, cutoff and failure-log checks | Keeps current positions and URL. The local machine/host must remain awake and online; CI gets no key. |
+| Existing Demo3, local timer (selected) | No deployment; normal refresh fee only | Measured **1.8 GNOT/day**, capped **2.52/day**, at 72 refreshes/day | Implemented and tested | Keeps current positions and URL. The local machine/host must remain awake and online; CI gets no key. |
 | New Demo4, separate testnet-only demo-feeder | **31 GNOT** deployment allowance + **0.025 GNOT** funding transfer fee + feeder working balance (e.g. **2 GNOT/day** reserved); initial setter allocation must be measured | Approximately **1.2 GNOT/day**, cap **1.68/day** if the same overwrite behavior holds; verify after deploy | **1–2 h** implementation/tests/frontend switch plus **5–15 min** routine deploy/verification work; activation queue can take longer | Reliable unattended workflow without imara-dev. Only the new feeder key enters GitHub Secrets. Existing Demo3 positions remain there. |
-| New Demo4, longer freshness (e.g. **75,000 blocks**) | **31 GNOT** deployment allowance + one local refresh ≤**0.035 GNOT** | One local refresh before the December17–18 fallback rather than 48/day; additional refreshes only as needed | **45–90 min** changes/tests/frontend switch plus **5–15 min** routine deploy/verification; activation queue additional | Lowest recurring chain cost. At the observed rate 75,000 blocks is about **3.13 days**, not a wall-clock guarantee. Explicitly label fixed $1 DemoFeed and show its real height/age. No CI signing key required. |
+| New Demo4, longer freshness (e.g. **75,000 blocks**) | **31 GNOT** deployment allowance + one local refresh ≤**0.035 GNOT** | One local refresh before the December 17–18 fallback rather than 48/day; additional refreshes only as needed | **45–90 min** changes/tests/frontend switch plus **5–15 min** routine deploy/verification; activation queue additional | Lowest recurring chain cost. At the observed rate 75,000 blocks is about **3.13 days**, not a wall-clock guarantee. Explicitly label fixed $1 DemoFeed and show its real height/age. No CI signing key required. |
 
 Deployment, initial refresh, seed collateral and any feeder funding each need
 their exact command/amounts shown first; **no deployment until user approval**.
@@ -49,9 +52,9 @@ one replacement deployment is acceptable:** the longer explicitly labelled Demo
 freshness window. **Best unattended option with unchanged 900-block staleness:**
 a separate demo-feeder signer; keep it entirely separate from mainnet keys.
 
-For a two-day period, local/feeder posting at the measured fee is **2.4 GNOT**
-(**3.36 GNOT cap**), versus ≤0.035 GNOT for one long-window refresh, before the
-replacement deployment cost. Over just December17–18, redeploying solely to save
+For a two-day period, selected local posting costs **3.6 GNOT measured**
+(**5.04 GNOT cap**), versus ≤0.035 GNOT for one long-window refresh, before the
+replacement deployment cost. Over just December 17–18, redeploying solely to save
 refresh fees costs more GNOT than keeping the current realm with a local timer.
 
 ## Boundaries for any later implementation
@@ -66,8 +69,52 @@ refresh fees costs more GNOT than keeping the current realm with a local timer.
 - Do not silently extend Demo3's expiry in the web parser: on-chain freshness
   remains authoritative. A longer window must actually be a reviewed contract
   constant in a new Demo realm, tested at its expiry boundary.
-- Gate all automated Onyx posting by the existing stop at **December16 13:00 UTC**
-  and fallback **December17 12:00 UTC–December19 00:00 UTC**. New judging coverage
+- Gate all automated Onyx posting by the existing stop at **December 16 13:00 UTC**
+  and fallback **December 17 12:00 UTC–December 19 00:00 UTC**. New judging coverage
   outside those windows needs an explicit user instruction.
 - No dev mnemonic/private armor/password in GitHub. The earlier disabled dev-key
   runner proposal was removed after the user's decision; no such Secret existed.
+
+## Installed systemd user timer
+
+Source units: `scripts/systemd/imara-demo-refresh.timer` and
+`imara-demo-refresh.service.in`; install with
+`bash scripts/attester/install-demo-timer.sh`.
+The script signs only onyx-1, the fixed Demo3 realm and fixed $1 DemoFeed, with
+20M gas,25000ugnot gas fee and10000ugnot maximum storage deposit. It refuses CI.
+Canonical RPC preflight retries; a current official-indexer Onyx header is an
+explicitly logged read-only status alternative. The CLI still broadcasts only
+to the canonical Onyx RPC. It never retries an uncertain broadcast.
+
+```ini
+[Timer]
+OnCalendar=2026-12-12..15 *:00,20,40:00 UTC
+OnCalendar=2026-12-16 00..12:00,20,40:00 UTC
+OnCalendar=2026-12-17 12..23:00,20,40:00 UTC
+OnCalendar=2026-12-18 *:00,20,40:00 UTC
+Persistent=true
+AccuracySec=1s
+RandomizedDelaySec=0
+Unit=imara-demo-refresh.service
+```
+
+```sh
+systemctl --user status imara-demo-refresh.timer imara-demo-refresh.service
+systemctl --user list-timers imara-demo-refresh.timer --all
+journalctl --user -u imara-demo-refresh.service -n 30 --no-pager
+tail ~/.local/state/imara/demo-feed/demo-feed.log
+# Stop future runs, and any currently running service:
+systemctl --user disable --now imara-demo-refresh.timer
+systemctl --user stop imara-demo-refresh.service
+```
+
+Logs are private JSON files under `~/.local/state/imara/demo-feed/runs/`, plus
+`demo-feed.log`; failures say **DEMO REFRESH FAILED**. A pending broadcast intent
+prevents resubmission until read-only reconciliation. Persistent=true catches a
+missed run on wake; a sleeping/offline host cannot keep the price fresh while
+asleep. Onyx's900-block check remains authoritative.
+
+Installation attempts on December12 failed at the RPC account lookup before
+broadcast: no new transaction or fee. Earlier confirmed refreshes are recorded
+in DEPLOYMENTS.md. A fresh Vercel price must be verified after a later successful
+run, not inferred from the timer being enabled.

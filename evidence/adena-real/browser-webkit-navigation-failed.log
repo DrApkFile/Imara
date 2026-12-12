@@ -1,0 +1,43 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 5
+
+- Array []
++ Array [
++   "Fetch API cannot load http: /127.0.0.1:5178/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a74726f766573 due to access control checks.",
++   "Fetch API cannot load http: /127.0.0.1:5178/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a736176696e6773 due to access control checks.",
++   "Fetch API cannot load http: /127.0.0.1:5178/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e44656d6f50726963654d6178416765426c6f636b73 due to access control checks.",
++ ]
+    at captureRawStack (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright-core/lib/coreBundle.js:9551:17)
+    at callMatcherAsStep (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright/lib/matchers/expect.js:13342:57)
+    at Object.toEqual (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright/lib/matchers/expect.js:13334:23)
+    at /home/kingghidorah/Documents/projects/bounties/imara/web/tests/fresh-account-browser.mjs:398:18 {
+  matcherResult: {
+    actual: [
+      'Fetch API cannot load http: /127.0.0.1:5178/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a74726f766573 due to access control checks.',
+      'Fetch API cannot load http: /127.0.0.1:5178/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a736176696e6773 due to access control checks.',
+      'Fetch API cannot load http: /127.0.0.1:5178/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e44656d6f50726963654d6178416765426c6f636b73 due to access control checks.'
+    ],
+    expected: [],
+    message: 'expect(received).toEqual(expected) // deep equality\n' +
+      '\n' +
+      '- Expected  - 1\n' +
+      '+ Received  + 5\n' +
+      '\n' +
+      '- Array []\n' +
+      '+ Array [\n' +
+      '+   "Fetch API cannot load http: /127.0.0.1:5178/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a74726f766573 due to access control checks.",\n' +
+      '+   "Fetch API cannot load http: /127.0.0.1:5178/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a736176696e6773 due to access control checks.",\n' +
+      '+   "Fetch API cannot load http: /127.0.0.1:5178/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e44656d6f50726963654d6178416765426c6f636b73 due to access control checks.",\n' +
+      '+ ]',
+    name: 'toEqual',
+    pass: false
+  }
+}
+
+Node.js v24.19.0

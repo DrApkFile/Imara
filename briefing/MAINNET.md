@@ -38,6 +38,10 @@ Full responses, decoded data and query URLs are retained in the linked evidence.
 | `gno.land/r/gnoswap/pool` | Available: includes `pool.gno`, `proxy.gno`, `oracle.gno`, `gnomod.toml` | [6](../evidence/mainnet/dependency-6.json) |
 | `gno.land/r/gnoland/wugnot` | Available: `gnomod.toml`, `wugnot.gno`, `z0_filetest.gno` | [7](../evidence/mainnet/dependency-7.json) |
 
+A second Clarion `vm/qpkgmeta_json` query returned **`status:"absent"`**,
+confirming it is not merely awaiting activation.
+[Metadata response](../evidence/mainnet/clarion-metadata.json).
+
 Existence does not prove pool liquidity or compatibility of a future complete
 mainnet build. The missing Clarion import blocks deploying unmodified live v2.
 

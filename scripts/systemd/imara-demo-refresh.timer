@@ -1,0 +1,15 @@
+[Unit]
+Description=Refresh Imara Demo3 every 20 minutes during approved Onyx windows
+
+[Timer]
+OnCalendar=2026-12-12..15 *:00,20,40:00 UTC
+OnCalendar=2026-12-16 00..12:00,20,40:00 UTC
+OnCalendar=2026-12-17 12..23:00,20,40:00 UTC
+OnCalendar=2026-12-18 *:00,20,40:00 UTC
+Persistent=true
+AccuracySec=1s
+RandomizedDelaySec=0
+Unit=imara-demo-refresh.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,255 @@
+{
+  "query": "{ t:__type(name:\"FilterTransaction\"){inputFields{name type{kind name ofType{kind name}}}} o:__type(name:\"TransactionOrder\"){inputFields{name type{kind name}}} tx:__type(name:\"Transaction\"){fields{name type{kind name ofType{kind name}}}} latestBlockHeight }",
+  "response": {
+    "data": {
+      "t": {
+        "inputFields": [
+          {
+            "name": "_and",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "INPUT_OBJECT",
+                "name": "FilterTransaction"
+              }
+            }
+          },
+          {
+            "name": "_or",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "INPUT_OBJECT",
+                "name": "FilterTransaction"
+              }
+            }
+          },
+          {
+            "name": "_not",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "FilterTransaction",
+              "ofType": null
+            }
+          },
+          {
+            "name": "index",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "FilterInt",
+              "ofType": null
+            }
+          },
+          {
+            "name": "hash",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "FilterString",
+              "ofType": null
+            }
+          },
+          {
+            "name": "success",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "FilterBoolean",
+              "ofType": null
+            }
+          },
+          {
+            "name": "block_height",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "FilterInt",
+              "ofType": null
+            }
+          },
+          {
+            "name": "gas_wanted",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "FilterInt",
+              "ofType": null
+            }
+          },
+          {
+            "name": "gas_used",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "FilterInt",
+              "ofType": null
+            }
+          },
+          {
+            "name": "gas_fee",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NestedFilterCoin",
+              "ofType": null
+            }
+          },
+          {
+            "name": "messages",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NestedFilterTransactionMessage",
+              "ofType": null
+            }
+          },
+          {
+            "name": "memo",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "FilterString",
+              "ofType": null
+            }
+          },
+          {
+            "name": "response",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NestedFilterTransactionResponse",
+              "ofType": null
+            }
+          }
+        ]
+      },
+      "o": {
+        "inputFields": [
+          {
+            "name": "heightAndIndex",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null
+            }
+          }
+        ]
+      },
+      "tx": {
+        "fields": [
+          {
+            "name": "index",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Int"
+              }
+            }
+          },
+          {
+            "name": "hash",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String"
+              }
+            }
+          },
+          {
+            "name": "success",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Boolean"
+              }
+            }
+          },
+          {
+            "name": "block_height",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Int"
+              }
+            }
+          },
+          {
+            "name": "gas_wanted",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Int"
+              }
+            }
+          },
+          {
+            "name": "gas_used",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Int"
+              }
+            }
+          },
+          {
+            "name": "gas_fee",
+            "type": {
+              "kind": "OBJECT",
+              "name": "Coin",
+              "ofType": null
+            }
+          },
+          {
+            "name": "content_raw",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String"
+              }
+            }
+          },
+          {
+            "name": "messages",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "LIST",
+                "name": null
+              }
+            }
+          },
+          {
+            "name": "memo",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String"
+              }
+            }
+          },
+          {
+            "name": "response",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "TransactionResponse"
+              }
+            }
+          }
+        ]
+      },
+      "latestBlockHeight": 1798807
+    }
+  }
+}

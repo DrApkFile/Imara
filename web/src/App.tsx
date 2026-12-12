@@ -15,11 +15,9 @@ import { realmLink, type Instance } from "./config";
 import {
   confirmTransaction,
   errorText,
-  hashHex,
-  transactionLink,
   waitForNextBlock,
 } from "./chain";
-import { attempt, fmt } from "./math";
+import { fmt } from "./math";
 import { Message, Outside } from "./components";
 import { Borrow, Earn, Redeem, System, type PageProps } from "./pages";
 import {
@@ -34,6 +32,8 @@ import { useChain } from "./useChain";
 import { WalletButton } from "./WalletButton";
 import { ChainNotice, chainStatus } from "./ChainNotice";
 import { StartHere } from "./StartHere";
+import { actionAmount, recentActivity, rememberActivity, type Activity } from "./activity";
+import { RecentActivity, TransactionReceipt } from "./TransactionReceipt";
 const pages = ["borrow", "earn", "redeem", "system"] as const;
 type Page = (typeof pages)[number];
 const details = {
@@ -58,12 +58,7 @@ export default function App() {
     [busy, setBusy] = useState(false),
     [menu, setMenu] = useState(false);
   const [walletError, setWalletError] = useState<string | null>(null);
-  const [tx, setTx] = useState<{
-    hash: string | null;
-    status: string;
-    instance: Instance;
-    error: boolean;
-  } | null>(null);
+  const [tx, setTx] = useState<Activity | null>(null);
   const state = useChain(instance, address, revision);
   useEffect(() => {
     const path = "/" + page + "?instance=" + instance;
@@ -114,106 +109,52 @@ export default function App() {
   const submit = useCallback(
     async (fn: Action, args: string[] = [], send = 0n) => {
       if (!address || busy) return;
-      const selected = instance;
-      const formPage = page;
-      setBusy(true);
-      setWalletError(null);
-      setTx({
-        hash: null,
-        status: "Review " + fn + " in Adena.",
-        instance: selected,
-        error: false,
-      });
+      const selected = instance, formPage = page;
+      const account = state.account.data, params = state.params.data;
+      const needed = account?.neededToClose ?? (account?.debt != null && params
+        ? (account.debt > params.reserve ? account.debt - params.reserve : 0n) : null);
+      const now = new Date().toISOString();
+      let entry: Activity = {
+        id: crypto.randomUUID(), address, instance: selected, action: fn,
+        amount: actionAmount(fn, args, send, account ? { ...account, neededToClose: needed } : undefined),
+        hash: null, height: null, state: "review", message: "Review " + fn + " in Adena.",
+        at: now, updatedAt: now,
+      };
+      const update = (patch: Partial<Activity>) => {
+        entry = { ...entry, ...patch, updatedAt: new Date().toISOString() };
+        rememberActivity(entry);
+        setTx(entry);
+      };
+      setBusy(true); setWalletError(null); update({});
       try {
         const result = await transact(selected, address, fn, args, send);
-        if (result.hash)
-          setTx({
-            hash: result.hash,
-            status: result.error ?? "Submitted. Checking inclusion on Onyx…",
-            instance: selected,
-            error: !!result.error,
-          });
+        if (result.hash) update({ hash: result.hash, state: "submitted",
+          message: result.error ?? "Submitted. Checking inclusion on Onyx…" });
         if (result.error) throw Error(result.error);
-        if (!result.hash)
-          throw Error(
-            "Adena returned no transaction hash. Check wallet history before retrying.",
-          );
-        hashHex(result.hash);
-        let confirmedHeight: string | null = null,
-          lastError = "";
+        if (!result.hash) throw Error("Adena returned no transaction hash. Check wallet history before retrying.");
+        let confirmedHeight: string | null = null, lastError = "";
         for (let attempt = 0; attempt < 12; attempt++) {
-          try {
-            const height = await confirmTransaction(result.hash);
-            confirmedHeight = height;
-            break;
-          } catch (e) {
-            lastError = errorText(e);
-            if (lastError.includes("reverted")) throw e;
-            await new Promise((r) => setTimeout(r, 2000));
+          try { confirmedHeight = await confirmTransaction(result.hash); break; }
+          catch (error) {
+            lastError = errorText(error);
+            if (lastError.includes("reverted")) throw error;
+            await new Promise((resolve) => setTimeout(resolve, 2000));
           }
         }
         if (confirmedHeight) {
           clearDraft(formPage, selected);
           const form = selected + ":" + formPage;
-          setFormVersions((previous) => ({
-            ...previous,
-            [form]: (previous[form] ?? 0) + 1,
-          }));
-          setTx({
-            hash: result.hash,
-            status:
-              "Confirmed at block " +
-              confirmedHeight +
-              ". Waiting for the next block to refresh balances…",
-            instance: selected,
-            error: false,
-          });
+          setFormVersions((previous) => ({ ...previous, [form]: (previous[form] ?? 0) + 1 }));
+          update({ state: "confirmed", height: confirmedHeight,
+            message: "Confirmed at block " + confirmedHeight + ". Waiting for the next block to refresh balances…" });
           try {
             await waitForNextBlock(confirmedHeight);
-            setTx({
-              hash: result.hash,
-              status:
-                "Confirmed at block " +
-                confirmedHeight +
-                ". Automatic balance refresh requested.",
-              instance: selected,
-              error: false,
-            });
-          } catch (error) {
-            setTx({
-              hash: result.hash,
-              status:
-                "Confirmed at block " +
-                confirmedHeight +
-                ". " +
-                errorText(error),
-              instance: selected,
-              error: false,
-            });
-          }
-        } else
-          setTx({
-            hash: result.hash,
-            status:
-              "Confirmation is unavailable: " +
-              lastError +
-              ". Check this hash before retrying.",
-            instance: selected,
-            error: true,
-          });
-      } catch (e) {
-        setTx((previous) => ({
-          hash: previous?.hash ?? null,
-          status: errorText(e),
-          instance: selected,
-          error: true,
-        }));
-      } finally {
-        setRevision((v) => v + 1);
-        setBusy(false);
-      }
-    },
-    [address, busy, instance, page],
+            update({ message: "Confirmed at block " + confirmedHeight + ". Automatic balance refresh requested." });
+          } catch (error) { update({ message: "Confirmed at block " + confirmedHeight + ". " + errorText(error) }); }
+        } else update({ state: "unconfirmed", message: "Confirmation is unavailable: " + lastError + ". Check this hash before retrying." });
+      } catch (error) { update({ state: "failed", message: errorText(error) }); }
+      finally { setRevision((value) => value + 1); setBusy(false); }
+    }, [address, busy, instance, page, state.account.data, state.params.data],
   );
   const changePage = (p: Page) => {
     if (p !== page)
@@ -233,7 +174,6 @@ export default function App() {
   const s = state.oracle.data;
   const health = chainStatus(state.oracle);
   const formKey = instance + ":" + (formVersions[instance + ":" + page] ?? 0);
-  const txLink = tx?.hash ? attempt(() => transactionLink(tx.hash!)) : null;
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main">
@@ -390,29 +330,7 @@ export default function App() {
           />
           {walletError && <Message error>{walletError}</Message>}
           <StartHere instance={instance} />
-          {tx && (
-            <div
-              className={"transaction " + (tx.error ? "error" : "")}
-              role="status"
-            >
-              <strong>
-                {tx.instance === "demo" ? "DEMO" : "Live"} transaction
-              </strong>
-              <p>{tx.status}</p>
-              {tx.hash && (
-                <>
-                  <code>{tx.hash}</code>
-                  {txLink ? (
-                    <Outside href={txLink}>View transaction</Outside>
-                  ) : (
-                    <span>
-                      Explorer link unavailable: unrecognised hash format.
-                    </span>
-                  )}
-                </>
-              )}
-            </div>
-          )}
+          {tx && tx.address === address && <TransactionReceipt key={tx.id + ":" + tx.hash} entry={tx} />}
           {page === "borrow" ? (
             <Borrow key={formKey} {...props} />
           ) : page === "earn" ? (
@@ -422,6 +340,7 @@ export default function App() {
           ) : (
             <System key={instance} {...props} />
           )}
+          {address && <RecentActivity entries={recentActivity(address)} />}
           <footer>
             <span>
               <span className="footer-mark">i.</span> A little more certainty. A

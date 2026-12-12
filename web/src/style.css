@@ -1599,3 +1599,20 @@ footer small {
 .read-details {
   overflow-wrap: anywhere;
 }
+.transaction-receipt {
+  margin: 18px 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+}
+.receipt-heading, .receipt-hash { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.receipt-heading { justify-content: space-between; }
+.receipt-state { font-size: 12px; text-transform: capitalize; color: #63776e; }
+.receipt-amount { font-weight: 600; }
+.receipt-hash code { overflow-wrap: anywhere; min-width: 0; max-width: 100%; font-size: 12px; }
+.copy-hash { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #dedfd3; border-radius: 6px; background: transparent; }
+.transaction-receipt.error { border-color: #b06045; }
+.recent-activity { margin-top: 34px; }
+.recent-activity h2 { font-size: 20px; }
+.transaction-receipt time { display: block; margin-top: 12px; font-size: 11px; color: #758078; }

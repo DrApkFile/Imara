@@ -1,5 +1,8 @@
-import { config, readRpcURL, type Instance } from "./config";
+import { config, positionURL, readRpcURL, type Instance } from "./config";
 import type { Params, Trove } from "./math";
+import { hashHex } from "./hash";
+import { indexedHeight, indexedTransaction } from "./indexer";
+export { hashHex } from "./hash";
 export type Reading<T> = { data: T | null; error: string | null };
 export const emptyReading = <T>(): Reading<T> => ({ data: null, error: null });
 export function errorText(e: unknown) {
@@ -311,6 +314,7 @@ export async function savings(
 }
 export type AccountField =
   | "trove"
+  | "close"
   | "balance"
   | "native"
   | "spDeposit"
@@ -328,6 +332,9 @@ export type Account = {
   shares: bigint | null;
   surplus: bigint | null;
   errors?: Partial<Record<AccountField, string>>;
+  neededToClose?: bigint | null;
+  positionSource?: string;
+  positionReadAt?: string;
 };
 export function validAddress(s: string) {
   return /^g1[023456789acdefghjklmnpqrstuvwxyz]{38}$/.test(s);
@@ -346,6 +353,35 @@ export function parseTrove(text: string) {
   if (values.length !== 2 || values.some((n) => n < 0n))
     throw Error("Unrecognised trove response: " + text);
   return { collateral: values[0], debt: values[1] };
+}
+export function parsePosition(text: string, address: string): Partial<Account> {
+  if (!text.includes("Owner: " + address)) throw Error("Position render returned a different owner");
+  const value: Partial<Account> = { errors: {} };
+  const read = (key: AccountField, parse: () => Partial<Account>) => {
+    try { Object.assign(value, parse()); }
+    catch (error) { value.errors![key] = errorText(error); }
+  };
+  read("trove", () => ({ collateral: field(text, "Collateral (ugnot):"), debt: field(text, "debt (micro-IMD):") }));
+  read("balance", () => ({ balance: field(text, "owner's IMD balance (micro-IMD):") }));
+  read("close", () => ({ neededToClose: field(text, "IMD needed to close (micro-IMD):") }));
+  read("surplus", () => ({ surplus: field(text, "Surplus (ugnot):") }));
+  return value;
+}
+async function position(instance: Instance, address: string, signal?: AbortSignal) {
+  const release = await readSlot(signal);
+  try {
+    const timeout = AbortSignal.timeout(15000);
+    const response = await fetch(positionURL(instance, address), {
+      headers: { Accept: "text/markdown" }, cache: "no-store",
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    });
+    if (!response.ok) throw Error("Onyx gnoweb Render returned HTTP " + response.status);
+    const text = await response.text();
+    if (text.length > 100000 || !text.startsWith("# Imara")) throw Error("Invalid Onyx position render");
+    const value = parsePosition(text, address);
+    return { ...value, positionSource: "Onyx gnoweb Render · :trove/" + address,
+      positionReadAt: new Date().toISOString() };
+  } finally { release(); }
 }
 export async function account(
   instance: Instance,
@@ -371,6 +407,7 @@ export async function account(
   const expression = (fn: string) =>
     fn + "(address(" + JSON.stringify(address) + "))";
   const jobs: [AccountField, string, () => Promise<Partial<Account>>][] = [
+    ["trove", "Onyx gnoweb Render :trove/" + address, () => position(instance, address, signal)],
     [
       "native",
       "bank/balances/" + address,
@@ -380,19 +417,11 @@ export async function account(
         ),
       }),
     ],
-    [
-      "trove",
-      expression("GetTrove"),
-      async () =>
-        parseTrove(await qeval(instance, expression("GetTrove"), signal)),
-    ],
     ...(
       [
-        ["balance", "BalanceOf"],
         ["shares", "SavingsSharesOf"],
         ["spDeposit", "SPDepositOf"],
         ["spGain", "SPGainOf"],
-        ["surplus", "SurplusOf"],
       ] as const
     ).map(
       ([key, fn]) =>
@@ -408,7 +437,9 @@ export async function account(
   await Promise.all(
     jobs.map(async ([key, label, job]) => {
       try {
-        Object.assign(value, await job());
+        const { errors, ...data } = await job();
+        Object.assign(value, data);
+        Object.assign(value.errors!, errors);
       } catch (error) {
         value.errors![key] = label + ": " + errorText(error);
       }
@@ -417,36 +448,17 @@ export async function account(
   );
   return value;
 }
-export function hashHex(hash: string) {
-  if (/^[a-fA-F0-9]{64}$/.test(hash)) return hash.toUpperCase();
-  const bytes = Uint8Array.from(atob(hash), (c) => c.charCodeAt(0));
-  if (bytes.length !== 32) throw Error("Unrecognised transaction hash");
-  return Array.from(bytes, (n) => n.toString(16).padStart(2, "0"))
-    .join("")
-    .toUpperCase();
-}
 export const transactionLink = (hash: string) =>
   config.scan + "?txhash=" + hashHex(hash) + "&chainId=onyx-1";
 export async function confirmTransaction(hash: string) {
-  const result = await rpc("tx", { hash: "0x" + hashHex(hash) });
-  const tx = result.tx_result.ResponseBase ?? result.tx_result;
-  if (tx.Error || tx.error || tx.code)
-    throw Error(
-      "Transaction reverted: " +
-        (tx.Log || tx.log || JSON.stringify(tx.Error || tx.error)),
-    );
-  if (!result.height || result.height === "0")
-    throw Error("Transaction is not included yet");
-  return String(result.height);
+  return indexedTransaction(hash);
 }
 export async function waitForNextBlock(height: string, signal?: AbortSignal) {
   if (!/^\d+$/.test(height) || BigInt(height) === 0n)
     throw Error("Invalid transaction height");
   for (let attempt = 0; attempt < 30; attempt++) {
     signal?.throwIfAborted();
-    const status = await rpc("status", {}, signal);
-    validateNodeStatus(status);
-    if (BigInt(status.sync_info.latest_block_height) > BigInt(height)) return;
+    if (await indexedHeight(signal) > BigInt(height)) return;
     await new Promise((resolve) => setTimeout(resolve, 2000));
   }
   throw Error(

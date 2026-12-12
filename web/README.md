@@ -31,7 +31,7 @@ Details line. Oracle health is independent of aggregate dashboard totals. Reads
 are limited to four in flight, with price, parameters and GNOT balance queued
 first. A read retains its slot across retries, and the automatic refresh timer
 waits for the current snapshot to settle. Browser reads use uncached same-origin
-`/rpc/status`, `/rpc/abci_query` and `/rpc/tx` rewrites to the canonical Onyx RPC;
+`/rpc/status` and `/rpc/abci_query` rewrites to the canonical Onyx RPC;
 Adena signing keeps the canonical network URL. The rewrites expose no broadcast
 endpoint and hold no credentials. Optional SP, savings and IMD reads do not disable Open. A missing price,
 parameter or native balance is identified explicitly. After transaction inclusion,
@@ -275,3 +275,41 @@ at 00:00 UTC. See [the current funding plan](../evidence/R0-funding-final.md).
 The audit's read-only preview successfully
 validated two real market sources; no price was submitted during this audit.
 Raw RPC responses and workflow job results are in `evidence/web/official-audit-*`.
+
+
+## Real Adena run and transaction receipts — December12
+
+Native Chromium/Adena signing on the hosted Demo3 was verified for the user's
+nondev address: OpenTrove, AddColl1 GNOT, DepositSP1 IMD, DepositSavings1 IMD
+and WithdrawSavings709528 shares all succeeded. Exact caller, arguments, send,
+height, result and hash are in [DEPLOYMENTS.md](../evidence/DEPLOYMENTS.md).
+The current liquid balance is1.999999 IMD;1 IMD is separately deposited in SP.
+
+Borrow uses one official Onyx gnoweb `:trove/address` Render for collateral,
+debt, IMD balance, amount needed to close and surplus. `/api/position` is a
+no-store read-only Vercel function pinned to the configured Onyx realms and
+validated public address. It requests raw markdown and checks the returned
+owner. Every field is parsed independently; failed fields stay unavailable.
+This avoids the observed public-RPC `BalanceOf(address(...))` qeval timeout.
+The read source and exact failed reads are visible beneath the position.
+
+Each action shows a receipt with amount, status, hash when available, copy and
+GnoScan link. Failed responses preserve returned hashes. Recent activity stores
+up to30 public records per connected address locally; it describes transactions
+from this browser. Old transactions from before this feature are preserved in
+the deployment evidence rather than inserted into local history. No keys are
+stored. Onyx native tx indexing is disabled: `/indexer` forwards read-only queries
+to the official Onyx indexer for exact-hash confirmation and later-block polling.
+The browser never resubmits a transaction during confirmation.
+
+```sh
+npm run lint
+npm run build
+npm test
+# UI scenarios with isolated chain/wallet fixtures (choose each browser engine):
+IMARA_BROWSER=chromium node tests/fresh-account-browser.mjs
+IMARA_BROWSER=firefox node tests/fresh-account-browser.mjs
+IMARA_BROWSER=webkit node tests/fresh-account-browser.mjs
+# Production address check: real chain reads; public address only, no signing:
+node tests/verify-user-balance.mjs
+```

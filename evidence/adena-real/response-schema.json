@@ -1,0 +1,92 @@
+{
+  "query": "{r:__type(name:\"TransactionResponse\"){fields{name type{kind name ofType{kind name}}}} f:__type(name:\"FilterInt\"){inputFields{name}} o:__type(name:\"Order\"){enumValues{name}}}",
+  "response": {
+    "data": {
+      "r": {
+        "fields": [
+          {
+            "name": "log",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String"
+              }
+            }
+          },
+          {
+            "name": "info",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String"
+              }
+            }
+          },
+          {
+            "name": "error",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String"
+              }
+            }
+          },
+          {
+            "name": "data",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String"
+              }
+            }
+          },
+          {
+            "name": "events",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "UNION",
+                "name": "Event"
+              }
+            }
+          }
+        ]
+      },
+      "f": {
+        "inputFields": [
+          {
+            "name": "exists"
+          },
+          {
+            "name": "eq"
+          },
+          {
+            "name": "gt"
+          },
+          {
+            "name": "lt"
+          }
+        ]
+      },
+      "o": {
+        "enumValues": [
+          {
+            "name": "ASC"
+          },
+          {
+            "name": "DESC"
+          }
+        ]
+      }
+    }
+  }
+}

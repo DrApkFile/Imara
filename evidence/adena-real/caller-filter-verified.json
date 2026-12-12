@@ -1,0 +1,8 @@
+{
+  "query": "{getTransactions(where:{messages:{typeUrl:{eq:\"/vm.m_call\"},value:{MsgCall:{caller:{eq:\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"}}}}},limit:100){hash block_height success messages{typeUrl value{... on MsgCall{caller pkg_path func args send}}}response{error log data}}}",
+  "response": {
+    "data": {
+      "getTransactions": null
+    }
+  }
+}

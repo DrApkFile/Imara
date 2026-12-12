@@ -87,11 +87,12 @@ Parameters are constants in code. There is no admin setter in the live instance.
   Recalculate primary/fallback funding from actual balances before transfers.
   The 900-block freshness interval measured 54m06s on December 11; 30 minutes
   allows 20 minutes queue delay plus about 4 minutes execution, not an uptime SLA.
-  Demo refresh is local only: imara-dev must never be put in GitHub. The user
-  requested proposals in DEMO_FRESHNESS.md for a separate testnet-only feeder
-  or longer-lived Demo realm, with no replacement deployment before approval.
-  Current local cap is0.035GNOT/call (0.025gas+0.01storage);48/day costs at most
-  1.68GNOT/day, observed unchanged-storage gas cost1.2GNOT/day.
+  Demo refresh is local only: imara-dev must never be put in GitHub. The approved
+  systemd user timer runs every20 minutes, Persistent=true, with private per-run
+  logs, explicit failures and the same primary/fallback cutoff windows. One missed
+  slot leaves40 minutes between refreshes. Cap0.035 GNOT/call (0.025gas+0.01storage),
+  72/day:2.52 GNOT/day maximum,1.8/day at observed unchanged-storage cost.
+  Longer-freshness Demo is deferred until after mainnet, subject to approval.
   Never send a Demo price to Clarion.
   Mainnet requirement: MN0 is read-only planning in MAINNET.md. No mainnet
   broadcast without exact command, gas and max deposit followed by explicit yes.
@@ -203,6 +204,16 @@ refresh all reads. No transaction is resubmitted by this polling.
 Browser RPC reads use uncached same-origin proxies to the canonical Onyx status,
 abci_query and tx endpoints. Automatic refresh waits for active reads to settle;
 wallet signing continues to use the canonical Onyx network URL.
+Borrow reads collateral, debt, IMD balance, close requirement and surplus together
+from the official Onyx gnoweb :trove/address Render through a fixed read-only
+same-origin API. Show that source and independent field errors; never turn a
+failed field into zero. Other account reads remain independent. Onyx's native
+transaction index is disabled: verify inclusion and the exact hash through the
+official indexer, then wait for its height to pass the transaction height.
+Every action shows amount, state, hash when available, copy control and an Onyx
+explorer link. Persist the latest30 public activity records per connected address
+locally, including failed hashes; no keys. Recent activity describes this browser's
+transactions and does not claim to be complete chain history.
 
 ## 11. Acceptance (rubric → test/evidence IDs)
 | ID | Criterion | Proof |

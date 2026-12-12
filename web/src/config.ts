@@ -24,3 +24,11 @@ export function readRpcURL(method: string) {
 }
 export const realmLink = (instance: Instance) =>
   config.web + "/" + config.realms[instance].replace("gno.land/", "");
+export function positionURL(instance: Instance, address: string) {
+  if (typeof location !== "undefined" && /^https?:$/.test(location.protocol)) {
+    const url = new URL("/api/position", location.origin);
+    url.searchParams.set("instance", instance); url.searchParams.set("address", address);
+    return url.href;
+  }
+  return realmLink(instance) + ":trove/" + address;
+}

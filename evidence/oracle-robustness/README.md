@@ -43,22 +43,23 @@ fallback/reserve needs more. [Calculation](funding-projection.json).
 
 Demo local refresh commands were shown before execution. Both initial attempts
 failed before broadcast and are preserved. The next confirmed $1 refresh landed
-at **1797550**, gas4,053,697, hash
+at **1797550**, gas 4,053,697, hash
 `sZk5k/xQ+mAr0BzV3OSO1fsVrUt451ATAJ9HgwUUFYg=`.
-Dev balance221.010754 →220.985754: **0.025GNOT total, zero net storage**.
-The user's later local refresh landed at **1797732**, gas4,053,687, hash
+Dev balance 221.010754 →220.985754: **0.025 GNOT total, zero net storage**.
+The user's later local refresh landed at **1797732**, gas 4,053,687, hash
 `kWnE+W/Y+xwJ0Ccf2+OIzqhCLyToQcDyzmpYsjX75Gg=`.
 [Initial success](demo-refresh-confirmed-attempt.json),
 [user-directed success](demo-local-user-refresh.json),
 [bank delta](demo-balance-after.json).
 
-Keep20M gas/0.025GNOT fee; use0.01GNOT storage cap (100bytes headroom), maximum
-**0.035GNOT/refresh**, **1.68GNOT/day** at48 calls. Measured no-growth gas cost is
-**1.2GNOT/day**. The6M-gas cheaper simulation timed out: no lower fee is validated.
+Keep 20M gas/0.025 GNOT fee; use0.01 GNOT storage cap (100 bytes headroom), maximum
+**0.035 GNOT/refresh**, **1.68 GNOT/day** at 48 calls. Measured no-growth gas cost is
+**1.2 GNOT/day**. The6M-gas cheaper simulation timed out: no lower fee is validated.
 
 **imara-dev must never enter GitHub.** No export/upload/Secret was created. The
 previous disabled CI-key proposal was removed after the user's explicit decision.
-Demo refresh stays local. New feeder/longer-window options are proposals only in
+Demo refresh stays local. The user selected the20-minute systemd timer; new
+feeder/longer-window options remain deferred proposals in
 [DEMO_FRESHNESS.md](../../briefing/DEMO_FRESHNESS.md); no replacement deployment.
 
 Hosted dispatch[48928185276](https://github.com/DrApkFile/Imara/actions/runs/48928185276)
@@ -67,8 +68,8 @@ timed out after25s. The remaining bank reads now use parallel, retried read-only
 RPC calls rather than three sequential CLI requests. The retained[hosted log](dispatch.log)
 records the failure; it is not a successful market post.
 
-A local fresh market batch collected CG0.04297955 and CMC0.04212914457662991,
-Kraken DNS failure; median0.042554347288314955, floor4255434. Its first CLI call
+A local fresh market batch collected CG 0.04297955 and CMC 0.04212914457662991,
+Kraken DNS failure; median 0.042554347288314955, floor 4255434. Its first CLI call
 timed out. Later[reconciliation](local-round-reconciliation.json) finds all
 three balances unchanged, empty submissions and a complete mempool containing
 no Clarion transaction: no post landed. No automatic unknown-outcome retry.
@@ -83,27 +84,82 @@ no Clarion transaction: no post landed. No automatic unknown-outcome retry.
 - Web: lint/build passed, **166 unit tests passed** ([lint](web-lint.log),
   [build](web-build.log), [tests](web-tests.log)). Web change updates cadence copy.
 
-Hosted dispatch/post results and actual scheduled-run timing will be appended
-after observation. Live Vercel screenshot requires a confirmed fresh quorum;
-no successful price proof is claimed before that observation.
+Hosted dispatch and Live proof are now confirmed below. Cron timing remains a
+separate observation; a successful manual dispatch does not prove a scheduled run.
 
 ## Subsequent diagnosis
 
 Hosted[48929591121](https://github.com/DrApkFile/Imara/actions/runs/48929591121)
-passes parallel retried balances/stakes and market consensus. CG0.0429696,
-CMC0.042138620922453233; Kraken0.04418 is logged but excluded as stale.
-Median0.0425541104612266165, floor4255411. The CLI then times out in the
+passes parallel retried balances/stakes and market consensus. CG 0.0429696,
+CMC 0.042138620922453233; Kraken0.04418 is logged but excluded as stale.
+Median0.0425541104612266165, floor 4255411. The CLI then times out in the
 **vm simulation**, before broadcast. No post landed from this attempt.
 [Full retained log](dispatch-balance-fix.log).
 
 Use explicit `-simulate skip` only for this tested Onyx Submit, with unchanged
-20M gas and strict0.025GNOT gas/0.6GNOT storage caps. Preflight, quote identity/
+20M gas and strict0.025 GNOT gas/0.6 GNOT storage caps. Preflight, quote identity/
 freshness/median checks and no unknown-broadcast retries remain. Every exact
 command/cap is emitted before signing. The workflow requests only the three
 attester Secrets; a regression test enforces the absence of deployer credentials.
 
-Vercel Demo now shows available$1 at1797732. Public isolated-browser captures:
+Vercel Demo now shows available $1 at 1797732. Public isolated-browser captures:
 [desktop](demo-vercel/demo-price-vercel-system-desktop.png),
 [mobile](demo-vercel/demo-price-vercel-system-mobile.png),
 [observed UI/RPC record](demo-vercel/verification.json).
 The price proof does not claim optional dashboard reads had all settled.
+
+## Confirmed market posts and public Live proof
+
+The simulation-skip bot posted **three actual market submissions locally** at
+1797966/1797968/1797969. CG $0.04296064 and CMC $0.042147968766843916 produce
+median 0.042554304383421958, floor 4255430. Kraken DNS failed and supplied no
+accepted quote. Total **1.2104 GNOT**. Readback:price 4255430, count 3, available=true.
+
+Then[hosted run 48930766347](https://github.com/DrApkFile/Imara/actions/runs/48930766347)
+**passed**, including three real posts, temporary-key cleanup and Vercel Live
+verification. Requested/started **04:26:55 UTC**, attester job04:27:06–04:28:23.
+CG $0.04296215, CMC $0.042147968766843916; Kraken $0.04418 was logged and excluded
+as stale. Median0.042555059383421958, floor**4255505**. Posts landed at
+1798004/1798005/1798006 for **1.6128 GNOT**. Readback:3 fresh, available=true.
+No outlier was dropped in these two accepted batches; the actual exclusion was
+Kraken's failure/staleness. Outlier behavior is exercised by deterministic tests.
+
+**Six market posts:2.8232 GNOT. Two local Demo refreshes:0.05 GNOT.
+Total actually spent in this task:2.8732 GNOT**, including storage deposits.
+No funding transfers and no mainnet broadcasts. All hashes, measured gas,
+storage and totals are in[transactions.json](transactions.json). Final measured
+balances: attesters142.2509 /142.2509 /142.05; dev 220.960754 GNOT.
+[Bank reads](balances-final.json). The primary stop remains covered at the30/day
+per-key ceiling; fallback plus one-day reserve requires additional future funding.
+
+Vercel Live reads **$0.04255505**, **3/3 fresh**, no Frozen banner. Local isolated
+verification also observed complete collateral/debt/custody/parameters, not just
+an available-price label. Hosted evidence was downloaded from the successful
+Actions artifact; its JSON also records real RPC reads and no wallet connection.
+
+Screenshot inventory (8 files):
+
+- `live-vercel/live-price-vercel-system-desktop.png`
+- `live-vercel/live-price-vercel-borrow-desktop.png`
+- `live-vercel/live-price-vercel-borrow-mobile.png`
+- `hosted-vercel/live-price-vercel-system-desktop.png`
+- `hosted-vercel/live-price-vercel-borrow-desktop.png`
+- `hosted-vercel/live-price-vercel-borrow-mobile.png`
+- `demo-vercel/demo-price-vercel-system-desktop.png`
+- `demo-vercel/demo-price-vercel-system-mobile.png`
+
+Public proof records:[local](live-vercel/vercel-live-price.json),
+[hosted](hosted-vercel/vercel-live-price.json). Full hosted logs/step times:
+[log](dispatch-success.log),[run](dispatch-success.json).
+
+## Scheduled start observation
+
+The new30-minute cron was published before04:00 UTC; subsequent workflow edits
+were complete before04:30 UTC. Both are nominal slots, not observed starts.
+[schedule-watch.json](schedule-watch.json) records actual GitHub event types and
+UTC observations. **Only event=schedule establishes cron execution.** The bounded
+read-only watcher was interrupted at04:43:50 UTC; its recorded observations end
+there. It did not broadcast, create timers, export keys or dispatch workflows.
+Actual scheduled start is **—** until an event is observed; do not substitute
+04:26:55, which was a manual dispatch. GitHub timers are best effort; the shorter
+cadence adds the requested15–20 minute delay margin but does not fix dropped runs.

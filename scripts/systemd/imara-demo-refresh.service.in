@@ -1,0 +1,14 @@
+[Unit]
+Description=Refresh Imara Demo3 fixed $1 price on Onyx (local key only)
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO_ROOT@
+Environment=GNOROOT=%h/.gno/src
+ExecStart=/usr/bin/python3 "@REPO_ROOT@/scripts/attester/demo_local.py" --submit --gnokey "%h/.gno/bin/gnokey"
+UMask=0077
+NoNewPrivileges=true
+TimeoutStartSec=5min
+Restart=no
+StandardOutput=journal
+StandardError=journal

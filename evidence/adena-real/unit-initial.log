@@ -1,0 +1,133 @@
+
+> imara-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /home/kingghidorah/Documents/projects/bounties/imara/web
+
+(node:80191) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 3)
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/fresh-account.test.ts (20 tests | 3 failed) 234ms
+   × reads a funded fresh address with no trove, IMD, SP or savings as zeros 97ms
+   × keeps successful fields when savings fails and identifies its exact expression 8ms
+   × waits until the chain is strictly past the included transaction height 9ms
+ ❯ tests/chain.test.ts (5 tests | 1 failed) 37ms
+   × normalizes the real live open hash and detects reverted inclusion 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/chain.test.ts > normalizes the real live open hash and detects reverted inclusion
+AssertionError: expected [Function] to throw error including 'ERR_ORACLE_UNAVAILABLE' but got 'Onyx indexer could not verify this re…'
+
+Expected: "ERR_ORACLE_UNAVAILABLE"
+Received: "Onyx indexer could not verify this read"
+
+ ❯ tests/chain.test.ts:97:40
+     95|       }),
+     96|   );
+     97|   await expect(confirmTransaction(hash)).rejects.toThrow(
+       |                                        ^
+     98|     "ERR_ORACLE_UNAVAILABLE",
+     99|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/fresh-account.test.ts > reads a funded fresh address with no trove, IMD, SP or savings as zeros
+AssertionError: expected { …(10) } to deeply equal { …(10) }
+
+- Expected
++ Received
+
+  {
+    "address": "g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf",
+-   "balance": 0n,
+-   "collateral": 0n,
+-   "debt": 0n,
+-   "errors": {},
++   "balance": null,
++   "collateral": null,
++   "debt": null,
++   "errors": {
++     "trove": "Onyx gnoweb Render :trove/g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf: response.text is not a function",
++   },
+    "native": 100000000n,
+    "shares": 0n,
+    "spDeposit": 0n,
+    "spGain": 0n,
+-   "surplus": 0n,
++   "surplus": null,
+  }
+
+ ❯ tests/fresh-account.test.ts:83:42
+     81|   const fetch = fixtureFetch();
+     82|   vi.stubGlobal("fetch", fetch);
+     83|   expect(await account("demo", address)).toEqual({
+       |                                          ^
+     84|     address,
+     85|     native: 100000000n,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/fresh-account.test.ts > keeps successful fields when savings fails and identifies its exact expression
+AssertionError: expected null to be 0n // Object.is equality
+
+- Expected:
+0n
+
++ Received:
+null
+
+ ❯ tests/fresh-account.test.ts:101:22
+     99|   const value = await account("demo", address);
+    100|   expect(value.native).toBe(100000000n);
+    101|   expect(value.debt).toBe(0n);
+       |                      ^
+    102|   expect(value.balance).toBe(0n);
+    103|   expect(value.shares).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/fresh-account.test.ts > waits until the chain is strictly past the included transaction height
+Error: Onyx indexer could not verify this read
+ ❯ indexed src/indexer.ts:15:38
+     13|   if (!response.ok) throw Error("Onyx indexer returned HTTP " + respon…
+     14|   const raw = await response.json();
+     15|   if (raw.errors || !raw.data) throw Error("Onyx indexer could not ver…
+       |                                      ^
+     16|   return raw.data;
+     17| }
+ ❯ indexedHeight src/indexer.ts:34:16
+ ❯ waitForNextBlock src/chain.ts:461:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Onyx indexer could not verify this read
+ ❯ indexed src/indexer.ts:15:38
+     13|   if (!response.ok) throw Error("Onyx indexer returned HTTP " + respon…
+     14|   const raw = await response.json();
+     15|   if (raw.errors || !raw.data) throw Error("Onyx indexer could not ver…
+       |                                      ^
+     16|   return raw.data;
+     17| }
+ ❯ indexedHeight src/indexer.ts:34:16
+ ❯ waitForNextBlock src/chain.ts:461:9
+
+This error originated in "tests/fresh-account.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "waits until the chain is strictly past the included transaction height". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  4 failed | 162 passed (166)
+     Errors  1 error
+   Start at  06:37:05
+   Duration  2.63s (transform 1.30s, setup 0ms, import 2.55s, tests 984ms, environment 2ms)
+

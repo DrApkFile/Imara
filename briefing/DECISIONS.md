@@ -289,37 +289,58 @@ The proposed mainnet 2-of-3 oracle needs a separately reviewed mainnet quorum
 configuration: existing v2 requires three, so an import change alone cannot make
 a two-attester result acceptable. Do not misreport two samples as three.
 
-2026-12-12 — Hosted run48928185276 failed before prices/submissions because the
+2026-12-12 — Hosted run 48928185276 failed before prices/submissions because the
 remaining CLI bank-balance read timed out after25s. Use the bot's existing
 three-attempt read-only RPC path for all three balances, concurrently, decoding
 the actual bank coin string; do not change broadcast retry policy. Keep the
-failed hosted log. Demo refresh subsequently confirmed at1797550: gas4053697,
-0.025GNOT balance delta, no net storage charge. Try a cheaper limit in simulation
+failed hosted log. Demo refresh subsequently confirmed at 1797550: gas 4053697,
+0.025 GNOT balance delta, no net storage charge. Try a cheaper limit in simulation
 only before lowering its fee/deposit cap; no mainnet transaction is involved.
 
-2026-12-12 — Demo cost measurement:0.025GNOT total, zero net deposit at
-height1797550. Keep20M gas/25000ugnot fee, lower its maximum deposit to10000ugnot
-(100 bytes growth headroom) for a0.035GNOT cap/refresh and1.68GNOT/day ceiling
-at48 calls. Observed no-growth daily gas cost is1.2GNOT. A6M-gas/7500ugnot-fee
+2026-12-12 — Demo cost measurement:0.025 GNOT total, zero net deposit at
+height 1797550. Keep 20M gas/25000ugnot fee, lower its maximum deposit to10000ugnot
+(100 bytes growth headroom) for a0.035 GNOT cap/refresh and1.68 GNOT/day ceiling
+at 48 calls. Observed no-growth daily gas cost is1.2 GNOT. A6M-gas/7500ugnot-fee
 simulation timed out; do not represent it as validated or enable that lower fee.
 
 2026-12-12 — User explicitly refuses imara-dev in GitHub, including encrypted
 exports. Never export/upload its key material. Remove the disabled Demo dev-key
 CI hook/runner; no such Secret was configured. Refresh Demo locally now, with
-command and maximum0.035GNOT cost displayed first. Propose costs/timing for a
+command and maximum0.035 GNOT cost displayed first. Propose costs/timing for a
 local timer, a new demo-only feeder identity, or a longer-lived Demo replacement
 in DEMO_FRESHNESS.md; no new realm or deployment until approval.
 
-2026-12-12 — Local market round4255434 timed out. Later reconciliation finds
-all three balances unchanged143.125, empty submissions, and a complete mempool
+2026-12-12 — Local market round 4255434 timed out. Later reconciliation finds
+all three balances unchanged 143.125, empty submissions, and a complete mempool
 with no Clarion call; the attempt did not land. Preserve that evidence. Allow
 90s for the CLI subprocess so its own60s read timeout can return diagnostics;
 this is not a broadcast retry and all quote-age/cutoff checks remain in force.
 
-2026-12-12 — Hosted run48929591121 passes retried preflight and fresh market
+2026-12-12 — Hosted run 48929591121 passes retried preflight and fresh market
 consensus, then times out inside the CLI's vm simulation before broadcasting.
 Use explicit-skip simulation for the existing tested Onyx Submit call only,
-retaining20M gas,0.025GNOT fee,0.6GNOT deposit cap, stake/balance/window/fresh-
+retaining20M gas,0.025 GNOT fee,0.6 GNOT deposit cap, stake/balance/window/fresh-
 quote checks and no unknown-broadcast retry. This avoids the redundant slow VM
 simulation and consensus-limit read. Log each exact submission command/caps
 before signing. Mainnet approval policy and Demo local-only signing are unchanged.
+
+2026-12-12 — User selects existing Demo3 with a local systemd --user timer,
+Persistent=true, per-run file logs and clear failures. No cron and no deployer
+key in CI. Use a 20-minute UTC cadence: one missed slot leaves a 40-minute gap
+within the observed 54-minute freshness window. Measured no-growth cost is
+1.8 GNOT/day, capped at 2.52/day (0.025 gas + 0.01 storage, 72 calls/day).
+Gate both timer dates and script signing by the approved primary/fallback
+windows. Use the tested fixed-$1 Demo setter only; no Clarion calls. No automatic
+retry of an unknown broadcast: retain its intent and reconcile read-only first.
+Refresh once on installation, then enable the timer. Longer-lived Demo is
+explicitly deferred until after mainnet if time and funds remain.
+
+2026-12-12 — User reports successful native Adena signing from the fresh address
+on Demo3. Verify supplied OpenTrove hash and discover other address transactions
+via the official Onyx indexer, checking actual callers/message fields and chain
+inclusion rather than accepting unfiltered indexer results. Fix the IMD read from
+its observed failure; never substitute Adena's cached number for an on-chain read.
+Add an action/amount/hash receipt, copy/explorer controls, and bounded local recent
+activity scoped to the connected address and Onyx. Persist only public metadata;
+retain hashes on failed transactions. RPC confirmation must account for Onyx's
+disabled native tx index, using verified indexer inclusion when needed.

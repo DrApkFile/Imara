@@ -1,0 +1,32 @@
+# /home/kingghidorah/.config/systemd/user/imara-demo-refresh.timer
+[Unit]
+Description=Refresh Imara Demo3 every 20 minutes during approved Onyx windows
+
+[Timer]
+OnCalendar=2026-12-12..15 *:00,20,40:00 UTC
+OnCalendar=2026-12-16 00..12:00,20,40:00 UTC
+OnCalendar=2026-12-17 12..23:00,20,40:00 UTC
+OnCalendar=2026-12-18 *:00,20,40:00 UTC
+Persistent=true
+AccuracySec=1s
+RandomizedDelaySec=0
+Unit=imara-demo-refresh.service
+
+[Install]
+WantedBy=timers.target
+
+# /home/kingghidorah/.config/systemd/user/imara-demo-refresh.service
+[Unit]
+Description=Refresh Imara Demo3 fixed $1 price on Onyx (local key only)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/kingghidorah/Documents/projects/bounties/imara
+Environment=GNOROOT=%h/.gno/src
+ExecStart=/usr/bin/python3 "/home/kingghidorah/Documents/projects/bounties/imara/scripts/attester/demo_local.py" --submit --gnokey "%h/.gno/bin/gnokey"
+UMask=0077
+NoNewPrivileges=true
+TimeoutStartSec=5min
+Restart=no
+StandardOutput=journal
+StandardError=journal

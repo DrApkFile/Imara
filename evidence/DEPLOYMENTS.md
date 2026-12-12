@@ -180,3 +180,67 @@ First refresh actual bank delta:0.025 GNOT, zero net storage charge. Receipts:
 `oracle-robustness/demo-refresh-confirmed-attempt.json` and
 `oracle-robustness/demo-local-user-refresh.json`. Failed account-read attempts
 and the timed-out lower-gas simulation remain alongside these receipts.
+
+## 2026-12-12 — real market Clarion rounds, Onyx only
+
+Existing bot collected fresh market data; no manually entered Clarion price.
+Two batches of three attesters each, with readback count 3 and available=true.
+
+| Round | Key | Block | Price (8 decimals) | Cost GNOT | Hash |
+|---|---|---:|---:|---:|---|
+| local | imara-attester-1 | 1797966 | 4255430 | 0.336300 | `QKbtZv5aEhmHP8ZHxr93VYvWaoOv/Wx2x67zwTYJAYg=` |
+| local | imara-attester-2 | 1797968 | 4255430 | 0.336300 | `ABX2SVv5UUfWuTmiCM3xHYiJUUzC0XyEHd1ctfQZiX4=` |
+| local | imara-attester-3 | 1797969 | 4255430 | 0.537800 | `QYN1yEH5X4DfKiwIhxZuG422CR25X7E6kQXVmrw4zDg=` |
+| hosted | imara-attester-1 | 1798004 | 4255505 | 0.537800 | `EnEvW19zP0w3E5satJGiKqqgiXeMJgXFp31VQYb6xjU=` |
+| hosted | imara-attester-2 | 1798005 | 4255505 | 0.537800 | `2d6MvZWLGD2K4/+QNKaefQOL3I/N+7QMVvIbQqi+owA=` |
+| hosted | imara-attester-3 | 1798006 | 4255505 | 0.537200 | `Jjo8aE104bBZQq/fooxM1yYJOTPy3beD5vuduSur2U8=` |
+
+Attester total2.8232 GNOT, plus0.05 GNOT for two approved local Demo refreshes:
+**2.8732 GNOT total**. No mainnet transaction. Raw receipt extraction, gas/storage
+and bank checks:`oracle-robustness/transactions.json`, `balances-final.json`.
+Successful hosted dispatch:https://github.com/DrApkFile/Imara/actions/runs/48930766347.
+Vercel Live price/quorum proof and screenshots are in`oracle-robustness/hosted-vercel/`.
+
+## 2026-12-12 — real Adena signing — verified
+
+User reports native Chromium/Adena signing on https://imara-omega.vercel.app,
+Demo3, from `g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf` (not imara-dev).
+The official Onyx indexer scan covers all87,427 indexed transactions through
+height1798961, from genesis. Client-side caller/message checks found five outgoing
+realm calls and the prior incoming100-GNOT funding transfer. For every match,
+SHA256 of its raw Amino transaction equals its indexed hash; block inclusion,
+caller, realm, arguments, attached funds and successful execution were verified.
+Native RPC transaction indexing is disabled; this uses the official chain indexer.
+Full data: [full-wallet-scan.json](adena-real/full-wallet-scan.json).
+
+Realm: `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3`.
+All five calls below succeeded (`success=true`, empty execution error).
+Amounts in the arguments are base units (6 decimals); empty send attaches no GNOT.
+
+| Function | Arguments | Send | Height | Hash (hex) |
+|---|---|---|---:|---|
+| OpenTrove | `["3000000"]` | `6000000ugnot` | 1798353 | `1fc396a5ea32ee6feb8a6c653afcf1cc1aa6d1fd97172b2c41ff9a5cff30c29e` |
+| AddColl | `[]` | `1000000ugnot` | 1798602 | `b8d070c0ece2220a4abba32e8be10ae3ebbe0e86a0f3280a33c9b97bf1756548` |
+| DepositSP | `["1000000"]` | `(empty)` | 1798613 | `8f59d39fc6fe945d674f2215c24faa49183973a53e577bc83adc3b5b3a9c1628` |
+| DepositSavings | `["1000000"]` | `(empty)` | 1798628 | `078bcc7bc756c71e02823ee2b4385b2c44ad096fa17e6ef09f082da4f5c86f92` |
+| WithdrawSavings | `["709528"]` | `(empty)` | 1798643 | `955d3b3fa8ba6c9379e904e6c953e45123911e65e8bbb4c42e486d25acee5d01` |
+
+DepositSavings returned709528 shares (0.709528 sIMD); WithdrawSavings burned all
+709528 and returned999999 micro-IMD (0.999999 IMD), as recorded in execution data.
+**AddColl1 GNOT and DepositSP1 IMD are both confirmed**, beyond the supplied
+OpenTrove hash. The historical incoming100-GNOT MsgSend at1791557 is CLI funding,
+not an Adena-signed protocol action; it remains labelled separately above.
+
+The official gnoweb position read confirms collateral7 GNOT, debt3.515 IMD,
+needed to close3.015 IMD, liquid balance1.999999 IMD and shortfall1.015001 IMD.
+Balance accounting:3 minted −1 SP −1 Savings +0.999999 withdrawn =1.999999.
+The separate1-IMD SP position is not liquid wallet IMD.
+[Raw position read](adena-real/position-render-accept.txt).
+
+The failing web read was `vm/qeval` of Demo3
+`BalanceOf(address("g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf"))` on the
+canonical public RPC, which timed out alongside status/health. The official
+Onyx gnoweb Render succeeds with the balance above. Borrow now fetches the
+combined `:trove/address` read through a fixed, no-store read-only Vercel API,
+parses each field independently and identifies its source. It does not invent
+zero balances or depend on optional SP/savings reads. No contract was changed.

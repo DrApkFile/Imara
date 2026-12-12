@@ -1,0 +1,27 @@
+{
+  "query": "{getTransactions(where:{hash:{eq:\"H8OWpeoy7m/rimxlOvzxzBqm0f2XFyssQf+aXP8wwp4=\"}},limit:10){ hash block_height success messages{value{... on MsgCall{caller pkg_path func args send} ... on BankMsgSend{from_address to_address amount}}}}}",
+  "response": {
+    "data": {
+      "getTransactions": [
+        {
+          "hash": "H8OWpeoy7m/rimxlOvzxzBqm0f2XFyssQf+aXP8wwp4=",
+          "block_height": 1798353,
+          "success": true,
+          "messages": [
+            {
+              "value": {
+                "caller": "g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf",
+                "pkg_path": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3",
+                "func": "OpenTrove",
+                "args": [
+                  "3000000"
+                ],
+                "send": "6000000ugnot"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

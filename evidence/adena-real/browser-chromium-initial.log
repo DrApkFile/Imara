@@ -1,0 +1,52 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toContainText(expected) failed
+
+Locator: locator('.read-details')
+Expected substring: "SavingsSharesOf"
+Error: strict mode violation: locator('.read-details') resolved to 2 elements:
+    1) <p class="fine-print read-details">Position and IMD balance: Onyx gnoweb Render · :t…</p> aka getByText('Position and IMD balance:')
+    2) <p class="fine-print read-details">Read details: SavingsSharesOf(address("g18m7y7a9k…</p> aka getByText('Read details: SavingsSharesOf')
+
+Call log:
+  - Expect "toContainText" locator('.read-details') with timeout 5000ms
+  - waiting for locator('.read-details')
+    - locator resolved to <p class="fine-print read-details">Position and IMD balance: Onyx gnoweb Render · :t…</p>
+    - unexpected value "Position and IMD balance: Onyx gnoweb Render · :trove/g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf."
+
+    at captureRawStack (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright-core/lib/coreBundle.js:9551:17)
+    at callMatcherAsStep (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright/lib/matchers/expect.js:13342:57)
+    at Object.toContainText (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright/lib/matchers/expect.js:13334:23)
+    at /home/kingghidorah/Documents/projects/bounties/imara/web/tests/fresh-account-browser.mjs:197:47 {
+  matcherResult: {
+    name: 'toContainText',
+    expected: 'SavingsSharesOf',
+    message: 'expect(locator).toContainText(expected) failed\n' +
+      '\n' +
+      "Locator: locator('.read-details')\n" +
+      'Expected substring: "SavingsSharesOf"\n' +
+      "Error: strict mode violation: locator('.read-details') resolved to 2 elements:\n" +
+      `    1) <p class="fine-print read-details">Position and IMD balance: Onyx gnoweb Render · :t…</p> aka getByText('Position and IMD balance:')\n` +
+      `    2) <p class="fine-print read-details">Read details: SavingsSharesOf(address("g18m7y7a9k…</p> aka getByText('Read details: SavingsSharesOf')\n` +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toContainText" locator('.read-details') with timeout 5000ms\n` +
+      "  - waiting for locator('.read-details')\n" +
+      '    - locator resolved to <p class="fine-print read-details">Position and IMD balance: Onyx gnoweb Render · :t…</p>\n' +
+      '    - unexpected value "Position and IMD balance: Onyx gnoweb Render · :trove/g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf."\n',
+    pass: false,
+    actual: undefined,
+    log: [
+      `  - Expect "toContainText" locator('.read-details') with timeout 5000ms`,
+      "  - waiting for locator('.read-details')",
+      '    - locator resolved to <p class="fine-print read-details">Position and IMD balance: Onyx gnoweb Render · :t…</p>',
+      '    - unexpected value "Position and IMD balance: Onyx gnoweb Render · :trove/g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf."'
+    ],
+    timeout: undefined,
+    ariaSnapshot: undefined
+  }
+}
+
+Node.js v24.19.0

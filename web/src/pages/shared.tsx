@@ -13,6 +13,9 @@ export function AccountStatus({
     <Message>Reading your position from Onyx…</Message>
   ) : (
     <>
+      {state.account.data?.positionSource && (
+        <p className="fine-print read-details">Position and IMD balance: {state.account.data.positionSource}.</p>
+      )}
       {state.account.error && (
         <p className="fine-print read-details">
           Read details: {state.account.error}

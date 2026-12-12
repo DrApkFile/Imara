@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/indexer",
+      "destination": "https://indexer.onyx.testnets.gno.land/graphql/query"
+    },
+    {
       "source": "/rpc/status",
       "destination": "https://rpc.onyx.testnets.gno.land/status"
     },
@@ -12,12 +16,46 @@
       "source": "/rpc/tx",
       "destination": "https://rpc.onyx.testnets.gno.land/tx"
     },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/borrow",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/earn",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/redeem",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/system",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
+      "source": "/indexer",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
       "source": "/rpc/:path*",
-      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
-  ]
+  ],
+  "functions": {
+    "api/position.ts": {
+      "maxDuration": 15
+    }
+  }
 }

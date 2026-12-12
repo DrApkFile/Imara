@@ -82,15 +82,8 @@ it("normalizes the real live open hash and detects reverted inclusion", async ()
       .mockResolvedValue({
         ok: true,
         json: async () => ({
-          result: {
-            height: "1733503",
-            tx_result: {
-              ResponseBase: {
-                Error: { message: "revert" },
-                Log: "ERR_ORACLE_UNAVAILABLE",
-              },
-            },
-          },
+          data: { getTransactions: [{ hash, block_height: 1733503, success: false,
+            response: { error: "ERR_ORACLE_UNAVAILABLE", log: "revert" } }] },
         }),
       }),
   );

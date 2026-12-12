@@ -60,6 +60,9 @@ function fixtureFetch(fail = "") {
           },
         }),
       };
+    if (url.pathname.includes(":trove/") || url.pathname === "/api/position") return {
+      ok: true, text: async () => `# Imara\nOwner: ${address}\nCollateral (ugnot): 0; debt (micro-IMD): 0\nIMD needed to close (micro-IMD): 0; owner's IMD balance (micro-IMD): 0\nSurplus (ugnot): 0`,
+    };
     if (url.pathname === "/status") return status("101");
     if (expression.includes("OraclePrice"))
       return response('(100000000 uint64)\n(true bool)\n("fixture" string)');
@@ -80,7 +83,7 @@ afterEach(() => {
 it("reads a funded fresh address with no trove, IMD, SP or savings as zeros", async () => {
   const fetch = fixtureFetch();
   vi.stubGlobal("fetch", fetch);
-  expect(await account("demo", address)).toEqual({
+  expect(await account("demo", address)).toMatchObject({
     address,
     native: 100000000n,
     collateral: 0n,
@@ -92,7 +95,7 @@ it("reads a funded fresh address with no trove, IMD, SP or savings as zeros", as
     surplus: 0n,
     errors: {},
   });
-  expect(fetch).toHaveBeenCalledTimes(7);
+  expect(fetch).toHaveBeenCalledTimes(5);
 });
 it("keeps successful fields when savings fails and identifies its exact expression", async () => {
   vi.stubGlobal("fetch", fixtureFetch("SavingsSharesOf"));
@@ -168,9 +171,9 @@ it("waits until the chain is strictly past the included transaction height", asy
   vi.useFakeTimers();
   const fetch = vi
     .fn()
-    .mockResolvedValueOnce(status("15"))
-    .mockResolvedValueOnce(status("15"))
-    .mockResolvedValue(status("16"));
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ data: { latestBlockHeight: 15 } }) })
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ data: { latestBlockHeight: 15 } }) })
+    .mockResolvedValue({ ok: true, json: async () => ({ data: { latestBlockHeight: 16 } }) });
   vi.stubGlobal("fetch", fetch);
   let done = false;
   const wait = waitForNextBlock("15").then(() => {

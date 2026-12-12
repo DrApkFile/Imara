@@ -158,16 +158,19 @@ there is no new live price proof to claim. Raw runs: `evidence/attester-start-fo
 The current Demo3 setter requires imara-dev. **That key must never enter GitHub.**
 The disabled dev-key workflow proposal was removed; no private key was uploaded.
 Demo refresh stays local. Its measured cost is0.025 GNOT with no net storage
-charge; at48 rounds/day this is1.2 GNOT/day. Keep20M gas and a0.01GNOT deposit
-cap: at most0.035 per call,1.68/day. No cheaper gas fee has been validated.
+charge; at 72 rounds/day this is1.8 GNOT/day. Keep 20M gas and a0.01 GNOT deposit
+cap: at most0.035 per call,2.52/day. No cheaper gas fee has been validated.
 
-See [Demo freshness options](../../briefing/DEMO_FRESHNESS.md) for local timers,
-a separate testnet-only feeder, and a longer-window replacement realm. They are
-proposals only: no new realm/key/timer until the user approves. The market-only
-workflow continues using only its three existing Onyx attester Secrets.
+The user approved the existing Demo3 local systemd timer, every20 minutes,
+Persistent=true, with cutoff windows, per-run logs and no duplicate unresolved
+broadcast. It is installed and enabled. See
+[Demo operation](../../briefing/DEMO_FRESHNESS.md) for units and check/stop commands.
+The longer-window option is deferred until after mainnet; no replacement realm
+or feeder key was created. The market-only workflow uses its three existing
+Onyx attester Secrets.
 
 Onyx Submit explicitly skips the CLI's additional vm simulation, which timed out
-in hosted run48929591121 after successful preflight/market checks. Gas remains
-20M (observed below14M), fee0.025GNOT, max storage0.6GNOT. Each exact command
+in hosted run 48929591121 after successful preflight/market checks. Gas remains
+20M (observed up to 14.64M in the December 12 hosted round), fee0.025 GNOT, max storage0.6 GNOT. Each exact command
 and cap is logged first. This does not enable retries of unknown broadcasts,
 relax market validation or change mainnet signing policy.
