@@ -164,3 +164,19 @@ all chain data comes from real Onyx RPC responses. No app transaction was sent.
 DemoFeed is expired at the read: price-dependent actions remain correctly frozen
 while balances and price-independent features load. Native Adena transaction
 receipts can be appended here when the user supplies the hashes/screenshots.
+
+## 2026-12-12 — approved local Onyx DemoFeed refreshes
+
+No package deployment or mainnet transaction. Both commands and cost limits were
+shown first; imara-dev key material stayed local. Price100000000 is explicitly
+$1 DemoFeed, never a Clarion market submission.
+
+| Block | Hash | Gas used | Gas fee | Max deposit |
+|---:|---|---:|---:|---:|
+| 1797550 | `sZk5k/xQ+mAr0BzV3OSO1fsVrUt451ATAJ9HgwUUFYg=` | 4,053,697 | 0.025 GNOT | 0.6 GNOT |
+| 1797732 | `kWnE+W/Y+xwJ0Ccf2+OIzqhCLyToQcDyzmpYsjX75Gg=` | 4,053,687 | 0.025 GNOT | 0.01 GNOT |
+
+First refresh actual bank delta:0.025 GNOT, zero net storage charge. Receipts:
+`oracle-robustness/demo-refresh-confirmed-attempt.json` and
+`oracle-robustness/demo-local-user-refresh.json`. Failed account-read attempts
+and the timed-out lower-gas simulation remain alongside these receipts.

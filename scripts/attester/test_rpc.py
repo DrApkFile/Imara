@@ -1,4 +1,6 @@
 import io
+import base64
+import json
 from pathlib import Path
 import subprocess
 import threading
@@ -10,6 +12,34 @@ import bot
 
 
 class RPCReadTests(unittest.TestCase):
+    def test_bank_coin_decode_distinguishes_zero_valid_and_failed_reads(self):
+        def reply(value):
+            return {'result': {'response': {'ResponseBase': {
+                'Data': base64.b64encode(json.dumps(value).encode()).decode()}}}}
+        for value, expected in [('', 0), ('143125000ugnot', 143125000),
+                                ('10foo,22ugnot', 22), ('10foo', 0)]:
+            with patch.object(bot, 'rpc_read', return_value=reply(value)):
+                self.assertEqual(bot.read_bank_balance('public-fixture'), expected)
+        for value in [None, 0, 'unavailable', '1ugnot,2ugnot']:
+            with patch.object(bot, 'rpc_read', return_value=reply(value)):
+                with self.assertRaises(bot.Refused):
+                    bot.read_bank_balance('public-fixture')
+        with patch.object(bot, 'rpc_read', return_value={
+                'result': {'response': {'ResponseBase': {'Error': 'unreachable'}}}}):
+            with self.assertRaisesRegex(bot.Refused, 'bank query failed'):
+                bot.read_bank_balance('public-fixture')
+
+    def test_all_three_bank_reads_start_concurrently_without_cli_network_reads(self):
+        barrier = threading.Barrier(3, timeout=5)
+        def balance(address):
+            barrier.wait()
+            return 143125000
+        with patch.object(bot, 'read_bank_balance', side_effect=balance), \
+             patch.object(bot.subprocess, 'run') as run, patch('sys.stdout', new=io.StringIO()):
+            values = bot.check_runways('gnokey', Path('/tmp/fixture'))
+            self.assertEqual(values, {name: 143125000 for name, _ in bot.KEYS})
+            run.assert_not_called()
+
     def test_read_timeout_and_connection_failure_retry_with_backoff(self):
         result = {'result': {'node_info': {'network': 'onyx-1'}}}
         with patch.object(bot, 'fetch_json', side_effect=[TimeoutError('read timed out'),

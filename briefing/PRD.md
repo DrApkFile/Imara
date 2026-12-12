@@ -85,8 +85,12 @@ Parameters are constants in code. There is no admin setter in the live instance.
   Recalculate primary/fallback funding from actual balances before transfers.
   The 900-block freshness interval measured 54m06s on December 11; 30 minutes
   allows 20 minutes queue delay plus about 4 minutes execution, not an uptime SLA.
-  Also refresh explicitly labelled $1 DemoFeed independently during these windows;
-  measure and publish its own gas/storage budget. Never send a demo price to Clarion.
+  Demo refresh is local only: imara-dev must never be put in GitHub. The user
+  requested proposals in DEMO_FRESHNESS.md for a separate testnet-only feeder
+  or longer-lived Demo realm, with no replacement deployment before approval.
+  Current local cap is0.035GNOT/call (0.025gas+0.01storage);48/day costs at most
+  1.68GNOT/day, observed unchanged-storage gas cost1.2GNOT/day.
+  Never send a Demo price to Clarion.
   Mainnet requirement: MN0 is read-only planning in MAINNET.md. No mainnet
   broadcast without exact command, gas and max deposit followed by explicit yes.
   A mainnet oracle implementation and changes to protocol quorum remain separate

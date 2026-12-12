@@ -288,3 +288,30 @@ or protocol build is authorized by MN0. Existing Onyx deployments remain as-is.
 The proposed mainnet 2-of-3 oracle needs a separately reviewed mainnet quorum
 configuration: existing v2 requires three, so an import change alone cannot make
 a two-attester result acceptable. Do not misreport two samples as three.
+
+2026-12-12 — Hosted run48928185276 failed before prices/submissions because the
+remaining CLI bank-balance read timed out after25s. Use the bot's existing
+three-attempt read-only RPC path for all three balances, concurrently, decoding
+the actual bank coin string; do not change broadcast retry policy. Keep the
+failed hosted log. Demo refresh subsequently confirmed at1797550: gas4053697,
+0.025GNOT balance delta, no net storage charge. Try a cheaper limit in simulation
+only before lowering its fee/deposit cap; no mainnet transaction is involved.
+
+2026-12-12 — Demo cost measurement:0.025GNOT total, zero net deposit at
+height1797550. Keep20M gas/25000ugnot fee, lower its maximum deposit to10000ugnot
+(100 bytes growth headroom) for a0.035GNOT cap/refresh and1.68GNOT/day ceiling
+at48 calls. Observed no-growth daily gas cost is1.2GNOT. A6M-gas/7500ugnot-fee
+simulation timed out; do not represent it as validated or enable that lower fee.
+
+2026-12-12 — User explicitly refuses imara-dev in GitHub, including encrypted
+exports. Never export/upload its key material. Remove the disabled Demo dev-key
+CI hook/runner; no such Secret was configured. Refresh Demo locally now, with
+command and maximum0.035GNOT cost displayed first. Propose costs/timing for a
+local timer, a new demo-only feeder identity, or a longer-lived Demo replacement
+in DEMO_FRESHNESS.md; no new realm or deployment until approval.
+
+2026-12-12 — Local market round4255434 timed out. Later reconciliation finds
+all three balances unchanged143.125, empty submissions, and a complete mempool
+with no Clarion call; the attempt did not land. Preserve that evidence. Allow
+90s for the CLI subprocess so its own60s read timeout can return diagnostics;
+this is not a broadcast retry and all quote-age/cutoff checks remain in force.

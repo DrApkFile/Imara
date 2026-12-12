@@ -41,29 +41,45 @@ transferring. No new funding transfer has been performed in this task. The
 primary window alone fits the last verified attester balances; the complete
 fallback/reserve needs more. [Calculation](funding-projection.json).
 
-Demo refresh command was shown before both local attempts: SetDemoPrice(100000000),
-Onyx only, gas 0.025 GNOT at 20M, storage cap 0.6 GNOT, maximum **0.625 GNOT**.
-Both attempts failed querying the account, before signing/broadcast; bank balance
-remained 221.010754 GNOT. Failed records are retained:
-[initial](demo-initial-refresh.json), [retry after reconciliation](demo-refresh-retry.json).
-No confirmed Demo transaction or actual overwrite cost is claimed from these.
-Current conservative daily Demo cap at 48 refreshes = **30 GNOT/day**, additional
-to Clarion's 90. Actual gas/storage must be measured before reducing this cap.
-The combined worst-case funding is not covered by the remaining dev balance.
+Demo local refresh commands were shown before execution. Both initial attempts
+failed before broadcast and are preserved. The next confirmed $1 refresh landed
+at **1797550**, gas4,053,697, hash
+`sZk5k/xQ+mAr0BzV3OSO1fsVrUt451ATAJ9HgwUUFYg=`.
+Dev balance221.010754 →220.985754: **0.025GNOT total, zero net storage**.
+The user's later local refresh landed at **1797732**, gas4,053,687, hash
+`kWnE+W/Y+xwJ0Ccf2+OIzqhCLyToQcDyzmpYsjX75Gg=`.
+[Initial success](demo-refresh-confirmed-attempt.json),
+[user-directed success](demo-local-user-refresh.json),
+[bank delta](demo-balance-after.json).
 
-The workflow Demo step is prepared but gated by `IMARA_DEMO_REFRESH_ENABLED`.
-Enabling it requires separate approval for imara-dev access through an encrypted
-GitHub Secret, because this is now also the required mainnet deployer. That
-approval is pending; the key has not been exported or uploaded. The step is
-independent of market-quorum failure and only targets the labelled Demo3 realm.
-No mainnet endpoint/chain or arbitrary price option exists in this runner.
+Keep20M gas/0.025GNOT fee; use0.01GNOT storage cap (100bytes headroom), maximum
+**0.035GNOT/refresh**, **1.68GNOT/day** at48 calls. Measured no-growth gas cost is
+**1.2GNOT/day**. The6M-gas cheaper simulation timed out: no lower fee is validated.
+
+**imara-dev must never enter GitHub.** No export/upload/Secret was created. The
+previous disabled CI-key proposal was removed after the user's explicit decision.
+Demo refresh stays local. New feeder/longer-window options are proposals only in
+[DEMO_FRESHNESS.md](../../briefing/DEMO_FRESHNESS.md); no replacement deployment.
+
+Hosted dispatch[48928185276](https://github.com/DrApkFile/Imara/actions/runs/48928185276)
+failed before source collection/submission: CLI `bank/balances/<attester1>` read
+timed out after25s. The remaining bank reads now use parallel, retried read-only
+RPC calls rather than three sequential CLI requests. The retained[hosted log](dispatch.log)
+records the failure; it is not a successful market post.
+
+A local fresh market batch collected CG0.04297955 and CMC0.04212914457662991,
+Kraken DNS failure; median0.042554347288314955, floor4255434. Its first CLI call
+timed out. Later[reconciliation](local-round-reconciliation.json) finds all
+three balances unchanged, empty submissions and a complete mempool containing
+no Clarion transaction: no post landed. No automatic unknown-outcome retry.
 
 ## Validation
 
-- Python safeguards: **44 passed** ([output](python-tests.log)), including a
-  dropped outlier, split refusal, source outage, cutoff, wrong-chain refusal,
-  restored-address mismatch, secret redaction and cleanup on unknown Demo result.
-- Gno: **243 passed** ([output](gno-tests.log)); no contract changes.
+- Python safeguards: **42 passed** ([output](python-tests-final.log)), including a
+  dropped outlier, split refusal, source outage, cutoff, bank response decoding, parallel native balances, secret redaction
+  and ephemeral attester cleanup. The removed dev-key CI proposal had four
+  additional tests; its earlier46-test output is preserved as historical evidence.
+- Gno: **243 passed** ([output](gno-tests-balance-fix.log)); no contract changes.
 - Web: lint/build passed, **166 unit tests passed** ([lint](web-lint.log),
   [build](web-build.log), [tests](web-tests.log)). Web change updates cadence copy.
 

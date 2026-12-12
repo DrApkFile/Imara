@@ -200,14 +200,14 @@ class R0RunwayTests(unittest.TestCase):
 
     def test_R0_checks_all_three_and_refuses_unreadable_balances(self):
         minimum = (bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE) * bot.RUNS_PER_DAY * bot.MIN_RUNWAY_DAYS
-        good = subprocess.CompletedProcess([], 0, f'data: {minimum}ugnot')
-        low = subprocess.CompletedProcess([], 0, f'data: {minimum-1}ugnot')
-        with patch.object(bot.subprocess, 'run', side_effect=[good, good, low]) as run, patch('sys.stdout', new=io.StringIO()):
+        good, low = minimum, minimum - 1
+        values = {address: (low if name.endswith('3') else good) for name, address in bot.KEYS}
+        with patch.object(bot, 'read_bank_balance', side_effect=values.__getitem__) as run, patch('sys.stdout', new=io.StringIO()):
             with self.assertRaisesRegex(bot.Refused, 'imara-attester-3: LOW'):
                 bot.check_runways('gnokey', Path('/tmp/keys'))
             self.assertEqual(run.call_count, 3)
-        for result in (subprocess.CompletedProcess([], 1, ''), subprocess.CompletedProcess([], 0, 'unavailable')):
-            with patch.object(bot.subprocess, 'run', return_value=result):
+        for error in (bot.Refused('query failed'), bot.Refused('invalid bank response')):
+            with patch.object(bot, 'read_bank_balance', side_effect=error):
                 with self.assertRaises(bot.Refused):
                     bot.check_runways('gnokey', Path('/tmp/keys'))
 
@@ -225,8 +225,7 @@ class R0AvailabilityTests(unittest.TestCase):
         self.assertIn('fresh quorum submitted', output.getvalue())
 
     def test_R0_allow_low_never_blocks_another_attester(self):
-        good = subprocess.CompletedProcess([], 0, 'data: 1ugnot')
-        with patch.object(bot.subprocess, 'run', return_value=good), patch('sys.stdout', new=io.StringIO()):
+        with patch.object(bot, 'read_bank_balance', return_value=1), patch('sys.stdout', new=io.StringIO()):
             self.assertEqual(bot.check_runways('gnokey', Path('/tmp/keys'), allow_low=True), {name: 1 for name, _ in bot.KEYS})
 
     def test_R0_only_unfunded_key_is_skipped_and_storage_is_capped_to_balance(self):
@@ -263,8 +262,7 @@ class R0AvailabilityTests(unittest.TestCase):
 
 class R0EmptyBalanceTests(unittest.TestCase):
     def test_R0_empty_bank_balance_is_zero_and_does_not_block_other_keys(self):
-        empty = subprocess.CompletedProcess([], 0, 'height: 0\ndata: ""')
-        with patch.object(bot.subprocess, 'run', return_value=empty), patch('sys.stdout', new=io.StringIO()):
+        with patch.object(bot, 'read_bank_balance', return_value=0), patch('sys.stdout', new=io.StringIO()):
             self.assertEqual(bot.check_runways('gnokey', Path('/tmp/keys'), allow_low=True), {name: 0 for name, _ in bot.KEYS})
 
 if __name__ == '__main__':

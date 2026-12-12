@@ -213,22 +213,38 @@ def require_runway(balance, name):
         raise Refused(f'{name}: LOW GAS RUNWAY: {balance} ugnot; need {required} for 1 day')
     return balance // ((SUBMISSION_FEE + STORAGE_ALLOWANCE) * RUNS_PER_DAY)
 
+def read_bank_balance(address):
+    label = 'bank/balances/' + address
+    path = '/abci_query?' + urlencode({'path': json.dumps(label)})
+    raw = rpc_read(path, label)
+    response = raw['result']['response']
+    base = response.get('ResponseBase', response)
+    encoded = base.get('Data') or base.get('data')
+    if base.get('Error') or base.get('error') or not encoded:
+        raise Refused(label + ': bank query failed or empty response')
+    try:
+        coins = json.loads(base64.b64decode(encoded, validate=True).decode())
+    except (ValueError, UnicodeError):
+        raise Refused(label + ': invalid bank response') from None
+    if not isinstance(coins, str):
+        raise Refused(label + ': invalid bank coin string')
+    if coins == '':
+        return 0
+    amounts = {}
+    for coin in coins.split(','):
+        match = re.fullmatch(r'([0-9]+)([a-zA-Z][a-zA-Z0-9/_-]*)', coin)
+        if not match or match[2] in amounts:
+            raise Refused(label + ': invalid or duplicate bank denomination')
+        amounts[match[2]] = int(match[1])
+    return amounts.get('ugnot', 0)
+
 def check_runways(gnokey, keybase, allow_low=False):
     balances = {}
-    for name, address in KEYS:
-        result = subprocess.run([gnokey, 'query', 'bank/balances/' + address,
-                                 '-home', str(keybase), '-remote', RPC],
-                                capture_output=True, text=True, timeout=25,
-                                env=clean_environment())
-        if result.returncode:
-            raise Refused(name + ': cannot verify gas balance')
-        matches = re.findall(r'(?<![0-9])([0-9]+)ugnot', result.stdout)
-        if not matches and re.search(r'data:\s*""', result.stdout):
-            balance = 0
-        elif len(matches) == 1:
-            balance = int(matches[0])
-        else:
-            raise Refused(name + ': invalid gas balance response')
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs = {name: pool.submit(read_bank_balance, address) for name, address in KEYS}
+        values = {name: job.result() for name, job in jobs.items()}
+    for name, _ in KEYS:
+        balance = values[name]
         try:
             days = require_runway(balance, name)
         except Refused as error:
@@ -311,7 +327,7 @@ def submit(gnokey, keybase, passwords, quotes, fixed, started, balances=None):
         try:
             result = subprocess.run(command, input=passwords[name] + '\n', text=True,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                    timeout=60, env=clean_environment())
+                                    timeout=90, env=clean_environment())
         except subprocess.TimeoutExpired:
             raise Refused(name + ': transaction timed out; reconcile on-chain before retrying') from None
         output = result.stdout

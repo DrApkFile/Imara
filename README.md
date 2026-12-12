@@ -50,8 +50,8 @@ The current maximum is 0.625 GNOT/call (0.025 gas + 0.6 storage):
 primary/fallback/reserve needs from actual balances before further transfers;
 see [current operations evidence](evidence/oracle-robustness/README.md).
 Below 30 GNOT, funded keys submit/verify, then fail loudly for low runway.
-Transfer fees and DemoFeed refresh costs are additional. Demo automation uses
-only the approved Onyx windows and is gated on separate deployer-key CI approval.
+Transfer fees and DemoFeed refresh costs are additional. Demo refresh stays local; imara-dev must never enter GitHub. Replacement
+options await approval in [Demo freshness plan](briefing/DEMO_FRESHNESS.md).
 The mainnet read-only assessment and **60 GNOT deploy-only planning target** are
 in [MAINNET.md](briefing/MAINNET.md). No mainnet deployment has been made.
 The earlier [R6 verification run](https://github.com/DrApkFile/Imara/actions/runs/48301836714)

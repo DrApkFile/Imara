@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-12T04:02:19.542185+00:00",
+  "command": [
+    "/home/kingghidorah/.gno/bin/gnokey",
+    "maketx",
+    "call",
+    "-insecure-password-stdin",
+    "-pkgpath",
+    "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3",
+    "-func",
+    "SetDemoPrice",
+    "-args",
+    "100000000",
+    "-gas-fee",
+    "7500ugnot",
+    "-gas-wanted",
+    "6000000",
+    "-max-deposit",
+    "10000ugnot",
+    "-chainid",
+    "onyx-1",
+    "-remote",
+    "https://rpc.onyx.testnets.gno.land:443",
+    "-simulate",
+    "only",
+    "-broadcast",
+    "imara-dev"
+  ],
+  "mode": "simulation only; no state change or gas fee paid",
+  "error": "simulation timeout; no broadcast requested"
+}

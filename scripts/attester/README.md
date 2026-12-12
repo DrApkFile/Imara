@@ -153,26 +153,15 @@ CoinGecko/CMC disagreement over 3%. The workflow remains armed and collects new
 quotes each round. Until a batch passes and the three keys submit successfully,
 there is no new live price proof to claim. Raw runs: `evidence/attester-start-forward/`.
 
-## DemoFeed workflow
+## DemoFeed operation
 
-`demo_ci.py` can call only the labelled Onyx `demo3.SetDemoPrice(100000000)`.
-It checks chain ID and window before key import and checks the window again
-before signing. It never calls Clarion. The step is independent of a failed
-market quorum. It is gated by repository variable `IMARA_DEMO_REFRESH_ENABLED`
-being `true`, after explicit approval of deployer-key CI access.
+The current Demo3 setter requires imara-dev. **That key must never enter GitHub.**
+The disabled dev-key workflow proposal was removed; no private key was uploaded.
+Demo refresh stays local. Its measured cost is0.025 GNOT with no net storage
+charge; at48 rounds/day this is1.2 GNOT/day. Keep20M gas and a0.01GNOT deposit
+cap: at most0.035 per call,1.68/day. No cheaper gas fee has been validated.
 
-It requires `IMARA_DEMO_KEY_BUNDLE`, an encrypted private-key armor and its unlock
-password in one encrypted repository Secret. No mnemonic is needed. Restoration
-uses an ephemeral keybase with a new random password, validates the exact public
-deployer address, strips secrets from child environments and cleans up on exit.
-Because this key is also the user's mainnet deployer, CI custody is a separate
-pending approval; the workflow does not silently export or upload it.
-
-Current command cap: 0.025 gas + 0.6 storage = **0.625 GNOT/refresh**, maximum
-**30 GNOT/day** at 48 runs. This is deliberately a cap, not measured spend.
-Initial local refresh attempts failed in the account query before signing;
-actual successful overwrite storage cost remains unmeasured. Reduce the storage
-cap only after observing it; do not claim zero storage from the source design.
-900 blocks lasts ~54 minutes in the latest Onyx measurement; 30 minutes is the
-cheapest tested cron cadence here that retains ~20 minutes queue-delay margin.
-Both the Demo and market schedules pause at the approved UTC cutoffs.
+See [Demo freshness options](../../briefing/DEMO_FRESHNESS.md) for local timers,
+a separate testnet-only feeder, and a longer-window replacement realm. They are
+proposals only: no new realm/key/timer until the user approves. The market-only
+workflow continues using only its three existing Onyx attester Secrets.

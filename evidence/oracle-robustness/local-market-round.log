@@ -1,0 +1,11 @@
+{"event": "rpc_read_failed", "request": "GetAttester(\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\")", "attempt": 1, "reason": "The read operation timed out"}
+{"event": "gas_runway", "key": "imara-attester-1", "balance_ugnot": 143125000, "days": 4, "fee_ugnot": 25000, "runs_per_day": 48}
+{"event": "gas_runway", "key": "imara-attester-2", "balance_ugnot": 143125000, "days": 4, "fee_ugnot": 25000, "runs_per_day": 48}
+{"event": "gas_runway", "key": "imara-attester-3", "balance_ugnot": 143125000, "days": 4, "fee_ugnot": 25000, "runs_per_day": 48}
+{"event": "preflight", "active_params": "(struct{(900 int64),(3 int),(10000000 int64),(1000 int64),(5000 int64),(2000 int64)} gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.Params)\n(struct{(0 int64),(0 int),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.Params)\n(false bool)\n(0 int64)"}
+{"event": "provider_quote", "source": "CoinGecko", "usd": "0.04297955", "updated_at": "1797048336", "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"}
+{"event": "provider_quote", "source": "CoinMarketCap", "usd": "0.04212914457662991", "updated_at": "1797048333.179", "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"}
+{"event": "sources", "quotes": [{"source": "CoinGecko", "usd": "0.04297955", "updated_at": "1797048336", "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"}, {"source": "CoinMarketCap", "usd": "0.04212914457662991", "updated_at": "1797048333.179", "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"}], "errors": {"Kraken": "<urlopen error [Errno -3] Temporary failure in name resolution>"}}
+{"event": "source_filter", "initial_median_usd": "0.042554347288314955", "retained": ["CoinGecko", "CoinMarketCap"], "dropped": []}
+{"event": "market_consensus", "median_usd": "0.042554347288314955", "price_8_decimals": 4255434, "divergence_percent": "2.018567981657598512039487900", "rounding": "floor", "fetched_at": 1797048350}
+{"event": "refused", "reason": "imara-attester-1: transaction timed out; reconcile on-chain before retrying"}
