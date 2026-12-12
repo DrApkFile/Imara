@@ -24,11 +24,15 @@ export async function dispatch(env, { origin, plannedAt, now = Date.now() }, sen
         Accept: 'application/vnd.github+json', 'Content-Type': 'application/json',
         'User-Agent': 'imara-attester-trigger', 'X-GitHub-Api-Version': '2022-11-28',
       }, body: JSON.stringify({ ref: 'main' }), signal: AbortSignal.timeout(15000),
-      redirect: 'error',
+      redirect: 'manual',
     });
-  } catch {
+  } catch (error) {
     // A dispatch may have been accepted before a transport timeout. Do not retry it.
-    log(JSON.stringify({ ...entry, decision: 'transport_failed', status: null }));
+    log(JSON.stringify({ ...entry, decision: 'transport_failed', status: null,
+      error_kind: error?.name ?? 'Error',
+      transport_reason: /redirect/i.test(error?.message ?? '') ? 'redirect_mode' :
+        /abort|timeout/i.test(error?.message ?? '') ? 'abort_or_timeout' :
+        /header/i.test(error?.message ?? '') ? 'invalid_headers' : 'fetch_failed' }));
     throw Error('GitHub dispatch transport failed; check run history before retrying');
   }
   log(JSON.stringify({ ...entry, decision: response.status === 204 ? 'dispatched' : 'rejected',

@@ -1,0 +1,29 @@
+attest	Restore ephemeral keys and post fresh market median	﻿2026-12-12T11:25:37.1099552Z ##[group]Run python3 scripts/attester/run_ci.py --gnokey "$RUNNER_TEMP/imara-bin/gnokey" --workdir "$IMARA_ATTESTER_TEMP"
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1100274Z ^[[36;1mpython3 scripts/attester/run_ci.py --gnokey "$RUNNER_TEMP/imara-bin/gnokey" --workdir "$IMARA_ATTESTER_TEMP"^[[0m
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1119256Z shell: /usr/bin/bash -e {0}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1119571Z env:
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1119914Z   IMARA_ATTESTER_TEMP: /home/runner/work/_temp/imara-attester-48968416582-1
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1120317Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1120729Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1121134Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1121517Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1121892Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1122251Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1123046Z   GOTOOLCHAIN: local
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1123772Z   IMARA_ATTESTER_1_MNEMONIC: ***
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1124622Z   IMARA_ATTESTER_2_MNEMONIC: ***
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1125217Z   IMARA_ATTESTER_3_MNEMONIC: ***
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1125501Z   GNOROOT: /home/runner/work/_temp/imara-gno-source
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:37.1125835Z ##[endgroup]
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:39.1460876Z {"event": "gas_runway", "key": "imara-attester-1", "balance_ugnot": 141578900, "days": 1, "fee_ugnot": 25000, "runs_per_day": 216}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:39.1462171Z {"event": "gas_runway", "key": "imara-attester-2", "balance_ugnot": 141578300, "days": 1, "fee_ugnot": 25000, "runs_per_day": 216}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:39.1463350Z {"event": "gas_runway", "key": "imara-attester-3", "balance_ugnot": 140974400, "days": 1, "fee_ugnot": 25000, "runs_per_day": 216}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:39.1465756Z {"event": "preflight", "active_params": "(struct{(900 int64),(3 int),(10000000 int64),(1000 int64),(5000 int64),(2000 int64)} gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.Params)\n(struct{(0 int64),(0 int),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3.Params)\n(false bool)\n(0 int64)"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:39.1469675Z {"event": "provider_quote", "source": "CoinMarketCap", "usd": "0.042524963272755435", "updated_at": "1797074733.056", "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:39.1471616Z {"event": "provider_quote", "source": "CoinGecko", "usd": "0.04385878", "updated_at": "1797074727", "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:39.1473491Z {"event": "provider_quote", "source": "Kraken", "usd": "0.043010000", "updated_at": "1797053459.1832767", "endpoint": "https://api.kraken.com/0/public/Trades?pair=GNOTUSD&count=1"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:39.1475566Z {"event": "sources", "quotes": [{"source": "CoinGecko", "usd": "0.04385878", "updated_at": "1797074727", "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"}, {"source": "CoinMarketCap", "usd": "0.042524963272755435", "updated_at": "1797074733.056", "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"}], "errors": {"Kraken": "Kraken: stale or future-dated quote"}}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:39.1477582Z {"event": "source_filter", "initial_median_usd": "0.0431918716363777175", "retained": ["CoinGecko", "CoinMarketCap"], "dropped": []}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:39.1478621Z {"event": "market_consensus", "median_usd": "0.0431918716363777175", "price_8_decimals": 4319187, "divergence_percent": "3.136549980512515570350226800", "rounding": "floor", "fetched_at": 1797074738}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:39.1479548Z {"event": "refused", "reason": "unrecognised Clarion GetSubmissions response"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:25:39.1604050Z ##[error]Process completed with exit code 1.

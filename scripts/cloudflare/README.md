@@ -54,7 +54,7 @@ cannot dispatch. Do not publish the local manual credential.
 ```sh
 python3 provision-manual.py
 python3 trigger-manual.py https://imara-attester-trigger.<account-subdomain>.workers.dev
-npx wrangler tail --config wrangler.toml --name imara-attester-trigger --format json
+python3 watch-events.py --output ../../evidence/external-trigger/worker-events.jsonl
 ```
 
 ## Bot decisions and costs

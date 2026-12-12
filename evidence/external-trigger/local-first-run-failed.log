@@ -1,0 +1,29 @@
+attest	Restore ephemeral keys and post fresh market median	﻿2026-12-12T11:13:12.4896699Z ##[group]Run python3 scripts/attester/run_ci.py --gnokey "$RUNNER_TEMP/imara-bin/gnokey" --workdir "$IMARA_ATTESTER_TEMP"
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4897403Z ^[[36;1mpython3 scripts/attester/run_ci.py --gnokey "$RUNNER_TEMP/imara-bin/gnokey" --workdir "$IMARA_ATTESTER_TEMP"^[[0m
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4927733Z shell: /usr/bin/bash -e {0}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4927959Z env:
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4928222Z   IMARA_ATTESTER_TEMP: /home/runner/work/_temp/imara-attester-48967274772-1
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4928590Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4928979Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4929348Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4929666Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4929968Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4930279Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4930591Z   GOTOOLCHAIN: local
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4931409Z   IMARA_ATTESTER_1_MNEMONIC: ***
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4931983Z   IMARA_ATTESTER_2_MNEMONIC: ***
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4932743Z   IMARA_ATTESTER_3_MNEMONIC: ***
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4933005Z   GNOROOT: /home/runner/work/_temp/imara-gno-source
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:13:12.4933256Z ##[endgroup]
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:14:02.1368755Z {"event": "rpc_read_failed", "request": "GetAttester(\"g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun\")", "attempt": 1, "reason": "The read operation timed out"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:14:02.1370150Z {"event": "rpc_read_failed", "request": "GetAttester(\"g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p\")", "attempt": 1, "reason": "The read operation timed out"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:14:02.1371219Z {"event": "rpc_read_failed", "request": "chain status", "attempt": 1, "reason": "The read operation timed out"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:14:02.1371754Z {"event": "rpc_read_failed", "request": "GetParams()", "attempt": 1, "reason": "The read operation timed out"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:14:02.1372666Z {"event": "rpc_read_failed", "request": "GetAttester(\"g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p\")", "attempt": 2, "reason": "The read operation timed out"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:14:02.1373349Z {"event": "rpc_read_failed", "request": "chain status", "attempt": 2, "reason": "The read operation timed out"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:14:02.1373864Z {"event": "rpc_read_failed", "request": "GetParams()", "attempt": 2, "reason": "The read operation timed out"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:14:02.1374373Z {"event": "rpc_read_failed", "request": "chain status", "attempt": 3, "reason": "The read operation timed out"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:14:02.1375019Z {"event": "rpc_read_failed", "request": "GetAttester(\"g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p\")", "attempt": 3, "reason": "The read operation timed out"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:14:02.1377665Z {"event": "rpc_read_failed", "request": "GetParams()", "attempt": 3, "reason": "The read operation timed out"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:14:02.1378160Z {"event": "refused", "reason": "chain status: Onyx RPC read failed after three attempts"}
+attest	Restore ephemeral keys and post fresh market median	2026-12-12T11:14:02.1516861Z ##[error]Process completed with exit code 1.

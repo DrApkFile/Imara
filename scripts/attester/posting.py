@@ -15,10 +15,10 @@ class Sample:
     stake: int
 
 def parse_submissions(text):
-    match = re.fullmatch(r'\(("(?:[^"\\]|\\.)*") string\)\s*\((true|false) bool\)', text.strip())
+    match = re.fullmatch(r'\(("(?:[^"\\]|\\.)*")? string\)\s*\((true|false) bool\)', text.strip())
     if not match:
         raise ValueError('unrecognised Clarion GetSubmissions response')
-    raw = json.loads(match[1])
+    raw = json.loads(match[1]) if match[1] is not None else ''
     if not raw:
         return {}
     if match[2] != 'true':

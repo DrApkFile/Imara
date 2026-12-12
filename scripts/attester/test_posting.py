@@ -56,6 +56,10 @@ class PostingTests(unittest.TestCase):
                      f'("{address}=1@1#1,{address}=2@2#2" string)\n(true bool)'):
             with self.assertRaises(ValueError):parse_submissions(text)
 
+    def test_gno_zero_value_string_is_a_normal_empty_feed(self):
+        self.assertEqual(parse_submissions('( string)\n(true bool)'), {})
+        self.assertEqual(parse_submissions('( string)\n(false bool)'), {})
+
     def test_mixed_round_only_signs_keys_that_need_posting(self):
         samples = self.samples()
         samples[bot.KEYS[1][1]] = Sample(98000000, 100, 10000000)

@@ -1,0 +1,15 @@
+✔ only the approved UTC windows are active, with exclusive cutoffs (2.834315ms)
+✔ dispatch pins repository, workflow, branch and required headers; logs 204 without secrets (200.614213ms)
+✔ a delayed event after cutoff does not call GitHub (0.670661ms)
+✔ missing secret cannot dispatch and is reported without credentials (1.564965ms)
+✔ GitHub rejection logs status only and is never retried (4.809203ms)
+✔ transport timeout is never retried and never prints the error or token (1.516869ms)
+✔ public requests cannot invoke the manual trigger (8.126393ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 576.122687

@@ -13,7 +13,7 @@ test('only the approved UTC windows are active, with exclusive cutoffs', () => {
 test('dispatch pins repository, workflow, branch and required headers; logs 204 without secrets', async () => {
   const logs = [], calls = [];
   await dispatch(env, metadata, async (url, init) => {
-    calls.push(url); assert.equal(init.method, 'POST'); assert.equal(init.headers.Authorization, 'Bearer ' + env.GITHUB_TOKEN);
+    calls.push(url); assert.equal(init.method, 'POST'); assert.equal(init.redirect, 'manual'); assert.equal(init.headers.Authorization, 'Bearer ' + env.GITHUB_TOKEN);
     assert.equal(init.headers.Accept, 'application/vnd.github+json');
     assert.equal(init.headers['User-Agent'], 'imara-attester-trigger');
     assert.deepEqual(JSON.parse(init.body), { ref: 'main' });

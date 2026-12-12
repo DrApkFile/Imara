@@ -15,7 +15,7 @@ path = Path.home()/'.config/imara-attester-trigger/manual.token'
 if path.is_symlink() or path.stat().st_mode & 0o077:
     raise SystemExit('Manual invocation token must be a private regular file')
 request = urllib.request.Request(args.url.rstrip('/')+'/trigger', data=b'',
-    headers={'Authorization':'Bearer '+path.read_text().strip()}, method='POST')
+    headers={'Authorization':'Bearer '+path.read_text().strip(),'User-Agent':'imara-attester-trigger-operator/1.0'}, method='POST')
 with urllib.request.urlopen(request,timeout=30) as response:
     print('Worker manual invocation HTTP '+str(response.status))
     if response.status != 204:raise SystemExit('Expected GitHub dispatch HTTP204; inspect Worker logs')
