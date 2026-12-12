@@ -4,6 +4,8 @@
 
 **Judges: [JUDGING.md](JUDGING.md)** maps each judging criterion to a file, a page or an on-chain transaction.
 
+**Demo video (2:20):** https://youtu.be/FTuc0CZdr5w
+
 ### 60-second judge path (no wallet needed for 1 to 4)
 
 1. **Borrow:** open [Live Borrow](https://imara-omega.vercel.app/borrow?instance=live) and type 200 GNOT and 2 IMD. While the price is fresh, the collateral ratio, liquidation price, fee and refundable reserve update as you type, at the real GNOT price. [Demo Borrow](https://imara-omega.vercel.app/borrow?instance=demo) does the same at a clearly labelled $1 demo price, so small test amounts work.
@@ -52,6 +54,8 @@ Imara gives Gno.land a dollar backed by GNOT, held in one realm and governed by 
 | **2. Hold the peg** | Anyone can redeem 1 IMD for $1 of GNOT, taken from the lowest-ratio troves that are still above 150%. Redemption needs a fresh price, refuses while the system ratio is under 150%, and charges **0.5%** of the GNOT, paid to Stability Pool depositors. That is the floor under IMD. |
 | **3. Stay safe** | A trove under 150% can be liquidated by anyone. The Stability Pool burns IMD to cover its debt and takes its GNOT. Any debt the pool can't cover is shared across the remaining troves. The liquidator gets the 0.5 IMD reserve and a 0.5% GNOT bonus. |
 | **4. Earn** | Stability Pool depositors earn liquidated GNOT at a discount, plus redemption fees. sIMD savers receive every borrowing fee. |
+
+Credit where it's due: the trove, Stability Pool and redemption design follows [Liquity](https://github.com/liquity/dev), and the price feed is Clarion v3, built by another Gnome Tavern team.
 
 ### The price feed
 
