@@ -1,0 +1,30 @@
+{
+ "basis": "local gno v1.8.1 node, mainnet vm/auth params, inert submission + local approver",
+ "packages": {
+  "mathx": {
+   "submit_gas_used": 11380901,
+   "submit_fee_ugnot": 25000,
+   "activation_gas_used_paid_by_approver": 5430362,
+   "activation_storage_bytes": 12831,
+   "activation_storage_ugnot_paid_by_creator": 1283100
+  },
+  "oracle": {
+   "submit_gas_used": 15644906,
+   "submit_fee_ugnot": 25000,
+   "activation_gas_used_paid_by_approver": 5811669,
+   "activation_storage_bytes": 11504,
+   "activation_storage_ugnot_paid_by_creator": 1150400
+  },
+  "protocol": {
+   "submit_gas_used": 128958916,
+   "submit_fee_ugnot": 250000,
+   "activation_gas_used_paid_by_approver": 35154089,
+   "activation_storage_bytes": 127180,
+   "activation_storage_ugnot_paid_by_creator": 12718000
+  }
+ },
+ "deploy_fees_ugnot": 300000,
+ "deploy_storage_ugnot": 15151500,
+ "deploy_total_ugnot": 15451500,
+ "deploy_total_with_30pct_buffer_ugnot": 20086950
+}

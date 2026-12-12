@@ -1,0 +1,31 @@
+$ /home/user/gnobin/gnokey maketx addpkg -pkgpath gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2 -pkgdir /home/user/rh/pkgs/r/imara/mainnet -gas-fee 250000ugnot -gas-wanted 200000000 -max-deposit 20000000ugnot -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-dev
+GAS WANTED: 200000000
+GAS USED:   125724877
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=develop, suggested gas-wanted (gas used + 5%): 132011121
+TX HASH:    
+PKGPATH:    gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2
+Enter password.
+--= Error =--
+Data: invalid package
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: vm.InvalidPackageError{abciError:vm.abciError{}}
+Msg Traces:
+    0  gno/gno.land/pkg/sdk/vm/errors.go:105 - development packages are not allowed
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:93
+    1  gno/gno.land/pkg/sdk/vm/errors.go:105
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:758
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1070
+    4  gno/gno.land/pkg/sdk/vm/handler.go:47
+    5  gno/gno.land/pkg/sdk/vm/handler.go:30
+    6  gno/tm2/pkg/sdk/baseapp.go:833
+    7  gno/tm2/pkg/sdk/baseapp.go:1104
+    8  gno/tm2/pkg/sdk/helpers.go:127
+    9  gno/tm2/pkg/sdk/baseapp.go:503
+   10  gno/tm2/pkg/sdk/baseapp.go:466
+... 20 more lines elided,events:[]
+--= /Error =--
+

@@ -21,7 +21,15 @@ done
 placeholder="DEPLOYER""_ADDR"
 [[ "$pkgpath" != *"$placeholder"* ]] || { echo "run scripts/set-address.sh first" >&2; exit 1; }
 gno test "$dir"
-command=(gnokey maketx addpkg "${key_flags[@]}" -pkgpath "$pkgpath" -pkgdir "$dir"
+# The chain refuses a package whose gnomod.toml keeps a [[replace]] (local test
+# wiring only): "development packages are not allowed". Upload a staged copy.
+deploy_dir="$dir"
+if grep -q '^\[\[replace\]\]' "$dir/gnomod.toml"; then
+  stage_root=$(mktemp -d); trap 'rm -rf "$stage_root"' EXIT
+  deploy_dir="$stage_root/$(basename "$dir")"
+  python3 "$(dirname "$0")/mainnet/stage-deploy.py" "$dir" "$deploy_dir" >/dev/null
+fi
+command=(gnokey maketx addpkg "${key_flags[@]}" -pkgpath "$pkgpath" -pkgdir "$deploy_dir"
   -gas-fee "${gas_fee}ugnot" -gas-wanted "$gas_wanted" -max-deposit "${max_deposit}ugnot"
   -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast "$key")
 printf 'Onyx deployment command: '; printf '%q ' "${command[@]}"; printf '\n'

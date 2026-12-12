@@ -273,6 +273,48 @@ showing Mainnet. Absent/inert paths keep it hidden. No Demo or test faucet is
 shown in mainnet mode. Recompute the budget from actual activation and rehearsal
 receipts before requesting any mainnet deployment approval.
 
+### Measured budget from the local-node rehearsal, 2026-12-12
+
+**Local-node numbers, not on-chain receipts.** gno.land v1.8.1 (commit
+296f29ac), one local validator, mainnet's recorded vm/auth params (storage
+price 100 ugnot/byte, inert submission policy, no inert charge), a local key as
+package approver, and throwaway keys in place of imara-dev and the three
+mainnet signers (same address length, so byte counts are unchanged). Evidence:
+[evidence/local-rehearsal/](../evidence/local-rehearsal/README.md).
+
+| Item | Submit gas used | Offered fee, GNOT | Storage at activation | Storage, GNOT | Subtotal, GNOT |
+|---|---:|---:|---:|---:|---:|
+| mathx/v1 | 11,380,901 | 0.025 | 12,831 B | 1.283100 | 1.308100 |
+| oracle/v1 | 15,644,906 | 0.025 | 11,504 B | 1.150400 | 1.175400 |
+| v2 protocol, staged | 128,958,916 | 0.250 | 127,180 B | 12.718000 | 12.968000 |
+| **Deploy total** | | **0.300** | **151,515 B** | **15.151500** | **15.451500** |
+
+With a 30% buffer the deploy needs **20.09 GNOT; round to 21 GNOT** (down from
+the provisional 23). The command caps (20M/20M/200M gas, 2/2/20 GNOT storage)
+all cover the measured values. Storage is not escrowed at submit under the
+inert policy: it is taken from imara-dev when each package is enabled, so the
+21 GNOT must still be there at activation time. The mainnet gas price moves
+with demand (initial 1 ugnot per 1,000 gas); the offered fees assume 0.00125
+ugnot per gas and should be checked against the live price before submitting.
+
+Signer start-up: a first post measured about 2.46M gas and 17 bytes for the
+first signer, 2 bytes for each other (21 bytes in all); an overwrite measured
+about 2.15M gas and 0 bytes. At the planned 20M gas / 0.025 GNOT per post, each
+1 GNOT signer allowance covers about 39 posts. Asking 3M gas and 0.00375 GNOT
+per post would cover about 260; that change is not made here.
+
+Planning totals: deploy **21 GNOT** + signer start-up 3.0075 GNOT = **24 GNOT**
+(previously 36). A funded mainnet walkthrough of the rehearsal plan (open with
+100 GNOT and 2 IMD, AddColl, 0.5 IMD to each vault, withdraw, redeem 0.01 IMD)
+measured about 1.8 GNOT in fees and net storage on top of the 100 to 101 GNOT
+of collateral, which stays the user's.
+
+Two corrections came out of the run. The protocol directory's `[[replace]]`
+makes the chain refuse it ("development packages are not allowed"), so it is
+now uploaded from a staged copy (`scripts/mainnet/stage-deploy.py`, also used
+by `scripts/deploy-onyx.sh`). And OpenTrove stores 10,165 bytes (1.0165 GNOT),
+so protocol calls now request a 2 GNOT storage cap instead of 1.
+
 ### Final local storage regression check
 
 The final local Gno suite passed379 tests, including13 oracle unit tests plus

@@ -1,0 +1,46 @@
+{
+ "chain_id": "rehearsal-local",
+ "auth_params": {
+  "max_memo_bytes": "65536",
+  "tx_sig_limit": "7",
+  "tx_size_cost_per_byte": "10",
+  "sig_verify_cost_ed25519": "590",
+  "sig_verify_cost_secp256k1": "1000",
+  "gas_price_change_compressor": "10",
+  "target_gas_ratio": "70",
+  "initial_gasprice": {
+   "gas": "1000",
+   "price": "1ugnot"
+  },
+  "unrestricted_addrs": null,
+  "fee_collector": "g17xpfvakm2amg962yls6f84z3kell8c5lr9lr2e"
+ },
+ "bank_params": {
+  "restricted_denoms": []
+ },
+ "vm_params": {
+  "sysnames_pkgpath": "gno.land/r/sys/names",
+  "syscla_pkgpath": "gno.land/r/sys/cla",
+  "chain_domain": "gno.land",
+  "default_deposit": "100000000ugnot",
+  "storage_price": "100ugnot",
+  "storage_fee_collector": "g1c9stkafpvcwez2efq3qtfuezw4zpaux3tvxggk",
+  "min_get_read_depth_100": "100",
+  "min_set_read_depth_100": "200",
+  "min_write_depth_100": "540",
+  "fixed_get_read_depth_100": "100",
+  "fixed_set_read_depth_100": "200",
+  "fixed_write_depth_100": "540",
+  "iter_next_cost_flat": "1000",
+  "preprocess_gas_per_byte": "1250",
+  "code_submission_policy": "inert",
+  "code_submitters": null,
+  "pkg_approvers": [
+   "g1whz4s4s797tsw4s4jxkmq8yztcvnq7yh5a3s25"
+  ],
+  "run_submitters": null,
+  "inert_submission_charge": "",
+  "inert_charge_collector": "g1fgj3pu3rd7myc5hdk9q4wql8s96us5zqsyftw5"
+ },
+ "genesis_packages_txs": 326
+}

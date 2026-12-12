@@ -1,0 +1,12 @@
+$ /home/user/gnobin/gnokey maketx call -pkgpath gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2 -func AddColl -send 1000000ugnot -gas-fee 37500ugnot -gas-wanted 30000000 -max-deposit 2000000ugnot -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-dev
+
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   10211037
+HEIGHT:     48
+EVENTS:     [{"from":"g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v","to":"g1wsaxy0kqqms4znzzsp06e4gwan34n637x9mmfg","coins":[{"denom":"ugnot","amount":1000000}]},{"type":"trove_add_coll","attrs":[{"key":"owner","value":"g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v"},{"key":"collateral","value":"101000000"},{"key":"debt","value":"2510000"}],"pkg_path":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2"}]
+INFO:       
+TX HASH:    8OUvkDJQEfGCkBgRo/U5pcXl0PVYkEN5HCr8j5v4990=
+Enter password.

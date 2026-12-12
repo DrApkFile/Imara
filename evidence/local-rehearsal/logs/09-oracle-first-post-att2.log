@@ -1,0 +1,15 @@
+$ /home/user/gnobin/gnokey maketx call -pkgpath gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/oracle/v1 -func Submit -args GNOT/USD -args 4357900 -gas-fee 25000ugnot -gas-wanted 20000000 -max-deposit 100000ugnot -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-att2
+
+
+
+OK!
+GAS WANTED: 20000000
+GAS USED:   2456416
+HEIGHT:     39
+STORAGE DELTA:  2 bytes
+STORAGE FEE:    200ugnot
+TOTAL TX COST:  25200ugnot
+EVENTS:     [{"type":"oracle_submit","attrs":[{"key":"attester","value":"g1qv6f0y8uph7j5a0ckqm0kkjrwlrqzeuyys6q4g"},{"key":"symbol","value":"GNOT/USD"},{"key":"price","value":"4357900"},{"key":"height","value":"39"}],"pkg_path":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/oracle/v1"},{"bytes_delta":2,"fee_delta":{"denom":"ugnot","amount":200},"pkg_path":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/oracle/v1"}]
+INFO:       
+TX HASH:    C73HxhptKVSwtmEVLQZqnbCEXFBUx9/oIZZGspCdVqs=
+Enter password.

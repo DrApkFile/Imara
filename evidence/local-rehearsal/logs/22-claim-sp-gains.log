@@ -1,0 +1,15 @@
+$ /home/user/gnobin/gnokey maketx call -pkgpath gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2 -func ClaimSPGains -gas-fee 37500ugnot -gas-wanted 30000000 -max-deposit 2000000ugnot -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-dev
+(17696328 uint64)
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   9367678
+HEIGHT:     62
+STORAGE DELTA:  -2016 bytes
+STORAGE REFUND: 201600ugnot
+TOTAL TX COST:  -164100ugnot
+EVENTS:     [{"type":"sp_claim","attrs":[{"key":"owner","value":"g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v"},{"key":"amount","value":"0"},{"key":"gain_ugnot","value":"17696328"},{"key":"total","value":"0"},{"key":"epoch","value":"1"},{"key":"scale","value":"0"},{"key":"P","value":"1000000000000000000"}],"pkg_path":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2"},{"from":"g1wsaxy0kqqms4znzzsp06e4gwan34n637x9mmfg","to":"g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v","coins":[{"denom":"ugnot","amount":17696328}]},{"bytes_delta":-2016,"fee_refund":{"denom":"ugnot","amount":201600},"pkg_path":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2","refund_withheld":false}]
+INFO:       
+TX HASH:    zg2p3ILIFEfQ3AVuxZgDMe4iu8k4PSeRDKSz6dq1JVw=
+Enter password.

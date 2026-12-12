@@ -1,0 +1,15 @@
+$ /home/user/gnobin/gnokey maketx call -pkgpath gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2 -func Liquidate -args g1rkr7rx2wy7urg4xsdt9ul4h2v7zfd8stseyyg0 -gas-fee 37500ugnot -gas-wanted 30000000 -max-deposit 2000000ugnot -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-liquidator
+
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   21796486
+HEIGHT:     59
+STORAGE DELTA:  -7947 bytes
+STORAGE REFUND: 794700ugnot
+TOTAL TX COST:  -757200ugnot
+EVENTS:     [{"type":"Transfer","attrs":[{"key":"token","value":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2.IMD.0000000"},{"key":"from","value":"g1zv6dvrhjjm3v93q2ngdcx4cymkzfj4c8tk5x5j"},{"key":"to","value":""},{"key":"value","value":"500000"}],"pkg_path":"gno.land/p/nt/grc20/v0"},{"type":"trove_redistribute","attrs":[{"key":"collateral","value":"81804820"},{"key":"debt","value":"2311500"},{"key":"total_stakes","value":"100770546"}],"pkg_path":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2"},{"type":"Transfer","attrs":[{"key":"token","value":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2.IMD.0000000"},{"key":"from","value":"g1awv430450yvkkf5n9ue86zhpqjejq3e8d2tvr8"},{"key":"to","value":"g1k9d0vleg2a7judynr9ynmr4zj0h9p0uenreazq"},{"key":"value","value":"500000"}],"pkg_path":"gno.land/p/nt/grc20/v0"},{"type":"trove_liquidate","attrs":[{"key":"owner","value":"g1rkr7rx2wy7urg4xsdt9ul4h2v7zfd8stseyyg0"},{"key":"liquidator","value":"g1k9d0vleg2a7judynr9ynmr4zj0h9p0uenreazq"},{"key":"debt_offset","value":"500000"},{"key":"sp_collateral","value":"17695180"},{"key":"debt_redistributed","value":"2311500"},{"key":"bonus_ugnot","value":"500000"},{"key":"reserve_paid","value":"500000"}],"pkg_path":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2"},{"from":"g1wsaxy0kqqms4znzzsp06e4gwan34n637x9mmfg","to":"g1k9d0vleg2a7judynr9ynmr4zj0h9p0uenreazq","coins":[{"denom":"ugnot","amount":500000}]},{"bytes_delta":-7947,"fee_refund":{"denom":"ugnot","amount":794700},"pkg_path":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2","refund_withheld":false}]
+INFO:       
+TX HASH:    KssbdHM29KXvjM8k7irVJf+Y4Nw2UJUs89d62QYMqfs=
+Enter password.

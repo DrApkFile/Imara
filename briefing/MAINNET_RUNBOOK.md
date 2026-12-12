@@ -26,6 +26,20 @@ cost, protocol deployment and protocol action receipts remain **—** until the
 approver enables the oracle and the ordered rehearsal completes. No substitute
 local result is described as an on-chain rehearsal.
 
+### Local-node rehearsal, 2026-12-12 (local numbers, not on-chain)
+
+While Onyx stays stuck, the full order (mathx, oracle, protocol, then open,
+AddColl, Stability Pool, savings deposit and withdraw, redeem, liquidation)
+was run on a local v1.8.1 node with mainnet's vm/auth params and the inert
+policy, using throwaway local keys. Evidence and every command:
+`evidence/local-rehearsal/`. Measured deploy cost to imara-dev: **0.300 GNOT
+fees + 15.1515 GNOT storage = 15.4515 GNOT**. Two plan fixes came out of it and
+are applied below: the protocol must be uploaded from a staged copy without
+the `[[replace]]` line (the chain refuses it otherwise), and protocol calls
+need a 2 GNOT storage cap (OpenTrove stores 1.0165 GNOT). Under the inert
+policy the storage deposit is taken from imara-dev **when the approver
+enables** each package, so imara-dev must still hold it then.
+
 ## Fixed identities and paths
 
 Required deployer: `imara-dev`,
@@ -104,7 +118,8 @@ Every funding/call command and amount must be shown before its step. The plan
 locks100 GNOT and borrows2 IMD only with a fresh price validating150% MCR,
 deposits0.5 IMD to each vault, withdraws all received sIMD shares, and redeems
 0.01 IMD, leaving2 IMD net debt. Each planned protocol call requests30M gas,
-0.0375 GNOT fee and 1 GNOT maximum storage. If simulation needs more, show revised
+0.0375 GNOT fee and 2 GNOT maximum storage (raised from 1 GNOT: the local
+v1.8.1 rehearsal measured OpenTrove at 10,165 bytes, 1.0165 GNOT). If simulation needs more, show revised
 caps first; do not silently raise them. Refresh only with newly fetched market
 quorum if the900-block window expires while waiting for activation.
 
@@ -188,6 +203,10 @@ These are exact proposed commands, **not executed**. Fees/gas limits come from
 Onyx evidence; the first reviewed mainnet simulation/admission may require a
 revised proposal. Storage limits are ceilings rather than expected charges.
 
+Local v1.8.1 measurements for these three commands (gas used / storage taken
+at activation): mathx 11,380,901 / 1.2831 GNOT, oracle 15,644,906 / 1.1504
+GNOT, protocol 128,958,916 / 12.718 GNOT. Each fits its gas and storage cap.
+
 Mathx:20M gas,0.025 GNOT offered fee,2 GNOT maximum storage, maximum2.025 total:
 
 ```sh
@@ -211,10 +230,16 @@ separate approval, then post market quorum with separate exact-command approval
 per post. Verify2-of-3 and3-of-3 actual results before price-dependent protocol
 actions. Never copy a rehearsed or hand-entered price.
 
-Protocol:200M gas,0.25 GNOT fee,20 GNOT storage, maximum20.25 total:
+Protocol:200M gas,0.25 GNOT fee,20 GNOT storage, maximum20.25 total.
+`gno/r/imara/mainnet/gnomod.toml` keeps a `[[replace]]` for local tests, and
+the chain refuses any package that has one ("development packages are not
+allowed", seen on the local v1.8.1 node). Stage a copy without it first and
+upload the staged copy; only gnomod.toml differs, and the script prints the
+digests to record:
 
 ```sh
-gnokey maketx addpkg -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2 -pkgdir ./gno/r/imara/mainnet -gas-fee 250000ugnot -gas-wanted 200000000 -max-deposit 20000000ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+python3 scripts/mainnet/stage-deploy.py ./gno/r/imara/mainnet ./build/deploy/mainnet
+gnokey maketx addpkg -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2 -pkgdir ./build/deploy/mainnet -gas-fee 250000ugnot -gas-wanted 200000000 -max-deposit 20000000ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
 ```
 
 After activation verify parameters/quorum 2, OraclePrice source, registry key,

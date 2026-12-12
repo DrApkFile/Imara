@@ -1,0 +1,14 @@
+$ /home/user/gnobin/gnokey maketx call -pkgpath gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2 -func OpenTrove -args 2000000 -send 100000000ugnot -gas-fee 37500ugnot -gas-wanted 30000000 -max-deposit 1000000ugnot -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-dev
+GAS WANTED: 30000000
+GAS USED:   14459299
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=develop, suggested gas-wanted (gas used + 5%): 15182264
+TX HASH:    
+Enter password.
+--= Error =--
+Data: storage deposit processing encountered one or more errors: not enough deposit to cover the storage usage: requires 1016500ugnot for 10165 bytes
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:&fmt.wrapError{msg:"storage deposit processing encountered one or more errors: not enough deposit to cover the storage usage: requires 1016500ugnot for 10165 bytes", err:(*errors.joinError)(0xc01c68f290)},events:[]
+--= /Error =--
+

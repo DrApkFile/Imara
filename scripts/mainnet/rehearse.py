@@ -27,7 +27,8 @@ def main():
  journal=PRIVATE/'rehearsal-intents';journal.mkdir(mode=0o700,exist_ok=True)
  pending=journal/(step+'.pending.json');confirmed=journal/(step+'.confirmed.json')
  if confirmed.exists() or pending.exists():raise RuntimeError(step+': already executed or requires reconciliation; refusing repeat')
- send=0;fee=37500;deposit=1000000;gas=30000000
+ # Local v1.8.1 rehearsal: OpenTrove stores 10,165 bytes (1.0165 GNOT), so 1 GNOT is too low.
+ send=0;fee=37500;deposit=2000000;gas=30000000
  environment=dict(os.environ,GNOROOT=str(Path.home()/'.gno/src'),GOMEMLIMIT='1GiB')
  environment['PATH']=str(Path.home()/'.gno/bin')+os.pathsep+environment.get('PATH','')
  if step.startswith('deploy-'):

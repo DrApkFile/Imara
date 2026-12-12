@@ -1,0 +1,15 @@
+$ /home/user/gnobin/gnokey maketx call -pkgpath gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2 -func Redeem -args 10000 -args 100 -gas-fee 37500ugnot -gas-wanted 30000000 -max-deposit 2000000ugnot -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-dev
+(10000 uint64)
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   18425274
+HEIGHT:     52
+STORAGE DELTA:  1445 bytes
+STORAGE FEE:    144500ugnot
+TOTAL TX COST:  182000ugnot
+EVENTS:     [{"type":"trove_redeem","attrs":[{"key":"owner","value":"g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v"},{"key":"redeemer","value":"g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v"},{"key":"amount","value":"10000"},{"key":"gross_ugnot","value":"229454"},{"key":"full","value":"false"}],"pkg_path":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2"},{"type":"Transfer","attrs":[{"key":"token","value":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2.IMD.0000000"},{"key":"from","value":"g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v"},{"key":"to","value":""},{"key":"value","value":"10000"}],"pkg_path":"gno.land/p/nt/grc20/v0"},{"type":"redeem","attrs":[{"key":"redeemer","value":"g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v"},{"key":"requested","value":"10000"},{"key":"redeemed","value":"10000"},{"key":"gross_ugnot","value":"229454"},{"key":"fee_ugnot","value":"1148"},{"key":"troves","value":"1"}],"pkg_path":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2"},{"from":"g1wsaxy0kqqms4znzzsp06e4gwan34n637x9mmfg","to":"g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v","coins":[{"denom":"ugnot","amount":228306}]},{"bytes_delta":1445,"fee_delta":{"denom":"ugnot","amount":144500},"pkg_path":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2"}]
+INFO:       
+TX HASH:    wPhXZwUxfJAi8wFGsRDTCezbbEJBxqHveGT6Tmgwya4=
+Enter password.

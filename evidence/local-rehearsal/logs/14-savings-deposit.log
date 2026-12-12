@@ -1,0 +1,15 @@
+$ /home/user/gnobin/gnokey maketx call -pkgpath gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2 -func DepositSavings -args 500000 -gas-fee 37500ugnot -gas-wanted 30000000 -max-deposit 2000000ugnot -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-dev
+(495049 uint64)
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   11145312
+HEIGHT:     50
+STORAGE DELTA:  1053 bytes
+STORAGE FEE:    105300ugnot
+TOTAL TX COST:  142800ugnot
+EVENTS:     [{"type":"Transfer","attrs":[{"key":"token","value":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2.IMD.0000000"},{"key":"from","value":"g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v"},{"key":"to","value":"g1wfmf3fx80v6a425352m69uvslfy2f4xjflvl5w"},{"key":"value","value":"500000"}],"pkg_path":"gno.land/p/nt/grc20/v0"},{"type":"savings_deposit","attrs":[{"key":"owner","value":"g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v"},{"key":"assets","value":"500000"},{"key":"shares","value":"495049"},{"key":"total_assets","value":"510000"},{"key":"total_shares","value":"495049"}],"pkg_path":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2"},{"bytes_delta":1053,"fee_delta":{"denom":"ugnot","amount":105300},"pkg_path":"gno.land/r/g1hgucl92cgrnsxvl7vx3kt6lzuntrtlmuaypx0v/imara/v2"}]
+INFO:       
+TX HASH:    ZgIn7eRHPhkOVKtGD3VwWjtAMbFCVVe3GBgGG7lcIoc=
+Enter password.
