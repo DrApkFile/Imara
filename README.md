@@ -1,123 +1,173 @@
 # Imara
 
-**Borrow dollars against your GNOT without selling it, from a contract nobody can ever change.**
+**Imara is Gno.land's own dollar: lock GNOT, mint IMD and keep your upside, under rules written once in code that nobody can ever change.**
 
-Imara is a GNOT-backed dollar (IMD) for Gno.land, built for the Gnome Tavern hackathon.
-Lock GNOT, mint IMD, redeem 1 IMD for $1 of GNOT when its price feed is available, and earn from the Stability Pool
-and the Savings vault.
+**Judges: [JUDGING.md](JUDGING.md)** maps each judging criterion to a file, a page or an on-chain transaction.
 
-> Status: Onyx Live v2 and Demo3 are deployed. Real Adena signing is verified,
-> and Live uses a real market price feed. Mainnet deployment is in progress:
-> the mainnet variant is built and tested; its Onyx rehearsal oracle awaits
-> package approval. Mainnet is not deployed. The current app is testnet only
-> (Onyx) and unaudited.
+### 60-second judge path (no wallet needed for 1 to 4)
 
-## Try it in 60 seconds
+1. **Borrow:** open [Live Borrow](https://imara-omega.vercel.app/borrow?instance=live) and type 200 GNOT and 2 IMD. While the price is fresh, the collateral ratio, liquidation price, fee and refundable reserve update as you type, at the real GNOT price. [Demo Borrow](https://imara-omega.vercel.app/borrow?instance=demo) does the same at a clearly labelled $1 demo price, so small test amounts work.
+2. **Earn:** open [Earn](https://imara-omega.vercel.app/earn?instance=live) to see the Stability Pool and the sIMD Savings vault.
+3. **System:** switch to [Live System](https://imara-omega.vercel.app/system?instance=live) for the real GNOT/USD market price, attester freshness, custody, supply and every trove.
+4. **On chain:** the same numbers render straight from the realm on gnoweb: [imara/v2](https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2) (live) and [imara/demo3](https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3) (demo).
+5. **Proof of real use:** five Adena-signed calls on Demo3 (OpenTrove, AddColl, DepositSP, DepositSavings, WithdrawSavings), each checked against the official Onyx indexer. See [Evidence](#evidence).
 
-1. Open [Demo Borrow](https://imara-omega.vercel.app/borrow?instance=demo).
-   Demo uses a clearly labelled $1 demo price; check that it is fresh.
-2. To try a transaction, connect Adena on Onyx in Chromium and get test GNOT
-   using the app's faucet link. With at least 6 GNOT plus transaction costs,
-   lock **6 GNOT** and borrow **3 IMD**; review and sign in Adena.
-3. Open [Earn](https://imara-omega.vercel.app/earn?instance=demo): deposit
-   **1 IMD** to the Stability Pool and **1 IMD** to Savings, then withdraw the
-   Savings shares. Each action opens its own Adena confirmation.
-4. Switch to [Live System](https://imara-omega.vercel.app/system?instance=live)
-   to inspect the real market price, attester freshness, custody and supply.
-   No wallet is needed to inspect these reads.
+To sign a transaction yourself: connect Adena on Onyx (`onyx-1`), get test GNOT from the faucet link in the app, then lock **6 GNOT** and borrow **3 IMD** on Demo. Adena shows gas and storage before you sign.
 
-These actions have been verified with a fresh user's real Adena signatures;
-see [transaction hashes and deployment evidence](evidence/DEPLOYMENTS.md).
-The 60-second path assumes Adena and test funds are ready. If RPC reads are
-unavailable or the feed is stale, the app reports it; availability is not
-guaranteed. Mainnet preparation, pending approval and deployment steps are in
-the [mainnet runbook](briefing/MAINNET_RUNBOOK.md).
+> Lock GNOT. Mint IMD. Keep your upside, spend your dollars.
+> No admin keys. No upgrades. No pause switch.
 
-| | |
-|---|---|
-| Live realm (Onyx) | [Imara live](https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2) |
-| Demo realm (Onyx) | [Imara DEMO3](https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3) |
-| Web app | [Open Imara](https://imara-omega.vercel.app/) · [Web documentation](web/README.md) |
-| Demo video | — |
+- **Web app (Onyx testnet):** https://imara-omega.vercel.app (Live and Demo instances, desktop and mobile)
+- **Live realm:** `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2`
+- **Demo realm:** `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3`
+- Built for the Gnome Tavern hackathon. **Testnet only and unaudited.** The mainnet build is prepared but not deployed.
+
+![Borrow on the Live instance: 200 GNOT against 2 IMD previews a 314% ratio, the 0.01 IMD fee and the liquidation price before you sign](docs/img/borrow.png)
+
+<sub>Live instance on Onyx testnet, 12 Dec 2026, with the Clarion price fresh from three attesters. Every number is read from the chain.</sub>
+
+| Earn | Redeem | System |
+|---|---|---|
+| ![Stability Pool and the sIMD savings vault](docs/img/earn.png) | ![Redeeming 0.01 IMD shows the GNOT you get, the fee and which trove pays](docs/img/redeem.png) | ![System totals with the live GNOT/USD price](docs/img/system.png) |
+
+| Custody check and trove ledger | Price feed down: honest freeze | Phone | On chain (gnoweb) |
+|---|---|---|---|
+| ![Custody covers balances, supply matches debt, every trove listed](docs/img/ledger.png) | ![With no fresh price the app says Frozen and why, and shows no made-up numbers](docs/img/frozen.png) | ![System page on a phone](docs/img/mobile-system.png) | ![The live realm rendered on gnoweb](docs/img/gnoweb.png) |
+
+## Why Imara exists
+
+Gno.land has no native dollar.
+
+- **Holders** who need spending money have to sell GNOT and give up their upside.
+- **Builders** have nothing stable to price in. A DEX, a game shop or a payroll realm all need a unit that doesn't swing 10% in a day.
+- **Bridged stablecoins** would bring outside custody and outside admin keys into a chain built for code anyone can read.
+
+Imara gives Gno.land a dollar backed by GNOT, held in one realm and governed by nothing but its own source.
 
 ## How it works
-- **Borrow:** lock GNOT in a trove, mint IMD. Minimum collateral ratio 150%. One-time 0.5% fee.
-- **$1 floor:** anyone can redeem IMD for $1 of GNOT, taken from the least-collateralised troves.
-- **Stability Pool:** IMD deposits absorb unsafe troves and earn their GNOT at a discount.
-- **Savings (sIMD):** borrow fees flow to savers.
-- **No admin:** all parameters are constants. Gno package paths are immutable, so the rules can never change.
 
-## Repository
-- `briefing/PRD.md`: the spec. `briefing/REALITY_SPIKES.md`: what was checked and how.
-- `gno/p/imara/mathx`: overflow-safe maths. `gno/r/imara/v2`: current protocol; `v1` retains the first deployed source.
-- `AGENTS.md`: rules for coding agents.
+| Step | What happens |
+|---|---|
+| **1. Borrow** | Lock GNOT in a trove and mint IMD at a **150%** minimum collateral ratio. One-time **0.5%** fee, no interest. A refundable **0.5 IMD** liquidation reserve is added to the debt; minimum net debt is **2 IMD**. |
+| **2. Hold the peg** | Anyone can redeem 1 IMD for $1 of GNOT, taken from the lowest-ratio troves that are still above 150%. Redemption needs a fresh price, refuses while the system ratio is under 150%, and charges **0.5%** of the GNOT, paid to Stability Pool depositors. That is the floor under IMD. |
+| **3. Stay safe** | A trove under 150% can be liquidated by anyone. The Stability Pool burns IMD to cover its debt and takes its GNOT. Any debt the pool can't cover is shared across the remaining troves. The liquidator gets the 0.5 IMD reserve and a 0.5% GNOT bonus. |
+| **4. Earn** | Stability Pool depositors earn liquidated GNOT at a discount, plus redemption fees. sIMD savers receive every borrowing fee. |
 
-## Price oracle
-Imara reads GNOT/USD from Clarion (another Gnome Tavern project) and stops price-dependent
-actions when no fresh price is available. The live instance reads Clarion only and has no admin price.
-A separate, clearly labelled DEMO instance uses a deployer-set price.
+### The price feed
 
-**On testnet, the Imara team runs Clarion's three attesters, posting the median real market price
-from CoinGecko and CoinMarketCap (plus Kraken when its public API is reachable and fresh).**
-The bot attempts all three providers, drops quotes more than 3% from their median,
-and requires at least two fresh retained providers within 3% of the final median.
-Every source price, failure and dropped outlier is logged.
-The first live quorum is verified in [M5 oracle evidence](evidence/M5-oracle.md).
-The dedicated [Cloudflare trigger](scripts/cloudflare/README.md) checks every20
-minutes at7,27,47 UTC, with a local dispatch backup at12,32,52 and GitHub cron at
-17,37,57. Chain signing stays in GitHub. A signer skips only when its own sample
-is less than450 blocks old and the fresh market median moved less than0.5%.
-Otherwise it posts the real guarded median; skipped triggers spend zero GNOT.
-Posting ends **2026-12-16 13:00 UTC**, then pauses until the Onyx fallback
-**2026-12-17 12:00 UTC–2026-12-19 00:00 UTC**. Every layer enforces these windows.
-Final judging targets mainnet; these automation keys and calls remain Onyx-only.
-Each actual post is capped at0.625 GNOT(0.025 gas+0.6 storage). All216 trigger
-opportunities/day could post on sufficient price moves: worst135 GNOT/key/day,
-405 total. Stable-price skips reduce actual spending; no fixed daily expense is
-promised. Recalculate runway from actual balances before any transfer. Funded
-keys post/verify before a conservative one-day runway warning fails the run.
-DemoFeed uses its separate local20-minute timer; imara-dev stays off GitHub and
-Cloudflare. See [Demo freshness](briefing/DEMO_FRESHNESS.md) and
-[funding plan](evidence/R0-funding-final.md).
-The [mainnet assessment](briefing/MAINNET.md) and
-[deployment runbook](briefing/MAINNET_RUNBOOK.md) record the current preparation
-and approval gates. The provisional deploy-only estimate is **23 GNOT** including
-a 30% buffer; **32 GNOT** covers command caps with that buffer. Activation storage
-and the full rehearsal remain pending package approval. Every mainnet transaction
-still needs its exact command, gas and maximum deposit shown and explicit approval.
-The earlier [R6 verification run](https://github.com/DrApkFile/Imara/actions/runs/48301836714)
-succeeded with `ok=true`. Earlier failures are retained in the evidence; all three
-encrypted repository Secrets are configured.
-The feed expires without new posts. See [attester setup and exact Secret names](scripts/attester/README.md).
+GNOT/USD comes from **Clarion v3**, another Gnome Tavern project, so Imara is built on the ecosystem and not beside it. Clarion had no GNOT/USD feed on Onyx, so on testnet the Imara team runs Clarion's three attesters.
 
-## Local contracts
-The current protocol is deployed on live v2 and the clearly labelled DEMO3 instance.
-Minimum net debt is 2 IMD and the liquidation reserve is 0.5 IMD. A single 300 GNOT
-faucet claim can fund a small trove at the verified market price; check the web
-preview for the current minimum, plus transaction costs.
-[Live v2 T01 proof](evidence/T01-live-v2.md) records a real Clarion-priced
-133.633646 GNOT / 2 IMD open at 200% ICR.
-The [first v1 deployment](evidence/T01-live.md) retains its 500 GNOT / 10 IMD
-requested trove and its old parameters; it was replaced to lower the faucet entry cost.
-Demo3 [T01](evidence/T01-demo3.md), [T02](evidence/T02-demo3.md),
-[T03](evidence/T03-demo3.md) and [savings](evidence/T04-savings-demo3.md) proofs pass;
-[T05](evidence/T05-demo3.md) proves a real stale-price freeze and repayment.
-See the [deployment summary](evidence/M6-demo3.md). The [old demo evidence](evidence/M6-demo.md)
-is retained. Live v2 has no privileged price setter. See [M4.1 validation](evidence/contracts/M4.1.md)
-for historical validation; current finding-specific tests and lint are in
-[evidence/review](evidence/review). `evidence/contracts/SUMMARY.json` retains the earlier M4 validation
-and storage estimate; it is not an estimate for the changed M4.1 sources.
+- The attester bot asks **CoinGecko, CoinMarketCap and Kraken** for a fresh price (Kraken counts only when its last trade is fresh).
+- It drops any quote more than **3%** from the median and needs at least two fresh sources to agree before it posts.
+- Clarion needs three fresh attesters and enforces a 900-block freshness window at read time.
+- **If the price goes stale, risky actions freeze.** Repay, add collateral, close, the Stability Pool and Savings keep working, so nobody is trapped. This was proven on chain ([T05](evidence/T05-demo3.md)).
 
-Reviewed source uses available SP deposits first, then redistributes uncovered debt and
-collateral to surviving trove stakes. Pending rewards apply on touch and appear in views.
-The existing 0.5 IMD reserve and 0.5% GNOT bonus go to the liquidator. The final trove
-still needs full SP coverage because it has no redistribution recipient. Redemptions skip
-troves below MCR and refuse when TCR is below MCR. These changes are deployed in v2 and demo3. Redemptions stop when a full close would exceed the remaining budget, and
-fees earned while the SP is empty remain separately accounted as `UnallocatedRedemptionFees`
-on `:params`, unavailable to future depositors. Savings uses per-account sIMD shares
-with a 1e6 virtual asset/share offset; withdrawals take shares. Reviewed SP additions use the MaxInt64 amount/aggregate bounds with no P-based deposit cap. Savings shows share price, total borrow fees to savers and a simple realised annualised rate
-since launch, labelled "realised, not a promise"; below 22,600 blocks it shows "not enough history".
-The estimate assumes 22,600 blocks/day (8,249,000/year); block times vary.
+The live instance has **no admin price**. The Demo instance uses a separate, clearly labelled $1 DemoFeed so that anyone can try every action without market risk.
+
+### No admin, ever
+
+Every parameter is a constant in [`params.gno`](gno/r/imara/v2/params.gno). Gno package paths are immutable, so a published realm's code can't be replaced. There is no owner, no setter, no pause key and no upgrade path. A fix means a new path (`v2`), and the old one keeps its rules.
+
+## What you can do today
+
+- **Borrow:** open a trove, mint more IMD, repay, add or withdraw GNOT, close.
+- **Stability Pool:** deposit IMD and earn liquidated GNOT and redemption fees.
+- **sIMD Savings:** deposit IMD for shares that grow with borrowing fees. The app shows a realised rate since launch, labelled "realised, not a promise".
+- **Redeem:** swap IMD for $1 of GNOT from the protocol, with a fee cap you set.
+- **See everything before you sign:** collateral ratio, liquidation price, fee, reserve and system health.
+- **Sign with Adena:** every action gets a receipt with its hash and a GnoScan link.
+- **Read it on chain:** gnoweb pages for the system, each trove (`:trove/<address>`), the trove list (`:troves`), the pools (`:sp`, `:savings`) and the parameters (`:params`), with one-click transaction links.
+
+## What's proven, and what isn't
+
+**Proven now** (each has evidence below):
+- Live v2 and Demo3 are deployed and active on Onyx.
+- A real user wallet signed five protocol calls in Adena, all successful and matched against the official indexer.
+- The live instance reads a real market price posted by three attesters, with live quorum read back on chain.
+- A stale price freezes risky actions while repayment still works (Demo3 T05).
+- Liquidation through the Stability Pool, redemption and savings all pass on Demo3 (T01 to T04).
+
+**Not claimed:**
+- Not on mainnet. The mainnet build and oracle are ready and rehearsed locally, and the [runbook](briefing/MAINNET_RUNBOOK.md) is written, but nothing is deployed there.
+- Not audited. Testnet only.
+- Not a decentralised oracle on testnet: the Imara team runs all three Clarion attesters.
+- No IMD market yet: there is no GnoSwap pool, so the peg rests on redemption alone.
+- The web app reads the public Onyx RPC. When it is slow, the app says so and shows "—" rather than a guess.
+
+## Evidence
+
+| What | Where |
+|---|---|
+| Five Adena-signed calls on Demo3: OpenTrove `1fc396a5…`, AddColl `b8d070c0…`, DepositSP `8f59d39f…`, DepositSavings `078bcc7b…`, WithdrawSavings `955d3b3f…` | [DEPLOYMENTS.md](evidence/DEPLOYMENTS.md), [full-wallet-scan.json](evidence/adena-real/full-wallet-scan.json) |
+| Live v2 trove opened at a real Clarion price ($0.0376): 133.63 GNOT for 2 IMD at 200% | [T01-live-v2.md](evidence/T01-live-v2.md) |
+| Real market Clarion rounds, three attesters, quorum read back | [DEPLOYMENTS.md](evidence/DEPLOYMENTS.md), [M5-oracle.md](evidence/M5-oracle.md), [oracle-robustness/](evidence/oracle-robustness) |
+| Demo3: open, liquidation, redemption, savings, stale-price freeze | [T01](evidence/T01-demo3.md), [T02](evidence/T02-demo3.md), [T03](evidence/T03-demo3.md), [T04 savings](evidence/T04-savings-demo3.md), [T05](evidence/T05-demo3.md), [summary](evidence/M6-demo3.md) |
+| Realm deploy transactions (v2, demo3, mathx) | [DEPLOYMENTS.md](evidence/DEPLOYMENTS.md) |
+| Browser checks in Chromium, Firefox and WebKit | [evidence/web](evidence/web), [evidence/mn1](evidence/mn1) |
+| Code review findings and their tests | [evidence/review](evidence/review), [M4.1 validation](evidence/contracts/M4.1.md) |
+| Mainnet preparation | [MAINNET.md](briefing/MAINNET.md), [MAINNET_RUNBOOK.md](briefing/MAINNET_RUNBOOK.md), [evidence/mn1](evidence/mn1/README.md) |
+
+Failed runs and timeouts are kept beside the successful ones on purpose.
+
+## Built properly
+
+| Area | Detail |
+|---|---|
+| **Protocol** | One Gno realm holds custody. IMD is a GRC20 (`p/nt/grc20`) registered in `grc20reg`; troves and indexes in `avl`; native GNOT through `banker` and `OriginSend`; gnoweb action links with `txlink` |
+| **Maths** | No floats. Every multiply-then-divide goes through overflow-safe [`mathx`](gno/p/imara/mathx) (`math/bits`), rounding against whoever withdraws or borrows |
+| **Safety** | Checks-effects-interactions on every GNOT send; caller identity only from the realm context; a closed set of error codes; every loop bounded (20 troves per redemption, 10 liquidations per call) |
+| **Oracle** | Clarion v3 with a Python attester bot (median plus outlier guard), run by a Cloudflare Worker cron with a GitHub Actions fallback |
+| **Frontend** | React, TypeScript and Vite on Vercel, Adena wallet API, read-only Onyx RPC proxy, receipts and recent activity |
+| **Tests** | **379 Gno tests**, 193 web tests and 83 attester bot tests in the final local validation ([MN1](evidence/mn1/README.md)), plus browser checks in Chromium, Firefox and WebKit |
+
+## What's next
+
+1. **Mainnet launch** on `gnoland-1`, following the runbook.
+2. **IMD/GNOT pool on GnoSwap**, so IMD trades from day one.
+3. **IMD lending market:** lend and borrow IMD and GNOT.
+4. **Pay with IMD:** a payments kit that other realms import to accept IMD.
+5. **Savings circles:** group savings in IMD where members take turns getting paid out.
+
+## Run it
+
+The hosted app is the quickest way to try Imara. To work on it yourself:
+
+```sh
+git clone https://github.com/DrApkFile/Imara && cd Imara
+
+# Protocol: run every Gno test (gno toolchain, see briefing/TOOLCHAIN.md)
+gno test ./gno/...
+
+# Web app (Node 22.12+); lint, build and test with: npm run lint && npm run build && npm test
+cd web && npm ci && npm run dev
+
+# Attester bot, read-only preview from the repo root: fetches real quotes, signs nothing
+python3 scripts/attester/bot.py
+```
+
+In the browser, set Adena to **Onyx, chain ID `onyx-1`**, RPC `https://rpc.onyx.testnets.gno.land:443`. Without Adena, every public read still works and the Borrow form still previews a trove. More in [web/README.md](web/README.md). Deploying uses `scripts/deploy-onyx.sh`, which appends each result to `evidence/DEPLOYMENTS.md`. Module paths use the placeholder `DEPLOYER_ADDR`; `scripts/set-address.sh <g1addr>` sets it.
+
+## Repo map
+
+- `gno/r/imara/v2`: the live protocol (troves, Stability Pool, redemption, liquidation, redistribution, savings, oracle adapter, gnoweb render). `demo3` is the same code with DemoFeed; `v1` keeps the first deployed source; `mainnet` and `oracle` are the mainnet build.
+- `gno/p/imara/mathx`: overflow-safe maths.
+- `web/`: the web app. `web/api/position.ts` is its one read-only server function.
+- `scripts/attester`: the Clarion attester bot and its tests. `scripts/cloudflare`: the cron trigger.
+- `briefing/`: `PRD.md` (the spec), `DECISIONS.md`, `REALITY_SPIKES.md`, `EVENT.md`, `MAINNET.md`, `MAINNET_RUNBOOK.md`, `ROADMAP.md`.
+- `evidence/`: transaction hashes, raw outputs, logs and screenshots, named after acceptance IDs.
+- `docs/img/`: the screenshots above.
+- `JUDGING.md`: each judging criterion mapped to proof. `AGENTS.md`: rules for coding agents.
+
+## Protocol details
+
+Liquidation uses Stability Pool deposits first, then redistributes uncovered debt and collateral to the remaining troves by stake. Pending rewards apply when a trove is touched and show in views. The last trove still needs full pool coverage, because nobody is left to take a redistribution. Redemption skips troves below 150%, refuses while the system ratio is below 150%, and stops before a full close would exceed the remaining amount. Redemption fees earned while the pool is empty are held separately as `UnallocatedRedemptionFees` on `:params` and can't be claimed by later depositors. Savings uses per-account sIMD shares with a 1e6 virtual asset and share offset against inflation attacks; withdrawals take shares. The realised savings rate needs 22,600 blocks of history and assumes 22,600 blocks a day; block times vary.
+
+A single 300 GNOT faucet claim can fund a small Live trove at the current market price; the Borrow page shows the current minimum. The first [v1 deployment](evidence/T01-live.md) is kept with its older parameters; it was replaced to lower the entry cost. Older demo evidence ([demo](evidence/M6-demo.md), [demo2](evidence/M6-demo2.md)) is kept too.
+
+## Oracle operations (testnet)
+
+The [Cloudflare trigger](scripts/cloudflare/README.md) checks every 20 minutes at :07, :27 and :47 UTC, with a local backup at :12, :32 and :52 and a GitHub cron at :17, :37 and :57. Chain signing stays in GitHub. A signer skips only when its own sample is under 450 blocks old and the market median moved less than 0.5%; otherwise it posts the guarded median. Skipped runs spend nothing. Each post is capped at 0.625 GNOT (0.025 gas and 0.6 storage). Posting ends **2026-12-16 13:00 UTC**, then pauses until the Onyx fallback window, **2026-12-17 12:00 UTC to 2026-12-19 00:00 UTC**. Every layer enforces these windows, and the feed expires without new posts. Demo's DemoFeed has its own local 20-minute timer ([Demo freshness](briefing/DEMO_FRESHNESS.md)). Budget and keys: [funding plan](evidence/R0-funding-final.md), [attester setup and Secret names](scripts/attester/README.md). These keys and automations are Onyx-only and are never reused on mainnet.
 
 ## License
+
 To be chosen before submission.
