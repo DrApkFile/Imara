@@ -35,7 +35,7 @@ older transactions are not fabricated into that history.
 
 Validation logs:
 
-- `lint.log`, `build.log`, `unit.log`: lint/build and180 web tests.
+- `lint.log`, `build.log`, `unit.log`: lint/build and182 web tests.
 - `gno-tests.log`:243 actual Gno test passes, before commit.
 - `browser-{chromium,firefox,webkit}.json` and logs: isolated UI scenarios for
   fresh zero balances, independent reads, persistence, delayed injection,
@@ -53,3 +53,13 @@ Validation logs:
   supplies them without changing installed system libraries.
 - `secret-scan.json`: changed files checked against local mnemonic/passphrase
   values, with no matches; only counts and matching filenames are reported.
+
+
+Production verification caught an initial500 on `/api/position`: the serverless
+entry imported the browser's extensionless `src/config`, which the native Node
+ESM resolver cannot resolve. `serverless-import-initial.log` reproduces that
+module-load failure; `serverless-import-fixed.log` shows the corrected standalone
+entry loading. Fixed public realms are checked for exact parity with the client
+configuration for both Live and Demo, and a child-Node regression test exercises
+the production resolver. The initial500 response and browser launch timeouts
+under host memory pressure are retained alongside the later successful checks.

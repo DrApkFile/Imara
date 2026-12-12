@@ -4,10 +4,19 @@ import { indexedTransaction } from "../src/indexer";
 import { hashBase64 } from "../src/hash";
 import positionAPI from "../api/position";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { realmLink } from "../src/config";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 const address = "g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf";
 const render = `# Imara\nOwner: ${address}\nCollateral (ugnot): 7000000; debt (micro-IMD): 3515000\nIMD needed to close (micro-IMD): 3015000; owner's IMD balance (micro-IMD): 1999999\nSurplus (ugnot): 0`;
 afterEach(() => vi.unstubAllGlobals());
+it("loads the serverless entry with Node's production ESM resolver", () => {
+  const result = spawnSync(process.execPath, ["--experimental-strip-types", "-e", "import('./api/position.ts')"], {
+    cwd: fileURLToPath(new URL("../", import.meta.url)), encoding: "utf8", timeout: 15000,
+  });
+  expect(result.status, result.stderr).toBe(0);
+});
 it("reads the positive IMD balance and shortfall inputs from the deployed render shape", () => {
   expect(parsePosition(render, address)).toEqual({ collateral: 7000000n, debt: 3515000n,
     neededToClose: 3015000n, balance: 1999999n, surplus: 0n, errors: {} });
@@ -54,13 +63,13 @@ it.each(["POST", "GET"])("the position proxy rejects invalid input without forwa
   expect(res.statusCode).toBe(method === "POST" ? 405 : 400);
   expect(fetch).not.toHaveBeenCalled();
 });
-it("the position proxy pins the Onyx realm and requests raw markdown", async () => {
+it.each(["live", "demo"] as const)("the position proxy pins the %s Onyx realm and requests raw markdown", async (instance) => {
   const seen: string[] = [];
   const fetch = vi.fn(async (input: RequestInfo | URL) => { seen.push(String(input)); return { ok: true, text: async () => render }; });
   vi.stubGlobal("fetch", fetch);
   const res = { setHeader: vi.fn(), end: vi.fn(), statusCode: 0 };
-  await positionAPI({ method: "GET", url: "/api/position?instance=demo&address=" + address } as IncomingMessage, res as unknown as ServerResponse);
-  expect(seen[0]).toContain("https://onyx.testnets.gno.land/r/");
+  await positionAPI({ method: "GET", url: "/api/position?instance=" + instance + "&address=" + address } as IncomingMessage, res as unknown as ServerResponse);
+  expect(seen[0]).toBe(realmLink(instance) + ":trove/" + address);
   expect(res.statusCode).toBe(200);
   expect(res.end).toHaveBeenCalledWith(render);
 });

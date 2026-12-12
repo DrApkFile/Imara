@@ -1,5 +1,13 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { config } from "../src/config";
+
+// Standalone Node entry point: do not import the browser's Bundler-mode modules.
+// Tests check these fixed public paths against the client configuration.
+const onyxWeb = "https://onyx.testnets.gno.land";
+const owner = "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh";
+const realms = {
+  live: "r/" + owner + "/imara/v2",
+  demo: "r/" + owner + "/imara/demo3",
+};
 
 // Fixed Onyx Render reads only; never forwards a wallet key or a transaction.
 export default async function position(req: IncomingMessage, res: ServerResponse) {
@@ -13,7 +21,7 @@ export default async function position(req: IncomingMessage, res: ServerResponse
     res.statusCode = 400; res.end("Invalid instance or address"); return;
   }
   try {
-    const response = await fetch(config.web + "/" + config.realms[instance].replace("gno.land/", "") + ":trove/" + address, {
+    const response = await fetch(onyxWeb + "/" + realms[instance] + ":trove/" + address, {
       headers: { Accept: "text/markdown" }, cache: "no-store", signal: AbortSignal.timeout(12000),
     });
     if (!response.ok) throw Error("Onyx Render HTTP " + response.status);
