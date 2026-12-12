@@ -23,6 +23,16 @@ test_R0_only_unfunded_key_is_skipped_and_storage_is_capped_to_balance (test_bot.
 test_R0_empty_bank_balance_is_zero_and_does_not_block_other_keys (test_bot.R0EmptyBalanceTests.test_R0_empty_bank_balance_is_zero_and_does_not_block_other_keys) ... ok
 test_R0_checks_all_three_and_refuses_unreadable_balances (test_bot.R0RunwayTests.test_R0_checks_all_three_and_refuses_unreadable_balances) ... ok
 test_R0_warns_below_one_day (test_bot.R0RunwayTests.test_R0_warns_below_one_day) ... ok
+test_CI_refuses_before_any_rpc_key_or_signing (test_demo_local.DemoLocalTests.test_CI_refuses_before_any_rpc_key_or_signing) ... ok
+test_demo_readback_uses_actual_dollar_price_and_height_from_raw_render (test_demo_local.DemoLocalTests.test_demo_readback_uses_actual_dollar_price_and_height_from_raw_render) ... ok
+test_indexer_fallback_requires_the_actual_onyx_chain_and_a_fresh_block (test_demo_local.DemoLocalTests.test_indexer_fallback_requires_the_actual_onyx_chain_and_a_fresh_block) ... ok
+test_main_writes_private_per_run_log_and_clear_failure_message (test_demo_local.DemoLocalTests.test_main_writes_private_per_run_log_and_clear_failure_message) ... ok
+test_pause_refuses_before_key_access (test_demo_local.DemoLocalTests.test_pause_refuses_before_key_access) ... ok
+test_success_redacts_secrets_and_verifies_exact_demo_price (test_demo_local.DemoLocalTests.test_success_redacts_secrets_and_verifies_exact_demo_price) ... ok
+test_timeout_persists_intent_and_never_retries (test_demo_local.DemoLocalTests.test_timeout_persists_intent_and_never_retries) ... ok
+test_timer_is_persistent_twenty_minutes_and_has_explicit_stop_dates (test_demo_local.DemoLocalTests.test_timer_is_persistent_twenty_minutes_and_has_explicit_stop_dates) ... ok
+test_unknown_broadcast_blocks_future_signing_until_fresh_state_is_observed (test_demo_local.DemoLocalTests.test_unknown_broadcast_blocks_future_signing_until_fresh_state_is_observed) ... ok
+test_wrong_chain_refuses_before_signing (test_demo_local.DemoLocalTests.test_wrong_chain_refuses_before_signing) ... ok
 test_all_three_bank_reads_start_concurrently_without_cli_network_reads (test_rpc.RPCReadTests.test_all_three_bank_reads_start_concurrently_without_cli_network_reads) ... ok
 test_bank_coin_decode_distinguishes_zero_valid_and_failed_reads (test_rpc.RPCReadTests.test_bank_coin_decode_distinguishes_zero_valid_and_failed_reads) ... ok
 test_chain_error_is_refused_without_reinterpreting_it_as_a_price (test_rpc.RPCReadTests.test_chain_error_is_refused_without_reinterpreting_it_as_a_price) ... ok
@@ -43,6 +53,6 @@ test_workflow_cron_has_exactly_48_slots_30_minutes_apart_including_midnight (tes
 test_workflow_requests_only_the_three_testnet_attester_secrets (test_schedule.WindowTests.test_workflow_requests_only_the_three_testnet_attester_secrets) ... ok
 
 ----------------------------------------------------------------------
-Ran 43 tests in 0.093s
+Ran 53 tests in 0.391s
 
 OK

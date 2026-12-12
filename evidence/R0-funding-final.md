@@ -94,3 +94,34 @@ was not observed during this check, and provider guard refusals/runner delays
 prevent any promise of continuous freshness. The first Live-price screenshot is
 pending an accepted batch; automatic Vercel verification/artifact capture is armed.
 [Latest result](attester-start-forward/latest-result.json).
+
+
+## December12 revision —30-minute market /20-minute local Demo cadence
+
+The45-minute calculation above is historical. The market workflow now attempts
+48 rounds/day/key to preserve15–20 minutes of queue-delay headroom within the
+measured900-block freshness window. Maximum cost is30 GNOT/day/key,90 total.
+The primary cutoff and36-hour December17–18 fallback are unchanged. Demo3 uses
+its approved local systemd user timer every20 minutes: measured1.8 GNOT/day,
+maximum2.52/day, with imara-dev kept off CI.
+
+The04:32 UTC bank observation after the first six market posts was142.250900,
+142.250900 and142.050000 GNOT. These cover4.741697,4.741697 and4.735 active days
+at the new ceiling. Conservatively209 primary rounds from that observation until
+December16 13:00 cost130.625 GNOT/key, so none is forecast to run dry before the
+primary cutoff. No additional transfer was made.
+
+For planning only, add72 fallback rounds (45 GNOT/key) and one posting-day reserve
+(30 GNOT/key): target205.625/key from that observation. Indicative extra funding
+would be63.374100,63.374100 and63.575000 GNOT, total190.323200 plus0.075 transfer
+fees. These are estimates, not current transfer instructions: later successful
+posts and skipped runs change the balances. Re-query and show exact commands
+before any transfer. The old statement that143.125/key covers every window plus
+reserve no longer applies at the tighter cadence.
+
+Dev was220.960754 GNOT at that observation. Funding the full conservative target
+would leave30.562554 before local Demo costs. Budgeting every remaining primary
+and fallback Demo slot at the maximum may reduce that below the20-GNOT dev
+reserve, so refresh the full plan before fallback funding; do not count future
+faucet claims. Mainnet's separate60-GNOT deployment budget is real mainnet money
+and cannot be paid using these testnet balances.

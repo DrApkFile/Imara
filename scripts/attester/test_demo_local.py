@@ -19,6 +19,13 @@ ACCOUNT = json.dumps({'BaseAccount': {'address': demo.ADDRESS, 'sequence': '2'}}
 PRICE = {'available': True, 'dollar': True, 'height': 101, 'raw': 'fixture'}
 
 class DemoLocalTests(unittest.TestCase):
+    def setUp(self):
+        # These local-run scenarios use fake RPC/key/subprocess responses.
+        # The CI-refusal case explicitly overrides this simulated environment.
+        local = patch.dict('os.environ', {'GITHUB_ACTIONS': 'false'})
+        local.start()
+        self.addCleanup(local.stop)
+
     def test_indexer_fallback_requires_the_actual_onyx_chain_and_a_fresh_block(self):
         for chain, age, accepted in [('onyx-1', 1, True), ('gnoland-1', 1, False),
                                      ('onyx-1', 121, False), ('onyx-1', -31, False)]:

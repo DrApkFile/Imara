@@ -32,6 +32,11 @@ async function verify() {
   await expect(page.getByText(/Position and IMD balance: Onyx gnoweb Render/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Recent activity', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Refresh', exact: true })).toBeEnabled({ timeout: 150000 });
+  if (process.env.IMARA_REQUIRE_FRESH === '1') {
+    await expect(page.locator('.workspace-meta')).toContainText('DemoFeed · price available');
+    await expect(page.getByText('Frozen: price unavailable', { exact: true })).toHaveCount(0);
+    await expect(page.locator('footer')).toContainText('GNOT $1');
+  }
 }
 async function capture(name) {
   await page.evaluate(() => document.fonts.ready);
@@ -61,6 +66,7 @@ try {
   throw error;
 } finally {
   fs.writeFileSync(path.join(output, 'verification.json'), JSON.stringify({ at: new Date().toISOString(), base, address, problem, errors, grants,
+    requireFreshDemo: process.env.IMARA_REQUIRE_FRESH === '1',
     selection: 'Public-address selection only; live Onyx reads, no signing capability', realBroadcasts: 0, positionReads, observations }, null, 2) + '\n');
   await browser.close();
 }

@@ -163,3 +163,39 @@ there. It did not broadcast, create timers, export keys or dispatch workflows.
 Actual scheduled start is **—** until an event is observed; do not substitute
 04:26:55, which was a manual dispatch. GitHub timers are best effort; the shorter
 cadence adds the requested15–20 minute delay margin but does not fix dropped runs.
+
+
+## Approved local systemd Demo3 timer — recovered and verified
+
+The user selected existing Demo3, a local systemd user timer, Persistent=true,
+every20 minutes. No cron, new realm, new feeder key or deployer CI secret.
+Max0.035 GNOT/refresh,72/day:2.52 GNOT/day cap; measured1.8/day at unchanged
+storage. The timer and signing script gate the original primary/fallback windows.
+A missed slot leaves40 minutes against the observed54-minute freshness window;
+the chain's900-block test remains authoritative.
+
+Initial runs failed at RPC status/account reads, before broadcasting. The
+initial invalid quoted WorkingDirectory unit is retained as a failed validation;
+the corrected installed units validate successfully. After RPC recovered,
+manual06:19 and scheduled06:20 runs landed at1799866/1799875 with fixed-$1 price,
+4,053,687 gas and0.025 GNOT each. The dev bank delta is0.05 with no storage charge.
+Fresh DemoFeed on Vercel, with correct user balance, was verified desktop/mobile
+in [adena-real/vercel](../adena-real/vercel/). Failed and successful per-run
+receipts are in `systemd-runs/`; installed units, status, journal and actual
+scheduled service start/finish times are retained in `systemd-*.log`.
+Full timer unit and status/list-timers/stop commands:
+[DEMO_FRESHNESS.md](../../briefing/DEMO_FRESHNESS.md).
+
+The first six market posts plus four Demo refreshes cost2.9232 GNOT cumulatively,
+before any later market recovery round. The market and Demo posts are distinct:
+only the Demo realm receives the artificial fixed$1 price.
+The revised30-minute funding ceiling is recorded as a dated addition in
+[R0-funding-final.md](../R0-funding-final.md); old45-minute totals are historical.
+
+
+Recovery workflow48940945650 stopped in safeguards before restoring keys or
+posting: local-only Demo tests inherited `GITHUB_ACTIONS=true`. The test class
+now simulates a local environment only for its mocked local-run scenarios; its
+explicit CI-refusal test still sets true and verifies no RPC/key access. All53
+Python tests passed both normally and under `GITHUB_ACTIONS=true`. The production
+Demo signing guard was not changed. Retained failed run: `dispatch-recovery.*`.

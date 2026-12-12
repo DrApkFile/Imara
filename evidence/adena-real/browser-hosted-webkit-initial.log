@@ -1,0 +1,19 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browserType.launch: Timeout 180000ms exceeded.
+Call log:
+[2m  - <launching> /tmp/imara-webkit-run.sh --inspector-pipe --headless --no-startup-window[22m
+[2m  - <launched> pid=84218[22m
+
+    at /home/kingghidorah/Documents/projects/bounties/imara/web/tests/fresh-account-browser.mjs:8:61
+    at async node:internal/modules/esm/loader:643:26 {
+  log: [
+    '  - <launching> /tmp/imara-webkit-run.sh --inspector-pipe --headless --no-startup-window',
+    '  - <launched> pid=84218'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.19.0

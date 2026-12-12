@@ -244,3 +244,38 @@ Onyx gnoweb Render succeeds with the balance above. Borrow now fetches the
 combined `:trove/address` read through a fixed, no-store read-only Vercel API,
 parses each field independently and identifies its source. It does not invent
 zero balances or depend on optional SP/savings reads. No contract was changed.
+
+
+## 2026-12-12 — local systemd Demo3 refresh and production wallet verification
+
+The approved local command/caps were displayed before signing. No CI deployer
+key and no mainnet transaction. The local systemd service refreshed fixed-$1
+DemoFeed at1799866; the next scheduled20-minute timer slot also succeeded.
+
+| Run | Height | Hash | Gas used | Actual cost |
+|---|---:|---|---:|---:|
+| local06:19 UTC |1799866|`oQOR4DLRBMQsZKGw5rLEWDvwBzRsYQZFzI/fdopVDLI=`|4,053,687|0.025 GNOT|
+| scheduled06:20 UTC |1799875|`gBIShu7/bIc1igNKOH6LLfLLt7kLZlm9O2aSP2bh5z4=`|4,053,687|0.025 GNOT|
+
+Both cap gas at20M/0.025 GNOT and storage at0.01 GNOT (maximum0.035 each).
+Dev balance220.960754 →220.910754 confirms0.05 total and no net storage charge.
+Per-run public receipts are under `oracle-robustness/systemd-runs/`; private
+passphrase and keybase stayed local. Timer `Persistent=true`, every20 minutes,
+primary cutoff December16 13:00 UTC and fallback December17–18.
+
+Production code `a162e4c` deployed successfully on Vercel. `/api/position` returned
+HTTP200, `Cache-Control:no-store`, exact user owner and IMD balance1999999.
+Real Onyx reads on `/borrow?instance=demo` verified7 GNOT collateral,1.999999 IMD,
+3.015 IMD needed to close and1.015001 IMD shortfall. Reload preserved Demo and
+silently restored the public address without another connection request.
+Fresh DemoFeed was independently asserted available with GNOT$1 and no Frozen
+banner. Desktop/mobile screenshots and the raw API reads:
+[production verification](adena-real/vercel/verification.json),
+[desktop](adena-real/vercel/vercel-user-balance-desktop.png),
+[mobile](adena-real/vercel/vercel-user-balance-mobile.png).
+Earlier correctly frozen production reads remain in `adena-real/vercel-frozen/`.
+
+All13 isolated UI scenarios also passed against the deployed app in Chromium,
+Firefox and WebKit (`adena-real/browser-hosted-*.json`), including successful
+receipts, failed hashes, copy/explorer controls and activity restoration.
+The user's five real signed transactions above provide the native Adena proof.

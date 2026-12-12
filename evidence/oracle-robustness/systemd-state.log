@@ -1,4 +1,8 @@
-NEXT                         LEFT LAST                          PASSED UNIT                     ACTIVATES
-Sat 2026-12-12 07:20:00 WAT 13min Sat 2026-12-12 07:00:00 WAT 6min ago imara-demo-refresh.timer imara-demo-refresh.service
+● imara-demo-refresh.timer - Refresh Imara Demo3 every 20 minutes during approved Onyx windows
+     Loaded: loaded (/home/kingghidorah/.config/systemd/user/imara-demo-refresh.timer; enabled; preset: enabled)
+     Active: active (waiting) since Sat 2026-12-12 06:13:06 WAT; 1h 8min ago
+ Invocation: 04f54740055c4fb6bdc6ed42509b559c
+    Trigger: Sat 2026-12-12 07:40:00 WAT; 18min left
+   Triggers: ● imara-demo-refresh.service
 
-1 timers listed.
+Dec 12 06:13:06 archlinux systemd[1760]: Started Refresh Imara Demo3 every 20 minutes during approved Onyx windows.

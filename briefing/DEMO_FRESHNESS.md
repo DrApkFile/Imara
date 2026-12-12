@@ -114,7 +114,11 @@ prevents resubmission until read-only reconciliation. Persistent=true catches a
 missed run on wake; a sleeping/offline host cannot keep the price fresh while
 asleep. Onyx's900-block check remains authoritative.
 
-Installation attempts on December12 failed at the RPC account lookup before
-broadcast: no new transaction or fee. Earlier confirmed refreshes are recorded
-in DEPLOYMENTS.md. A fresh Vercel price must be verified after a later successful
-run, not inferred from the timer being enabled.
+Initial installation attempts failed at the RPC account lookup before broadcast,
+with no new transaction or fee. After RPC recovery, the local refresh succeeded
+at height1799866 (06:19 UTC); the06:20 scheduled timer run succeeded at1799875.
+Each used4,053,687 gas and cost0.025 GNOT, with zero net storage charge verified
+by the0.05-GNOT combined bank delta. The fresh fixed-$1 price, correct user IMD
+balance and reload behaviour were verified on Vercel desktop/mobile:
+[production screenshots and checks](../evidence/adena-real/vercel/).
+Exact hashes and results are in DEPLOYMENTS.md. Failed runs remain in evidence.
