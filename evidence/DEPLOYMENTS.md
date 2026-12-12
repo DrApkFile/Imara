@@ -420,3 +420,22 @@ No mainnet transaction was signed/broadcast; balance was0 GNOT at16:08 UTC.
 Deploy-only estimate with30% buffer is provisional23 GNOT, or32 GNOT against
 command caps; the startup funding planning target is36 GNOT. Activation storage
 and end-to-end rehearsal measurements are pending approval, not fabricated.
+
+## 2026-12-12 20:36 UTC — GPAS investigation
+
+The oracle inclusion block1805481 is timestamped11:51:53.946289010 UTC. At20:36
+it remained inert/pending and was present in `vm/qinertpaths`; the exact reason
+was `waiting for a package approver to enable it`. Onyx GPAS returned404 for
+the exact path (`No package ... is known`) and reported degraded with last
+checker pass05:11:28 UTC. No code rejection was exposed. Pending elapsed time
+was at least8h44m30s. Rehearsal protocol is absent, so no protocol deployment
+or action is claimed. No unchanged resubmission was made.
+
+Mainnet independently reported an automatic GPAS checker with a20:35:58 UTC
+last pass and inert submission policy. All proposed mainnet paths were absent;
+imara-dev mainnet balance was0 GNOT. No mainnet transaction was signed/broadcast.
+Exact RPC/HTML evidence, timing bounds and remaining unknowns are in
+[gpas/README.md](gpas/README.md). The revised
+[runbook](../briefing/MAINNET_RUNBOOK.md) overlaps independent dependency approval
+waits while retaining explicit approval per mainnet transaction. A
+[Discord question](../briefing/GPAS_DISCORD_DRAFT.md) is drafted, not posted.

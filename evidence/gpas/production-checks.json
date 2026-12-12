@@ -1,0 +1,98 @@
+[
+  {
+    "candidate": "mathx",
+    "at": "2026-12-12T20:45:55.452686+00:00",
+    "command": [
+      "/tmp/imara-gpao-readonly",
+      "verify-one",
+      "--gno-root",
+      "/home/kingghidorah/.gno/src",
+      "--remote",
+      "https://rpc.gno.land:443"
+    ],
+    "input": "/tmp/imara-gpas-inputs/mathx.json",
+    "upstream_source_commit": "296f29ac3a70e2110bdc84c0975aa43625b31132",
+    "exit_code": 0,
+    "prepare_seconds": 0.128,
+    "verify_seconds": 0.026,
+    "timeout": null,
+    "planned_local_dependencies_seeded": false,
+    "no_signer_or_keybase": true,
+    "no_broadcast": true,
+    "result": "passed",
+    "input_sha256": "1d310abf4a64d4aef680d4fb362d782f7a734a10e988926738de8b95c7b14da5",
+    "candidate_scope": "Current public source; production-only verification"
+  },
+  {
+    "candidate": "oracle",
+    "at": "2026-12-12T20:45:58.097401+00:00",
+    "command": [
+      "/tmp/imara-gpao-readonly",
+      "verify-one",
+      "--gno-root",
+      "/home/kingghidorah/.gno/src",
+      "--remote",
+      "https://rpc.gno.land:443"
+    ],
+    "input": "/tmp/imara-gpas-inputs/oracle.json",
+    "upstream_source_commit": "296f29ac3a70e2110bdc84c0975aa43625b31132",
+    "exit_code": 0,
+    "prepare_seconds": 2.564,
+    "verify_seconds": 0.235,
+    "timeout": null,
+    "planned_local_dependencies_seeded": false,
+    "no_signer_or_keybase": true,
+    "no_broadcast": true,
+    "result": "passed",
+    "input_sha256": "2ccb8541415b150bd62899a1d521643c053060328b00d2a8a09d84ffa328b448",
+    "candidate_scope": "Current public source; production-only verification"
+  },
+  {
+    "candidate": "rehearsal-oracle",
+    "at": "2026-12-12T20:45:58.283140+00:00",
+    "command": [
+      "/tmp/imara-gpao-readonly",
+      "verify-one",
+      "--gno-root",
+      "/home/kingghidorah/.gno/src",
+      "--remote",
+      "https://rpc.onyx.testnets.gno.land:443"
+    ],
+    "input": "/tmp/imara-gpas-inputs/rehearsal-oracle.json",
+    "upstream_source_commit": "296f29ac3a70e2110bdc84c0975aa43625b31132",
+    "exit_code": 0,
+    "prepare_seconds": 2.569,
+    "verify_seconds": 0.261,
+    "timeout": null,
+    "planned_local_dependencies_seeded": false,
+    "no_signer_or_keybase": true,
+    "no_broadcast": true,
+    "result": "passed",
+    "input_sha256": "6f1314a9a108dc57f1c8254cba7b5058bd5c8d23ed6d1aac4d7dee9f03149495",
+    "candidate_scope": "Current public source; production-only verification"
+  },
+  {
+    "candidate": "protocol",
+    "at": "2026-12-12T20:46:22.236588+00:00",
+    "command": [
+      "/tmp/imara-gpao-readonly",
+      "verify-one",
+      "--gno-root",
+      "/home/kingghidorah/.gno/src",
+      "--remote",
+      "https://rpc.gno.land:443"
+    ],
+    "input": "/tmp/imara-gpas-inputs/protocol.json",
+    "upstream_source_commit": "296f29ac3a70e2110bdc84c0975aa43625b31132",
+    "exit_code": 0,
+    "prepare_seconds": 23.605,
+    "verify_seconds": 0.533,
+    "timeout": null,
+    "planned_local_dependencies_seeded": true,
+    "no_signer_or_keybase": true,
+    "no_broadcast": true,
+    "result": "passed",
+    "input_sha256": "660e6bfaa3b82df3d96491c18a9efc89c0f1222981b189189c357efbecc91ed6",
+    "candidate_scope": "Current public source; planned mathx/oracle source supplied as local dependencies"
+  }
+]

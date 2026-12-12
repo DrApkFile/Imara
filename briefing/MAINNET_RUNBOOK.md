@@ -8,14 +8,20 @@ imara-dev stays local and never enters GitHub or Cloudflare. Mainnet GNOT is rea
 ## Current checkpoint
 
 The minimal oracle and mainnet protocol variant are built locally. The full
-Gno run passed 375 tests (including generated rehearsal copies), web lint/build
+Gno run passed 379 tests (including generated rehearsal copies), web lint/build
 passed and 193 web tests passed. Three preparation safety tests passed. See
-`evidence/mn1/`; later verification entries supersede these initial counts.
+`evidence/mn1/` and `evidence/gpas/` for exact validation records.
 
 The Onyx oracle submission succeeded at height1805481, gas used13,547,043:
 `n5E3E/kLish/tj2vb5F+vxYYWIRDakLDXYrQu+Lh++Y=`. Submission is not activation.
-At the current checkpoint its metadata is `inert`; GPAS reports degraded, last
-checker pass2026-12-12 05:11:28 UTC. First-record storage, subsequent overwrite
+At20:36 UTC its metadata was still `inert`, `pending:true`, reason
+`waiting for a package approver to enable it`. `vm/qinertpaths` lists the exact
+path. Onyx GPAS reports degraded, last checker pass2026-12-12 05:11:28 UTC;
+the exact-path lookup returns404, `No package ... is known`. This is an unknown
+checker verdict and a stalled approval, **not an observed code rejection**.
+Mainnet GPAS independently reports automatic, last pass20:35:58 UTC; current
+mainnet `code_submission_policy` is also inert. Its healthier checker does not
+guarantee a particular activation time. First-record storage, subsequent overwrite
 cost, protocol deployment and protocol action receipts remain **—** until the
 approver enables the oracle and the ordered rehearsal completes. No substitute
 local result is described as an on-chain rehearsal.
@@ -125,10 +131,56 @@ gnokey query params/vm:p:storage_price -remote https://rpc.gno.land:443
 
 Also check RPC `/status` network=gnoland-1, catching_up=false, fresh block time;
 all six external dependencies in MAINNET.md; and exact package metadata for all
-three proposed paths. Absent permits a new immutable path; inert means wait;
+three proposed paths. Absent permits a new immutable path; inert means inspect
+the exact-path GPAS status and wait/escalate rather than resubmit unchanged code;
 live means verify existing code instead of trying to overwrite it. Recheck
 spendable balance, native transfer restrictions and fee requirements. Stop if
-any differs from the reviewed plan. Mainnet package approval may be manual.
+any differs from the reviewed plan. Check the mainnet GPAS mode again immediately
+before deployment: the automatic mode observed on December12 may change.
+
+### Submit early and overlap independent approval waits
+
+Funding arrival alone does not authorize a broadcast. Prepare the exact reviewed
+mathx and oracle commands below now; once mainnet GNOT is available, show current
+balance, gas, fee and maximum deposit and obtain a separate explicit yes for each.
+Submit **mathx, then oracle back-to-back**, without waiting for mathx activation:
+the oracle imports no mathx and the packages are independent. Serialize the
+deployer's transactions and confirm each submission before the next; no parallel
+signing, no repeat of a confirmed addpkg, and no retry of an unknown broadcast.
+
+Poll both exact package metadata paths every60 seconds, using bounded read
+timeouts/backoff. Save inclusion height/time and the last inert/first live
+observations. As soon as both are live, verify their code/exports and submit the
+protocol after its own exact-command approval. Initial oracle funding/posts may
+follow while protocol approval is pending; a live oracle with zero samples is
+sufficient for the import, but funded price-dependent protocol operations must
+wait for real fresh market quorum. There is no deployment dependency on a
+first oracle price, and protocol submission need not wait for price funding.
+
+Aim to have all three mainnet paths active by **December17 01:00 UTC**, leaving
+24 hours before the hard December18 01:00 UTC deadline. This is a planning
+margin, not a measured GPAS SLA. Escalate immediately if GPAS is degraded or
+shows a rejection; escalate an otherwise pending package after2 hours. Do not
+use that threshold as a reason to delay the initial independent submissions.
+The user can post [this Discord draft](GPAS_DISCORD_DRAFT.md); no message has
+been sent by the agent.
+
+### Observed package approval timing
+
+| Package / network | Submission | Activation | Observed elapsed / interpretation |
+|---|---|---|---|
+| Reused mathx v1 / Onyx | December8 08:34:21.361880878Z; block1708302; original addpkg completed08:34:25 UTC | First successful live read completed08:36:26 UTC | GPAS verdict passed08:34:26 UTC (+4.638s); active by+124.724s; exact activation not sampled; reused dependency, not a new rehearsal measurement |
+| Rehearsal oracle v1 / Onyx | December12 11:51:53.946289010 UTC; block1805481 | —; still inert at20:36:24 UTC | At least8h44m30s pending; no GPAS rejection visible |
+| Rehearsal protocol v1 / Onyx | —; absent at20:38 UTC | — | Not submitted; waiting for oracle activation |
+| Mainnet mathx, oracle, protocol | —; all absent at20:38 UTC | — | No mainnet transactions authorized or sent |
+
+The oracle inclusion timestamp comes from its block header, not local command
+start time. Metadata `height` is **submission height**, not activation height.
+For each future activation, query the activation transaction/block when available;
+otherwise report a last-inert/first-live observation interval, never invent an
+exact timestamp from polling. Append every package's measured timing here.
+Raw RPC responses, GPAS HTML, timestamps and retained read failures are in
+`evidence/gpas/`. Original mathx proof is in `evidence/spikes/L2-mathx-*.json`.
 
 ## Proposed mainnet broadcasts — SHOW AND WAIT FOR YES, ONE AT A TIME
 
@@ -142,18 +194,22 @@ Mathx:20M gas,0.025 GNOT offered fee,2 GNOT maximum storage, maximum2.025 total:
 gnokey maketx addpkg -pkgpath gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1 -pkgdir ./gno/p/imara/mathx -gas-fee 25000ugnot -gas-wanted 20000000 -max-deposit 2000000ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
 ```
 
-Wait for metadata=live; verify `MulDiv` with known integer vectors and storage.
-Oracle:20M gas,0.025 GNOT fee,2 GNOT storage, maximum2.025 total:
+Confirm mathx submission, then propose/approve and submit oracle immediately;
+do not wait for mathx activation. Oracle:20M gas,0.025 GNOT fee,2 GNOT storage,
+maximum2.025 total:
 
 ```sh
 gnokey maketx addpkg -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1 -pkgdir ./gno/r/imara/oracle -gas-fee 25000ugnot -gas-wanted 20000000 -max-deposit 2000000ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
 ```
 
-Wait for activation. Verify fixed addresses against committed config, GetPrice
+Wait for **both** packages to activate. Verify mathx `MulDiv` using known integer
+vectors and storage. Verify oracle fixed addresses against committed config, GetPrice
 initially unavailable with 0 samples and no exposed setter. GetAttestation must
-return scalar zero/unset records. Fund new signers only after separate approval;
-then post market quorum with separate exact-command approval per post. Verify
-2-of-3 and 3-of-3 actual results. Never copy a rehearsed or hand-entered price.
+return scalar zero/unset records. Submit the protocol next; signer funding and
+market posts need not hold up that submission. Fund new signers only after
+separate approval, then post market quorum with separate exact-command approval
+per post. Verify2-of-3 and3-of-3 actual results before price-dependent protocol
+actions. Never copy a rehearsed or hand-entered price.
 
 Protocol:200M gas,0.25 GNOT fee,20 GNOT storage, maximum20.25 total:
 

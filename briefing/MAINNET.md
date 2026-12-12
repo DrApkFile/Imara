@@ -243,7 +243,7 @@ Initial full validation:375 Gno tests including generated rehearsal copies,
 193 web tests and3 preparation tests; later MN1 evidence/logs supersede these
 initial counts. First oracle submission on Onyx:13,547,043 gas, fee0.025 GNOT,
 height1805481, hash `n5E3E/kLish/tj2vb5F+vxYYWIRDakLDXYrQu+Lh++Y=`.
-The package is currently inert because the approver is degraded (last checker
+The package is currently inert while the approver reports degraded (last checker
 pass05:11:28 UTC). Admission gas is measured; activation/initial storage and
 post/overwrite storage are **—**. The ordered protocol rehearsal cannot continue
 until the oracle is enabled. Failed simulation and service reads are retained.
