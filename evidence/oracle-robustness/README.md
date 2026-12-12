@@ -75,14 +75,35 @@ no Clarion transaction: no post landed. No automatic unknown-outcome retry.
 
 ## Validation
 
-- Python safeguards: **42 passed** ([output](python-tests-final.log)), including a
+- Python safeguards: **43 passed** ([output](python-tests-final.log)), including a
   dropped outlier, split refusal, source outage, cutoff, bank response decoding, parallel native balances, secret redaction
   and ephemeral attester cleanup. The removed dev-key CI proposal had four
   additional tests; its earlier46-test output is preserved as historical evidence.
-- Gno: **243 passed** ([output](gno-tests-balance-fix.log)); no contract changes.
+- Gno: **243 passed** ([output](gno-tests-final.log)); no contract changes.
 - Web: lint/build passed, **166 unit tests passed** ([lint](web-lint.log),
   [build](web-build.log), [tests](web-tests.log)). Web change updates cadence copy.
 
 Hosted dispatch/post results and actual scheduled-run timing will be appended
 after observation. Live Vercel screenshot requires a confirmed fresh quorum;
 no successful price proof is claimed before that observation.
+
+## Subsequent diagnosis
+
+Hosted[48929591121](https://github.com/DrApkFile/Imara/actions/runs/48929591121)
+passes parallel retried balances/stakes and market consensus. CG0.0429696,
+CMC0.042138620922453233; Kraken0.04418 is logged but excluded as stale.
+Median0.0425541104612266165, floor4255411. The CLI then times out in the
+**vm simulation**, before broadcast. No post landed from this attempt.
+[Full retained log](dispatch-balance-fix.log).
+
+Use explicit `-simulate skip` only for this tested Onyx Submit, with unchanged
+20M gas and strict0.025GNOT gas/0.6GNOT storage caps. Preflight, quote identity/
+freshness/median checks and no unknown-broadcast retries remain. Every exact
+command/cap is emitted before signing. The workflow requests only the three
+attester Secrets; a regression test enforces the absence of deployer credentials.
+
+Vercel Demo now shows available$1 at1797732. Public isolated-browser captures:
+[desktop](demo-vercel/demo-price-vercel-system-desktop.png),
+[mobile](demo-vercel/demo-price-vercel-system-mobile.png),
+[observed UI/RPC record](demo-vercel/verification.json).
+The price proof does not claim optional dashboard reads had all settled.

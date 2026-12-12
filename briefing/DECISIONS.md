@@ -315,3 +315,11 @@ all three balances unchanged143.125, empty submissions, and a complete mempool
 with no Clarion call; the attempt did not land. Preserve that evidence. Allow
 90s for the CLI subprocess so its own60s read timeout can return diagnostics;
 this is not a broadcast retry and all quote-age/cutoff checks remain in force.
+
+2026-12-12 — Hosted run48929591121 passes retried preflight and fresh market
+consensus, then times out inside the CLI's vm simulation before broadcasting.
+Use explicit-skip simulation for the existing tested Onyx Submit call only,
+retaining20M gas,0.025GNOT fee,0.6GNOT deposit cap, stake/balance/window/fresh-
+quote checks and no unknown-broadcast retry. This avoids the redundant slow VM
+simulation and consensus-limit read. Log each exact submission command/caps
+before signing. Mainnet approval policy and Demo local-only signing are unchanged.

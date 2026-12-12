@@ -19,6 +19,11 @@ ACTIVE = datetime(2026, 12, 12, tzinfo=UTC)
 
 
 class WindowTests(unittest.TestCase):
+    def test_workflow_requests_only_the_three_testnet_attester_secrets(self):
+        workflow = Path(__file__).resolve().parents[2] / '.github/workflows/attester.yml'
+        names = set(re.findall(r'secrets\.([A-Z0-9_]+)', workflow.read_text()))
+        self.assertEqual(names, {f'IMARA_ATTESTER_{i}_MNEMONIC' for i in range(1, 4)})
+
     def test_both_windows_include_start_and_exclude_stop(self):
         for start, stop in schedule.WINDOWS:
             with self.subTest(start=start):
@@ -113,6 +118,8 @@ class SubmissionTests(unittest.TestCase):
             self.assertEqual(run.call_count, 3)
             for call in run.call_args_list:
                 command = call.args[0]
+                self.assertEqual(command[command.index('-simulate') + 1], 'skip')
+                self.assertEqual(command[command.index('-gas-wanted') + 1], '20000000')
                 self.assertEqual(command[command.index('-max-deposit') + 1], '600000ugnot')
                 self.assertEqual(command[command.index('-gas-fee') + 1], '25000ugnot')
                 self.assertEqual(command[command.index('-chainid') + 1], 'onyx-1')

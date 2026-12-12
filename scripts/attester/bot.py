@@ -320,10 +320,14 @@ def submit(gnokey, keybase, passwords, quotes, fixed, started, balances=None):
         command = [gnokey, 'maketx', 'call', '-home', str(keybase), '-insecure-password-stdin',
                    '-pkgpath', REALM, '-func', 'Submit', '-args', SYMBOL, '-args', str(fixed),
                    '-gas-fee', str(SUBMISSION_FEE) + 'ugnot', '-gas-wanted', '20000000',
-                   '-max-deposit', str(STORAGE_ALLOWANCE) + 'ugnot', '-chainid', CHAIN, '-remote', RPC, '-broadcast', name]
+                   '-max-deposit', str(STORAGE_ALLOWANCE) + 'ugnot', '-simulate', 'skip',
+                   '-chainid', CHAIN, '-remote', RPC, '-broadcast', name]
         if balance is not None:
             deposit_limit = min(STORAGE_ALLOWANCE, balance - SUBMISSION_FEE)
             command[command.index('-max-deposit') + 1] = str(deposit_limit) + 'ugnot' if deposit_limit else ''
+        emit('submission_intent', key=name, command=command,
+             gas_fee_ugnot=SUBMISSION_FEE, gas_wanted=20000000,
+             max_deposit_ugnot=STORAGE_ALLOWANCE if balance is None else min(STORAGE_ALLOWANCE, balance - SUBMISSION_FEE))
         try:
             result = subprocess.run(command, input=passwords[name] + '\n', text=True,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

@@ -165,3 +165,9 @@ See [Demo freshness options](../../briefing/DEMO_FRESHNESS.md) for local timers,
 a separate testnet-only feeder, and a longer-window replacement realm. They are
 proposals only: no new realm/key/timer until the user approves. The market-only
 workflow continues using only its three existing Onyx attester Secrets.
+
+Onyx Submit explicitly skips the CLI's additional vm simulation, which timed out
+in hosted run48929591121 after successful preflight/market checks. Gas remains
+20M (observed below14M), fee0.025GNOT, max storage0.6GNOT. Each exact command
+and cap is logged first. This does not enable retries of unknown broadcasts,
+relax market validation or change mainnet signing policy.

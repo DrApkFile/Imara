@@ -78,6 +78,8 @@ Parameters are constants in code. There is no admin setter in the live instance.
   these windows. Retry read-only RPC queries three times with backoff, fetch
   preflight reads concurrently, and never retry an unknown transaction broadcast.
   Restore Secrets only into an ephemeral keybase and remove it on every exit.
+  The tested Onyx Submit uses explicit simulation-skip with the measured20M gas
+  limit and strict fee/storage caps; print the exact command before each signing.
   Budget ≤0.625 GNOT/call (0.025 gas + 0.6 storage), 48 calls/day/key:
   30 GNOT/day/key, 90 total/day. One-day low-runway warning is 30 GNOT/key;
   funded keys still submit before reporting the warning. Skip only an individual
