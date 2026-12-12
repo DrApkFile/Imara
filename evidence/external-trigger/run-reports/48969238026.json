@@ -1,0 +1,375 @@
+{
+  "conclusion": "failure",
+  "createdAt": "2026-12-12T11:33:28Z",
+  "databaseId": 48969238026,
+  "displayTitle": "Onyx attesters \u00b7 external \u00b7 23",
+  "event": "workflow_dispatch",
+  "headSha": "931df609944bf7c61265d4572a90a142ad720111",
+  "status": "completed",
+  "updatedAt": "2026-12-12T11:34:42Z",
+  "events": [
+    {
+      "event": "trigger",
+      "source": "external",
+      "requested_at": "",
+      "run_id": "48969238026",
+      "actual_at": "2026-12-12T11:33:34.604338+00:00"
+    },
+    {
+      "event": "gas_runway",
+      "key": "imara-attester-1",
+      "balance_ugnot": 141578900,
+      "days": 1,
+      "fee_ugnot": 25000,
+      "runs_per_day": 216
+    },
+    {
+      "event": "gas_runway",
+      "key": "imara-attester-2",
+      "balance_ugnot": 141578300,
+      "days": 1,
+      "fee_ugnot": 25000,
+      "runs_per_day": 216
+    },
+    {
+      "event": "gas_runway",
+      "key": "imara-attester-3",
+      "balance_ugnot": 140974400,
+      "days": 1,
+      "fee_ugnot": 25000,
+      "runs_per_day": 216
+    },
+    {
+      "event": "provider_quote",
+      "source": "CoinMarketCap",
+      "usd": "0.04254231074181693",
+      "updated_at": "1797075198.082",
+      "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"
+    },
+    {
+      "event": "provider_quote",
+      "source": "CoinGecko",
+      "usd": "0.04388888",
+      "updated_at": "1797075258",
+      "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"
+    },
+    {
+      "event": "provider_quote",
+      "source": "Kraken",
+      "usd": "0.043010000",
+      "updated_at": "1797053459.1832767",
+      "endpoint": "https://api.kraken.com/0/public/Trades?pair=GNOTUSD&count=1"
+    },
+    {
+      "event": "sources",
+      "quotes": [
+        {
+          "source": "CoinGecko",
+          "usd": "0.04388888",
+          "updated_at": "1797075258",
+          "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"
+        },
+        {
+          "source": "CoinMarketCap",
+          "usd": "0.04254231074181693",
+          "updated_at": "1797075198.082",
+          "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"
+        }
+      ],
+      "errors": {
+        "Kraken": "Kraken: stale or future-dated quote"
+      }
+    },
+    {
+      "event": "source_filter",
+      "initial_median_usd": "0.043215595370908465",
+      "retained": [
+        "CoinGecko",
+        "CoinMarketCap"
+      ],
+      "dropped": []
+    },
+    {
+      "event": "market_consensus",
+      "median_usd": "0.043215595370908465",
+      "price_8_decimals": 4321559,
+      "divergence_percent": "3.165247102714288706304187200",
+      "rounding": "floor",
+      "fetched_at": 1797075269
+    },
+    {
+      "event": "posting_decision",
+      "key": "imara-attester-1",
+      "address": "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk",
+      "market_price": 4321559,
+      "observed_height": 1805187,
+      "sample_price": null,
+      "sample_height": null,
+      "age_blocks": null,
+      "move_bps": null,
+      "decision": "post",
+      "reason": "no_sample"
+    },
+    {
+      "event": "posting_decision",
+      "key": "imara-attester-2",
+      "address": "g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun",
+      "market_price": 4321559,
+      "observed_height": 1805187,
+      "sample_price": null,
+      "sample_height": null,
+      "age_blocks": null,
+      "move_bps": null,
+      "decision": "post",
+      "reason": "no_sample"
+    },
+    {
+      "event": "posting_decision",
+      "key": "imara-attester-3",
+      "address": "g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p",
+      "market_price": 4321559,
+      "observed_height": 1805187,
+      "sample_price": null,
+      "sample_height": null,
+      "age_blocks": null,
+      "move_bps": null,
+      "decision": "post",
+      "reason": "no_sample"
+    },
+    {
+      "event": "submission_intent",
+      "key": "imara-attester-1",
+      "command": [
+        "/home/runner/work/_temp/imara-bin/gnokey",
+        "maketx",
+        "call",
+        "-home",
+        "/home/runner/work/_temp/imara-attester-48969238026-1/keybase",
+        "-insecure-password-stdin",
+        "-pkgpath",
+        "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3",
+        "-func",
+        "Submit",
+        "-args",
+        "GNOT/USD",
+        "-args",
+        "4321559",
+        "-gas-fee",
+        "25000ugnot",
+        "-gas-wanted",
+        "20000000",
+        "-max-deposit",
+        "600000ugnot",
+        "-simulate",
+        "skip",
+        "-chainid",
+        "onyx-1",
+        "-remote",
+        "https://rpc.onyx.testnets.gno.land:443",
+        "-broadcast",
+        "imara-attester-1"
+      ],
+      "gas_fee_ugnot": 25000,
+      "gas_wanted": 20000000,
+      "max_deposit_ugnot": 600000
+    },
+    {
+      "event": "submit",
+      "key": "imara-attester-1",
+      "price_8_decimals": 4321559,
+      "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   10943348\nHEIGHT:     1805188\nSTORAGE DELTA:  3113 bytes\nSTORAGE FEE:    311300ugnot\nTOTAL TX COST:  336300ugnot\nEVENTS:     [{\"bytes_delta\":3113,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":311300},\"pkg_path\":\"gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3\"}]\nINFO:       \nTX HASH:    nLlQOM0jWr6Nyj+PhpAz683Ri/XCugM9eEfOLZeoVVo=\n",
+      "tx_hash": "nLlQOM0jWr6Nyj+PhpAz683Ri/XCugM9eEfOLZeoVVo=",
+      "exit_code": 0
+    },
+    {
+      "event": "submission_intent",
+      "key": "imara-attester-2",
+      "command": [
+        "/home/runner/work/_temp/imara-bin/gnokey",
+        "maketx",
+        "call",
+        "-home",
+        "/home/runner/work/_temp/imara-attester-48969238026-1/keybase",
+        "-insecure-password-stdin",
+        "-pkgpath",
+        "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3",
+        "-func",
+        "Submit",
+        "-args",
+        "GNOT/USD",
+        "-args",
+        "4321559",
+        "-gas-fee",
+        "25000ugnot",
+        "-gas-wanted",
+        "20000000",
+        "-max-deposit",
+        "600000ugnot",
+        "-simulate",
+        "skip",
+        "-chainid",
+        "onyx-1",
+        "-remote",
+        "https://rpc.onyx.testnets.gno.land:443",
+        "-broadcast",
+        "imara-attester-2"
+      ],
+      "gas_fee_ugnot": 25000,
+      "gas_wanted": 20000000,
+      "max_deposit_ugnot": 600000
+    },
+    {
+      "event": "submit",
+      "key": "imara-attester-2",
+      "price_8_decimals": 4321559,
+      "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   11244287\nHEIGHT:     1805189\nSTORAGE DELTA:  3113 bytes\nSTORAGE FEE:    311300ugnot\nTOTAL TX COST:  336300ugnot\nEVENTS:     [{\"bytes_delta\":3113,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":311300},\"pkg_path\":\"gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3\"}]\nINFO:       \nTX HASH:    15IhtsmuTas8XqadHiDPtkJV7nul3F8M4O8dvdBxzVk=\n",
+      "tx_hash": "15IhtsmuTas8XqadHiDPtkJV7nul3F8M4O8dvdBxzVk=",
+      "exit_code": 0
+    },
+    {
+      "event": "submission_intent",
+      "key": "imara-attester-3",
+      "command": [
+        "/home/runner/work/_temp/imara-bin/gnokey",
+        "maketx",
+        "call",
+        "-home",
+        "/home/runner/work/_temp/imara-attester-48969238026-1/keybase",
+        "-insecure-password-stdin",
+        "-pkgpath",
+        "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3",
+        "-func",
+        "Submit",
+        "-args",
+        "GNOT/USD",
+        "-args",
+        "4321559",
+        "-gas-fee",
+        "25000ugnot",
+        "-gas-wanted",
+        "20000000",
+        "-max-deposit",
+        "600000ugnot",
+        "-simulate",
+        "skip",
+        "-chainid",
+        "onyx-1",
+        "-remote",
+        "https://rpc.onyx.testnets.gno.land:443",
+        "-broadcast",
+        "imara-attester-3"
+      ],
+      "gas_fee_ugnot": 25000,
+      "gas_wanted": 20000000,
+      "max_deposit_ugnot": 600000
+    },
+    {
+      "event": "submit",
+      "key": "imara-attester-3",
+      "price_8_decimals": 4321559,
+      "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   15120741\nHEIGHT:     1805190\nSTORAGE DELTA:  5128 bytes\nSTORAGE FEE:    512800ugnot\nTOTAL TX COST:  537800ugnot\nEVENTS:     [{\"bytes_delta\":5128,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":512800},\"pkg_path\":\"gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3\"}]\nINFO:       \nTX HASH:    cSn2NDrFWpszB0ik1QnEMSxQ3V+aidFUqMTFfNLju74=\n",
+      "tx_hash": "cSn2NDrFWpszB0ik1QnEMSxQ3V+aidFUqMTFfNLju74=",
+      "exit_code": 0
+    },
+    {
+      "event": "oracle_result",
+      "get_price": "(4321559 int64)\n(3 int)\n(true bool)",
+      "observed_height": 1805190,
+      "submissions": {
+        "g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun": {
+          "price": 4321559,
+          "height": 1805189,
+          "stake": 10000000
+        },
+        "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk": {
+          "price": 4321559,
+          "height": 1805188,
+          "stake": 10000000
+        }
+      }
+    },
+    {
+      "event": "refused",
+      "reason": "imara-attester-3: expected attestation missing from fresh submissions"
+    }
+  ],
+  "submissions": [
+    {
+      "key": "imara-attester-1",
+      "price_8_decimals": 4321559,
+      "hash_base64": "nLlQOM0jWr6Nyj+PhpAz683Ri/XCugM9eEfOLZeoVVo=",
+      "hash_hex": "9cb95038cd235abe8dca3f8f869033ebcdd18bf5c2ba033d7847ce2d97a8555a",
+      "height": 1805188,
+      "gas_used": 10943348,
+      "storage_fee_ugnot": 311300,
+      "total_cost_ugnot": 336300,
+      "exit_code": 0
+    },
+    {
+      "key": "imara-attester-2",
+      "price_8_decimals": 4321559,
+      "hash_base64": "15IhtsmuTas8XqadHiDPtkJV7nul3F8M4O8dvdBxzVk=",
+      "hash_hex": "d79221b6c9ae4dab3c5ea69d1e20cfb64255ee7ba5dc5f0ce0ef1dbdd071cd59",
+      "height": 1805189,
+      "gas_used": 11244287,
+      "storage_fee_ugnot": 311300,
+      "total_cost_ugnot": 336300,
+      "exit_code": 0
+    },
+    {
+      "key": "imara-attester-3",
+      "price_8_decimals": 4321559,
+      "hash_base64": "cSn2NDrFWpszB0ik1QnEMSxQ3V+aidFUqMTFfNLju74=",
+      "hash_hex": "7129f6343ac55a9b330748a4d509c4312c50dd5f9a89d154a8c4c57cd2e3bbbe",
+      "height": 1805190,
+      "gas_used": 15120741,
+      "storage_fee_ugnot": 512800,
+      "total_cost_ugnot": 537800,
+      "exit_code": 0
+    }
+  ],
+  "confirmed_posts": 3,
+  "post_decisions": [
+    {
+      "event": "posting_decision",
+      "key": "imara-attester-1",
+      "address": "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk",
+      "market_price": 4321559,
+      "observed_height": 1805187,
+      "sample_price": null,
+      "sample_height": null,
+      "age_blocks": null,
+      "move_bps": null,
+      "decision": "post",
+      "reason": "no_sample"
+    },
+    {
+      "event": "posting_decision",
+      "key": "imara-attester-2",
+      "address": "g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun",
+      "market_price": 4321559,
+      "observed_height": 1805187,
+      "sample_price": null,
+      "sample_height": null,
+      "age_blocks": null,
+      "move_bps": null,
+      "decision": "post",
+      "reason": "no_sample"
+    },
+    {
+      "event": "posting_decision",
+      "key": "imara-attester-3",
+      "address": "g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p",
+      "market_price": 4321559,
+      "observed_height": 1805187,
+      "sample_price": null,
+      "sample_height": null,
+      "age_blocks": null,
+      "move_bps": null,
+      "decision": "post",
+      "reason": "no_sample"
+    }
+  ],
+  "total_measured_ugnot": 1210400,
+  "no_submission_intent": false
+}

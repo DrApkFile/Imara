@@ -380,3 +380,43 @@ INFO:
 TX HASH:    n5E3E/kLish/tj2vb5F+vxYYWIRDakLDXYrQu+Lh++Y=
 PKGPATH:    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/rehearsal/oracle/v1
 ```
+
+
+## 2026-12-12 — MN1 Onyx rehearsal and external trigger checkpoint
+
+Network: onyx-1 only. The successful oracle addpkg above submitted an inert
+package; at16:08 UTC it still reported pending package approval. The deploy
+used13,547,043 gas and0.025 GNOT fee, with a2 GNOT maximum deposit. Activation
+storage charge is **—**, and no oracle price posts or protocol operations are
+claimed for that realm.
+
+Separate throwaway rehearsal attesters were funded from imara-dev:
+
+|Step|Height|Hash (base64)|Transferred GNOT|Fee GNOT|Gas used|
+|---|---:|---|---:|---:|---:|
+|fund-1|1805516|`ZVLKxWl1gOBBBtFTiRHc733Bts9ff5gon7mMepAFOmY=`|0.25|0.0025|1,238,028|
+|fund-2|1805526|`uNRn5UST3752CP5h8pCDrubvl2NS6AZRGPWYwLZB8qs=`|0.25|0.0025|1,238,028|
+|fund-3|1805539|`kZNoKa3XiByM/KuG4CmsVYA2x4SrImK9m0FcschWkCs=`|0.25|0.0025|1,238,028|
+
+All three sends succeeded; total0.75 GNOT transferred and0.0075 fees. The
+initial1M-gas attempt was refused during simulation with height0 and no hash;
+its failed log is retained. Exact public commands/receipts are in
+[mn1/receipts.jsonl](mn1/receipts.jsonl). Private keys and signing journals
+remain outside the repo. Do not repeat these confirmed funding/addpkg steps.
+
+The external trigger observation set through the16:07 UTC round contains27
+confirmed Clarion market posts,13.372800 testnet GNOT actual gas plus storage.
+Every run and hash is listed in [external-trigger/RUNS.md](external-trigger/RUNS.md).
+The final16:07:25 Vercel capture showed a fresh three-attester price, but
+intermittent RPC timeouts prevented a continuous healthy hour locally and from
+a separate GitHub runner. Three consecutive dispatches returned204; the third
+attester preflight failed without submitting. Full result, screenshots, actual
+costs and remaining blockers: [verification](external-trigger/VERIFICATION.md).
+
+MN1 local tests passed379 Gno cases,193 web unit cases,83 bot cases,3 preparation
+cases,2 tail sanitizer cases and7 Worker cases. Chromium/Firefox/WebKit each
+passed13 hosted scenarios. Mainnet remains hidden pending live package paths.
+No mainnet transaction was signed/broadcast; balance was0 GNOT at16:08 UTC.
+Deploy-only estimate with30% buffer is provisional23 GNOT, or32 GNOT against
+command caps; the startup funding planning target is36 GNOT. Activation storage
+and end-to-end rehearsal measurements are pending approval, not fabricated.

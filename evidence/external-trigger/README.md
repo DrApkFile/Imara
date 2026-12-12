@@ -39,3 +39,14 @@ https://developers.cloudflare.com/workers/runtime-apis/request/.
 
 The hour observation is ongoing; failed initial samples are retained, and the
 healthy-hour clock starts only at the first actual healthy Vercel oracle read.
+
+
+## Final checkpoint
+
+See [VERIFICATION.md](VERIFICATION.md) for actual outcomes and remaining blockers.
+Three consecutive Cloudflare dispatches returned204; the third attester round
+refused on RPC timeouts. The independent90-minute Vercel observation did not
+achieve one continuous healthy hour. Final real Vercel screenshots show an
+available three-attester price.25 completed runs contain27 confirmed posts,
+13.372800 GNOT actual cost. MN1 code/tests and guarded runbook are complete;
+the Onyx rehearsal oracle is still inert awaiting package approval.

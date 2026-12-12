@@ -1,0 +1,118 @@
+{
+  "conclusion": "failure",
+  "createdAt": "2026-12-12T13:52:58Z",
+  "databaseId": 48982167682,
+  "displayTitle": "Onyx attesters \u00b7 local-backup \u00b7 2026-12-12T13:52:56.702930+00:00",
+  "event": "workflow_dispatch",
+  "headSha": "83c1a2b36662f307be35a157533be9bd0827f5b2",
+  "status": "completed",
+  "updatedAt": "2026-12-12T13:54:51Z",
+  "events": [
+    {
+      "event": "trigger",
+      "source": "local-backup",
+      "requested_at": "2026-12-12T13:52:56.702930+00:00",
+      "run_id": "48982167682",
+      "actual_at": "2026-12-12T13:53:06.698366+00:00"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\")",
+      "attempt": 1,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun\")",
+      "attempt": 1,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "chain status",
+      "attempt": 1,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetParams()",
+      "attempt": 1,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p\")",
+      "attempt": 1,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p\")",
+      "attempt": 2,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetParams()",
+      "attempt": 2,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\")",
+      "attempt": 2,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun\")",
+      "attempt": 2,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "chain status",
+      "attempt": 2,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\")",
+      "attempt": 3,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetParams()",
+      "attempt": 3,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p\")",
+      "attempt": 3,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "chain status",
+      "attempt": 3,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun\")",
+      "attempt": 3,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "refused",
+      "reason": "chain status: Onyx RPC read failed after three attempts"
+    }
+  ],
+  "submissions": [],
+  "confirmed_posts": 0,
+  "post_decisions": [],
+  "total_measured_ugnot": 0,
+  "no_submission_intent": true
+}

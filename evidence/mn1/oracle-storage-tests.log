@@ -1,0 +1,79 @@
+=== RUN   TestOracle_zero_and_one_sample_freeze
+--- PASS: TestOracle_zero_and_one_sample_freeze (0.01s)
+--- GAS:  763967
+=== RUN   TestOracle_two_sample_mean_floors_and_three_sample_median
+--- PASS: TestOracle_two_sample_mean_floors_and_three_sample_median (0.00s)
+--- GAS:  1224138
+=== RUN   TestOracle_one_expired_signer_keeps_two_fresh
+--- PASS: TestOracle_one_expired_signer_keeps_two_fresh (0.00s)
+--- GAS:  1447098
+=== RUN   TestOracle_exact_stale_boundary_and_future_height
+--- PASS: TestOracle_exact_stale_boundary_and_future_height (0.00s)
+--- GAS:  1262118
+=== RUN   TestOracle_overwrite_never_counts_one_signer_twice
+--- PASS: TestOracle_overwrite_never_counts_one_signer_twice (0.00s)
+--- GAS:  953831
+=== RUN   TestOracle_unauthorised_and_indirect_callers_refused
+--- PASS: TestOracle_unauthorised_and_indirect_callers_refused (0.00s)
+--- GAS:  783815
+=== RUN   TestOracle_MsgRun_same_signer_address_is_not_a_user_call
+--- PASS: TestOracle_MsgRun_same_signer_address_is_not_a_user_call (0.00s)
+--- GAS:  705724
+=== RUN   TestOracle_attached_coins_refused
+--- PASS: TestOracle_attached_coins_refused (0.00s)
+--- GAS:  1000427
+=== RUN   TestOracle_price_bounds_symbol_and_height_refused
+--- PASS: TestOracle_price_bounds_symbol_and_height_refused (0.00s)
+--- GAS:  1018272
+=== RUN   TestOracle_unknown_symbol_and_signer_unavailable
+--- PASS: TestOracle_unknown_symbol_and_signer_unavailable (0.00s)
+--- GAS:  932201
+=== RUN   TestOracle_many_posts_keep_exactly_three_records
+--- PASS: TestOracle_many_posts_keep_exactly_three_records (0.45s)
+--- GAS:  74383316
+=== RUN   TestOracle_origin_identity_cannot_forge_the_immediate_signer
+--- PASS: TestOracle_origin_identity_cannot_forge_the_immediate_signer (0.00s)
+--- GAS:  642868
+=== RUN   TestOracle_median_is_independent_of_signer_order
+--- PASS: TestOracle_median_is_independent_of_signer_order (0.02s)
+--- GAS:  5314336
+=== RUN   ./gno/r/imara/oracle/storage_many_filetest.gno
+--- FAIL: ./gno/r/imara/oracle/storage_many_filetest.gno (elapsed: 0.00s, gas: 0)
+unexpected panic: package name "imara_oracle_storage" does not match path element "main"
+output:
+
+stacktrace:
+
+stack:
+goroutine 11 [running]:
+runtime/debug.Stack()
+	/__t/go/1.25.9/x64/src/runtime/debug/stack.go:26 +0x5e
+github.com/gnolang/gno/gnovm/pkg/test.(*TestOptions).runTest.func1()
+	/__w/gno/gno/gnovm/pkg/test/filetest.go:380 +0xd4
+panic({0x119ae60?, 0xc00dc26f40?})
+	/__t/go/1.25.9/x64/src/runtime/panic.go:783 +0x132
+github.com/gnolang/gno/gnovm/pkg/test.(*TestOptions).runTest(0xc0000dbc80, 0xc00d87d188, {0x13288c7, 0x4}, {0xc001083af8, 0x19}, {0xc00955cc00, 0x394, 0x7fa518450908?}, {0x0, ...}, ...)
+	/__w/gno/gno/gnovm/pkg/test/filetest.go:400 +0x1698
+github.com/gnolang/gno/gnovm/pkg/test.(*TestOptions).runFiletest(0xc0000dbc80, {0xc001083af8, 0x19}, {0xc00955cc00, 0x394, 0x400}, {0x168db70, 0xc000e86a20}, 0x0)
+	/__w/gno/gno/gnovm/pkg/test/filetest.go:93 +0x989
+github.com/gnolang/gno/gnovm/pkg/test.Test(0xc001354180, {0xc0010a0c60, 0x14}, 0xc0000dbc80)
+	/__w/gno/gno/gnovm/pkg/test/test.go:441 +0x869
+main.(*testCmd).testPkg.func2()
+	/__w/gno/gno/gnovm/cmd/gno/test.go:463 +0x296
+main.catchPanic({0xc00056d900, 0x47}, {0xc00129cd80, 0x43}, {0x1667e38, 0xc00004bd10}, 0xc00135fe08)
+	/__w/gno/gno/gnovm/cmd/gno/common.go:220 +0x169
+main.(*testCmd).testPkg(0xc0003700a0, 0xc000490700, 0xc0000dbc80, 0xc00054bc50, {0x167b3b0, 0xc000190910})
+	/__w/gno/gno/gnovm/cmd/gno/test.go:443 +0x88f
+main.execTest.func4()
+	/__w/gno/gno/gnovm/cmd/gno/test.go:326 +0x2a5
+sync.(*WaitGroup).Go.func1()
+	/__t/go/1.25.9/x64/src/sync/waitgroup.go:239 +0x4a
+created by sync.(*WaitGroup).Go in goroutine 1
+	/__t/go/1.25.9/x64/src/sync/waitgroup.go:237 +0x73
+
+=== RUN   ./gno/r/imara/oracle/storage_once_filetest.gno
+--- PASS: ./gno/r/imara/oracle/storage_once_filetest.gno (elapsed: 0.07s, gas: 1470196, storage: gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1:+21b)
+./gno/r/imara/oracle/storage_many_filetest.gno failed
+FAIL    ./gno/r/imara/oracle 	5.02s
+FAIL
+FAIL: 0 build errors, 1 test errors

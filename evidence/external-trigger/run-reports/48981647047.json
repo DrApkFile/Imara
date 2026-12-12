@@ -1,0 +1,218 @@
+{
+  "conclusion": "success",
+  "createdAt": "2026-12-12T13:47:27Z",
+  "databaseId": 48981647047,
+  "displayTitle": "Onyx attesters \u00b7 external \u00b7 35",
+  "event": "workflow_dispatch",
+  "headSha": "83c1a2b36662f307be35a157533be9bd0827f5b2",
+  "status": "completed",
+  "updatedAt": "2026-12-12T13:48:48Z",
+  "events": [
+    {
+      "event": "trigger",
+      "source": "external",
+      "requested_at": "",
+      "run_id": "48981647047",
+      "actual_at": "2026-12-12T13:47:34.663458+00:00"
+    },
+    {
+      "event": "gas_runway",
+      "key": "imara-attester-1",
+      "balance_ugnot": 139827700,
+      "days": 1,
+      "fee_ugnot": 25000,
+      "runs_per_day": 216
+    },
+    {
+      "event": "gas_runway",
+      "key": "imara-attester-2",
+      "balance_ugnot": 139826300,
+      "days": 1,
+      "fee_ugnot": 25000,
+      "runs_per_day": 216
+    },
+    {
+      "event": "gas_runway",
+      "key": "imara-attester-3",
+      "balance_ugnot": 138810800,
+      "days": 1,
+      "fee_ugnot": 25000,
+      "runs_per_day": 216
+    },
+    {
+      "event": "provider_quote",
+      "source": "CoinMarketCap",
+      "usd": "0.03949141961088562",
+      "updated_at": "1797083298.215",
+      "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"
+    },
+    {
+      "event": "provider_quote",
+      "source": "CoinGecko",
+      "usd": "0.03936437",
+      "updated_at": "1797083299",
+      "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"
+    },
+    {
+      "event": "provider_quote",
+      "source": "Kraken",
+      "usd": "0.039370000",
+      "updated_at": "1797083084.4712265",
+      "endpoint": "https://api.kraken.com/0/public/Trades?pair=GNOTUSD&count=1"
+    },
+    {
+      "event": "sources",
+      "quotes": [
+        {
+          "source": "CoinGecko",
+          "usd": "0.03936437",
+          "updated_at": "1797083299",
+          "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"
+        },
+        {
+          "source": "CoinMarketCap",
+          "usd": "0.03949141961088562",
+          "updated_at": "1797083298.215",
+          "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"
+        },
+        {
+          "source": "Kraken",
+          "usd": "0.039370000",
+          "updated_at": "1797083084.4712265",
+          "endpoint": "https://api.kraken.com/0/public/Trades?pair=GNOTUSD&count=1"
+        }
+      ],
+      "errors": {}
+    },
+    {
+      "event": "source_filter",
+      "initial_median_usd": "0.039370000",
+      "retained": [
+        "CoinGecko",
+        "CoinMarketCap",
+        "Kraken"
+      ],
+      "dropped": []
+    },
+    {
+      "event": "market_consensus",
+      "median_usd": "0.039370000",
+      "price_8_decimals": 3937000,
+      "divergence_percent": "0.322752811452641055858381600",
+      "rounding": "floor",
+      "fetched_at": 1797083313
+    },
+    {
+      "event": "posting_decision",
+      "key": "imara-attester-1",
+      "address": "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk",
+      "market_price": 3937000,
+      "observed_height": 1807450,
+      "sample_price": 3940385,
+      "sample_height": 1807116,
+      "age_blocks": 334,
+      "move_bps": "8.590531128303452581410192151",
+      "decision": "skip",
+      "reason": "fresh_unchanged"
+    },
+    {
+      "event": "posting_decision",
+      "key": "imara-attester-2",
+      "address": "g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun",
+      "market_price": 3937000,
+      "observed_height": 1807450,
+      "sample_price": 3940385,
+      "sample_height": 1807117,
+      "age_blocks": 333,
+      "move_bps": "8.590531128303452581410192151",
+      "decision": "skip",
+      "reason": "fresh_unchanged"
+    },
+    {
+      "event": "posting_decision",
+      "key": "imara-attester-3",
+      "address": "g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p",
+      "market_price": 3937000,
+      "observed_height": 1807450,
+      "sample_price": 3940385,
+      "sample_height": 1807118,
+      "age_blocks": 332,
+      "move_bps": "8.590531128303452581410192151",
+      "decision": "skip",
+      "reason": "fresh_unchanged"
+    },
+    {
+      "event": "oracle_result",
+      "get_price": "(3940385 int64)\n(3 int)\n(true bool)",
+      "observed_height": 1807450,
+      "submissions": {
+        "g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun": {
+          "price": 3940385,
+          "height": 1807117,
+          "stake": 10000000
+        },
+        "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk": {
+          "price": 3940385,
+          "height": 1807116,
+          "stake": 10000000
+        },
+        "g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p": {
+          "price": 3940385,
+          "height": 1807118,
+          "stake": 10000000
+        }
+      }
+    },
+    {
+      "event": "round_decision",
+      "posts": 0,
+      "skips": 3,
+      "all_skip_cost_ugnot": 0
+    }
+  ],
+  "submissions": [],
+  "confirmed_posts": 0,
+  "post_decisions": [
+    {
+      "event": "posting_decision",
+      "key": "imara-attester-1",
+      "address": "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk",
+      "market_price": 3937000,
+      "observed_height": 1807450,
+      "sample_price": 3940385,
+      "sample_height": 1807116,
+      "age_blocks": 334,
+      "move_bps": "8.590531128303452581410192151",
+      "decision": "skip",
+      "reason": "fresh_unchanged"
+    },
+    {
+      "event": "posting_decision",
+      "key": "imara-attester-2",
+      "address": "g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun",
+      "market_price": 3937000,
+      "observed_height": 1807450,
+      "sample_price": 3940385,
+      "sample_height": 1807117,
+      "age_blocks": 333,
+      "move_bps": "8.590531128303452581410192151",
+      "decision": "skip",
+      "reason": "fresh_unchanged"
+    },
+    {
+      "event": "posting_decision",
+      "key": "imara-attester-3",
+      "address": "g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p",
+      "market_price": 3937000,
+      "observed_height": 1807450,
+      "sample_price": 3940385,
+      "sample_height": 1807118,
+      "age_blocks": 332,
+      "move_bps": "8.590531128303452581410192151",
+      "decision": "skip",
+      "reason": "fresh_unchanged"
+    }
+  ],
+  "total_measured_ugnot": 0,
+  "no_submission_intent": true
+}

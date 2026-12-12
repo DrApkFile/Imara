@@ -272,3 +272,29 @@ The web checks gnoland-1 and exact live metadata for mathx/oracle/protocol befor
 showing Mainnet. Absent/inert paths keep it hidden. No Demo or test faucet is
 shown in mainnet mode. Recompute the budget from actual activation and rehearsal
 receipts before requesting any mainnet deployment approval.
+
+### Final local storage regression check
+
+The final local Gno suite passed379 tests, including13 oracle unit tests plus
+2 serialized-storage filetests and their rehearsal copies. Three initial posts
+produce a21-byte net oracle storage change;300 overwrites produce30 bytes.
+The golden VM storage assertions guard against introducing stored sample
+history. These are local VM net deltas, not Onyx activation charges or claimed
+mainnet gas/storage receipts. Production oracle code remains unchanged from the
+pending Onyx submission. Web lint/build and193 unit tests pass; each of three
+engines passed13 scenarios on the deployed Vercel app.
+
+
+### MN1 final operating checkpoint, 2026-12-12 16:08 UTC
+
+Oracle metadata still reports inert/pending package approver. Therefore real
+market posts to the rehearsal oracle, protocol deployment and ordered protocol
+actions remain pending. No measured activation storage or fully measured final
+deploy budget is claimed. Mainnet imara-dev balance0 GNOT; Onyx219.828254 GNOT.
+No mainnet transaction was signed or broadcast.
+
+The independent GitHub Vercel observer failed the continuous healthy-hour check
+with31 unhealthy samples out of90; final real Vercel screenshots nonetheless
+showed an available three-attester price. This is an RPC operating limitation,
+not evidence of a completed hour. See
+[final evidence](../evidence/external-trigger/VERIFICATION.md).

@@ -1,0 +1,118 @@
+{
+  "conclusion": "failure",
+  "createdAt": "2026-12-12T15:32:04Z",
+  "databaseId": 48991985256,
+  "displayTitle": "Onyx attesters \u00b7 local-backup \u00b7 2026-12-12T15:32:02.160848+00:00",
+  "event": "workflow_dispatch",
+  "headSha": "67a1e2f0e9416ac09c6714e33ff5a0b787067633",
+  "status": "completed",
+  "updatedAt": "2026-12-12T15:33:44Z",
+  "events": [
+    {
+      "event": "trigger",
+      "source": "local-backup",
+      "requested_at": "2026-12-12T15:32:02.160848+00:00",
+      "run_id": "48991985256",
+      "actual_at": "2026-12-12T15:32:14.683215+00:00"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetParams()",
+      "attempt": 1,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\")",
+      "attempt": 1,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p\")",
+      "attempt": 1,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun\")",
+      "attempt": 1,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "chain status",
+      "attempt": 1,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p\")",
+      "attempt": 2,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetParams()",
+      "attempt": 2,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun\")",
+      "attempt": 2,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\")",
+      "attempt": 2,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p\")",
+      "attempt": 3,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetParams()",
+      "attempt": 3,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\")",
+      "attempt": 3,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "chain status",
+      "attempt": 2,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "chain status",
+      "attempt": 3,
+      "reason": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "event": "rpc_read_failed",
+      "request": "GetAttester(\"g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun\")",
+      "attempt": 3,
+      "reason": "The read operation timed out"
+    },
+    {
+      "event": "refused",
+      "reason": "chain status: Onyx RPC read failed after three attempts"
+    }
+  ],
+  "submissions": [],
+  "confirmed_posts": 0,
+  "post_decisions": [],
+  "total_measured_ugnot": 0,
+  "no_submission_intent": true
+}

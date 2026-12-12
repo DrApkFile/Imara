@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-12T14:43:15.203Z",
+  "base": "http://127.0.0.1:5173",
+  "engine": "webkit",
+  "address": "g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf",
+  "checks": [
+    "Fresh funded no-trove address displays zeros; 5 GNOT / 3 IMD correctly fails 150% including fees and reserve",
+    "6 GNOT / 3 IMD enables Open with valid essential data",
+    "Optional savings and aggregate supply failure preserves price, native balance and enabled Open; exact read details shown",
+    "Reload restores demo URL, form and wallet after delayed injection, using GetAccount without another AddEstablish",
+    "URL instance overrides stored preference; drafts are separate by instance",
+    "Earn and Redeem drafts and page paths survive reloads",
+    "Changed address on reload clears remembered connection silently",
+    "Disconnect clears persistence and reload never requests the account",
+    "Confirmed fixture transaction clears its draft, waits past tx height, then refreshes all reads without another submission",
+    "Failed fixture transaction preserves unfinished input and does not clear the draft",
+    "Receipts retain action, amount, failed hash, copy and explorer controls; two entries survive reload for the connected address",
+    "Missing extension on reload waits then clears the flag without a popup or error",
+    "A read pending beyond 60 seconds is never cancelled by automatic refresh; automatic refresh resumes after completion"
+  ],
+  "errors": [
+    "Fetch API cannot load http: /127.0.0.1:5173/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e44656d6f50726963654d6178416765426c6f636b73 due to access control checks."
+  ],
+  "grants": 3,
+  "accounts": 10,
+  "fixtureSigningCalls": 2,
+  "realBroadcasts": 0,
+  "rpc": "Explicit isolated RPC and wallet fixtures; not on-chain transaction evidence"
+}

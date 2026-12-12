@@ -8,8 +8,8 @@ imara-dev stays local and never enters GitHub or Cloudflare. Mainnet GNOT is rea
 ## Current checkpoint
 
 The minimal oracle and mainnet protocol variant are built locally. The full
-Gno run passed375 tests (including generated rehearsal copies), web lint/build
-passed and193 web tests passed. Three preparation safety tests passed. See
+Gno run passed 375 tests (including generated rehearsal copies), web lint/build
+passed and 193 web tests passed. Three preparation safety tests passed. See
 `evidence/mn1/`; later verification entries supersede these initial counts.
 
 The Onyx oracle submission succeeded at height1805481, gas used13,547,043:
@@ -60,13 +60,13 @@ npm --prefix web run build
 npm --prefix web test
 ```
 
-The generator changes only the oracle import/source labels, quorum3→2, mainnet
+The generator changes only the oracle import/source labels, quorum 3→2, mainnet
 Render disclosure/quorum text, corresponding test expectations, local module
 replacement, and adds a real two-signer adapter integration test. All other v2
 files must match byte-for-byte. It never rewrites Onyx v2. The oracle stores
-exactly3 fixed records, overwrites the caller's record, enforces user-call auth
-and zero attached coins, and exposes scalar copies only. Median: middle of3,
-floor mean of2, unavailable below quorum or after900 blocks.
+exactly 3 fixed records, overwrites the caller's record, enforces user-call auth
+and zero attached coins, and exposes scalar copies only. Median: middle of 3,
+floor mean of 2, unavailable below quorum or after 900 blocks.
 
 Do not run a new build over a package directory after reviewing its digest.
 Record file digests, Gno version and commit before seeking deployment approval.
@@ -98,7 +98,7 @@ Every funding/call command and amount must be shown before its step. The plan
 locks100 GNOT and borrows2 IMD only with a fresh price validating150% MCR,
 deposits0.5 IMD to each vault, withdraws all received sIMD shares, and redeems
 0.01 IMD, leaving2 IMD net debt. Each planned protocol call requests30M gas,
-0.0375 GNOT fee and1 GNOT maximum storage. If simulation needs more, show revised
+0.0375 GNOT fee and 1 GNOT maximum storage. If simulation needs more, show revised
 caps first; do not silently raise them. Refresh only with newly fetched market
 quorum if the900-block window expires while waiting for activation.
 
@@ -150,10 +150,10 @@ gnokey maketx addpkg -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwd
 ```
 
 Wait for activation. Verify fixed addresses against committed config, GetPrice
-initially unavailable with0 samples and no exposed setter. GetAttestation must
+initially unavailable with 0 samples and no exposed setter. GetAttestation must
 return scalar zero/unset records. Fund new signers only after separate approval;
 then post market quorum with separate exact-command approval per post. Verify
-2-of-3 and3-of-3 actual results. Never copy a rehearsed or hand-entered price.
+2-of-3 and 3-of-3 actual results. Never copy a rehearsed or hand-entered price.
 
 Protocol:200M gas,0.25 GNOT fee,20 GNOT storage, maximum20.25 total:
 
@@ -161,7 +161,7 @@ Protocol:200M gas,0.25 GNOT fee,20 GNOT storage, maximum20.25 total:
 gnokey maketx addpkg -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2 -pkgdir ./gno/r/imara/mainnet -gas-fee 250000ugnot -gas-wanted 200000000 -max-deposit 20000000ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
 ```
 
-After activation verify parameters/quorum2, OraclePrice source, registry key,
+After activation verify parameters/quorum 2, OraclePrice source, registry key,
 zero initial supply/debt/custody, no Demo admin action, and all Render pages.
 Record both submission and activation heights/charges, with network-qualified
 hashes. No mainnet OpenTrove or other funded protocol action is authorized here.
@@ -175,9 +175,12 @@ command before asking yes, as in this exact first-key proposal:
 
 ```sh
 gnokey maketx send -to g1nvjgkpzak2kuc732zehp9zs9jczc288q9lprur -send 1000000ugnot -gas-wanted 2000000 -gas-fee 2500ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+gnokey maketx send -to g1wtew5qxgqzt99qspldctzlk4y8mkmzv9dla677 -send 1000000ugnot -gas-wanted 2000000 -gas-fee 2500ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+gnokey maketx send -to g16zdeexk6qhtc5vp9vuwh5sjyx6nlw8l7ckgal5 -send 1000000ugnot -gas-wanted 2000000 -gas-fee 2500ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
 ```
 
-Keys2/3 use exactly their table addresses and require their own reviewed commands.
+Each command above requires its own explicit yes after review. Its maximum
+native cost is 1.0025 GNOT: 1 GNOT sent plus the offered 0.0025 GNOT fee.
 One GNOT is a startup allowance, not a judging-period runway guarantee. Recompute
 coverage from measured first-post/overwrite costs, actual mainnet block cadence,
 market deviation and intended operating window before further funding.
@@ -189,15 +192,20 @@ python3 scripts/mainnet/oracle-plan.py mainnet
 This command is read-only, pinned to gnoland-1 and the new oracle, verifies the
 chain and each signer's own sample, fetches current CoinGecko/CoinMarketCap/
 Kraken quotes, excludes stale/down/outlier providers, requires at least2 fresh
-providers within3% of the median and floors to8 decimals. It prints proposed
+providers within 3% of the median and floors to 8 decimals. It prints proposed
 commands only when age≥450 blocks or price movement≥0.5%; all skips cost zero.
 Its mainnet mode rejects both signing switches. Keys remain local; nothing is
 added to GitHub Secrets. An unattended mainnet posting policy is a separate
 approval, not inherited from the Onyx schedule.
 
+An approved price command expires with its source evidence: never execute it
+after the 120-second batch limit or with stale source timestamps. If approval
+arrives later, fetch again, show the new exact command and wait for a new yes.
+Approval of an old literal price never authorizes inventing or reusing a price.
+
 Measure mainnet block time before choosing polling minutes. Keep three samples
-fresh so one missing key still leaves quorum2; never let an aggregate hide an
-expired signer. Re-fetch quotes after120 seconds. Preserve and reconcile unknown
+fresh so one missing key still leaves quorum 2; never let an aggregate hide an
+expired signer. Re-fetch quotes after 120 seconds. Preserve and reconcile unknown
 outcomes; no automatic broadcast retry. Each future printed Submit command
 currently offers20M gas/0.025 GNOT fee/max0.1 storage, pending the real rehearsal
 measurements and later mainnet approval.
@@ -207,10 +215,21 @@ measurements and later mainnet approval.
 The app checks the mainnet chain and exact `live` metadata for all three paths.
 Only then does Mainnet appear alongside Onyx Live/Demo. Selection uses
 `?network=mainnet&instance=live`, RPC routes pinned to mainnet, gnoland-1 Adena
-requests, separate wallet/draft/activity persistence, oracle quorum2 and the
+requests, separate wallet/draft/activity persistence, oracle quorum 2 and the
 actual scalar attestation API. Mainnet exposes no Demo toggle or test faucet
 strip. Onyx remains available. Deploying the web does not deploy a realm.
 
 After mainnet is live, perform read-only Vercel checks for source/quorum/network,
 URLs/reload, fresh no-trove account and mobile layout before any separately
 approved real-money wallet transaction. Until then the option stays hidden.
+
+### Final local storage regression check
+
+The final local Gno suite passed 379 tests, including13 oracle unit tests plus
+2 serialized-storage filetests and their rehearsal copies. Three initial posts
+produce a 21-byte net oracle storage change;300 overwrites produce30 bytes.
+The golden VM storage assertions guard against introducing stored sample
+history. These are local VM net deltas, not Onyx activation charges or claimed
+mainnet gas/storage receipts. Production oracle code remains unchanged from the
+pending Onyx submission. Web lint/build and 193 unit tests pass; each of three
+engines passed 13 scenarios on the deployed Vercel app.
