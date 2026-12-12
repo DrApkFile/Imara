@@ -1,0 +1,201 @@
+{
+  "at": "2026-12-12T03:46:06.012280+00:00",
+  "source": "https://rpc.gno.land:443/genesis",
+  "selection": "chain metadata and scalar parameter fields only; balances/tx bodies not retained",
+  "values": {
+    "result.genesis.genesis_time": [
+      "2026-09-12T15:00:00Z"
+    ],
+    "result.genesis.chain_id": [
+      "gnoland-1"
+    ],
+    "result.genesis.app_state.auth.params.max_memo_bytes": [
+      "65536"
+    ],
+    "result.genesis.app_state.auth.params.tx_sig_limit": [
+      "7"
+    ],
+    "result.genesis.app_state.auth.params.tx_size_cost_per_byte": [
+      "10"
+    ],
+    "result.genesis.app_state.auth.params.sig_verify_cost_ed25519": [
+      "590"
+    ],
+    "result.genesis.app_state.auth.params.sig_verify_cost_secp256k1": [
+      "1000"
+    ],
+    "result.genesis.app_state.auth.params.gas_price_change_compressor": [
+      "10"
+    ],
+    "result.genesis.app_state.auth.params.target_gas_ratio": [
+      "70"
+    ],
+    "result.genesis.app_state.auth.params.initial_gasprice.gas": [
+      "1000"
+    ],
+    "result.genesis.app_state.auth.params.initial_gasprice.price": [
+      "1ugnot"
+    ],
+    "result.genesis.app_state.auth.params.unrestricted_addrs.item": [
+      "g1ugke9x9ylrlex0lxcgw7eu0mdftvcrgglru0l0",
+      "g1j3et7juxr3npgdll3lml3mpv0y6m49rztjnf76",
+      "g1x7tm26g9wj84cmg3cs74uwf3g9lqj4mjp6gax3",
+      "g10gjvutg825d5yqp32ej3qc25hddhtthzspwaap",
+      "g10x3w7fngeecx3jaq45gslypwnkalx0d9kl756g",
+      "g1279zrl88kuzjz5u8huzmulky9e3akqwaz0dt8e",
+      "g12sqtlpu4ga0an2wny80v975y8dgajelrvyp2pe",
+      "g12uucufc8g0vhqx92u6sjuyslx2vz97k0mhq6jd",
+      "g13enw4ph4jwh2mqv07pxcsesyam5605cydps77n",
+      "g13hsacd5wjejd9r4p7gp49psyl5w3jqw0x35cxj",
+      "g13wq3f03zty8xahfa0axwj4kpc9mrkv8ldcrcwd",
+      "g140knwp8w2kxj4f6skeuk60edwmphwwwxcs6eyx",
+      "g14hra7c6mxz587qj7cygvk3jkm7l8h8knzh5dcq",
+      "g14rzzradg2dne6v2k80265l6qglql9edf6tpnmm",
+      "g15a0600yc9pf2cjtx80g3lzhm99yl55zyuvwkjj",
+      "g16negggxcs5ad93z6f2tvpfnyz6nnydsktslp08",
+      "g16wg82skmtjvey8fr9ega27cvhux2wtmh7nnae9",
+      "g16wk2gntl7vma7qdt9zjt85xewfcer4rg3wpwd2",
+      "g173q2lr9gft7p6q2rs8nue7j7frfqdr4t32h5zj",
+      "g1747t5m2f08plqjlrjk2q0qld7465hxz8gkx59c",
+      "g174ts84rks5x97pk2kxnfjmmaenmj6azjua9kg7",
+      "g178gkc44jq4zyjgy2ssttn5jpzxjreltzxqg6k9",
+      "g18c0grhdx96lw2u5t9qchl390n5weu9znkwf5vm",
+      "g18kes28qn3nz9kmlluqvpvc85999d98cenyly47",
+      "g18u7yz0gm3y0gaqnwgw788e2e7qc4k2stz4tgq9",
+      "g19vtc43w5tzf3k87uvy78rtvatxc8x29xven3hs",
+      "g1aq4j6gz0tcj039nn74pdfefgksnqlld0znr4kd",
+      "g1at2h7kdhz2m9lv6azn54mwu4wl95k94wu90uwj",
+      "g1aycf3z9pes3dd64pg2rzpmlfpj38tu3f370z5m",
+      "g1ayy8knfdhepp2rws2m8kq5jzjm67fsyl363kch",
+      "g1c3th4jzxrmpdn23xv4taewf064jvpsrpl205ru",
+      "g1c4cqfp4y66q67ydswnrefw7lugdsyrgfxeazpt",
+      "g1cc48d8fju7n5fjja05qhgzdsva0cczf3l8t029",
+      "g1cw4d6ayhdfk2wclvy8fvxff26l8naddqgmnpkl",
+      "g1czl7cxq2j74tuaj56zvwyqupdf4rr6tjdza9as",
+      "g1da4xpgse3fklgll7nxvg8ly68vdm65adn4juqe",
+      "g1duskj02k4fh7gll2a0vef4xl22sty4u8ky93xe",
+      "g1e3ded8a735au6z2845rvaqhnh42796xcesg09k",
+      "g1ee57d33pcjdcwd0q09kxx6m74parvmg7na9l63",
+      "g1eefgyzuf473pa57260h6s3cuxwd43zf5p4yw3y",
+      "g1f95dmun7ldnyzymrja6qjy063nfug0kzr63l7c",
+      "g1flu5w6ky2kxa9r5j3kuy2wxn0e2x3zkpr8mw0l",
+      "g1h28spejsk5glykd7e54c2mzrnc8hqjhf6whnea",
+      "g1hfddsq82tawt6df4eejn0sh2d73v0ac8thdgaj",
+      "g1hk900ewcwc9wfkn5ryc5t3ucjrupx7uhufraxa",
+      "g1hpgfqn2ksz40ss70kt4y8lrqd5zgv4n29tyfd4",
+      "g1k226pr4ezdupppfx9x55erlxsveygvwm5vyu5l",
+      "g1kdyd4tvl0ced64pv0te66p52uhrp9z75u870v4",
+      "g1lpp5uuxkdteg5w3gvv0uyzt20w398lsrpr35l8",
+      "g1lsk2ve47zl7260zefryx2842f5fesgvwss2xw0",
+      "g1me5pu82zl5pfgt3g0t7wznvzqgycx76udsrw8j",
+      "g1mftyvps4cgcwygwg2jat6vcadscpe83t7e6cjf",
+      "g1mrhcvzkaslq2n8ph4wtf78g85jgv6xe6tyjv8w",
+      "g1n3mhyp9fvcmuu8l0q8qvjy07x0rql8q4vp3utp",
+      "g1nhh5ylfew99tj60zkus8qqrulxu8fgwe8afls7",
+      "g1njefr6rmzp8f7x33kwgqxqmd2hhlezatvnrmqp",
+      "g1nvq7z47z0kr92d4n6rz74dzr75d69guqs56mxd",
+      "g1p6wjkgpyfzp5epxk9zkf7wq7ual6mk0sqn9kq6",
+      "g1p824ept88e349z7tak2nwznjdyn6wpckug77kl",
+      "g1pgau0y96k6y2j2493rmq0f290vwj8ekxl2uamy",
+      "g1pp6rhcqgeag6vd5swugznclk49284kxuhx6qq6",
+      "g1q4gm7fpmtjur2659mvnh7cavk5uz9mx30dpu8q",
+      "g1qenjcqhqctxcdjrtjgnf6sewgjs74f4xtvmqe0",
+      "g1quy52dmn6ggckveyxxngw8khkycq6atm6f4tr5",
+      "g1r44nngjxzwan22t0s7ta3lp4amn756aksyd8tn",
+      "g1rphzpk58kn0nqpgu8k8apaq2ftzgpsgql8wjr0",
+      "g1ruk4r4k87e08mz6z5jd3g698yhak5ygc3yjvvn",
+      "g1s5uydewcz2sch8ev5qr0u2fhhe5mkrlpdg2km4",
+      "g1sdaa2huuc9xph7033la63k6l7w4zazfde8ll5g",
+      "g1sn2hpzc7d3jq74d5ctsp402qeqvjs4qxrwxknm",
+      "g1syeqptfl0p0g6rqaw6g6erq03u8fn2vlhc4wqm",
+      "g1ta6leew26kkscrjw7eshpmz90jdj2vw9hnx5yz",
+      "g1tg9f7xd9e4fw66y2y8srzzxys940ys2xsjp2wn",
+      "g1up8qmhmw0crhp420zvregw5ntt2f77kxw3nss7",
+      "g1wndh22wyg7yqd702qwk6xvzgky2u5c79t997un",
+      "g1ww03h6sng0u6j72ee9s6hlt7j2actjx936l5z9",
+      "g1xty8z6ea5fy5y8fz3hr67ka36kzrm35snt72u3",
+      "g1y07l2xj0m0dd0dywe2ny8c2wg0mnzwaftssh6n",
+      "g1yda3v4gspsv97z9z2dde5fyzwuddkxjgg3e9jx",
+      "g1z89utvygweg5l56fsk8ak7t6hh88fd0a8kdeyv",
+      "g1zdqp8z0rlc340rfc7g4dpdr0sspylat5gug9ch",
+      "g1zlk4m02g52vq387lhf9tdcjuu4t2sffuajkdut",
+      "g138f8fawcn5xuurg4x9v7a3n3zcwwhl3ekdcy7w",
+      "g15zetuthld0er5jrm3xtx3u4ucssjvd3ylmvce3",
+      "g1arpgqtq9q3emx6mfhuz7xuwd6qptcwynedzlk2",
+      "g1ayzkvh7dlmkqet9ccyfgkxmeg36f2sjj82w7sm",
+      "g1ct00m8t88chjcfaysafhsk9fdz43qyr9d2tccd",
+      "g1kyav8rjkcxfmjrw9n8end8emazcxhhtauhx8eu",
+      "g1qv3dqyw46fut94z9t90jka58saw2e7l99nzqtr",
+      "g1sm2t7za0ccyheep280ne4g2rtkz5wyj48nq3u3",
+      "g1vpekenc72l8d05nu5n0ym0v5za05fz80yepdpq"
+    ],
+    "result.genesis.app_state.auth.params.fee_collector": [
+      "g17xpfvakm2amg962yls6f84z3kell8c5lr9lr2e"
+    ],
+    "result.genesis.app_state.bank.params.restricted_denoms.item": [
+      "ugnot"
+    ],
+    "result.genesis.app_state.vm.params.sysnames_pkgpath": [
+      "gno.land/r/sys/names"
+    ],
+    "result.genesis.app_state.vm.params.syscla_pkgpath": [
+      "gno.land/r/sys/cla"
+    ],
+    "result.genesis.app_state.vm.params.chain_domain": [
+      "gno.land"
+    ],
+    "result.genesis.app_state.vm.params.default_deposit": [
+      "100000000ugnot"
+    ],
+    "result.genesis.app_state.vm.params.storage_price": [
+      "100ugnot"
+    ],
+    "result.genesis.app_state.vm.params.storage_fee_collector": [
+      "g1c9stkafpvcwez2efq3qtfuezw4zpaux3tvxggk"
+    ],
+    "result.genesis.app_state.vm.params.min_get_read_depth_100": [
+      "100"
+    ],
+    "result.genesis.app_state.vm.params.min_set_read_depth_100": [
+      "200"
+    ],
+    "result.genesis.app_state.vm.params.min_write_depth_100": [
+      "540"
+    ],
+    "result.genesis.app_state.vm.params.fixed_get_read_depth_100": [
+      "100"
+    ],
+    "result.genesis.app_state.vm.params.fixed_set_read_depth_100": [
+      "200"
+    ],
+    "result.genesis.app_state.vm.params.fixed_write_depth_100": [
+      "540"
+    ],
+    "result.genesis.app_state.vm.params.iter_next_cost_flat": [
+      "1000"
+    ],
+    "result.genesis.app_state.vm.params.preprocess_gas_per_byte": [
+      "1250"
+    ],
+    "result.genesis.app_state.vm.params.code_submission_policy": [
+      "inert"
+    ],
+    "result.genesis.app_state.vm.params.code_submitters": [
+      null
+    ],
+    "result.genesis.app_state.vm.params.pkg_approvers.item": [
+      "g1yaaa6rcp4ew5yjzdj4yms596wx2dtrj3a86704"
+    ],
+    "result.genesis.app_state.vm.params.run_submitters.item": [
+      "g1aeddlftlfk27ret5rf750d7w5dume3kcsm8r8m"
+    ],
+    "result.genesis.app_state.vm.params.inert_submission_charge": [
+      ""
+    ],
+    "result.genesis.app_state.vm.params.inert_charge_collector": [
+      "g1fgj3pu3rd7myc5hdk9q4wql8s96us5zqsyftw5"
+    ]
+  },
+  "error": "IncompleteRead(5624 bytes read)",
+  "complete": false
+}

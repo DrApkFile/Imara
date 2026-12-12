@@ -258,3 +258,33 @@ headers, to the existing Onyx RPC; mirror them in Vite development/preview.
 No broadcast endpoint, key, credential, fabricated response or alternative chain
 is introduced. Adena networkInfo remains the canonical Onyx RPC. Preserve the
 failed deployed screenshot/trace and verify the corrected deployment again.
+
+2026-12-12 — User approval: refresh DemoFeed now at the explicitly labelled $1
+Demo price and automate its refresh during the same approved Onyx windows.
+Replace the old whole-batch pairwise price guard with the requested median rule:
+attempt at least three independent GNOT market providers concurrently, discard
+stale/unavailable sources, take their median, drop quotes more than 3% from it,
+then require at least two distinct remaining sources within 3% of the published
+median. Log all quotes, failures and dropped sources. Never accept a single
+source, stored price or a hand-entered Clarion price. A provider outage may leave
+two agreeing fresh providers. CryptoCompare currently returns HTTP 401 without
+a subscription; do not fabricate a quote or treat GNO (Gnosis) as GNOT.
+
+The requested 15–20 minute scheduling-delay allowance supersedes the 45-minute
+cadence: use 30 minutes (48 rounds/day/key, maximum 30 GNOT/day/key at the
+existing 0.625 GNOT cap). Keep the December 16 13:00 UTC cutoff and December
+17–18 fallback unchanged. GitHub scheduling remains best effort; record actual
+scheduled starts rather than treating a configured cron as executed evidence.
+Recalculate funding before moving funds. Demo failure must not prevent the
+market round, and market refusal must not prevent an approved Demo refresh.
+
+2026-12-12 — MN0: mainnet is now required by the hackathon per the user.
+Authorize public READS and a written reality check/design only, recorded in
+MAINNET.md. Mainnet gnoland-1 / https://rpc.gno.land:443; future deployer is
+imara-dev, g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh. Every mainnet broadcast
+requires showing its exact command, gas and maximum storage deposit and then
+waiting for the user's explicit yes. No mainnet broadcast, oracle implementation
+or protocol build is authorized by MN0. Existing Onyx deployments remain as-is.
+The proposed mainnet 2-of-3 oracle needs a separately reviewed mainnet quorum
+configuration: existing v2 requires three, so an import change alone cannot make
+a two-attester result acceptable. Do not misreport two samples as three.

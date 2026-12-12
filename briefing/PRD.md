@@ -65,30 +65,32 @@ Parameters are constants in code. There is no admin setter in the live instance.
 `type PriceSource interface { Price() (price uint64, ok bool, source string) }`
 - Live instance: Clarion v3 `GetPrice("GNOT/USD")`; ok only if Clarion ok, attesters ≥ 3,
   price in sane range.
-- Attester operations (testnet): the Imara team runs three Clarion attesters. Every bot run
-  fetches fresh real GNOT/USD prices from at least two public providers (CoinGecko,
-  CoinMarketCap, plus Kraken when reachable and fresh), validates asset identities and
-  update timestamps, and refuses fewer than two or a spread above 3% of the lower price.
-  Source age ≤300 seconds; median converted to 8 decimals by flooring; no stored-price
-  fallback. Each of the three keys submits the median. The 45-minute GitHub workflow
-  runs from the user's 2026-12-11 21:47 UTC approval until 2026-12-16 13:00 UTC,
-  then pauses. The reduced Onyx fallback window is 2026-12-17 12:00 UTC through
-  2026-12-19 00:00 UTC (December 17–18). Both automatic and dispatched runs refuse
-  submissions outside these windows, including a per-submission cutoff check.
-  It restores mnemonic Secrets into a temporary keybase and removes it on every exit.
-  Read-only RPC requests retry up to three times with backoff; preflight reads run
-  concurrently. No unknown transaction broadcast is automatically retried.
-  Final judging targets mainnet per the user's December 11 update; these attester
-  windows and funds are testnet-only. No mainnet deployment is part of this task.
-  Budget at most 0.625 GNOT/call (0.025 gas + enforced 0.6 storage cap), 32 calls/day:
-  20 GNOT/day/key, 60 total. Fund 149 primary rounds + 48 fallback rounds + one day
-  of reserve (32 rounds): 143.125 GNOT/key. Funding transfers are additional.
-  Below one day of estimated fees (20 GNOT),
-  funded keys still submit and the run exits nonzero after verification. Only an
-  individual key unable to pay its own gas/actual storage deposit is skipped; funded
-  keys continue. Storage allowance is capped to that key's balance after gas.
-  Clarion active freshness is read on-chain (900 blocks at M5 verification); it can change
-  under Clarion's own governance. README discloses who controls the testnet attesters.
+- Attester operations (testnet): query at least three independent market providers
+  concurrently (CoinGecko, CoinMarketCap, Kraken; add validated listings when
+  available). Validate GNOT identity and source timestamps (age ≤300 seconds).
+  Median-filter quotes: drop sources more than 3% from the initial median;
+  require at least two distinct retained providers within 3% of the final median.
+  Log every source, price, failure and drop. Floor the median to 8 decimals; no
+  stored-price fallback or manual Clarion price. Each of three keys submits it.
+  Run every 30 minutes from approval until 2026-12-16 13:00 UTC, then pause.
+  Fallback: [2026-12-17 12:00 UTC, 2026-12-19 00:00 UTC), December 17–18 only.
+  Gate dispatched and scheduled runs, key restoration and each submission by
+  these windows. Retry read-only RPC queries three times with backoff, fetch
+  preflight reads concurrently, and never retry an unknown transaction broadcast.
+  Restore Secrets only into an ephemeral keybase and remove it on every exit.
+  Budget ≤0.625 GNOT/call (0.025 gas + 0.6 storage), 48 calls/day/key:
+  30 GNOT/day/key, 90 total/day. One-day low-runway warning is 30 GNOT/key;
+  funded keys still submit before reporting the warning. Skip only an individual
+  key unable to pay its own gas/actual storage; cap storage to its available funds.
+  Recalculate primary/fallback funding from actual balances before transfers.
+  The 900-block freshness interval measured 54m06s on December 11; 30 minutes
+  allows 20 minutes queue delay plus about 4 minutes execution, not an uptime SLA.
+  Also refresh explicitly labelled $1 DemoFeed independently during these windows;
+  measure and publish its own gas/storage budget. Never send a demo price to Clarion.
+  Mainnet requirement: MN0 is read-only planning in MAINNET.md. No mainnet
+  broadcast without exact command, gas and max deposit followed by explicit yes.
+  A mainnet oracle implementation and changes to protocol quorum remain separate
+  future work; current Onyx contracts and three-attester requirement are unchanged.
 - Demo instance: DemoFeed with a deployer-set price and the block height it was set; ok only if
   set within the last 900 blocks.
 - **Frozen mode** when !ok: OpenTrove, Borrow, WithdrawColl, Liquidate, Redeem revert with

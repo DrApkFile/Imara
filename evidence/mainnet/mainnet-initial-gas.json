@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-12T03:47:03.075602+00:00",
+  "rpc": "https://rpc.gno.land:443",
+  "query": {
+    "path": "\"params/auth:p:initial_gasprice\"",
+    "data": "0x"
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": "",
+    "result": {
+      "response": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": "eyJnYXMiOiIxMDAwIiwicHJpY2UiOiIxdWdub3QifQ==",
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "Key": null,
+        "Value": null,
+        "Proof": null,
+        "Height": "0"
+      }
+    }
+  },
+  "decoded": "{\"gas\":\"1000\",\"price\":\"1ugnot\"}"
+}
