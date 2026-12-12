@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-12T09:20:03.050029+00:00",
+  "pid": 92611,
+  "state": "failed",
+  "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3",
+  "reconciliation": {
+    "available": false,
+    "dollar": false,
+    "height": null,
+    "source": "https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3",
+    "raw": "# Imara\n\nTestnet only. Unaudited.\n\n**DEMO \u2014 deployer-set price; not a market oracle.**\n\n**Frozen: price unavailable** \u2014 DemoFeed: unset, stale, or price out of range.\n\nNative custody (ugnot): 97000000; assigned: 97000000; protocol dust and unsolicited transfers: 0\n\nTotal collateral (ugnot): 97000000; debt (micro-IMD): 44270000; troves: 2\n\nSP deposits (micro-IMD): 5400000; [Stability Pool](:sp).\n\n[Savings](:savings) assets (micro-IMD): 5425001; realised annualised rate since launch: 4856.17% (realised, not a promise).\n\n[OpenTrove](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=OpenTrove) \u00b7 [Redeem](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=Redeem) \u00b7 [Transfer](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=Transfer) \u00b7 [Approve](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=Approve) \u00b7 [TransferFrom](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=TransferFrom) \u00b7 [Troves](:troves) \u00b7 [Parameters](:params)\n\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=SetDemoPrice)"
+  },
+  "message": "DEMO REFRESH FAILED: earlier refresh is unresolved; no new transaction. Inspect /home/kingghidorah/.local/state/imara/demo-feed/pending.json and run --reconcile after checking the chain; do not blindly delete the intent",
+  "finished_at": "2026-12-12T09:20:08.889080+00:00"
+}

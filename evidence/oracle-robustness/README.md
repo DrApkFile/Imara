@@ -199,3 +199,72 @@ now simulates a local environment only for its mocked local-run scenarios; its
 explicit CI-refusal test still sets true and verifies no RPC/key access. All53
 Python tests passed both normally and under `GITHUB_ACTIONS=true`. The production
 Demo signing guard was not changed. Retained failed run: `dispatch-recovery.*`.
+
+
+## Recovered market run —48941462231
+
+The corrected safeguards passed all53 tests on GitHub. The market job started
+06:25:38 UTC and finished06:27:08; this is workflow_dispatch, not a cron start.
+CoinGecko$0.04299805 and CoinMarketCap$0.0414702415723474 were both within3% of
+the retained median$0.0422341457861737. Kraken$0.04301 was stale and excluded.
+The bot floored the median to4223414, posted all three at1799983/84/85, and read
+back `(4223414,3,true)` with all three current submissions. Costs0.3363,0.3363,
+0.5378 GNOT =1.2104. Latest balances141.9146,141.9146,141.5122; dev220.910754.
+
+Vercel Live verification passed06:27:02 UTC, real RPC, block1799991, quorum3/3,
+900-block window, sample ages6–8 blocks and available$0.04223414. Source/log/tx
+records: `dispatch-recovery-fixed.*`, `recovery-posts.json`,
+`balances-after-recovery.json`; screenshot proof: `recovery-vercel/`.
+Total recorded operations now9 market posts4.0336 +4 Demo posts0.1 =4.1336 GNOT.
+The configured30-minute GitHub schedule still has no new observed scheduled
+start in `runs-final.json`; no dispatch is relabelled as scheduled execution.
+
+Latest production screenshot inventory:
+
+- `recovery-vercel/live-price-vercel-system-desktop.png`
+- `recovery-vercel/live-price-vercel-borrow-desktop.png`
+- `recovery-vercel/live-price-vercel-borrow-mobile.png`
+- `../adena-real/vercel/vercel-user-balance-desktop.png` (fresh Demo)
+- `../adena-real/vercel/vercel-user-balance-mobile.png` (fresh Demo)
+- `../adena-real/vercel-frozen/vercel-user-balance-desktop.png` (frozen Demo)
+- `../adena-real/vercel-frozen/vercel-user-balance-mobile.png` (frozen Demo)
+
+Gno tests were rerun before the evidence commit:243 passes in
+`gno-tests-final-recovery.log`. The web check has182 unit tests and13 UI scenarios
+per Chromium/Firefox/WebKit, both locally and against Vercel; logs are in
+`../adena-real/`. Mainnet feasibility is separately in `briefing/MAINNET.md`:
+read-only balance0, missing Clarion,59.529210-GNOT budget including30% buffer,
+rounded to60; no mainnet transaction or protocol/oracle build.
+
+
+## 09:33 UTC final snapshot after session resume
+
+The local timer ran during the pause:08:00 landed,08:20 timed out and held later
+signing. Full-chain/indexer, unchanged-bank and complete-mempool checks found no
+included/pending08:20 call; the intent was archived with read-only reconciliation
+proof in `demo-pending-reconciled.json`. The approved09:30 refresh landed1803095.
+Per-run logs, including all failures and the08:00 receipt, are in `systemd-runs/`.
+The timer remains active; current service/status and journal are in
+`systemd-resumed-*.log`. Fresh Demo and real wallet balance were verified again
+at09:31 in `../adena-real/vercel-resumed/`.
+
+Market workflow48958050836 succeeded, actual job09:30:47–09:32:13 UTC.
+CG$0.04445169 and CMC$0.042711629097529326 agree within3% of the median;
+Kraken$0.04301 is stale. Posts at1803116/17/18 set4358165. Readback3,true;
+Vercel Live proof09:32:09, real RPC, is in `resumed-vercel/`.
+New round cost1.2098 GNOT. Cumulative12 market posts5.2434 +6 Demo posts0.15
+=5.3934 GNOT, no funding transfers or mainnet writes in these operation rounds.
+Latest bank proof: `balances-final-resumed.json`; exact source/tx data:
+`resumed-posts.json`, `dispatch-resumed.*`. Market gas observed up to15,123,626,
+still under20M. Cron delivery remains unverified/unreliable; manual dispatches
+are not scheduled starts. The09:30 planned slot has no observed scheduled event.
+
+Newest screenshot inventory:
+
+- `resumed-vercel/live-price-vercel-system-desktop.png`
+- `resumed-vercel/live-price-vercel-borrow-desktop.png`
+- `resumed-vercel/live-price-vercel-borrow-mobile.png`
+- `../adena-real/vercel-resumed/vercel-user-balance-desktop.png`
+- `../adena-real/vercel-resumed/vercel-user-balance-mobile.png`
+- `../adena-real/vercel-frozen/vercel-user-balance-desktop.png`
+- `../adena-real/vercel-frozen/vercel-user-balance-mobile.png`

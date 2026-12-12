@@ -171,6 +171,6 @@ Onyx attester Secrets.
 
 Onyx Submit explicitly skips the CLI's additional vm simulation, which timed out
 in hosted run 48929591121 after successful preflight/market checks. Gas remains
-20M (observed up to 14.64M in the December 12 hosted round), fee0.025 GNOT, max storage0.6 GNOT. Each exact command
+20M (observed up to 15.13M in the December 12 hosted rounds), fee0.025 GNOT, max storage0.6 GNOT. Each exact command
 and cap is logged first. This does not enable retries of unknown broadcasts,
 relax market validation or change mainnet signing policy.

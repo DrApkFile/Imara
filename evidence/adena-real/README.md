@@ -63,3 +63,18 @@ entry loading. Fixed public realms are checked for exact parity with the client
 configuration for both Live and Demo, and a child-Node regression test exercises
 the production resolver. The initial500 response and browser launch timeouts
 under host memory pressure are retained alongside the later successful checks.
+
+
+Final production proof: all13 UI scenarios passed in each Chromium/Firefox/WebKit
+against Vercel. `vercel/verification.json` independently asserts a fresh DemoFeed,
+GNOT$1, correct real balance/shortfall and silent address restore, with zero
+broadcasts. The earlier frozen snapshots remain in `vercel-frozen/`. An incremental
+scan in `wallet-scan-update.json` checks306 newer indexed transactions with no
+additional address matches, completing address history through1800028.
+The Live market recovery screenshots are under `../oracle-robustness/recovery-vercel/`.
+
+
+The resumed09:31 UTC production check in `vercel-resumed/` again passed with
+fresh fixed-$1 DemoFeed and the same real user balance/shortfall. Final complete
+raw-byte address-history update: `wallet-scan-final.json`,669 additional indexed
+transactions, no new match, through1803101. Total checked88,402.

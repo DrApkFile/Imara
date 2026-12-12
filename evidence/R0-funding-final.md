@@ -125,3 +125,22 @@ and fallback Demo slot at the maximum may reduce that below the20-GNOT dev
 reserve, so refresh the full plan before fallback funding; do not count future
 faucet claims. Mainnet's separate60-GNOT deployment budget is real mainnet money
 and cannot be paid using these testnet balances.
+
+
+## 09:33 UTC bank/runway update
+
+Latest verified balances after the next real market round: attester1 **141.578900**,
+attester2 **141.578300**, attester3 **140.974400 GNOT**; dev **220.860754**.
+At30 GNOT/key/day these cover4.719297,4.719277 and4.699147 active posting days.
+From this observation the remaining primary window needs at most199 half-hour
+rounds,124.375 GNOT/key, so all three cover December16 13:00 without another
+transfer. The30-minute budget does not imply GitHub actually delivered those
+runs: only manual dispatches have been observed since the schedule change.
+
+For a conservative future fallback+one-day reserve, add45+30 GNOT/key:
+target199.375 each, indicative extras57.796100 /57.796700 /58.400600 from dev,
+total173.993400 plus0.075 transfer fees. This would leave46.792354 in dev before
+remaining Demo costs, enough for the20-GNOT reserve plus the remaining Demo
+posting ceiling at this observation. These are planning figures only; no transfer
+was made. Re-query balances and display exact commands before moving funds.
+[Latest bank evidence](oracle-robustness/balances-final-resumed.json).

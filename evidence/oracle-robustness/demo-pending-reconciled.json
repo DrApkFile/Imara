@@ -1,0 +1,162 @@
+{
+  "at": "2026-12-12T09:30:27.419756+00:00",
+  "intent": {
+    "at": "2026-12-12T08:20:00.725480+00:00",
+    "before_height": 1801904,
+    "command": [
+      "/home/kingghidorah/.gno/bin/gnokey",
+      "maketx",
+      "call",
+      "-home",
+      "/home/kingghidorah/.config/gno",
+      "-insecure-password-stdin",
+      "-pkgpath",
+      "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3",
+      "-func",
+      "SetDemoPrice",
+      "-args",
+      "100000000",
+      "-gas-fee",
+      "25000ugnot",
+      "-gas-wanted",
+      "20000000",
+      "-max-deposit",
+      "10000ugnot",
+      "-simulate",
+      "skip",
+      "-chainid",
+      "onyx-1",
+      "-remote",
+      "https://rpc.onyx.testnets.gno.land:443",
+      "-broadcast",
+      "imara-dev"
+    ],
+    "max_cost_ugnot": 35000
+  },
+  "chain_scan": {
+    "at": "2026-12-12T09:27:58.010518+00:00",
+    "endpoint": "https://indexer.onyx.testnets.gno.land/graphql/query",
+    "from_height_exclusive": 1800028,
+    "through_height_inclusive": 1803049,
+    "scanned_transactions": 652,
+    "complete": true,
+    "pages": [
+      {
+        "upper": 1803050,
+        "lower": 1800468,
+        "rows": 502
+      },
+      {
+        "upper": 1800468,
+        "lower": 1800046,
+        "rows": 152
+      }
+    ],
+    "matches": [
+      {
+        "hash": "dVZdYJpjtwDty9kxK6ZFLnMfdBbbLqmGFaf0PXmpljk=",
+        "index": 1,
+        "block_height": 1801566,
+        "success": true,
+        "content_raw": "Tx{0A9F010A0A2F766D2E6D5F63616C6C1290010A286731743879726B73646D3332793634716C7479667363636A347878773533646D37656C6D767764681A0A313030303075676E6F74223F676E6F2E6C616E642F722F6731743879726B73646D3332793634716C7479667363636A347878773533646D37656C6D767764682F696D6172612F64656D6F332A0C53657444656D6F5072696365320931303030303030303012110880B48913120A323530303075676E6F741A7E0A3A0A132F746D2E5075624B6579536563703235366B3112230A2103A57FE49ADACAB39E2C157698C04EF4D4FD45610B152FB852ECD6CEA1C7F8F61C1240F687F09F406DA8CC1219A57EF15142840A84BD6C48DFB842756DBF8C4ABE86A614AD91BD910DB9A38F660DACA9FEF0723826294D0B494537D41BB18492693256}",
+        "messages": [
+          {
+            "typeUrl": "exec",
+            "route": "vm",
+            "value": {
+              "caller": "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh",
+              "pkg_path": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3",
+              "func": "SetDemoPrice",
+              "args": [
+                "100000000"
+              ],
+              "send": ""
+            }
+          }
+        ],
+        "response": {
+          "error": "",
+          "log": "msg:0,success:true,log:,events:[]",
+          "info": "",
+          "data": "\n\n"
+        },
+        "hash_matches_raw_tx": true,
+        "hash_hex": "75565d609a63b700edcbd9312ba6452e731f7416db2ea98615a7f43d79a99639"
+      }
+    ]
+  },
+  "readback": {
+    "at": "2026-12-12T09:29:45.492042+00:00",
+    "bank_ugnot": 220885754,
+    "mempool": {
+      "result": {
+        "n_txs": "2",
+        "total": "2",
+        "total_bytes": "774",
+        "txs": [
+          "Cu0BCgovdm0ubV9jYWxsEt4BCihnMXRhbmg3N3FqOHF1cnpoOGQ2eWVmaHF0cGw2NDdndzV2eHVsaDN4Ij1nbm8ubGFuZC9yL2cxNWxkZWN3bnNua3hyNGM3eTl6em1ldG5ycXQwMDhja2o4bXlwaGovb3JhY2xlL3YyKgZTdWJtaXQyB0JUQy9VU0QyYmJpbmFuY2U9NDc2NDc2NzAwMDAwMEAxNzk3MDY3Nzg1LGNvaW5iYXNlPTQ3NjI0NjYwMDAwMDBAMTc5NzA2Nzc4NSxrcmFrZW49NDc2MTM5MDAwMDAwMEAxNzk3MDY3Nzg0EhEIgIenDhIKMTUwMDB1Z25vdBp+CjoKEy90bS5QdWJLZXlTZWNwMjU2azESIwohAlm2sDGAqIimO3J9fCq/C2gBnizBfSfv9YI6UWMIddT3EkBER38nFGQPCp+1Y7v2INfG2ll5DrVOBNdOT727zVghYwSQtdyBbnDzDUfg65PB/0id16YbuYwOeHGYvtIPlIk5",
+          "Cu0BCgovdm0ubV9jYWxsEt4BCihnMTM5djM0MmhkMnJ4Z2Y4YWs3dDU5a2s0dzZ1dDN6OW4ya3FudXY0Ij1nbm8ubGFuZC9yL2cxNWxkZWN3bnNua3hyNGM3eTl6em1ldG5ycXQwMDhja2o4bXlwaGovb3JhY2xlL3YyKgZTdWJtaXQyB0JUQy9VU0QyYmJpbmFuY2U9NDc2NDc2NzAwMDAwMEAxNzk3MDY3Nzg1LGNvaW5iYXNlPTQ3NjI0NjYwMDAwMDBAMTc5NzA2Nzc4NSxrcmFrZW49NDc2MTM5MDAwMDAwMEAxNzk3MDY3Nzg0EhEIgIenDhIKMTUwMDB1Z25vdBp+CjoKEy90bS5QdWJLZXlTZWNwMjU2azESIwohA2+PeznFVGLURTnLBTlGdalJqV87asXLp87+ioCKzx3SEkCdPadmhjsqW7jWwlS2DYiFNGXTSkJMAoDjn11dd2Zaf0a44kOICHOua0WDPnVOoSCc1znSoW6J1hdDxTJ7HfF+"
+        ]
+      },
+      "address_matches": []
+    }
+  },
+  "status": {
+    "node_info": {
+      "version_set": [
+        {
+          "Name": "abci",
+          "Version": "v1.0.0-rc.0",
+          "Optional": false
+        },
+        {
+          "Name": "app",
+          "Version": "",
+          "Optional": false
+        },
+        {
+          "Name": "bft",
+          "Version": "v1.0.0-rc.0",
+          "Optional": false
+        },
+        {
+          "Name": "blockchain",
+          "Version": "v1.0.0-rc.0",
+          "Optional": false
+        },
+        {
+          "Name": "p2p",
+          "Version": "v1.0.0-rc.0",
+          "Optional": false
+        }
+      ],
+      "net_address": "g13h8yyqfrq2cu6lplslue7u7mstuj2tt5xhek34@0.0.0.0:26656",
+      "network": "onyx-1",
+      "software": "",
+      "version": "v1.0.0-rc.0",
+      "channels": "QCAhIiMwUA==",
+      "moniker": "gno-core-rpc-public-i-0720f39897acd8223",
+      "other": {
+        "tx_index": "off",
+        "rpc_address": "tcp://0.0.0.0:26657"
+      }
+    },
+    "sync_info": {
+      "latest_block_hash": "nEtjhgPcWV+mqHQAKLSD0nKdVbjSqh3PdA9tah480i0=",
+      "latest_app_hash": "R0whb+rXDX1+zwrLSmUBaEKk0iXNDAwUNVjeEmkPBR0=",
+      "latest_block_height": "1803059",
+      "latest_block_time": "2026-12-12T09:28:26.592719034Z",
+      "catching_up": false
+    },
+    "validator_info": {
+      "address": "g14r3sxx7lt0hwl2flwyyehkwftdg2422v4kwrf2",
+      "pub_key": {
+        "@type": "/tm.PubKeyEd25519",
+        "value": "GPhnG24qi83bb2Pb4fxY7imz2oq3mnFoQbM4rUuO+mQ="
+      },
+      "voting_power": "0"
+    },
+    "build_version": "v1.8.1-rc.1"
+  },
+  "conclusion": "No matching included or pending call; dev balance unchanged from the confirmed 08:00 refresh. Archive unresolved intent after read-only reconciliation; no transaction sent by this step."
+}

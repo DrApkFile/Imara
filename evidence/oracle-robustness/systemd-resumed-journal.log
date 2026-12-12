@@ -1,0 +1,60 @@
+Dec 12 08:01:02 archlinux systemd[1760]: imara-demo-refresh.service: Main process exited, code=exited, status=1/FAILURE
+Dec 12 08:01:02 archlinux systemd[1760]: imara-demo-refresh.service: Failed with result 'exit-code'.
+Dec 12 08:01:02 archlinux systemd[1760]: Failed to start Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 12 08:39:52 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 12 08:39:54 archlinux python3[87764]: {"event": "rpc_read_failed", "request": "local Demo chain status", "attempt": 1, "reason": "<urlopen error [Errno -3] Temporary failure in name resolution>"}
+Dec 12 08:39:55 archlinux python3[87764]: {"event": "rpc_read_failed", "request": "local Demo chain status", "attempt": 2, "reason": "<urlopen error [Errno -3] Temporary failure in name resolution>"}
+Dec 12 08:39:57 archlinux python3[87764]: {"event": "rpc_read_failed", "request": "local Demo chain status", "attempt": 3, "reason": "<urlopen error [Errno -3] Temporary failure in name resolution>"}
+Dec 12 08:39:57 archlinux python3[87764]: DEMO REFRESH FAILED: <urlopen error [Errno -3] Temporary failure in name resolution>
+Dec 12 08:39:57 archlinux python3[87764]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261212T073953.172010Z-87764.json
+Dec 12 08:39:57 archlinux systemd[1760]: imara-demo-refresh.service: Main process exited, code=exited, status=1/FAILURE
+Dec 12 08:39:57 archlinux systemd[1760]: imara-demo-refresh.service: Failed with result 'exit-code'.
+Dec 12 08:39:57 archlinux systemd[1760]: Failed to start Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 12 08:40:00 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 12 08:40:06 archlinux python3[87851]: DEMO REFRESH FAILED: Demo RPC is on the wrong chain or catching up
+Dec 12 08:40:06 archlinux python3[87851]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261212T074000.788979Z-87851.json
+Dec 12 08:40:06 archlinux systemd[1760]: imara-demo-refresh.service: Main process exited, code=exited, status=1/FAILURE
+Dec 12 08:40:06 archlinux systemd[1760]: imara-demo-refresh.service: Failed with result 'exit-code'.
+Dec 12 08:40:06 archlinux systemd[1760]: Failed to start Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 12 09:00:00 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 12 09:00:08 archlinux python3[89535]: Demo3 $1 refresh command: /home/kingghidorah/.gno/bin/gnokey maketx call -home /home/kingghidorah/.config/gno -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3 -func SetDemoPrice -args 100000000 -gas-fee 25000ugnot -gas-wanted 20000000 -max-deposit 10000ugnot -simulate skip -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev
+Dec 12 09:00:08 archlinux python3[89535]: Maximum cost: 0.035 GNOT (0.025 gas + 0.01 storage).
+Dec 12 09:00:18 archlinux python3[89535]: Demo3 refreshed to $1 at height 1801566; tx dVZdYJpjtwDty9kxK6ZFLnMfdBbbLqmGFaf0PXmpljk=
+Dec 12 09:00:18 archlinux python3[89535]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261212T080001.985758Z-89535.json
+Dec 12 09:00:18 archlinux systemd[1760]: Finished Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 12 09:00:18 archlinux systemd[1760]: imara-demo-refresh.service: Consumed 1.297s CPU time over 18.146s wall clock time, 73.3M memory peak.
+Dec 12 09:20:00 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 12 09:20:21 archlinux python3[90507]: {"event": "rpc_read_failed", "request": "local Demo chain status", "attempt": 1, "reason": "The read operation timed out"}
+Dec 12 09:20:23 archlinux python3[90507]: Demo3 $1 refresh command: /home/kingghidorah/.gno/bin/gnokey maketx call -home /home/kingghidorah/.config/gno -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3 -func SetDemoPrice -args 100000000 -gas-fee 25000ugnot -gas-wanted 20000000 -max-deposit 10000ugnot -simulate skip -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev
+Dec 12 09:20:23 archlinux python3[90507]: Maximum cost: 0.035 GNOT (0.025 gas + 0.01 storage).
+Dec 12 09:21:25 archlinux python3[90507]: DEMO REFRESH FAILED: transaction not confirmed; pending intent retained; reconcile before retry
+Dec 12 09:21:25 archlinux python3[90507]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261212T082000.725480Z-90507.json
+Dec 12 09:21:25 archlinux systemd[1760]: imara-demo-refresh.service: Main process exited, code=exited, status=1/FAILURE
+Dec 12 09:21:25 archlinux systemd[1760]: imara-demo-refresh.service: Failed with result 'exit-code'.
+Dec 12 09:21:25 archlinux systemd[1760]: Failed to start Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 12 09:21:25 archlinux systemd[1760]: imara-demo-refresh.service: Consumed 1.029s CPU time over 1min 24.564s wall clock time, 44M memory peak.
+Dec 12 09:40:00 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 12 09:40:06 archlinux python3[91193]: DEMO REFRESH FAILED: earlier refresh is unresolved; no new transaction. Inspect /home/kingghidorah/.local/state/imara/demo-feed/pending.json and run --reconcile after checking the chain; do not blindly delete the intent
+Dec 12 09:40:06 archlinux python3[91193]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261212T084000.732499Z-91193.json
+Dec 12 09:40:06 archlinux systemd[1760]: imara-demo-refresh.service: Main process exited, code=exited, status=1/FAILURE
+Dec 12 09:40:06 archlinux systemd[1760]: imara-demo-refresh.service: Failed with result 'exit-code'.
+Dec 12 09:40:06 archlinux systemd[1760]: Failed to start Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 12 10:00:00 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 12 10:00:07 archlinux python3[91629]: DEMO REFRESH FAILED: earlier refresh is unresolved; no new transaction. Inspect /home/kingghidorah/.local/state/imara/demo-feed/pending.json and run --reconcile after checking the chain; do not blindly delete the intent
+Dec 12 10:00:07 archlinux python3[91629]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261212T090001.428229Z-91629.json
+Dec 12 10:00:07 archlinux systemd[1760]: imara-demo-refresh.service: Main process exited, code=exited, status=1/FAILURE
+Dec 12 10:00:07 archlinux systemd[1760]: imara-demo-refresh.service: Failed with result 'exit-code'.
+Dec 12 10:00:07 archlinux systemd[1760]: Failed to start Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 12 10:20:00 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 12 10:20:08 archlinux python3[92611]: DEMO REFRESH FAILED: earlier refresh is unresolved; no new transaction. Inspect /home/kingghidorah/.local/state/imara/demo-feed/pending.json and run --reconcile after checking the chain; do not blindly delete the intent
+Dec 12 10:20:08 archlinux python3[92611]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261212T092003.050029Z-92611.json
+Dec 12 10:20:09 archlinux systemd[1760]: imara-demo-refresh.service: Main process exited, code=exited, status=1/FAILURE
+Dec 12 10:20:09 archlinux systemd[1760]: imara-demo-refresh.service: Failed with result 'exit-code'.
+Dec 12 10:20:09 archlinux systemd[1760]: Failed to start Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 12 10:30:35 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 12 10:30:36 archlinux python3[93250]: Demo3 $1 refresh command: /home/kingghidorah/.gno/bin/gnokey maketx call -home /home/kingghidorah/.config/gno -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3 -func SetDemoPrice -args 100000000 -gas-fee 25000ugnot -gas-wanted 20000000 -max-deposit 10000ugnot -simulate skip -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev
+Dec 12 10:30:36 archlinux python3[93250]: Maximum cost: 0.035 GNOT (0.025 gas + 0.01 storage).
+Dec 12 10:30:45 archlinux python3[93250]: Demo3 refreshed to $1 at height 1803095; tx zlNHgwsOZ9AwDSh2a570vYHVFdUR2c7jXne8MJ4kP9A=
+Dec 12 10:30:45 archlinux python3[93250]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261212T093035.556007Z-93250.json
+Dec 12 10:30:45 archlinux systemd[1760]: Finished Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 12 10:30:45 archlinux systemd[1760]: imara-demo-refresh.service: Consumed 1.200s CPU time over 10.693s wall clock time, 45.9M memory peak.

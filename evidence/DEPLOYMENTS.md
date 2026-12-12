@@ -279,3 +279,91 @@ All13 isolated UI scenarios also passed against the deployed app in Chromium,
 Firefox and WebKit (`adena-real/browser-hosted-*.json`), including successful
 receipts, failed hashes, copy/explorer controls and activity restoration.
 The user's five real signed transactions above provide the native Adena proof.
+
+
+Address-history completion update: a bounded incremental official-indexer scan
+of all306 transactions in (1798961,1800028] found no further transactions involving
+the user's address. Combined with the genesis scan, all87,733 indexed transactions
+through1800028 were checked; the same five Adena calls and incoming funding are
+complete through that snapshot. [Incremental scan](adena-real/wallet-scan-update.json).
+
+## 2026-12-12 — market recovery round and fresh Live verification
+
+Hosted workflow [48941462231](https://github.com/DrApkFile/Imara/actions/runs/48941462231)
+passed all53 safeguards and posted a fresh market median from the existing bot.
+CoinGecko$0.04299805 and CoinMarketCap$0.0414702415723474 were fresh and both
+within3% of their median$0.0422341457861737. Kraken$0.04301 was excluded as stale.
+Floor to8 decimals:4223414 ($0.04223414/GNOT). No manual Clarion price.
+
+| Attester | Height | Hash | Gas used | Gas + storage GNOT |
+|---|---:|---|---:|---:|
+| imara-attester-1 |1799983|`/5bnUQ+0iVxmSNzfzC8h6WM172UfpDUz8oDxWIZF6rw=`|10,398,068|0.336300|
+| imara-attester-2 |1799984|`IpDdAkBXmQ0K7YL2xcG4s/d/9GRaGqCdx4oEo4cRuu4=`|10,699,007|0.336300|
+| imara-attester-3 |1799985|`pIzWt44f5681a7fFbY758ur/oXPY60UUb94uu2TnKM4=`|14,548,344|0.537800|
+
+Clarion readback:(4223414,3,true), with all three fresh submissions. The workflow
+verified Vercel Live price/quorum with real RPC data at06:27 UTC, observed block
+1799991, samples6–8 blocks old. Screenshot artifact is retained in
+[recovery-vercel](oracle-robustness/recovery-vercel/).
+This round spent1.2104 GNOT, confirmed by subsequent bank balances141.914600,
+141.914600 and141.512200 GNOT. Dev220.910754 after the two new Demo refreshes.
+Cumulative operations in this evidence set:9 market posts4.0336 GNOT plus4 Demo
+refreshes0.1 GNOT = **4.1336 testnet GNOT**. No new funding transfer or mainnet tx.
+Raw command intents, source/drop logs and receipts: `oracle-robustness/recovery-posts.json`.
+
+
+## 2026-12-12 09:31 UTC — resumed operating check
+
+The local timer continued during the session pause. The08:00 refresh succeeded
+at1801566 (`dVZdYJpjtwDty9kxK6ZFLnMfdBbbLqmGFaf0PXmpljk=`), gas4,053,687,
+0.025 GNOT. The08:20 broadcast response timed out; later timer slots held the
+pending intent and refused signing. Reconciliation checked a complete indexed
+scan, unchanged dev balance220.885754 after08:00, and the complete canonical RPC
+mempool(two entries, neither from dev), on synced onyx-1. No08:20 call was included
+or pending. The intent was archived after these read-only checks; no blind retry.
+Proof: `oracle-robustness/demo-pending-reconciled.json` and per-run logs.
+
+The explicitly displayed/capped local refresh then succeeded at1803095,
+`zlNHgwsOZ9AwDSh2a570vYHVFdUR2c7jXne8MJ4kP9A=`, gas4,053,687,0.025 GNOT.
+Fresh$1 DemoFeed, exact IMD balance and close shortfall, desktop/mobile and silent
+reload restore were verified again on Vercel at09:31 UTC in
+[vercel-resumed](adena-real/vercel-resumed/). The timer remains enabled, with its
+next20-minute slot shown in `oracle-robustness/systemd-resumed-status.log`.
+Onyx RPC outages can outlast the cadence margin; pending broadcasts deliberately
+hold further signing until reconciled. A timer being armed is not an uptime claim.
+
+The final address-history scan checks another669 transactions in(1800028,1803101],
+including raw transaction bytes for all message kinds, with no new address match.
+Combined scans cover88,402 indexed transactions through1803101. The user's same
+five successful Adena calls and historical incoming funding are complete through
+that snapshot. [Final scan](adena-real/wallet-scan-final.json).
+
+
+## 2026-12-12 09:32 UTC — fresh market round and final Vercel proof
+
+[Workflow48958050836](https://github.com/DrApkFile/Imara/actions/runs/48958050836)
+passed safeguards and posted all three from actual market quotes. CoinGecko
+$0.04445169 and CoinMarketCap$0.042711629097529326 are both within3% of their
+median$0.043581659548764663; Kraken$0.04301 was excluded as stale. Posted price
+4358165 ($0.04358165/GNOT), floored to8 decimals.
+
+| Attester | Height | Hash | Actual cost GNOT |
+|---|---:|---|---:|
+|imara-attester-1|1803116|`p8gv20dzeIdEb3oC18bhoNsKEUEIWa0ojlNkXWuNuhk=`|0.335700|
+|imara-attester-2|1803117|`JktmAtQ1EFHUb0TzjP3pXTCZ52sJuODcXh6d/JoL5+c=`|0.336300|
+|imara-attester-3|1803118|`VhPM8u+m44UcPBleE2TA7VN7/kgVzhS7GINps3VKz80=`|0.537800|
+
+Clarion returned(4358165,3,true). The workflow verified available Live price,
+quorum3/3 and real RPC data on Vercel at09:32:09 UTC; desktop System/Borrow and
+mobile Borrow screenshots are in `oracle-robustness/resumed-vercel/`.
+This round cost1.2098 GNOT. All recorded operation rounds total12 market posts
+5.2434 plus6 successful Demo refreshes0.15 = **5.3934 testnet GNOT** as of09:33.
+Failed/reconciled08:20 broadcast incurred no bank debit. No new funding transfer
+and no mainnet transaction. Latest balances: dev220.860754; attesters141.578900,
+141.578300,140.974400 GNOT. Sources, all drops, exact commands and gas/storage
+are retained in `resumed-posts.json`, full workflow logs and bank snapshots.
+
+The local Demo timer is enabled. The configured30-minute GitHub cron has still
+not delivered a new scheduled attester event; the successful run above is a
+manual dispatch. Current freshness is verified at the times above, not promised
+through future outages. GitHub schedule delivery remains an operating limitation.

@@ -122,3 +122,14 @@ by the0.05-GNOT combined bank delta. The fresh fixed-$1 price, correct user IMD
 balance and reload behaviour were verified on Vercel desktop/mobile:
 [production screenshots and checks](../evidence/adena-real/vercel/).
 Exact hashes and results are in DEPLOYMENTS.md. Failed runs remain in evidence.
+
+
+09:31 UTC follow-up: RPC outages caused additional failed runs. The08:00 timer
+refresh landed; an08:20 broadcast timeout held later signing until a complete
+chain/mempool/bank reconciliation established no matching included or pending
+transaction. The intent was archived with evidence, then the approved09:30 local
+refresh landed at1803095. Fresh Demo on Vercel was verified again in
+[evidence/adena-real/vercel-resumed](../evidence/adena-real/vercel-resumed/).
+The timer remains enabled; failure logs and pending holds are deliberate. Its
+20-minute cadence handles one late slot at observed block times, but cannot
+provide continuous freshness through prolonged RPC outage or host downtime.
