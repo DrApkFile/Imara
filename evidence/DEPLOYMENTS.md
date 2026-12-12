@@ -149,3 +149,18 @@ After these operations: dev 221.010754 GNOT; attesters 143.125000 each.
 Raw commands, public results, balances and the reconciled initial transfer timeout:
 [`attester-start-forward/`](attester-start-forward/). Schedule and budget:
 [`R0-funding-final.md`](R0-funding-final.md).
+
+## 2026-12-12 — Vercel web read/session verification
+
+Production code `4372e3b` at https://imara-omega.vercel.app uses fixed no-store
+Onyx read proxies and preserves snapshots during retry. A read-only check of
+`g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf` confirms 100 GNOT, no trove,
+zero IMD and zero sIMD, with restored Demo selection, draft and remembered
+address after reload. Public-address selection is used for the browser check;
+all chain data comes from real Onyx RPC responses. No app transaction was sent.
+
+[Production evidence](web/fresh-account/production-verification.json) and
+[desktop/mobile screenshots](web/fresh-account/proxy-vercel-final/).
+DemoFeed is expired at the read: price-dependent actions remain correctly frozen
+while balances and price-independent features load. Native Adena transaction
+receipts can be appended here when the user supplies the hashes/screenshots.

@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-12T02:42:24.590496+00:00",
+  "run": "https://github.com/DrApkFile/Imara/actions/runs/48919529039",
+  "chain_id": "onyx-1",
+  "result": "refused before signing: market spread exceeds 3%",
+  "spread_percent": "3.260545397710129646752396800",
+  "quotes": [
+    {
+      "source": "CoinGecko",
+      "usd": "0.04387368",
+      "updated_at": "1797042619",
+      "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"
+    },
+    {
+      "source": "CoinMarketCap",
+      "usd": "0.04248832875230284",
+      "updated_at": "1797042663.187",
+      "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"
+    }
+  ],
+  "balances_ugnot": {
+    "imara-attester-1": 143125000,
+    "imara-attester-2": 143125000,
+    "imara-attester-3": 143125000
+  },
+  "confirmed_submissions": 0,
+  "funds_spent_on_submissions_ugnot": 0,
+  "live_price_screenshot": "pending an accepted market round; automatic real-RPC Vercel capture is configured after successful submission",
+  "workflow_schedule": "configured at 45-minute UTC slots and explicitly enabled; no newly scheduled run was observed during this verification, so continuous freshness is not claimed"
+}

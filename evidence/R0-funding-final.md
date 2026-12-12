@@ -83,3 +83,14 @@ submission hashes and the Vercel price verification are recorded after the run.
 [Verified after funding](attester-start-forward/balances-after-funding.json):
 all three attesters **143.125000 GNOT**, dev **221.010754 GNOT**.
 Each target covers **7.15625 active posting days** at the enforced cost ceiling.
+
+## December 12 operating check
+
+[Hosted run 48919529039](https://github.com/DrApkFile/Imara/actions/runs/48919529039)
+verified 143.125 GNOT per key, then refused market spread above 3% before
+submitting or spending a submission fee. No further funding is required for
+the approved budget. The 45-minute workflow is enabled; new scheduled delivery
+was not observed during this check, and provider guard refusals/runner delays
+prevent any promise of continuous freshness. The first Live-price screenshot is
+pending an accepted batch; automatic Vercel verification/artifact capture is armed.
+[Latest result](attester-start-forward/latest-result.json).

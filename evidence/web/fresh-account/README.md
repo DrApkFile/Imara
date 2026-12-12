@@ -71,3 +71,32 @@ and starts the clock regression after closing the previous page. That earlier
 run is retained in `browser-proxy3-webkit.*`. `proxy-verification.json` indexes
 the successful follow-up runs. GET and POST status probes both returned real
 HTTP 200 responses when connectivity recovered (`rpc-transports-dec12.json`).
+
+## Verified production result
+
+Vercel serves the proxy build from `4372e3b` (`vercel-deployment-proxy.json`).
+The final real-RPC check uses the separately funded public address and confirms
+**100 GNOT, no trove, zero IMD and zero sIMD**. Reload preserves Demo in the
+URL, the 6-GNOT / 3-IMD draft and the remembered address: one AddEstablish call
+on the explicit connect, two GetAccount calls including silent restoration, and
+zero JavaScript errors. All balances and prices are unmodified real RPC data;
+public-address selection has no signing capability. No transaction was sent.
+
+Final screenshots (all required reads settled before capture):
+
+- `proxy-vercel-final/vercel-fresh-borrow-desktop.png`
+- `proxy-vercel-final/vercel-fresh-borrow-mobile.png`
+- `proxy-vercel-final/vercel-fresh-earn-desktop.png`
+
+`proxy-vercel-final/vercel-fresh-account.json` includes requests, responses and
+page text. `proxy-vercel-final/rpc-readback.json` confirms real native data and
+HTTP `Cache-Control: no-store` from the production proxy. The earlier successful
+capture in `proxy-vercel/` retained some in-flight indicators; the final capture
+waits for the complete snapshot. `production-verification.json` summarizes the
+final evidence, including another passing 243-test Gno run before committing it.
+
+The DemoFeed is expired at verification. The UI correctly identifies this as
+Frozen and still displays the fresh account balances. Open requires a fresh
+DemoFeed independently of the position/parameter fixes. Live attestation has
+separately refused market spread above 3%; no price or successful transaction
+is fabricated to bypass either condition.

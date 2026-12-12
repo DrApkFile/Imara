@@ -108,6 +108,9 @@ try {
     page.getByText("Position or parameters unavailable", { exact: true }),
   ).toHaveCount(0);
   await page.evaluate(() => document.fonts.ready);
+  await expect(
+    page.getByRole("button", { name: "Refresh", exact: true }),
+  ).toBeEnabled({ timeout: 90000 });
   await capture("vercel-fresh-borrow-desktop.png", "1440x1120");
   const before = grants;
   await page.reload();
@@ -124,6 +127,15 @@ try {
   await expect(row("Available GNOT")).toContainText("100 GNOT", {
     timeout: 90000,
   });
+  await expect(row("Locked collateral")).toContainText("0 GNOT", {
+    timeout: 60000,
+  });
+  await expect(row("Your IMD balance")).toContainText("0 IMD", {
+    timeout: 60000,
+  });
+  await expect(
+    page.getByRole("button", { name: "Refresh", exact: true }),
+  ).toBeEnabled({ timeout: 90000 });
   await page.setViewportSize({ width: 390, height: 844 });
   await capture("vercel-fresh-borrow-mobile.png", "390x844");
   await page.setViewportSize({ width: 1440, height: 1120 });

@@ -52,3 +52,22 @@ The auxiliary transfer-readback checker encountered RPC timeouts and an initial
 hash-format comparison error; these diagnostics are separate from the successful
 CLI transfer confirmations and verified bank balance deltas. No funds moved in
 those additional read-only checks.
+
+## Latest hosted verification — December 12
+
+[Run 48919529039](https://github.com/DrApkFile/Imara/actions/runs/48919529039)
+passed the window and all safeguard tests, restored/validated the three keys and
+confirmed **143.125 GNOT each**, then refused fresh CoinGecko/CMC spread of
+3.2605%, above the unchanged 3% guard. Kraken's latest trade
+was stale. No submission or submission fee occurred. The complete refusal is in
+`fourth-run-failure.log`; `latest-result.json` records the public quotes and
+balances. The first newly priced Live screenshot remains pending a successful
+market round; the workflow captures/retains it automatically after a successful
+post. No artificial or stored price is used to force that result.
+
+The workflow is configured for 45-minute UTC slots, explicitly enabled, and has
+hard pause boundaries. During this check only dispatched attempts were observed;
+no new scheduled run was observed. GitHub scheduling delays/dropouts and source
+refusals can leave the oracle frozen; continuous 900-block availability is not
+claimed. Onyx operations pause at December 16 13:00 UTC and the reduced fallback
+is December 17 12:00 through December 19 00:00 UTC.

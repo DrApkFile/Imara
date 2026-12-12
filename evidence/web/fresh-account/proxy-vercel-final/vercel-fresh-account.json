@@ -1,0 +1,371 @@
+{
+  "at": "2026-12-12T02:18:05.281Z",
+  "base": "https://imara-omega.vercel.app",
+  "address": "g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf",
+  "realRPC": true,
+  "wallet": "Public-address selection shim; balances and prices are unmodified real RPC data",
+  "realBroadcasts": 0,
+  "grants": 1,
+  "accounts": 2,
+  "errors": [],
+  "problem": null,
+  "reads": [
+    {
+      "at": "2026-12-12T02:16:13.224Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.OraclePrice()",
+      "http": 200,
+      "error": null,
+      "text": "(0 uint64)\n(false bool)\n(\"DemoFeed: unset, stale, or price out of range\" string)"
+    },
+    {
+      "at": "2026-12-12T02:16:13.338Z",
+      "path": "\"bank/balances/g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"",
+      "expression": "",
+      "http": 200,
+      "error": null,
+      "text": "\"100000000ugnot\""
+    },
+    {
+      "at": "2026-12-12T02:16:13.374Z",
+      "path": "/rpc/status",
+      "expression": "",
+      "http": 200,
+      "error": null,
+      "text": null
+    },
+    {
+      "at": "2026-12-12T02:16:28.547Z",
+      "path": "\"vm/qrender\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3:params",
+      "http": 200,
+      "error": null,
+      "text": "# Imara\n\nTestnet only. Unaudited.\n\n**DEMO — deployer-set price; not a market oracle.**\n\n**Frozen: price unavailable** — DemoFeed: unset, stale, or price out of range.\n\nMCR bps: 15000; borrow fee bps: 50; redemption fee bps: 50; liquidation bonus bps: 50; reserve micro-IMD: 500000; minimum net debt (micro-IMD): 2000000.\n\nRedemption limit: 20; batch liquidation limit: 10; quorum: 3; demo freshness: 900 blocks. Oracle price range (8 decimals): 10000 to 1000000000000; savings virtual offset: 1000000.\n\nUnallocatedRedemptionFees (ugnot): 0. Future SP depositors cannot claim past unallocated fees.\n\nLiquidation uses available SP deposits, then redistributes remaining debt and collateral to surviving stakes. A final trove still requires full SP coverage. Liquidator receives the existing 0.5 IMD reserve and 0.5% GNOT bonus. Live oracle has no admin setter.\n\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=SetDemoPrice)"
+    },
+    {
+      "at": "2026-12-12T02:16:28.748Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.GetTrove(address(\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"))",
+      "http": 200,
+      "error": null,
+      "text": "(struct{(0 uint64),(0 uint64)} gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.Trove)"
+    },
+    {
+      "at": "2026-12-12T02:16:28.828Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.BalanceOf(address(\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"))",
+      "http": 200,
+      "error": null,
+      "text": "(0 uint64)"
+    },
+    {
+      "at": "2026-12-12T02:16:28.922Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.SPDepositOf(address(\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"))",
+      "http": 200,
+      "error": null,
+      "text": "(0 uint64)"
+    },
+    {
+      "at": "2026-12-12T02:16:29.044Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.SPGainOf(address(\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"))",
+      "http": 200,
+      "error": null,
+      "text": "(0 uint64)"
+    },
+    {
+      "at": "2026-12-12T02:16:29.185Z",
+      "path": "\"vm/qrender\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3:",
+      "http": 200,
+      "error": null,
+      "text": "# Imara\n\nTestnet only. Unaudited.\n\n**DEMO — deployer-set price; not a market oracle.**\n\n**Frozen: price unavailable** — DemoFeed: unset, stale, or price out of range.\n\nNative custody (ugnot): 90000000; assigned: 90000000; protocol dust and unsolicited transfers: 0\n\nTotal collateral (ugnot): 90000000; debt (micro-IMD): 40755000; troves: 1\n\nSP deposits (micro-IMD): 4400000; [Stability Pool](:sp).\n\n[Savings](:savings) assets (micro-IMD): 5410000; realised annualised rate since launch: 5366.27% (realised, not a promise).\n\n[OpenTrove](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=OpenTrove) · [Redeem](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=Redeem) · [Transfer](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=Transfer) · [Approve](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=Approve) · [TransferFrom](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=TransferFrom) · [Troves](:troves) · [Parameters](:params)\n\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=SetDemoPrice)"
+    },
+    {
+      "at": "2026-12-12T02:16:29.264Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.TotalSupply()",
+      "http": 200,
+      "error": null,
+      "text": "(40755000 uint64)"
+    },
+    {
+      "at": "2026-12-12T02:16:29.413Z",
+      "path": "\"vm/qrender\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3:troves",
+      "http": 200,
+      "error": null,
+      "text": "# Imara\n\nTestnet only. Unaudited.\n\n**DEMO — deployer-set price; not a market oracle.**\n\n**Frozen: price unavailable** — DemoFeed: unset, stale, or price out of range.\n\n## Troves (ascending NICR)\n\n| Owner | ugnot | micro-IMD |\n|---|---:|---:|\n| [g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh](:trove/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh) | 90000000 | 40755000 |\n\n\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=SetDemoPrice)"
+    },
+    {
+      "at": "2026-12-12T02:16:29.776Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.DemoPriceMaxAgeBlocks",
+      "http": 200,
+      "error": null,
+      "text": "(900 int64)"
+    },
+    {
+      "at": "2026-12-12T02:16:44.488Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.SavingsSharesOf(address(\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"))",
+      "http": 200,
+      "error": null,
+      "text": "(0 uint64)"
+    },
+    {
+      "at": "2026-12-12T02:17:17.088Z",
+      "path": "/rpc/status",
+      "expression": "",
+      "http": 200,
+      "error": null,
+      "text": null
+    },
+    {
+      "at": "2026-12-12T02:17:17.178Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.OraclePrice()",
+      "http": 200,
+      "error": null,
+      "text": "(0 uint64)\n(false bool)\n(\"DemoFeed: unset, stale, or price out of range\" string)"
+    },
+    {
+      "at": "2026-12-12T02:17:17.210Z",
+      "path": "\"vm/qrender\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3:params",
+      "http": 200,
+      "error": null,
+      "text": "# Imara\n\nTestnet only. Unaudited.\n\n**DEMO — deployer-set price; not a market oracle.**\n\n**Frozen: price unavailable** — DemoFeed: unset, stale, or price out of range.\n\nMCR bps: 15000; borrow fee bps: 50; redemption fee bps: 50; liquidation bonus bps: 50; reserve micro-IMD: 500000; minimum net debt (micro-IMD): 2000000.\n\nRedemption limit: 20; batch liquidation limit: 10; quorum: 3; demo freshness: 900 blocks. Oracle price range (8 decimals): 10000 to 1000000000000; savings virtual offset: 1000000.\n\nUnallocatedRedemptionFees (ugnot): 0. Future SP depositors cannot claim past unallocated fees.\n\nLiquidation uses available SP deposits, then redistributes remaining debt and collateral to surviving stakes. A final trove still requires full SP coverage. Liquidator receives the existing 0.5 IMD reserve and 0.5% GNOT bonus. Live oracle has no admin setter.\n\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=SetDemoPrice)"
+    },
+    {
+      "at": "2026-12-12T02:17:17.391Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.BalanceOf(address(\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"))",
+      "http": 200,
+      "error": null,
+      "text": "(0 uint64)"
+    },
+    {
+      "at": "2026-12-12T02:17:17.782Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.SPDepositOf(address(\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"))",
+      "http": 200,
+      "error": null,
+      "text": "(0 uint64)"
+    },
+    {
+      "at": "2026-12-12T02:17:32.316Z",
+      "path": "\"bank/balances/g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"",
+      "expression": "",
+      "http": 200,
+      "error": null,
+      "text": "\"100000000ugnot\""
+    },
+    {
+      "at": "2026-12-12T02:17:32.704Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.SavingsSharesOf(address(\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"))",
+      "http": 200,
+      "error": null,
+      "text": "(0 uint64)"
+    },
+    {
+      "at": "2026-12-12T02:17:32.756Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.GetTrove(address(\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"))",
+      "http": 200,
+      "error": null,
+      "text": "(struct{(0 uint64),(0 uint64)} gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.Trove)"
+    },
+    {
+      "at": "2026-12-12T02:17:32.979Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.TotalSupply()",
+      "http": 200,
+      "error": null,
+      "text": "(40755000 uint64)"
+    },
+    {
+      "at": "2026-12-12T02:17:33.209Z",
+      "path": "\"vm/qrender\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3:troves",
+      "http": 200,
+      "error": null,
+      "text": "# Imara\n\nTestnet only. Unaudited.\n\n**DEMO — deployer-set price; not a market oracle.**\n\n**Frozen: price unavailable** — DemoFeed: unset, stale, or price out of range.\n\n## Troves (ascending NICR)\n\n| Owner | ugnot | micro-IMD |\n|---|---:|---:|\n| [g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh](:trove/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh) | 90000000 | 40755000 |\n\n\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=SetDemoPrice)"
+    },
+    {
+      "at": "2026-12-12T02:17:33.294Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.SPGainOf(address(\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"))",
+      "http": 200,
+      "error": null,
+      "text": "(0 uint64)"
+    },
+    {
+      "at": "2026-12-12T02:17:33.666Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.DemoPriceMaxAgeBlocks",
+      "http": 200,
+      "error": null,
+      "text": "(900 int64)"
+    },
+    {
+      "at": "2026-12-12T02:17:47.851Z",
+      "path": "\"vm/qeval\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.SurplusOf(address(\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\"))",
+      "http": 200,
+      "error": null,
+      "text": "(0 uint64)"
+    },
+    {
+      "at": "2026-12-12T02:17:48.770Z",
+      "path": "\"vm/qrender\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3:savings",
+      "http": 200,
+      "error": null,
+      "text": "# Imara\n\nTestnet only. Unaudited.\n\n**DEMO — deployer-set price; not a market oracle.**\n\n**Frozen: price unavailable** — DemoFeed: unset, stale, or price out of range.\n\n## Savings (sIMD)\n\nVault assets (micro-IMD): 5410000; shares: 3558718; virtual assets and shares: 1000000.\n\nShare price (micro-IMD per 1e6 shares, including virtual offset): 1406097. Total fees to savers (micro-IMD): 410000. Realised annualised rate since launch: 5364.37% (realised, not a promise). Estimate: 22,600 blocks/day, 8,249,000 blocks/year; simple share-price change, including rounding and donations. Block times vary.\n\n[DepositSavings](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=DepositSavings) · [WithdrawSavings](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=WithdrawSavings)\n\nWithdrawSavings takes shares. Tiny deposits minting zero shares are refused.\n\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=SetDemoPrice)"
+    },
+    {
+      "at": "2026-12-12T02:18:03.997Z",
+      "path": "\"vm/qrender\"",
+      "expression": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3:",
+      "http": 200,
+      "error": null,
+      "text": "# Imara\n\nTestnet only. Unaudited.\n\n**DEMO — deployer-set price; not a market oracle.**\n\n**Frozen: price unavailable** — DemoFeed: unset, stale, or price out of range.\n\nNative custody (ugnot): 90000000; assigned: 90000000; protocol dust and unsolicited transfers: 0\n\nTotal collateral (ugnot): 90000000; debt (micro-IMD): 40755000; troves: 1\n\nSP deposits (micro-IMD): 4400000; [Stability Pool](:sp).\n\n[Savings](:savings) assets (micro-IMD): 5410000; realised annualised rate since launch: 5363.95% (realised, not a promise).\n\n[OpenTrove](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=OpenTrove) · [Redeem](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=Redeem) · [Transfer](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=Transfer) · [Approve](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=Approve) · [TransferFrom](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=TransferFrom) · [Troves](:troves) · [Parameters](:params)\n\n[SetDemoPrice](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3$help&func=SetDemoPrice)"
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e4f7261636c6550726963652829",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/status",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a706172616d73",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a706172616d73",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e47657454726f7665286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e42616c616e63654f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e536176696e67735368617265734f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e536176696e67735368617265734f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e537572706c75734f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a736176696e6773",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e537572706c75734f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a736176696e6773",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e537572706c75734f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a736176696e6773",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e4f7261636c6550726963652829",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/status",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a706172616d73",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22bank%2Fbalances%2Fg18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf%22&data=0x",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e47657454726f7665286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e536176696e67735368617265734f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e53504761696e4f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e537572706c75734f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a736176696e6773",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://imara-omega.vercel.app/rpc/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "observations": [
+    {
+      "at": "2026-12-12T02:17:16.191Z",
+      "url": "https://imara-omega.vercel.app/borrow?instance=demo",
+      "viewport": "1440x1120",
+      "screenshot": "vercel-fresh-borrow-desktop.png",
+      "text": "DemoFeed · price unavailable\nRefresh\nDEMO\nSeparate test instance · Deployer-set price · These prices are for demonstrations.\nFrozen: price unavailable\n\nDemoFeed: 0 of 1 required fresh attestations. Freshness window: 900 blocks.\n\nDemoFeed: unset, stale, or price out of range. Borrowing, collateral withdrawal, liquidation and redemption are paused. Repay, Add collateral, Close, Stability Pool and Savings remain available.\n\nStart here\nGet test GNOT\nOpen a trove\nDeposit IMD to the Stability Pool\nEarn in Savings\nYOUR ASSETS, MORE POSSIBILITY\n\nLock GNOT, mint IMD — a dollar-pegged stablecoin on Gno.land.\n\nKeep your GNOT.\nFind your balance.\n\nBorrow IMD against your collateral, with clear rules\nand room to move at your own pace.\n\nGNOT in. Possibility out.\nOPEN A TROVE\nMake room for more\n\nRead details: SurplusOf(address(\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\")): vm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.SurplusOf(address(\"g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf\")): signal timed out\n\nYour collateral\nGNOT\nYou borrow\nIMD\nCollateral ratio\n—\n0%\n150% minimum\n300%+\nOne-time borrowing fee\n0.015 IMD\nLiquidation below\n0.87875 USD / GNOT\nTotal debt after action\n3.515 IMD\nRefundable liquidation reserve\n0.5 IMD\n\nFrozen: price unavailable\n\nOpen trove\n\nCollateral stays in the realm. Adena shows gas and storage costs before you sign. Leave GNOT for transaction costs.\n\nAT A GLANCE\nA clear view of your position\nYour next chapter starts here\nLocked collateral\n0 GNOT\nCurrent collateral ratio\n—\nIMD needed to close\n0 IMD\nYour IMD balance\n0 IMD\nShortfall to close\n0 IMD\nAvailable GNOT\n100 GNOT\nStart small. Stay in control.\n\nGet test GNOT from the faucet. The smallest permitted trove currently needs — GNOT collateral, plus transaction costs.\n\nGet test GNOT\n\nThe minimum includes borrowing fee and reserve at the chain price. Keep a buffer above 150%.\n\ni.\nA little more certainty. A little more possibility.\nObserved block 1795796 · DEMO3\nPrice — · Testnet only. Unaudited."
+    },
+    {
+      "at": "2026-12-12T02:18:04.700Z",
+      "url": "https://imara-omega.vercel.app/borrow?instance=demo",
+      "viewport": "390x844",
+      "screenshot": "vercel-fresh-borrow-mobile.png",
+      "text": "DemoFeed · price unavailable\nRefresh\nDEMO\nSeparate test instance · Deployer-set price · These prices are for demonstrations.\nFrozen: price unavailable\n\nDemoFeed: 0 of 1 required fresh attestations. Freshness window: 900 blocks.\n\nDemoFeed: unset, stale, or price out of range. Borrowing, collateral withdrawal, liquidation and redemption are paused. Repay, Add collateral, Close, Stability Pool and Savings remain available.\n\nStart here\nGet test GNOT\nOpen a trove\nDeposit IMD to the Stability Pool\nEarn in Savings\nYOUR ASSETS, MORE POSSIBILITY\n\nLock GNOT, mint IMD — a dollar-pegged stablecoin on Gno.land.\n\nKeep your GNOT.\nFind your balance.\n\nBorrow IMD against your collateral, with clear rules and room to move at your own pace.\n\nOPEN A TROVE\nMake room for more\nYour collateral\nGNOT\nYou borrow\nIMD\nCollateral ratio\n—\n0%\n150% minimum\n300%+\nOne-time borrowing fee\n0.015 IMD\nLiquidation below\n0.87875 USD / GNOT\nTotal debt after action\n3.515 IMD\nRefundable liquidation reserve\n0.5 IMD\n\nFrozen: price unavailable\n\nOpen trove\n\nCollateral stays in the realm. Adena shows gas and storage costs before you sign. Leave GNOT for transaction costs.\n\nAT A GLANCE\nA clear view of your position\nYour next chapter starts here\nLocked collateral\n0 GNOT\nCurrent collateral ratio\n—\nIMD needed to close\n0 IMD\nYour IMD balance\n0 IMD\nShortfall to close\n0 IMD\nAvailable GNOT\n100 GNOT\nStart small. Stay in control.\n\nGet test GNOT from the faucet. The smallest permitted trove currently needs — GNOT collateral, plus transaction costs.\n\nGet test GNOT\n\nThe minimum includes borrowing fee and reserve at the chain price. Keep a buffer above 150%.\n\ni.\nA little more certainty. A little more possibility.\nObserved block 1795815 · DEMO3\nPrice — · Testnet only. Unaudited."
+    },
+    {
+      "at": "2026-12-12T02:18:05.271Z",
+      "url": "https://imara-omega.vercel.app/earn?instance=demo",
+      "viewport": "1440x1120",
+      "screenshot": "vercel-fresh-earn-desktop.png",
+      "text": "DemoFeed · price unavailable\nRefresh\nDEMO\nSeparate test instance · Deployer-set price · These prices are for demonstrations.\nFrozen: price unavailable\n\nDemoFeed: 0 of 1 required fresh attestations. Freshness window: 900 blocks.\n\nDemoFeed: unset, stale, or price out of range. Borrowing, collateral withdrawal, liquidation and redemption are paused. Repay, Add collateral, Close, Stability Pool and Savings remain available.\n\nStart here\nGet test GNOT\nOpen a trove\nDeposit IMD to the Stability Pool\nEarn in Savings\nPUT YOUR IMD TO WORK\nSteady by design.\nShared by everyone.\n\nTwo ways to participate. Every balance comes from the chain.\n\nSTABILITY, TOGETHER\nThe Stability Pool\n\nYour IMD absorbs liquidated debt. In return, you receive GNOT collateral. Deposits can decrease during liquidations.\n\nYour compounded deposit\n0 IMD\nPending GNOT gains\n0 GNOT\nTotal pool deposits\n4.4 IMD\n\nYou have no current IMD deposit. Any pending GNOT gains can still be claimed.\n\nDeposit\nWithdraw\nIMD to deposit\nIMD\nYour available IMD\n0 IMD\n\nWithdrawals are capped to your compounded deposit. Both deposits and withdrawals also pay pending GNOT gains.\n\nDeposit IMDClaim GNOT gains\nTHE sIMD VAULT\nSavings, simply\n\nDeposit IMD for sIMD shares. Borrowing fees accrue to the vault and increase the value of each share.\n\nYour savings shares\n0 sIMD\nShare price\n1.406097 IMD\nVault assets\n5.41 IMD\nBorrow fees to savers\n0.41 IMD\nRealised annualised rate\n5364.37%\n\nRealised, not a promise. Simple rate since launch; 22,600 estimated blocks/day, 8,249,000/year. Block times vary. Includes rounding and donations. No rate is shown before 22,600 blocks.\n\nNo savings shares yet. Deposit IMD to begin.\n\nDeposit\nWithdraw\nIMD to deposit\nIMD\nShares you receive\n— sIMD\nDeposit into savings\n\nStability Pool and Savings remain available when the oracle is frozen. All funds and returns are testnet assets.\n\ni.\nA little more certainty. A little more possibility.\nObserved block 1795815 · DEMO3\nPrice — · Testnet only. Unaudited."
+    }
+  ]
+}
