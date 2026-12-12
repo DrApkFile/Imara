@@ -6,8 +6,32 @@ Imara is a GNOT-backed dollar (IMD) for Gno.land, built for the Gnome Tavern hac
 Lock GNOT, mint IMD, redeem 1 IMD for $1 of GNOT when its price feed is available, and earn from the Stability Pool
 and the Savings vault.
 
-> Status: in development. Testnet only (Onyx). Unaudited. Links, numbers and test counts appear
-> here only once they are real.
+> Status: Onyx Live v2 and Demo3 are deployed. Real Adena signing is verified,
+> and Live uses a real market price feed. Mainnet deployment is in progress:
+> the mainnet variant is built and tested; its Onyx rehearsal oracle awaits
+> package approval. Mainnet is not deployed. The current app is testnet only
+> (Onyx) and unaudited.
+
+## Try it in 60 seconds
+
+1. Open [Demo Borrow](https://imara-omega.vercel.app/borrow?instance=demo).
+   Demo uses a clearly labelled $1 demo price; check that it is fresh.
+2. To try a transaction, connect Adena on Onyx in Chromium and get test GNOT
+   using the app's faucet link. With at least 6 GNOT plus transaction costs,
+   lock **6 GNOT** and borrow **3 IMD**; review and sign in Adena.
+3. Open [Earn](https://imara-omega.vercel.app/earn?instance=demo): deposit
+   **1 IMD** to the Stability Pool and **1 IMD** to Savings, then withdraw the
+   Savings shares. Each action opens its own Adena confirmation.
+4. Switch to [Live System](https://imara-omega.vercel.app/system?instance=live)
+   to inspect the real market price, attester freshness, custody and supply.
+   No wallet is needed to inspect these reads.
+
+These actions have been verified with a fresh user's real Adena signatures;
+see [transaction hashes and deployment evidence](evidence/DEPLOYMENTS.md).
+The 60-second path assumes Adena and test funds are ready. If RPC reads are
+unavailable or the feed is stale, the app reports it; availability is not
+guaranteed. Mainnet preparation, pending approval and deployment steps are in
+the [mainnet runbook](briefing/MAINNET_RUNBOOK.md).
 
 | | |
 |---|---|
@@ -55,8 +79,12 @@ keys post/verify before a conservative one-day runway warning fails the run.
 DemoFeed uses its separate local20-minute timer; imara-dev stays off GitHub and
 Cloudflare. See [Demo freshness](briefing/DEMO_FRESHNESS.md) and
 [funding plan](evidence/R0-funding-final.md).
-The MN0 mainnet assessment and **60 GNOT initial deploy-only planning target** are
-in [MAINNET.md](briefing/MAINNET.md). MN1 authorizes implementation and an Onyx rehearsal; every mainnet transaction still needs exact commands and explicit approval.
+The [mainnet assessment](briefing/MAINNET.md) and
+[deployment runbook](briefing/MAINNET_RUNBOOK.md) record the current preparation
+and approval gates. The provisional deploy-only estimate is **23 GNOT** including
+a 30% buffer; **32 GNOT** covers command caps with that buffer. Activation storage
+and the full rehearsal remain pending package approval. Every mainnet transaction
+still needs its exact command, gas and maximum deposit shown and explicit approval.
 The earlier [R6 verification run](https://github.com/DrApkFile/Imara/actions/runs/48301836714)
 succeeded with `ok=true`. Earlier failures are retained in the evidence; all three
 encrypted repository Secrets are configured.
