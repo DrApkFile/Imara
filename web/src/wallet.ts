@@ -64,7 +64,7 @@ export async function getAccount() {
   if (!validAddress(a.address))
     throw Error("Adena returned an invalid address");
   if (a.chainId !== config.chainId)
-    throw Error("Switch Adena to Onyx (onyx-1), then connect again.");
+    throw Error("Switch Adena to " + config.label + " (" + config.chainId + "), then connect again.");
   return a;
 }
 export async function waitForAdena(): Promise<Adena> {
@@ -114,15 +114,15 @@ export async function connect() {
   return account;
 }
 export function rememberConnection(address: string) {
-  store(walletKey, { connected: true, address });
+  store(walletKey + (config.network === "mainnet" ? ".gnoland-1" : ""), { connected: true, address });
 }
 export function forgetConnection() {
-  store(walletKey, null);
+  store(walletKey + (config.network === "mainnet" ? ".gnoland-1" : ""), null);
 }
 export async function restoreConnection(
   isCurrent = () => true,
 ): Promise<WalletAccount | null> {
-  const saved = stored(walletKey);
+  const saved = stored(walletKey + (config.network === "mainnet" ? ".gnoland-1" : ""));
   if (
     !saved ||
     typeof saved !== "object" ||
@@ -190,6 +190,8 @@ export function buildCall(
   send = 0n,
   maxDeposit: bigint = config.maxStorageDepositUgnot,
 ): WalletRequest {
+  if (config.network === "mainnet" && instance === "demo")
+    throw Error("Demo is available only on Onyx testnet");
   if (!validAddress(caller) || !functions.includes(func))
     throw Error("Invalid contract call");
   if (send < 0n || (send > 0n && func !== "OpenTrove" && func !== "AddColl"))

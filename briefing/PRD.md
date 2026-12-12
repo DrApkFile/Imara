@@ -188,6 +188,13 @@ ERR_TCR_BELOW_MCR, ERR_BELOW_MIN_DEBT, ERR_ORACLE_UNAVAILABLE, ERR_NOT_LIQUIDATA
 ERR_INSUFFICIENT_IMD, ERR_FEE_TOO_HIGH, ERR_NOTHING_TO_REDEEM, ERR_AMOUNT_ZERO,
 ERR_MATH, ERR_NOT_DEPLOYER, ERR_DEMO_ONLY`
 
+The approved MN1 minimal oracle has a separate closed set in its `errors.gno`:
+`ERR_NOT_USER_CALL, ERR_BAD_SEND, ERR_NOT_ATTESTER, ERR_BAD_SYMBOL,
+ERR_BAD_PRICE, ERR_BAD_HEIGHT`. These do not change protocol errors above.
+Its scalar `GetAttestation(address)` and Render expose copies/status, without
+mutable state or stored history. Mainnet web selection stays hidden until the
+correct mainnet chain and all three exact package paths report live.
+
 ## 9. Deployments
 | Instance | Path | Price source | Purpose |
 |---|---|---|---|

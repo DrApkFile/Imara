@@ -1,0 +1,21 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "response": {
+      "ResponseBase": {
+        "Error": {
+          "@type": "/vm.InvalidPkgPathError"
+        },
+        "Data": null,
+        "Events": null,
+        "Log": "--= Error =--\nData: vm.InvalidPkgPathError{abciError:vm.abciError{}}\nMsg Traces:\n    0  /gnoroot/gno.land/pkg/sdk/vm/errors.go:89 - realm not found: gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/rehearsal/oracle/v1\nStack Trace:\n    0  /gnoroot/tm2/pkg/errors/errors.go:93\n    1  /gnoroot/gno.land/pkg/sdk/vm/errors.go:89\n    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:2107\n    3  /gnoroot/gno.land/pkg/sdk/vm/handler.go:411\n    4  /gnoroot/gno.land/pkg/sdk/vm/handler.go:168\n    5  /gnoroot/tm2/pkg/sdk/baseapp.go:641\n    6  /gnoroot/tm2/pkg/sdk/baseapp.go:473\n    7  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:193\n    8  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:144\n    9  /gnoroot/tm2/pkg/bft/rpc/core/abci.go:31\n   10  /usr/local/go/src/reflect/value.go:581\n... 14 more lines elided",
+        "Info": ""
+      },
+      "Key": null,
+      "Value": null,
+      "Proof": null,
+      "Height": "0"
+    }
+  }
+}

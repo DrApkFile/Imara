@@ -11,7 +11,7 @@ export function StartHere({ instance }: { instance: Instance }) {
       return false;
     }
   });
-  if (dismissed) return null;
+  if (dismissed || config.network === "mainnet") return null;
   const query = instance === "demo" ? "?instance=demo" : "";
   return (
     <section className="start-here" aria-label="Start here">

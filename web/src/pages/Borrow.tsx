@@ -111,7 +111,7 @@ export function Borrow(props: PageProps) {
         )
       : null;
   const expensiveLive =
-    instance === "live" && min !== null && min > 50_000_000n;
+    instance === "live" && config.network === "onyx" && min !== null && min > 50_000_000n;
   useEffect(() => {
     if (!expensiveLive) return;
     const controller = new AbortController();
@@ -163,7 +163,7 @@ export function Borrow(props: PageProps) {
           : null;
   if (!reason && preview && p && a) {
     if ((!open || risky) && !s)
-      reason = "Price could not be verified. Retry the Onyx connection.";
+      reason = "Price could not be verified. Retry the " + config.label + " connection.";
     else if ((!open || risky) && frozen) reason = "Frozen: price unavailable";
     else if (
       (!open || action !== "CloseTrove") &&

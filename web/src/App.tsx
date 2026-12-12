@@ -1,3 +1,4 @@
+import { discoverMainnet } from "./networks";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDownUp,
@@ -11,7 +12,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { realmLink, type Instance } from "./config";
+import { config, realmLink, type Instance } from "./config";
 import {
   confirmTransaction,
   errorText,
@@ -47,6 +48,8 @@ function initialPage(): Page {
   return pages.includes(name as Page) ? (name as Page) : "borrow";
 }
 export default function App() {
+  const [mainnetAvailable, setMainnetAvailable] = useState(false);
+  useEffect(() => { let active = true; void discoverMainnet().then(value => { if (active) setMainnetAvailable(value); }); return () => { active = false; }; }, []);
   const [page, setPage] = useState<Page>(initialPage);
   const [instance, setInstance] = useState<Instance>(() =>
     initialInstance(location.search),
@@ -61,8 +64,8 @@ export default function App() {
   const [tx, setTx] = useState<Activity | null>(null);
   const state = useChain(instance, address, revision);
   useEffect(() => {
-    const path = "/" + page + "?instance=" + instance;
-    store(instanceKey, instance);
+    const path = "/" + page + "?instance=" + instance + (config.network === "mainnet" ? "&network=mainnet" : "");
+    store(instanceKey + (config.network === "mainnet" ? ".gnoland-1" : ""), instance);
     history.replaceState(null, "", path + location.hash);
     document.title =
       details[page].name + " · Imara" + (instance === "demo" ? " DEMO" : "");
@@ -129,7 +132,7 @@ export default function App() {
       try {
         const result = await transact(selected, address, fn, args, send);
         if (result.hash) update({ hash: result.hash, state: "submitted",
-          message: result.error ?? "Submitted. Checking inclusion on Onyx…" });
+          message: result.error ?? "Submitted. Checking inclusion on " + config.label + "…" });
         if (result.error) throw Error(result.error);
         if (!result.hash) throw Error("Adena returned no transaction hash. Check wallet history before retrying.");
         let confirmedHeight: string | null = null, lastError = "";
@@ -158,7 +161,7 @@ export default function App() {
   );
   const changePage = (p: Page) => {
     if (p !== page)
-      history.pushState(null, "", "/" + p + "?instance=" + instance);
+      history.pushState(null, "", "/" + p + "?instance=" + instance + (config.network === "mainnet" ? "&network=mainnet" : ""));
     setPage(p);
     setMenu(false);
   };
@@ -182,7 +185,7 @@ export default function App() {
       <aside className={"sidebar " + (menu ? "mobile-open" : "")}>
         <a
           className="brand"
-          href="/borrow"
+          href={"/borrow?instance=" + instance + (config.network === "mainnet" ? "&network=mainnet" : "")}
           onClick={(e) => {
             e.preventDefault();
             changePage("borrow");
@@ -205,7 +208,7 @@ export default function App() {
             return (
               <a
                 key={p}
-                href={"/" + p + "?instance=" + instance}
+                href={"/" + p + "?instance=" + instance + (config.network === "mainnet" ? "&network=mainnet" : "")}
                 onClick={(e) => {
                   e.preventDefault();
                   changePage(p);
@@ -237,7 +240,7 @@ export default function App() {
             <CircleHelp size={16} />
             About Imara
           </Outside>
-          <span className="testnet-label">ONYX TESTNET · UNAUDITED</span>
+          <span className="testnet-label">{config.network === "mainnet" ? "MAINNET · UNAUDITED" : "ONYX TESTNET · UNAUDITED"}</span>
         </div>
       </aside>
       <div className="main-shell">
@@ -255,23 +258,24 @@ export default function App() {
           <div className="topbar-actions">
             <div className="segmented instance-switch" aria-label="Instance">
               <button
-                aria-pressed={instance === "live"}
+                aria-pressed={config.network === "onyx" && instance === "live"}
                 disabled={busy}
-                onClick={() => setInstance("live")}
+                onClick={() => { if (config.network === "mainnet") location.href = "/" + page + "?instance=live&network=onyx"; else setInstance("live"); }}
               >
                 Live
               </button>
-              <button
+              {config.network === "onyx" && <button
                 aria-pressed={instance === "demo"}
                 disabled={busy}
                 onClick={() => setInstance("demo")}
               >
                 Demo
-              </button>
+              </button>}
+              {mainnetAvailable && <button disabled={busy} aria-pressed={config.network === "mainnet"} onClick={() => { location.href = "/" + page + "?instance=live&network=" + "mainnet"; }}>Mainnet</button>}
             </div>
             <span className="network-label">
               <i />
-              Onyx testnet
+              {config.label}
             </span>
             <WalletButton
               key={address}
@@ -294,7 +298,7 @@ export default function App() {
               <i
                 className={"health-dot " + (s?.available ? "available" : "")}
               />
-              {instance === "demo" ? "DemoFeed" : "Clarion"}{" "}
+              {instance === "demo" ? "DemoFeed" : config.network === "mainnet" ? "Imara oracle" : "Clarion"}{" "}
               {health === "loading"
                 ? "· reading chain…"
                 : health === "unreachable"
@@ -357,7 +361,7 @@ export default function App() {
               <br />
               <small>
                 {s?.available ? "GNOT $" + fmt(s.price, 8, 8) : "Price —"} ·
-                Testnet only. Unaudited.
+                {config.network === "mainnet" ? "Mainnet. Unaudited." : "Testnet only. Unaudited."}
               </small>
             </span>
           </footer>

@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 import dispatch_local as local
 import schedule
+from posting import Sample
 
 NOW = datetime(2026, 12, 12, 11, 12, tzinfo=timezone.utc)
 
@@ -70,3 +71,22 @@ class LocalDispatchTests(unittest.TestCase):
         self.assertIn('*:12,32,52:00 UTC', text);self.assertIn('Persistent=true',text)
         self.assertIn('2026-12-16 00..12:',text);self.assertIn('2026-12-18 ',text)
         self.assertNotIn('2026-12-19 ',text)
+
+    def test_successful_cloudflare_skip_is_rechecked_at_the_backup_time(self):
+        for age, move, expected in [(449, 100000000, 'skip'), (450, 100000000, 'dispatched'), (100, 100500000, 'dispatched')]:
+            samples = {address: Sample(100000000, 1000-age, 10000000) for _, address in local.bot.KEYS}
+            with patch.object(schedule, 'utcnow', return_value=NOW), \
+                 patch.object(local.bot, 'read_posting_state', return_value=(1000,samples)), \
+                 patch.object(local.bot, 'collect', return_value=([],None,move)):
+                run = unittest.mock.Mock(side_effect=[subprocess.CompletedProcess([],0,json.dumps([self.run_record()])),subprocess.CompletedProcess([],0,'')])
+                record = {};local.execute('gh',record,run)
+                self.assertEqual(record['decision'],expected)
+                self.assertEqual(run.call_count,1 if expected=='skip' else 2)
+
+    def test_failed_local_read_delegates_to_github_checks_without_local_signing(self):
+        with patch.object(schedule, 'utcnow', return_value=NOW), \
+             patch.object(local.bot, 'read_posting_state', side_effect=RuntimeError('RPC timeout')):
+            run=unittest.mock.Mock(side_effect=[subprocess.CompletedProcess([],0,json.dumps([self.run_record()])),subprocess.CompletedProcess([],0,'')])
+            record={};local.execute('gh',record,run)
+            self.assertEqual(record['decision'],'dispatched')
+            self.assertIn('RPC timeout',record['local_read_error'])

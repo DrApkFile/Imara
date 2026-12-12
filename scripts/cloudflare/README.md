@@ -72,8 +72,10 @@ Each actual post retains20M gas,25000ugnot fee,600000ugnot maximum storage,
 maximum0.625 GNOT/key. All216 daily trigger opportunities could require posting
 if prices move sufficiently: conservative135 GNOT/key/day,405 total/day.
 Stable-market skips reduce actual expenditure; this is not a fixed daily bill.
-The local backup avoids dispatching when this round is already successful or
-running. Global GitHub workflow concurrency serializes all three sources.
+The local backup avoids overlapping active jobs. After a successful round it
+rechecks real market data and each signer: a later heartbeat or market move
+still dispatches, and an all-skip plan costs zero. Failed local reads delegate
+to the independent guarded GitHub checks, never to local signing. Global GitHub workflow concurrency serializes all three sources.
 Re-query balances and update the funding plan before any transfer; never claim
 that all future price moves are free.
 

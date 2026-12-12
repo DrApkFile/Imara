@@ -1,0 +1,16 @@
+{"step": "fund-1", "at": "2026-12-12T11:52:18.634178+00:00", "chain": "onyx-1", "command": "/home/kingghidorah/.gno/bin/gnokey maketx send -insecure-password-stdin -to g1d6v7k0djfqymspd8nvq7q3ccgf8zfj3zzdtpku -send 250000ugnot -gas-wanted 1000000 -gas-fee 1250ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev", "balance_before_ugnot": 220760754, "send_ugnot": 250000, "gas_fee_ugnot": 1250, "gas_wanted": 1000000, "max_deposit_ugnot": 0}
+Enter password.
+GAS WANTED: 1000000
+GAS USED:   1238038
+HEIGHT:     0
+EVENTS:     [{"from":"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh","to":"g1d6v7k0djfqymspd8nvq7q3ccgf8zfj3zzdtpku","coins":[{"denom":"ugnot","amount":250000}]}]
+INFO:       suggested gas-wanted (gas used + 5%): 1299940
+TX HASH:    
+--= Error =--
+Data: out of gas error
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:gas used (1238038) exceeds tx's gas wanted (1000000) during operation: simulation
+--= /Error =--
+
+
+{"event": "rehearsal_stopped", "reason": "not confirmed; preserve pending intent and reconcile before any retry"}

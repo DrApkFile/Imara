@@ -1,6 +1,18 @@
 {
   "rewrites": [
     {
+      "source": "/mainnet-rpc/status",
+      "destination": "https://rpc.gno.land/status"
+    },
+    {
+      "source": "/mainnet-rpc/abci_query",
+      "destination": "https://rpc.gno.land/abci_query"
+    },
+    {
+      "source": "/mainnet-rpc/tx",
+      "destination": "https://rpc.gno.land/tx"
+    },
+    {
       "source": "/indexer",
       "destination": "https://indexer.onyx.testnets.gno.land/graphql/query"
     },
@@ -45,6 +57,15 @@
     },
     {
       "source": "/rpc/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/mainnet-rpc/:path*",
       "headers": [
         {
           "key": "Cache-Control",

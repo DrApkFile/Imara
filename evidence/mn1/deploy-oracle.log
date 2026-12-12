@@ -1,0 +1,14 @@
+{"step": "deploy-oracle", "at": "2026-12-12T11:51:28.851957+00:00", "chain": "onyx-1", "command": "bash scripts/deploy-onyx.sh gno/r/imara/rehearsal/oracle imara-dev", "balance_before_ugnot": 220785754, "send_ugnot": 0, "gas_fee_ugnot": 25000, "gas_wanted": 20000000, "max_deposit_ugnot": 2000000}
+ok      ./gno/r/imara/rehearsal/oracle 	5.27s
+Onyx deployment command: gnokey maketx addpkg -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/rehearsal/oracle/v1 -pkgdir ./gno/r/imara/rehearsal/oracle -gas-fee 25000ugnot -gas-wanted 20000000 -max-deposit 2000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev 
+Enter password.
+
+OK!
+GAS WANTED: 20000000
+GAS USED:   13547043
+HEIGHT:     1805481
+EVENTS:     []
+INFO:       
+TX HASH:    n5E3E/kLish/tj2vb5F+vxYYWIRDakLDXYrQu+Lh++Y=
+PKGPATH:    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/rehearsal/oracle/v1
+

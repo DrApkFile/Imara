@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ShieldCheck } from "lucide-react";
-import { realmLink } from "../config";
+import { config, realmLink } from "../config";
 import { parseTroves, reading, render, type Reading } from "../chain";
 import { attempt, fmt, ratio, type Trove } from "../math";
 import {
@@ -57,7 +57,7 @@ export function System({ state, instance, address, busy, submit }: PageProps) {
           </h1>
           <p>
             Every total, every trove, every unit in custody. Read directly from
-            Onyx.
+            {config.label}.
           </p>
         </div>
         <Outside href={realmLink(instance)}>Explore the realm</Outside>
@@ -133,12 +133,12 @@ export function System({ state, instance, address, busy, submit }: PageProps) {
               : "—"}
           </Row>
           <p className="fine-print">
-            Live prices: Clarion, with at least three fresh attesters. The Imara
+            {config.network === "mainnet" ? "Live prices: Imara oracle, quorum two of three fixed team-operated attesters; samples expire after 900 blocks. Mainnet funds have real value. Oracle availability is checked at query time." : <>Live prices: Clarion, with at least three fresh attesters. The Imara
             team operates three testnet attesters. Automated checks run every
             20 minutes; posts depend on market moves and a block-height heartbeat.
             Posting pauses December 16, 13:00 UTC. Onyx fallback: December 17, 12:00
             UTC–December 19, 00:00 UTC. DemoFeed expires after 900 blocks.
-            Oracle reads enforce freshness at query time.
+            Oracle reads enforce freshness at query time.</>}
           </p>
         </Panel>
         <Panel

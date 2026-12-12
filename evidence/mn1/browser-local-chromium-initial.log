@@ -1,0 +1,16 @@
+Initial failure retained from captured tool output. The original log was overwritten
+when the retry archive used the wrong working directory; this is the captured error.
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "http://127.0.0.1:5173/borrow?instance=demo", waiting until "domcontentloaded"
+
+    at /home/kingghidorah/Documents/projects/bounties/imara/web/tests/fresh-account-browser.mjs:174:14
+Node.js v24.19.0
+
+Captured JSON at2026-12-12T12:01:57.286Z: checks=[], errors=[], grants=0,
+accounts=0, fixtureSigningCalls=0, realBroadcasts=0. No transaction occurred.

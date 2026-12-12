@@ -1,0 +1,216 @@
+# MN1 — mainnet deployment runbook (approval required)
+
+**No mainnet transaction is authorized or broadcast by this runbook.** Every
+future broadcast must be shown with its exact command, fee, gas wanted and
+maximum storage deposit; wait for the user's explicit yes for that transaction.
+imara-dev stays local and never enters GitHub or Cloudflare. Mainnet GNOT is real.
+
+## Current checkpoint
+
+The minimal oracle and mainnet protocol variant are built locally. The full
+Gno run passed375 tests (including generated rehearsal copies), web lint/build
+passed and193 web tests passed. Three preparation safety tests passed. See
+`evidence/mn1/`; later verification entries supersede these initial counts.
+
+The Onyx oracle submission succeeded at height1805481, gas used13,547,043:
+`n5E3E/kLish/tj2vb5F+vxYYWIRDakLDXYrQu+Lh++Y=`. Submission is not activation.
+At the current checkpoint its metadata is `inert`; GPAS reports degraded, last
+checker pass2026-12-12 05:11:28 UTC. First-record storage, subsequent overwrite
+cost, protocol deployment and protocol action receipts remain **—** until the
+approver enables the oracle and the ordered rehearsal completes. No substitute
+local result is described as an on-chain rehearsal.
+
+## Fixed identities and paths
+
+Required deployer: `imara-dev`,
+`g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh`.
+
+| Key (new, mainnet only) | Address |
+|---|---|
+| imara-mainnet-attester-1 | g1nvjgkpzak2kuc732zehp9zs9jczc288q9lprur |
+| imara-mainnet-attester-2 | g1wtew5qxgqzt99qspldctzlk4y8mkmzv9dla677 |
+| imara-mainnet-attester-3 | g16zdeexk6qhtc5vp9vuwh5sjyx6nlw8l7ckgal5 |
+
+Each mnemonic backup was recovered into a temporary isolated keybase and its
+address checked. Keybase/backups live under `~/.config/imara-mainnet/` with
+private directory/file permissions. Never cat those files or add them to Git.
+Separate throwaway keys under `~/.config/imara-rehearsal/` serve Onyx only.
+
+Permanent mainnet paths, in order:
+
+1. `gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1`
+2. `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1`
+3. `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2`
+
+RPC `https://rpc.gno.land:443`; chain ID `gnoland-1`; gnoweb `https://gno.land`.
+Never repoint the Onyx attester workflow to mainnet. Its keys are different.
+
+## Build and review (no transactions)
+
+From the repository root:
+
+```sh
+python3 scripts/mainnet/build.py
+python3 scripts/mainnet/build-rehearsal.py
+GNOROOT="$HOME/.gno/src" GOMEMLIMIT=1GiB "$HOME/.gno/bin/gno" test -v ./gno/...
+python3 -m unittest discover -s scripts/mainnet -p 'test_*.py'
+python3 scripts/mainnet/scan-private.py
+npm --prefix web run lint
+npm --prefix web run build
+npm --prefix web test
+```
+
+The generator changes only the oracle import/source labels, quorum3→2, mainnet
+Render disclosure/quorum text, corresponding test expectations, local module
+replacement, and adds a real two-signer adapter integration test. All other v2
+files must match byte-for-byte. It never rewrites Onyx v2. The oracle stores
+exactly3 fixed records, overwrites the caller's record, enforces user-call auth
+and zero attached coins, and exposes scalar copies only. Median: middle of3,
+floor mean of2, unavailable below quorum or after900 blocks.
+
+Do not run a new build over a package directory after reviewing its digest.
+Record file digests, Gno version and commit before seeking deployment approval.
+Check actual mainnet dependency source versions again before the final build;
+existence alone is not a compatibility or approval guarantee.
+
+## Complete the Onyx rehearsal first
+
+Read `evidence/mn1/REHEARSAL_PLAN.md` and the current receipts/journals. Never
+repeat a confirmed step or retry a pending unknown broadcast. Preserve failures.
+The local runner refuses repeats and enforces imara-dev's100 GNOT liquid reserve.
+The first1M-gas funding attempt failed in simulation, height0 with empty hash;
+its intent is archived separately. Corrected2M-gas funding transfers succeeded.
+
+After the oracle metadata reports **live**, continue in this exact order:
+
+```sh
+python3 scripts/mainnet/oracle-plan.py rehearsal --submit-rehearsal
+python3 scripts/mainnet/rehearse.py deploy-protocol
+# Wait for the protocol's metadata to report live; never treat addpkg as activation.
+python3 scripts/mainnet/rehearse.py open
+python3 scripts/mainnet/rehearse.py sp
+python3 scripts/mainnet/rehearse.py savings
+python3 scripts/mainnet/rehearse.py withdraw
+python3 scripts/mainnet/rehearse.py redeem
+```
+
+Every funding/call command and amount must be shown before its step. The plan
+locks100 GNOT and borrows2 IMD only with a fresh price validating150% MCR,
+deposits0.5 IMD to each vault, withdraws all received sIMD shares, and redeems
+0.01 IMD, leaving2 IMD net debt. Each planned protocol call requests30M gas,
+0.0375 GNOT fee and1 GNOT maximum storage. If simulation needs more, show revised
+caps first; do not silently raise them. Refresh only with newly fetched market
+quorum if the900-block window expires while waiting for activation.
+
+To measure overwrite costs using freshly fetched real quotes (testnet only):
+
+```sh
+python3 scripts/mainnet/oracle-plan.py rehearsal --submit-rehearsal --force-rehearsal-overwrite
+```
+
+This overwrite option is explicitly refused for mainnet. Query `vm/qstorage`
+before first posts and after the repeated round; record gas, storage delta,
+fees, final bank balances and protocol custody/supply. Update the budget with
+actual receipts and activation charges. Do not label missing values zero.
+
+## Mainnet preflight (read-only)
+
+```sh
+gnokey query bank/balances/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh -remote https://rpc.gno.land:443
+gnokey query auth/accounts/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh -remote https://rpc.gno.land:443
+gnokey query params/bank:p:restricted_denoms -remote https://rpc.gno.land:443
+gnokey query params/vm:p:code_submission_policy -remote https://rpc.gno.land:443
+gnokey query params/vm:p:storage_price -remote https://rpc.gno.land:443
+```
+
+Also check RPC `/status` network=gnoland-1, catching_up=false, fresh block time;
+all six external dependencies in MAINNET.md; and exact package metadata for all
+three proposed paths. Absent permits a new immutable path; inert means wait;
+live means verify existing code instead of trying to overwrite it. Recheck
+spendable balance, native transfer restrictions and fee requirements. Stop if
+any differs from the reviewed plan. Mainnet package approval may be manual.
+
+## Proposed mainnet broadcasts — SHOW AND WAIT FOR YES, ONE AT A TIME
+
+These are exact proposed commands, **not executed**. Fees/gas limits come from
+Onyx evidence; the first reviewed mainnet simulation/admission may require a
+revised proposal. Storage limits are ceilings rather than expected charges.
+
+Mathx:20M gas,0.025 GNOT offered fee,2 GNOT maximum storage, maximum2.025 total:
+
+```sh
+gnokey maketx addpkg -pkgpath gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1 -pkgdir ./gno/p/imara/mathx -gas-fee 25000ugnot -gas-wanted 20000000 -max-deposit 2000000ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+```
+
+Wait for metadata=live; verify `MulDiv` with known integer vectors and storage.
+Oracle:20M gas,0.025 GNOT fee,2 GNOT storage, maximum2.025 total:
+
+```sh
+gnokey maketx addpkg -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1 -pkgdir ./gno/r/imara/oracle -gas-fee 25000ugnot -gas-wanted 20000000 -max-deposit 2000000ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+```
+
+Wait for activation. Verify fixed addresses against committed config, GetPrice
+initially unavailable with0 samples and no exposed setter. GetAttestation must
+return scalar zero/unset records. Fund new signers only after separate approval;
+then post market quorum with separate exact-command approval per post. Verify
+2-of-3 and3-of-3 actual results. Never copy a rehearsed or hand-entered price.
+
+Protocol:200M gas,0.25 GNOT fee,20 GNOT storage, maximum20.25 total:
+
+```sh
+gnokey maketx addpkg -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2 -pkgdir ./gno/r/imara/mainnet -gas-fee 250000ugnot -gas-wanted 200000000 -max-deposit 20000000ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+```
+
+After activation verify parameters/quorum2, OraclePrice source, registry key,
+zero initial supply/debt/custody, no Demo admin action, and all Render pages.
+Record both submission and activation heights/charges, with network-qualified
+hashes. No mainnet OpenTrove or other funded protocol action is authorized here.
+
+## Attester funding and bot setup (future approval)
+
+Propose **1 GNOT per new signer**,3 GNOT total, from imara-dev only after it is
+funded for the full deployment budget. Each future MsgSend requests2M gas with
+0.0025 GNOT fee, no storage-deposit parameter. Show the full destination-specific
+command before asking yes, as in this exact first-key proposal:
+
+```sh
+gnokey maketx send -to g1nvjgkpzak2kuc732zehp9zs9jczc288q9lprur -send 1000000ugnot -gas-wanted 2000000 -gas-fee 2500ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+```
+
+Keys2/3 use exactly their table addresses and require their own reviewed commands.
+One GNOT is a startup allowance, not a judging-period runway guarantee. Recompute
+coverage from measured first-post/overwrite costs, actual mainnet block cadence,
+market deviation and intended operating window before further funding.
+
+```sh
+python3 scripts/mainnet/oracle-plan.py mainnet
+```
+
+This command is read-only, pinned to gnoland-1 and the new oracle, verifies the
+chain and each signer's own sample, fetches current CoinGecko/CoinMarketCap/
+Kraken quotes, excludes stale/down/outlier providers, requires at least2 fresh
+providers within3% of the median and floors to8 decimals. It prints proposed
+commands only when age≥450 blocks or price movement≥0.5%; all skips cost zero.
+Its mainnet mode rejects both signing switches. Keys remain local; nothing is
+added to GitHub Secrets. An unattended mainnet posting policy is a separate
+approval, not inherited from the Onyx schedule.
+
+Measure mainnet block time before choosing polling minutes. Keep three samples
+fresh so one missing key still leaves quorum2; never let an aggregate hide an
+expired signer. Re-fetch quotes after120 seconds. Preserve and reconcile unknown
+outcomes; no automatic broadcast retry. Each future printed Submit command
+currently offers20M gas/0.025 GNOT fee/max0.1 storage, pending the real rehearsal
+measurements and later mainnet approval.
+
+## Web activation
+
+The app checks the mainnet chain and exact `live` metadata for all three paths.
+Only then does Mainnet appear alongside Onyx Live/Demo. Selection uses
+`?network=mainnet&instance=live`, RPC routes pinned to mainnet, gnoland-1 Adena
+requests, separate wallet/draft/activity persistence, oracle quorum2 and the
+actual scalar attestation API. Mainnet exposes no Demo toggle or test faucet
+strip. Onyx remains available. Deploying the web does not deploy a realm.
+
+After mainnet is live, perform read-only Vercel checks for source/quorum/network,
+URLs/reload, fresh no-trove account and mobile layout before any separately
+approved real-money wallet transaction. Until then the option stays hidden.

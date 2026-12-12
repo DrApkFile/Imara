@@ -1,7 +1,10 @@
+import { currentNetwork, networkConfig } from "./networks";
 export const config = {
-  chainId: "onyx-1",
-  rpc: "https://rpc.onyx.testnets.gno.land:443",
-  web: "https://onyx.testnets.gno.land",
+  get chainId() { return networkConfig().chainId; },
+  get network() { return currentNetwork(); },
+  get label() { return networkConfig().label; },
+  get rpc() { return networkConfig().rpc; },
+  get web() { return networkConfig().web; },
   scan: "https://gnoscan.io/transactions/details",
   faucet: "https://faucet.gno.land",
   deployer: "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh",
@@ -11,15 +14,14 @@ export const config = {
     live: "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2",
     demo: "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3",
   },
-  clarion:
-    "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3",
+  get clarion() { return networkConfig().oracle; },
 } as const;
 export type Instance = keyof typeof config.realms;
 export function readRpcURL(method: string) {
   if (!["status", "abci_query", "tx"].includes(method))
     throw Error("Unsupported RPC read");
   return typeof location !== "undefined" && /^https?:$/.test(location.protocol)
-    ? new URL("/rpc/" + method, location.origin)
+    ? new URL(networkConfig().rpcPrefix + method, location.origin)
     : new URL(config.rpc + "/" + method);
 }
 export const realmLink = (instance: Instance) =>
@@ -27,7 +29,8 @@ export const realmLink = (instance: Instance) =>
 export function positionURL(instance: Instance, address: string) {
   if (typeof location !== "undefined" && /^https?:$/.test(location.protocol)) {
     const url = new URL("/api/position", location.origin);
-    url.searchParams.set("instance", instance); url.searchParams.set("address", address);
+    url.searchParams.set("instance", instance);
+    if (config.network === "mainnet") url.searchParams.set("network", "mainnet"); url.searchParams.set("address", address);
     return url.href;
   }
   return realmLink(instance) + ":trove/" + address;

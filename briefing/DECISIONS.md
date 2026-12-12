@@ -373,3 +373,15 @@ network and write MAINNET_RUNBOOK.md. Same v2 logic except oracle import, quorum
 and labels. No mainnet broadcast; each future mainnet transaction still requires
 exact command/gas/max deposit and a subsequent explicit yes. Mainnet attester
 secrets stay local and out of GitHub during MN1.
+
+2026-12-12 — MN1 implementation details under the approved minimal-oracle design:
+The oracle uses its own closed error set (NOT_USER_CALL, BAD_SEND, NOT_ATTESTER,
+BAD_SYMBOL, BAD_PRICE, BAD_HEIGHT, each prefixed ERR_). Protocol error codes and
+Onyx protocol behavior stay unchanged. A scalar GetAttestation getter supports
+per-signer heartbeat decisions without exporting mutable storage. Render reports
+price/quorum without storing history. The mainnet web option checks gnoland-1
+and exact live package metadata for mathx, oracle and protocol before enabling;
+an inert or absent package keeps it hidden. Rehearsal uses separate Onyx paths
+and separate keys. Lower deployment fee/storage caps are permitted on the fixed
+Onyx-only deploy script, bounded by its previous defaults; each command is shown
+before broadcast. Mainnet remains read-only pending separate exact-command approval.

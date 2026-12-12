@@ -1,4 +1,5 @@
 import { config, positionURL, readRpcURL, type Instance } from "./config";
+import { mainnetAttesters } from "./networks";
 import type { Params, Trove } from "./math";
 import { hashHex } from "./hash";
 import { indexedHeight, indexedTransaction } from "./indexer";
@@ -76,7 +77,7 @@ export function rpc(
             signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
             cache: "no-store",
           });
-          if (!res.ok) throw Error("Onyx RPC returned HTTP " + res.status);
+          if (!res.ok) throw Error(config.label + " RPC returned HTTP " + res.status);
           const raw = await res.json();
           if (raw.error)
             throw Error(
@@ -216,7 +217,7 @@ export type System = Oracle & {
 };
 export function validateNodeStatus(status: unknown) {
   if (!status || typeof status !== "object")
-    throw Error("Onyx RPC returned an invalid status response");
+    throw Error(config.label + " RPC returned an invalid status response");
   const node = status as {
     node_info?: { network?: unknown };
     sync_info?: { catching_up?: unknown; latest_block_height?: unknown };
@@ -233,12 +234,12 @@ export function validateNodeStatus(status: unknown) {
   const syncing = node.sync_info?.catching_up;
   if (syncing === true || syncing === "true")
     throw Error(
-      "Onyx RPC is syncing at block " +
+      config.label + " RPC is syncing at block " +
         String(node.sync_info?.latest_block_height ?? "—") +
         ". Please retry shortly",
     );
   if (syncing !== false && syncing !== "false")
-    throw Error("Onyx RPC returned an unrecognised sync status");
+    throw Error(config.label + " RPC returned an unrecognised sync status");
 }
 export async function oracle(
   instance: Instance,
@@ -375,11 +376,11 @@ async function position(instance: Instance, address: string, signal?: AbortSigna
       headers: { Accept: "text/markdown" }, cache: "no-store",
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     });
-    if (!response.ok) throw Error("Onyx gnoweb Render returned HTTP " + response.status);
+    if (!response.ok) throw Error(config.label + " gnoweb Render returned HTTP " + response.status);
     const text = await response.text();
-    if (text.length > 100000 || !text.startsWith("# Imara")) throw Error("Invalid Onyx position render");
+    if (text.length > 100000 || !text.startsWith("# Imara")) throw Error("Invalid " + config.label + " position render");
     const value = parsePosition(text, address);
-    return { ...value, positionSource: "Onyx gnoweb Render · :trove/" + address,
+    return { ...value, positionSource: config.label + " gnoweb Render · :trove/" + address,
       positionReadAt: new Date().toISOString() };
   } finally { release(); }
 }
@@ -407,7 +408,7 @@ export async function account(
   const expression = (fn: string) =>
     fn + "(address(" + JSON.stringify(address) + "))";
   const jobs: [AccountField, string, () => Promise<Partial<Account>>][] = [
-    ["trove", "Onyx gnoweb Render :trove/" + address, () => position(instance, address, signal)],
+    ["trove", config.label + " gnoweb Render :trove/" + address, () => position(instance, address, signal)],
     [
       "native",
       "bank/balances/" + address,
@@ -449,8 +450,19 @@ export async function account(
   return value;
 }
 export const transactionLink = (hash: string) =>
-  config.scan + "?txhash=" + hashHex(hash) + "&chainId=onyx-1";
+  config.scan + "?txhash=" + hashHex(hash) + "&chainId=" + config.chainId;
 export async function confirmTransaction(hash: string) {
+  if (config.network === "mainnet") {
+    const result = await rpc("tx", { hash: "0x" + hashHex(hash) });
+    if (hashHex(result.hash) !== hashHex(hash)) throw Error("RPC returned a different transaction hash");
+    const response = result.tx_result ?? result.TxResult;
+    const delivery = response?.ResponseBase ?? response;
+    if (!delivery || delivery.Error || delivery.error || Number(delivery.code ?? 0) !== 0)
+      throw Error("Mainnet transaction reverted or its receipt is unavailable");
+    if (!/^\d+$/.test(String(result.height)) || BigInt(result.height) <= 0n)
+      throw Error("Invalid mainnet transaction height");
+    return String(result.height);
+  }
   return indexedTransaction(hash);
 }
 export async function waitForNextBlock(height: string, signal?: AbortSignal) {
@@ -458,11 +470,15 @@ export async function waitForNextBlock(height: string, signal?: AbortSignal) {
     throw Error("Invalid transaction height");
   for (let attempt = 0; attempt < 30; attempt++) {
     signal?.throwIfAborted();
-    if (await indexedHeight(signal) > BigInt(height)) return;
+    if (config.network === "mainnet") {
+      const status = await rpc("status", {}, signal);
+      validateNodeStatus(status);
+      if (BigInt(status.sync_info.latest_block_height) > BigInt(height)) return;
+    } else if (await indexedHeight(signal) > BigInt(height)) return;
     await new Promise((resolve) => setTimeout(resolve, 2000));
   }
   throw Error(
-    "Transaction confirmed; waiting for a later Onyx block. Refresh to read the latest balances",
+    "Transaction confirmed; waiting for a later " + config.label + " block. Refresh to read the latest balances",
   );
 }
 export type Freshness = {
@@ -487,6 +503,18 @@ export async function freshness(
     window = ints(age)[0];
     const at = oracle.match(/set at height (\d+)/);
     heights = at ? [BigInt(at[1])] : [];
+  } else if (config.network === "mainnet") {
+    const [age, ...samples] = await Promise.all([
+      query("vm/qeval", config.clarion + ".MaxAgeBlocks", signal),
+      ...mainnetAttesters.map(address => query("vm/qeval", config.clarion + '.GetAttestation(address("' + address + '"))', signal)),
+    ]);
+    window = ints(age)[0];
+    required = 2;
+    heights = samples.filter(sample => sample.includes("(true bool)")).map(sample => {
+      const height = ints(sample)[1];
+      if (height === undefined || height <= 0n) throw Error("Invalid Imara oracle attestation");
+      return height;
+    });
   } else {
     const [params, submissions] = await Promise.all([
       query("vm/qeval", config.clarion + ".GetParams()", signal),

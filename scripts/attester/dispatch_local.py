@@ -10,6 +10,8 @@ import subprocess
 import sys
 
 import schedule
+import bot
+from posting import posting_plan
 
 REPO = 'DrApkFile/Imara'
 WORKFLOW = 'attester.yml'
@@ -48,6 +50,19 @@ def execute(gh, record, run=None):
     if not isinstance(runs, list):
         raise ValueError('invalid GitHub run history')
     decision, reason, existing = decide(runs, now)
+    if decision == 'skip' and reason == 'this round already completed successfully':
+        # A successful all-skip job does not guarantee the signer is still below
+        # its heartbeat five minutes later. Read only; signing stays in GitHub.
+        try:
+            height, samples = bot.read_posting_state()
+            _, _, fixed = bot.collect()
+            plan = posting_plan(bot.KEYS, fixed, height, samples)
+            record['posting_decisions'] = list(plan.values())
+            if any(item['decision'] == 'post' for item in plan.values()):
+                decision, reason = 'dispatch', 'a signer now needs a heartbeat or market-move post'
+        except Exception as error:
+            decision, reason = 'dispatch', 'local read check failed; GitHub must independently verify before signing'
+            record['local_read_error'] = str(error)
     record.update(decision=decision, reason=reason, existing_run=existing,
                   planned_cloudflare_slot=cloudflare_slot(now).isoformat())
     if decision == 'skip':

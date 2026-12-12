@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Instance } from "./config";
+import { config, type Instance } from "./config";
 
 const memory = new Map<string, unknown>();
 export function stored(key: string): unknown {
@@ -23,13 +23,14 @@ export function store(key: string, value: unknown) {
 export const instanceKey = "imara.instance.v1";
 export const walletKey = "imara.wallet.v1";
 export function initialInstance(search: string): Instance {
+  if (config.network === "mainnet") return "live";
   const url = new URLSearchParams(search);
   if (url.has("instance"))
     return url.get("instance") === "demo" ? "demo" : "live";
   return stored(instanceKey) === "demo" ? "demo" : "live";
 }
 export const draftKey = (page: string, instance: Instance) =>
-  "imara.draft.v1." + instance + "." + page;
+  "imara.draft.v1." + (config.network === "mainnet" ? "gnoland-1." : "") + instance + "." + page;
 export function clearDraft(page: string, instance: Instance) {
   store(draftKey(page, instance), null);
 }

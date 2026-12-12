@@ -13,9 +13,18 @@ const onyxProxy: import("vite").ProxyOptions = {
 const proxy = Object.fromEntries(
   ["status", "abci_query", "tx"].map((method) => ["/rpc/" + method, onyxProxy]),
 );
+for (const method of ["status", "abci_query", "tx"]) proxy["/mainnet-rpc/" + method] = { ...onyxProxy, target: "https://rpc.gno.land", rewrite: path => path.replace(/^\/mainnet-rpc/, "") };
 proxy["/indexer"] = {
   target: "https://indexer.onyx.testnets.gno.land", changeOrigin: true,
   rewrite: () => "/graphql/query",
+};
+proxy["^/api/position\\?(?:.*&)?network=mainnet(?:&|$)"] = {
+  target: "https://gno.land", changeOrigin: true,
+  rewrite: (path) => {
+    const url = new URL(path, "http://localhost"), address = url.searchParams.get("address");
+    if (url.searchParams.get("instance") !== "live" || !address || !/^g1[023456789acdefghjklmnpqrstuvwxyz]{38}$/.test(address)) return "/invalid-position";
+    return "/" + config.realms.live.replace("gno.land/", "") + ":trove/" + address;
+  },
 };
 proxy["/api/position"] = {
   target: config.web, changeOrigin: true,

@@ -1,3 +1,4 @@
+import { config } from "./config";
 import type { Freshness, Oracle, Reading } from "./chain";
 import { fmt } from "./math";
 
@@ -32,9 +33,9 @@ export function ChainNotice({
           <strong>
             {system.error?.startsWith("RPC network mismatch")
               ? "RPC network mismatch — Retry"
-              : system.error?.startsWith("Onyx RPC is syncing")
-                ? "Onyx node is syncing — Retry"
-                : "Can't reach Onyx right now — Retry"}
+              : system.error?.startsWith(config.label + " RPC is syncing")
+                ? config.label + " node is syncing — Retry"
+                : "Can't reach " + (config.network === "onyx" ? "Onyx" : "Mainnet") + " right now — Retry"}
           </strong>
           <p>{system.error}. Oracle status could not be verified.</p>
           {cached && (

@@ -367,3 +367,16 @@ The local Demo timer is enabled. The configured30-minute GitHub cron has still
 not delivered a new scheduled attester event; the successful run above is a
 manual dispatch. Current freshness is verified at the times above, not promised
 through future outages. GitHub schedule delivery remains an operating limitation.
+## 2026-12-12T11:51:57Z gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/rehearsal/oracle/v1
+```
+Enter password.
+
+OK!
+GAS WANTED: 20000000
+GAS USED:   13547043
+HEIGHT:     1805481
+EVENTS:     []
+INFO:       
+TX HASH:    n5E3E/kLish/tj2vb5F+vxYYWIRDakLDXYrQu+Lh++Y=
+PKGPATH:    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/rehearsal/oracle/v1
+```

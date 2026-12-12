@@ -1,0 +1,48 @@
+=== RUN   TestOracle_zero_and_one_sample_freeze
+--- PASS: TestOracle_zero_and_one_sample_freeze (0.03s)
+--- GAS:  763967
+=== RUN   TestOracle_two_sample_mean_floors_and_three_sample_median
+--- PASS: TestOracle_two_sample_mean_floors_and_three_sample_median (0.01s)
+--- GAS:  1224138
+=== RUN   TestOracle_one_expired_signer_keeps_two_fresh
+--- PASS: TestOracle_one_expired_signer_keeps_two_fresh (0.01s)
+--- GAS:  1447098
+=== RUN   TestOracle_exact_stale_boundary_and_future_height
+--- PASS: TestOracle_exact_stale_boundary_and_future_height (0.00s)
+--- GAS:  1262118
+=== RUN   TestOracle_overwrite_never_counts_one_signer_twice
+--- PASS: TestOracle_overwrite_never_counts_one_signer_twice (0.01s)
+--- GAS:  953831
+=== RUN   TestOracle_unauthorised_and_indirect_callers_refused
+--- PASS: TestOracle_unauthorised_and_indirect_callers_refused (0.00s)
+--- GAS:  783815
+=== RUN   TestOracle_MsgRun_same_signer_address_is_not_a_user_call
+panic: should only be called for Realms
+Stacktrace:
+ref(testing).NewCodeRealm(gno.land/e/g1nvjgkpzak2kuc732zehp9zs9jczc288q9lprur/run)
+    testing/context_testing.gno:147
+fn<VPBlock(1,1)>(next<VPBlock(1,2)>,t<~VPBlock(1,0)>)
+    gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1/oracle_test.gno:83
+tRunner_cur<VPBlock(3,90)>(t<VPBlock(1,5)>,test<VPBlock(1,3)>.F_cur,test<VPBlock(1,3)>.Cur,verbose<VPBlock(1,1)>)
+    testing/testing.gno:493
+runTest_cur(,true,false,(const-type testing.InternalTest)<len=3>)
+    testing/testing.gno:365
+
+--- FAIL: TestOracle_MsgRun_same_signer_address_is_not_a_user_call (0.00s)
+--- GAS:  827571
+=== RUN   TestOracle_attached_coins_refused
+--- PASS: TestOracle_attached_coins_refused (0.00s)
+--- GAS:  1000427
+=== RUN   TestOracle_price_bounds_symbol_and_height_refused
+--- PASS: TestOracle_price_bounds_symbol_and_height_refused (0.00s)
+--- GAS:  1018272
+=== RUN   TestOracle_unknown_symbol_and_signer_unavailable
+--- PASS: TestOracle_unknown_symbol_and_signer_unavailable (0.00s)
+--- GAS:  932201
+=== RUN   TestOracle_many_posts_keep_exactly_three_records
+--- PASS: TestOracle_many_posts_keep_exactly_three_records (1.53s)
+--- GAS:  74394855
+failed: "TestOracle_MsgRun_same_signer_address_is_not_a_user_call"
+FAIL    ./gno/r/imara/oracle 	19.52s
+FAIL
+FAIL: 0 build errors, 1 test errors

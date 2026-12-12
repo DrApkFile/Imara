@@ -1,7 +1,9 @@
 # MN0 — mainnet reality check
 
 Read-only observations, December 12, 2026 UTC. No mainnet transaction was signed
-or broadcast. The proposed oracle has not been implemented or built.
+or broadcast. MN1 now implements the approved oracle locally; the historical
+MN0 observations and original budget below remain preserved for comparison.
+See [MAINNET_RUNBOOK.md](MAINNET_RUNBOOK.md) for the current build and approval gates.
 
 ## Chain, deployer and balance
 
@@ -227,3 +229,46 @@ new mainnet configuration.
 Existing Gno suite: **243 tests passed**, with actual output in
 [gno-tests.log](../evidence/mainnet/gno-tests.log). It is not a test result for the
 unbuilt mainnet oracle. Existing deployed contracts remain on Onyx.
+
+## MN1 checkpoint — local build and incomplete Onyx rehearsal
+
+The approved oracle and generated mainnet variant now exist in
+`gno/r/imara/oracle` and `gno/r/imara/mainnet`. The generator preserves v2
+protocol logic except the approved oracle import, source labels and quorum2.
+New local mainnet signer identities are listed in MAINNET_RUNBOOK.md; each
+private backup passed recovery verification. No key is uploaded and no mainnet
+transaction is signed or broadcast.
+
+Initial full validation:375 Gno tests including generated rehearsal copies,
+193 web tests and3 preparation tests; later MN1 evidence/logs supersede these
+initial counts. First oracle submission on Onyx:13,547,043 gas, fee0.025 GNOT,
+height1805481, hash `n5E3E/kLish/tj2vb5F+vxYYWIRDakLDXYrQu+Lh++Y=`.
+The package is currently inert because the approver is degraded (last checker
+pass05:11:28 UTC). Admission gas is measured; activation/initial storage and
+post/overwrite storage are **—**. The ordered protocol rehearsal cannot continue
+until the oracle is enabled. Failed simulation and service reads are retained.
+
+Revised provisional planning estimate, using cheaper fees demonstrated on Onyx:
+
+| Item | Gas basis | Storage basis, GNOT | Offered fee | Subtotal | With30% buffer |
+|---|---:|---:|---:|---:|---:|
+| mathx/v1 |11,392,765 historical actual |1.283100 historical actual |0.025 |1.308100 |1.700530 |
+| oracle/v1 |13,547,043 admission actual |2.000000 **allowance**, activation pending |0.025 |2.025000 |2.632500 |
+| mainnet v2 |117,120,661 historical Onyx v2 |13.508600 historical populated-v2 proxy |0.250 |13.758600 |17.886180 |
+| **Total** |— |16.791700 |0.300 |17.091700 |**22.219210** |
+
+Round this provisional deploy-only estimate to **23 mainnet GNOT**. It is not
+the fully measured rehearsal budget requested: missing activation/call costs
+remain pending the external approver. The proposed commands instead reserve
+maximum storage of2+2+20 GNOT, plus0.300 GNOT fees:24.300 maximum,31.590 with30%
+buffer, so **32 GNOT** is the conservative command-cap funding target.
+A future3 GNOT signer startup allocation plus0.0075 transfer fees raises that
+planning target to **36 GNOT** rounded; collateral/ongoing oracle fees remain
+separate. Do not transfer or spend based on this document without approval.
+
+The mainnet planner shares the real market collector, reads each own sample and
+plans on0.5% movement or450-block age; it refuses all mainnet signing switches.
+The web checks gnoland-1 and exact live metadata for mathx/oracle/protocol before
+showing Mainnet. Absent/inert paths keep it hidden. No Demo or test faucet is
+shown in mainnet mode. Recompute the budget from actual activation and rehearsal
+receipts before requesting any mainnet deployment approval.
