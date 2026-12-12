@@ -170,4 +170,4 @@ The [Cloudflare trigger](scripts/cloudflare/README.md) checks every 20 minutes a
 
 ## License
 
-To be chosen before submission.
+[MIT](LICENSE). Free to use, copy and build on.
