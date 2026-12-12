@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Approved UTC windows and a true 45-minute cadence for Onyx attesters."""
+"""Approved UTC windows and a 30-minute cadence for Onyx attesters."""
 from datetime import datetime, timezone
 
 UTC = timezone.utc
-INTERVAL_SECONDS = 45 * 60
-RUNS_PER_DAY = 24 * 60 // 45
+INTERVAL_SECONDS = 30 * 60
+RUNS_PER_DAY = 48
 PRIMARY_START = datetime(2026, 12, 11, 21, 47, tzinfo=UTC)
 PRIMARY_END = datetime(2026, 12, 16, 13, 0, tzinfo=UTC)
 FALLBACK_START = datetime(2026, 12, 17, 12, 0, tzinfo=UTC)

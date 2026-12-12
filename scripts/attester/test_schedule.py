@@ -43,27 +43,28 @@ class WindowTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             schedule.require_window(datetime(2026, 12, 12))
 
-    def test_workflow_cron_has_exactly_32_slots_45_minutes_apart_including_midnight(self):
+    def test_workflow_cron_has_exactly_48_slots_30_minutes_apart_including_midnight(self):
         workflow = Path(__file__).resolve().parents[2] / '.github/workflows/attester.yml'
         expressions = re.findall(r"- cron: '([^']+)'", workflow.read_text())
         slots = []
         for expression in expressions:
             minute, hour, *date = expression.split()
             self.assertEqual(date, ['*', '*', '*'])
-            first, last, step = map(int, re.fullmatch(r'(\d+)-(\d+)/(\d+)', hour).groups())
+            self.assertEqual(hour, '*')
+            first, last, step = 0, 23, 1
             slots.extend(60 * h + int(m) for h in range(first, last + 1, step) for m in minute.split(','))
         slots.sort()
-        self.assertEqual(len(set(slots)), 32)
-        self.assertEqual(len(slots), 32)
-        self.assertEqual([b - a for a, b in zip(slots, slots[1:] + [slots[0] + 1440])], [45] * 32)
+        self.assertEqual(len(set(slots)), 48)
+        self.assertEqual(len(slots), 48)
+        self.assertEqual([b - a for a, b in zip(slots, slots[1:] + [slots[0] + 1440])], [30] * 48)
 
     def test_funding_covers_initial_round_both_windows_and_one_day_buffer(self):
         primary = 1 + schedule.scheduled_rounds(schedule.PRIMARY_START, schedule.PRIMARY_END)
         fallback = schedule.scheduled_rounds(schedule.FALLBACK_START, schedule.FALLBACK_END)
-        self.assertEqual((primary, fallback, schedule.RUNS_PER_DAY), (149, 48, 32))
+        self.assertEqual((primary, fallback, schedule.RUNS_PER_DAY), (223, 72, 48))
         cap = bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE
-        self.assertEqual(cap * schedule.RUNS_PER_DAY, 20_000_000)
-        self.assertEqual(cap * (primary + fallback + schedule.RUNS_PER_DAY), 143_125_000)
+        self.assertEqual(cap * schedule.RUNS_PER_DAY, 30_000_000)
+        self.assertEqual(cap * (primary + fallback + schedule.RUNS_PER_DAY), 214_375_000)
 
     def test_manual_submit_after_cutoff_cannot_reach_preflight_or_sources(self):
         with patch.object(schedule, 'utcnow', return_value=schedule.PRIMARY_END), \

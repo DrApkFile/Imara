@@ -35,18 +35,25 @@ A separate, clearly labelled DEMO instance uses a deployer-set price.
 
 **On testnet, the Imara team runs Clarion's three attesters, posting the median real market price
 from CoinGecko and CoinMarketCap (plus Kraken when its public API is reachable and fresh).**
-The bot requires at least two fresh providers and refuses more than 3% disagreement.
+The bot attempts all three providers, drops quotes more than 3% from their median,
+and requires at least two fresh retained providers within 3% of the final median.
+Every source price, failure and dropped outlier is logged.
 The first live quorum is verified in [M5 oracle evidence](evidence/M5-oracle.md).
-The workflow posts every 45 minutes from the December 11 approval until
+The workflow posts every 30 minutes from the December 11 approval until
 **2026-12-16 13:00 UTC**, then pauses. The reduced Onyx fallback window is
 **2026-12-17 12:00 UTC to 2026-12-19 00:00 UTC** (December 17–18). Automatic
 and dispatched runs both enforce these cutoffs before each submission. Final
 judging now targets mainnet per the user's update; this operation remains Onyx-only.
-The [funding report](evidence/R0-funding-final.md) budgets at most 0.625 GNOT/call
-(0.025 gas + enforced 0.6 storage ceiling): **20 GNOT/day per attester, 60 total**.
-The target is 143.125 GNOT/key for up to 149 primary rounds, 48 fallback rounds
-and 32 reserve rounds. Below 20 GNOT, funded keys submit and verify, then fail
-the workflow loudly. Transfer fees are additional.
+The current maximum is 0.625 GNOT/call (0.025 gas + 0.6 storage):
+**30 GNOT/day per attester, 90 total** at 48 rounds/day. The previously funded
+143.125 GNOT/key covers about 4.77 days at that ceiling. Recalculate remaining
+primary/fallback/reserve needs from actual balances before further transfers;
+see [current operations evidence](evidence/oracle-robustness/README.md).
+Below 30 GNOT, funded keys submit/verify, then fail loudly for low runway.
+Transfer fees and DemoFeed refresh costs are additional. Demo automation uses
+only the approved Onyx windows and is gated on separate deployer-key CI approval.
+The mainnet read-only assessment and **60 GNOT deploy-only planning target** are
+in [MAINNET.md](briefing/MAINNET.md). No mainnet deployment has been made.
 The earlier [R6 verification run](https://github.com/DrApkFile/Imara/actions/runs/48301836714)
 succeeded with `ok=true`. Earlier failures are retained in the evidence; all three
 encrypted repository Secrets are configured.

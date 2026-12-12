@@ -37,14 +37,32 @@ class MarketTests(unittest.TestCase):
             with self.assertRaises(bot.Refused):
                 bot.consensus(quotes, time.time())
 
-    def test_divergence_threshold_is_strict_at_three_percent_of_lower_price(self):
-        bot.consensus([self.quote('a', '1'), self.quote('b', '1.03')], time.time())
-        with self.assertRaisesRegex(bot.Refused, 'divergence'):
-            bot.consensus([self.quote('a', '1'), self.quote('b', '1.03000000001')], time.time())
+    def test_three_percent_from_median_is_inclusive(self):
+        qs = [self.quote('a', '.97'), self.quote('b', '1'), self.quote('c', '1.03')]
+        self.assertEqual(bot.consensus(qs, time.time()), (Decimal('1'), 100000000))
+        qs[-1] = self.quote('c', '1.030000001')
+        self.assertEqual([q.source for q in bot.filter_quotes(qs)[2]], ['c'])
 
-    def test_one_outlier_refuses_even_when_other_two_agree(self):
-        with self.assertRaisesRegex(bot.Refused, 'divergence'):
-            bot.consensus([self.quote('a', '1'), self.quote('b', '1'), self.quote('c', '2')], time.time())
+    def test_one_outlier_is_dropped_and_two_agreeing_sources_publish(self):
+        qs = [self.quote('a', '1'), self.quote('b', '1.01'), self.quote('c', '2')]
+        self.assertEqual(bot.consensus(qs, time.time()), (Decimal('1.005'), 100500000))
+        self.assertEqual([q.source for q in bot.filter_quotes(qs)[2]], ['c'])
+
+    def test_two_way_split_is_refused(self):
+        for values in [('1', '2'), ('1', '1', '2', '2')]:
+            with self.assertRaisesRegex(bot.Refused, 'split refused'):
+                bot.consensus([self.quote(str(i), p) for i, p in enumerate(values)], time.time())
+
+    def test_source_down_still_allows_two_fresh_agreeing_sources_and_logs_failure(self):
+        def fail():
+            raise OSError('provider down')
+        output = io.StringIO()
+        with patch('sys.stdout', output):
+            _, median, _ = bot.collect({'a': lambda: self.quote('a', '1'),
+                                       'b': lambda: self.quote('b', '1.01'), 'c': fail})
+        self.assertEqual(median, Decimal('1.005'))
+        self.assertIn('provider down', output.getvalue())
+        self.assertIn('source_filter', output.getvalue())
 
     def test_stale_future_nonfinite_and_out_of_range_prices_are_refused(self):
         for q in (self.quote('b', '1', 301), self.quote('b', '1', -31),

@@ -128,15 +128,27 @@ def consensus(quotes, now):
         raise Refused('need at least two distinct fresh public sources')
     for q in quotes:
         q.check_fresh(now)
-    prices = sorted(q.usd for q in quotes)
-    if prices[-1] - prices[0] > prices[0] * MAX_DIVERGENCE:
-        raise Refused('source divergence exceeds 3% of the lower price')
-    n = len(prices)
-    median = prices[n // 2] if n % 2 else (prices[n // 2 - 1] + prices[n // 2]) / 2
+    _, retained, _ = filter_quotes(quotes)
+    if len(retained) < 2:
+        raise Refused('need at least two distinct sources within 3% of the median; split refused')
+    median = median_price(retained)
+    if any(abs(q.usd - median) > median * MAX_DIVERGENCE for q in retained):
+        raise Refused('retained sources diverge more than 3% from the final median')
     fixed = int((median * 100_000_000).to_integral_value(rounding=ROUND_DOWN))
     if not 10_000 <= fixed <= 1_000_000_000_000:
         raise Refused('price outside Imara sane range')
     return median, fixed
+
+def median_price(quotes):
+    prices = sorted(q.usd for q in quotes)
+    n = len(prices)
+    return prices[n // 2] if n % 2 else (prices[n // 2 - 1] + prices[n // 2]) / 2
+
+def filter_quotes(quotes):
+    median = median_price(quotes)
+    retained = [q for q in quotes if abs(q.usd - median) <= median * MAX_DIVERGENCE]
+    dropped = [q for q in quotes if q not in retained]
+    return median, retained, dropped
 
 def collect(sources=None):
     quotes, errors = [], {}
@@ -146,12 +158,19 @@ def collect(sources=None):
             name = jobs[job]
             try:
                 q = job.result()
+                emit('provider_quote', **q.__dict__)
                 q.check_fresh(time.time())
                 quotes.append(q)
             except Exception as error:
                 errors[name] = str(error)
     quotes.sort(key=lambda q: q.source)
     emit('sources', quotes=[q.__dict__ for q in quotes], errors=errors)
+    if quotes:
+        initial, retained, dropped = filter_quotes(quotes)
+        emit('source_filter', initial_median_usd=initial,
+             retained=[q.source for q in retained],
+             dropped=[dict(q.__dict__, deviation_percent=abs(q.usd - initial) / initial * 100,
+                           reason='more than 3% from initial median') for q in dropped])
     median, fixed = consensus(quotes, time.time())
     emit('market_consensus', median_usd=median, price_8_decimals=fixed,
          divergence_percent=(max(q.usd for q in quotes) / min(q.usd for q in quotes) - 1) * 100,
@@ -185,7 +204,8 @@ def ints(text):
     return [int(v) for v in re.findall(r'\((-?\d+) int(?:64)?\)', text)]
 
 def clean_environment():
-    return {k: v for k, v in os.environ.items() if not k.startswith('IMARA_ATTESTER_')}
+    return {k: v for k, v in os.environ.items()
+            if not k.startswith(('IMARA_ATTESTER_', 'IMARA_DEMO_'))}
 
 def require_runway(balance, name):
     required = (SUBMISSION_FEE + STORAGE_ALLOWANCE) * RUNS_PER_DAY * MIN_RUNWAY_DAYS
