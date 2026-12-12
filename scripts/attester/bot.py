@@ -19,6 +19,7 @@ from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 import schedule
+from posting import MAX_AGE_BLOCKS, parse_submissions, posting_plan
 
 RPC = 'https://rpc.onyx.testnets.gno.land:443'
 CHAIN = 'onyx-1'
@@ -271,7 +272,7 @@ def preflight(gnokey, keybase):
     if status['node_info']['network'] != CHAIN or status['sync_info']['catching_up']:
         raise Refused('RPC is on the wrong chain or catching up')
     values = ints(params)
-    if len(values) != 13 or values[1] != 3 or values[2] <= 0:
+    if len(values) != 13 or values[0] != MAX_AGE_BLOCKS or values[1] != 3 or values[2] <= 0:
         raise Refused('unexpected Clarion parameters')
     if '(true bool)' in params:
         raise Refused('Clarion has pending parameter changes; review before posting')
@@ -302,12 +303,15 @@ def load_passwords(directory):
         passwords[name] = value
     return passwords
 
-def submit(gnokey, keybase, passwords, quotes, fixed, started, balances=None):
+def submit(gnokey, keybase, passwords, quotes, fixed, started, balances=None, decisions=None):
     for name, _ in KEYS:
         try:
             schedule.require_window()
         except schedule.Paused as error:
             raise Refused(str(error)) from None
+        if decisions is not None and decisions[name]['decision'] == 'skip':
+            emit('submission_skipped', **decisions[name], cost_ugnot=0)
+            continue
         balance = balances.get(name) if balances is not None else None
         if balance is not None and balance < SUBMISSION_FEE:
             emit('submission_skipped', key=name, reason='balance cannot pay this submission gas fee')
@@ -348,20 +352,43 @@ def submit(gnokey, keybase, passwords, quotes, fixed, started, balances=None):
         if result.returncode or 'OK!' not in output or match is None:
             raise Refused(name + ': transaction not confirmed; no automatic retry')
 
-def verify(fixed):
-    text = rpc_query('GetPrice("GNOT/USD")')
-    submissions = rpc_query('GetSubmissions("GNOT/USD")')
-    emit('oracle_result', get_price=text, get_submissions=submissions)
+def read_posting_state():
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        status_job = pool.submit(rpc_read, '/status', 'posting decision chain status')
+        samples_job = pool.submit(rpc_query, 'GetSubmissions("GNOT/USD")')
+        status = status_job.result()['result']
+        samples = parse_submissions(samples_job.result())
+    if status['node_info']['network'] != CHAIN or status['sync_info']['catching_up']:
+        raise Refused('posting decision RPC is on the wrong chain or catching up')
+    height = int(status['sync_info']['latest_block_height'])
+    if height <= 0:
+        raise Refused('invalid posting decision chain height')
+    return height, samples
+
+def verify(fixed, decisions=None):
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        price_job = pool.submit(rpc_query, 'GetPrice("GNOT/USD")')
+        state_job = pool.submit(read_posting_state)
+        text = price_job.result()
+        height, samples = state_job.result()
+    emit('oracle_result', get_price=text, observed_height=height,
+         submissions={address: sample.__dict__ for address, sample in samples.items()})
     values = ints(text)
     if len(values) != 2 or values[0] <= 0 or values[1] < 3 or '(true bool)' not in text:
         raise Refused('Clarion does not report a price with at least three fresh attesters')
-    for _, address in KEYS:
-        if not re.search(re.escape(address) + '=' + str(fixed) + r'@\d+#\d+', submissions):
-            raise Refused('our attester missing from fresh submissions')
+    for name, address in KEYS:
+        sample = samples.get(address)
+        expected = decisions[name]['sample_price'] if decisions and decisions[name]['decision'] == 'skip' else fixed
+        if not sample or sample.price != expected or not 0 <= height - sample.height <= MAX_AGE_BLOCKS:
+            raise Refused(name + ': expected attestation missing from fresh submissions')
+        if decisions and decisions[name]['decision'] == 'skip' and sample.height != decisions[name]['sample_height']:
+            raise Refused(name + ': skipped attestation changed during verification')
+
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--submit', action='store_true', help='fetch fresh data and submit from all three keys')
+    parser.add_argument('--plan', action='store_true', help='read-only per-signer post/skip preview')
     parser.add_argument('--review', action='store_true', help='wait up to 60 seconds for SUBMIT on stdin after printing prices')
     parser.add_argument('--gnokey', default='gnokey')
     parser.add_argument('--keybase', type=Path, default=Path.home() / '.config/gno')
@@ -377,15 +404,25 @@ def main(argv=None):
             low_runway = [name for name, balance in balances.items() if balance < threshold]
         started = time.monotonic()
         quotes, _, fixed = collect()
+        decisions = None
+        if args.submit or args.plan:
+            height, samples = read_posting_state()
+            decisions = posting_plan(KEYS, fixed, height, samples)
+            for decision in decisions.values():
+                emit('posting_decision', **decision)
         if args.submit:
             if args.review:
                 emit('review_required', instruction='Enter SUBMIT within 60 seconds; no price posted yet')
                 if not select.select([sys.stdin], [], [], 60)[0] or sys.stdin.readline().strip() != 'SUBMIT':
                     raise Refused('review gate not satisfied')
-            passwords = load_passwords(args.password_dir)
-            submit(args.gnokey, args.keybase, passwords, quotes, fixed, started, balances=balances)
-            verify(fixed)
-            if low_runway:
+            posting = any(d['decision'] == 'post' for d in decisions.values())
+            passwords = load_passwords(args.password_dir) if posting else {}
+            submit(args.gnokey, args.keybase, passwords, quotes, fixed, started, balances=balances, decisions=decisions)
+            verify(fixed, decisions=decisions)
+            emit('round_decision', posts=sum(d['decision'] == 'post' for d in decisions.values()),
+                 skips=sum(d['decision'] == 'skip' for d in decisions.values()),
+                 all_skip_cost_ugnot=0 if not posting else None)
+            if low_runway and posting:
                 raise Refused('LOW GAS RUNWAY: fresh quorum submitted; fund ' + ', '.join(low_runway))
         else:
             emit('dry_run', submitted=False)

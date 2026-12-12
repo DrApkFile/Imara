@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Approved UTC windows and a 30-minute cadence for Onyx attesters."""
+"""Approved UTC windows and staggered dispatch opportunities for Onyx attesters."""
 from datetime import datetime, timezone
 
 UTC = timezone.utc
-INTERVAL_SECONDS = 30 * 60
-RUNS_PER_DAY = 48
+CLOUDFLARE_MINUTES = (7, 27, 47)
+LOCAL_MINUTES = (12, 32, 52)
+GITHUB_MINUTES = (17, 37, 57)
+TRIGGER_MINUTES = tuple(sorted(CLOUDFLARE_MINUTES + LOCAL_MINUTES + GITHUB_MINUTES))
+RUNS_PER_DAY = 24 * len(TRIGGER_MINUTES)
 PRIMARY_START = datetime(2026, 12, 11, 21, 47, tzinfo=UTC)
 PRIMARY_END = datetime(2026, 12, 16, 13, 0, tzinfo=UTC)
 FALLBACK_START = datetime(2026, 12, 17, 12, 0, tzinfo=UTC)
@@ -31,9 +34,10 @@ def require_window(now=None):
     return window
 
 def scheduled_rounds(start, end):
-    first = -(-int(start.timestamp()) // INTERVAL_SECONDS)
-    stop = -(-int(end.timestamp()) // INTERVAL_SECONDS)
-    return max(0, stop - first)
+    # Count all independent trigger opportunities, not assumed paid submissions.
+    first, stop = int(start.timestamp()), int(end.timestamp())
+    return sum(max(0, -(-(stop - minute * 60) // 3600) - -(-(first - minute * 60) // 3600))
+               for minute in TRIGGER_MINUTES)
 
 if __name__ == '__main__':
     print('enabled=' + ('true' if active_window() else 'false'))

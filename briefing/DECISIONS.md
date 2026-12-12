@@ -344,3 +344,32 @@ Add an action/amount/hash receipt, copy/explorer controls, and bounded local rec
 activity scoped to the connected address and Onyx. Persist only public metadata;
 retain hashes on failed transactions. RPC confirmation must account for Onyx's
 disabled native tx index, using verified indexer inclusion when needed.
+
+
+2026-12-12 — User authorizes a separate Cloudflare Worker imara-attester-trigger
+using the existing authenticated account only. No other Cloudflare project is
+modified. Cron7,27,47 UTC dispatches only DrApkFile/Imara attester.yml main;
+Cloudflare holds a repo-only Actions-write PAT entered privately by the user,
+never attester keys. A separate local-only token protects manual HTTP testing.
+Local systemd backup12,32,52 dispatches the same GitHub workflow using existing
+gh auth; no local signing. It skips dispatch when that round already succeeded
+or is running. GitHub schedule17,37,57 is the third fallback. Preserve all
+primary/fallback windows at every layer. Each signer skips chain posting only
+when its own on-chain sample is less than450 blocks old and the fresh market
+median moved strictly less than0.5%; otherwise submit the guarded real market
+median. Verify available quorum even when samples are skipped, without requiring
+skipped samples to equal a newly rounded median. Log per-key reasons and actual
+spend. All216 daily trigger opportunities could post on sufficient price moves;
+conservative maximum135 GNOT/key/day,405 total, not a promised expenditure.
+Prove one manual Worker invocation, three consecutive Cloudflare cron dispatches
+and one hour of actual Vercel Live freshness before claiming the fix verified.
+
+2026-12-12 — MN1 is authorized after trigger verification: implement/test the
+MAINNET.md minimal oracle and generated mainnet v2 variant, create three new
+mainnet attester identities locally with private backups outside the repository,
+rehearse under new Onyx-only paths with separate throwaway attester identities,
+measure all deploy/operation gas and storage, add a hidden-until-live mainnet web
+network and write MAINNET_RUNBOOK.md. Same v2 logic except oracle import, quorum2
+and labels. No mainnet broadcast; each future mainnet transaction still requires
+exact command/gas/max deposit and a subsequent explicit yes. Mainnet attester
+secrets stay local and out of GitHub during MN1.

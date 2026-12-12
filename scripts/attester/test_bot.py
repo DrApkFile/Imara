@@ -216,12 +216,13 @@ class R0AvailabilityTests(unittest.TestCase):
         output = io.StringIO()
         with patch.object(bot, 'preflight', return_value={'imara-attester-2': 1000000}), \
              patch.object(bot, 'collect', return_value=([], None, 3770000)), \
+             patch.object(bot, 'read_posting_state', return_value=(100, {})), \
              patch.object(bot, 'load_passwords', return_value={}), \
              patch.object(bot, 'submit') as submit, patch.object(bot, 'verify') as verify, \
              patch('sys.stdout', output):
             self.assertEqual(bot.main(['--submit']), 1)
             submit.assert_called_once()
-            verify.assert_called_once_with(3770000)
+            self.assertEqual(verify.call_args.args, (3770000,))
         self.assertIn('fresh quorum submitted', output.getvalue())
 
     def test_R0_allow_low_never_blocks_another_attester(self):

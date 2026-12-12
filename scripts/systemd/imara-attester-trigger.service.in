@@ -1,0 +1,13 @@
+[Unit]
+Description=Dispatch Imara's Onyx attester GitHub workflow as a backup
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO_ROOT@
+ExecStart=/usr/bin/python3 "@REPO_ROOT@/scripts/attester/dispatch_local.py" --gh "@GH_PATH@"
+UMask=0077
+NoNewPrivileges=true
+TimeoutStartSec=90s
+Restart=no
+StandardOutput=journal
+StandardError=journal

@@ -80,7 +80,7 @@ The workflow does not need local encryption passphrases or an exchange API key.
 These three repository Secrets are configured using GitHub public-key encryption.
 Their plaintext values are never logged or committed.
 
-`.github/workflows/attester.yml` runs every 30 minutes in two approved UTC windows:
+`.github/workflows/attester.yml` is externally dispatched in two approved UTC windows:
 
 - Primary: December 11 approval (2026-12-11 21:47 UTC) to **2026-12-16 13:00 UTC**.
 - Onyx fallback: **2026-12-17 12:00 UTC to 2026-12-19 00:00 UTC**, covering December 17–18.
@@ -90,7 +90,8 @@ and after them. Dispatch does not bypass the schedule: the workflow, key restora
 and every submission enforce the window using `schedule.py`. A read-only preview
 remains available outside the windows. Final judging targets mainnet per the
 user's December 11 update; these keys and this workflow remain testnet-only.
-The cron expression `0,30 * * * *` provides 48 rounds/day.
+Cloudflare7,27,47 is primary; local systemd12,32,52 is backup; GitHub cron
+`17,37,57 * * * *` is the third fallback. See[trigger setup](../cloudflare/README.md).
 Actions are pinned to verified v6 commit IDs. The workflow builds gnokey from the pinned
 Gno v1.8.1 source commit, tests safeguards, restores each
 mnemonic with `gnokey add -recover -nobackup` into a new private temporary keybase,
@@ -104,12 +105,16 @@ Runs serialize (`cancel-in-progress: false`) to avoid account-sequence races. No
 broadcast retry. Read-only RPC requests retry three times with 1s/2s backoff;
 status, params and all three attester records are fetched concurrently and fully
 validated before signing. Schedules require the workflow on the default branch and can be delayed;
-the December 11 measurement put 900 blocks at 54m06s, leaving 24m06s over the
-30-minute cadence (about four minutes execution margin after a 20-minute delay). This is an observation, not an uptime guarantee. An outage can freeze Imara.
+the December11 measurement put900 blocks at54m06s. A20-minute external trigger
+has delay headroom, while the450-block per-signer heartbeat and0.5% deviation
+check avoid unnecessary posts. This is an observation, not an uptime guarantee.
+An outage can freeze Imara.
 Check the bot logs and on-chain `GetPrice` after enabling the workflow, and monitor gas balances.
 Each Submit uses 25,000ugnot gas fee plus storage (512,200–512,800ugnot measured
 initially). Enforce at most 600,000ugnot storage: 625,000ugnot per submission,
-30 GNOT/day/key, 90 GNOT/day total. At less than one day of budget (30 GNOT),
+up to135 GNOT/day/key,405 total if every independent trigger requires a post.
+There are216 daily dispatch opportunities; stable-market skips cost zero. Below
+one conservative maximum day of budget(135 GNOT),
 submit fresh prices and verify, then fail the workflow loudly. Only an individual
 key unable to pay for its actual submission is skipped; funded keys continue.
 Storage is also capped to each balance after gas. If actual storage exceeds the
@@ -127,9 +132,9 @@ passed, including temporary-key cleanup and a fresh Clarion quorum. The initial 
 failure is retained in evidence/M5-oracle.md. The reviewed live v2 and DEMO3 realms are now deployed; see
 [evidence/M6-demo3.md](../../evidence/M6-demo3.md) and the
 [live proof](../../evidence/T01-live-v2.md). The previously funded balance is
-143.125 GNOT/key. At the new ceiling it covers about 4.77 days. Recompute future
-slots and manual-run allowance before top-ups; the old 45-minute funding target
-is not a claim of full primary+fallback coverage at the new cadence. See the
+143.125 GNOT/key was historical funding. Recompute current balances, actual
+paid-post rate and all216 daily trigger opportunities before top-ups. The earlier
+45/30-minute funding totals do not guarantee coverage under deviation posting. See the
 [current operations report](../../evidence/oracle-robustness/README.md).
 
 R6 final verification: [manual run 48301836714](https://github.com/DrApkFile/Imara/actions/runs/48301836714)

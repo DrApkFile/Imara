@@ -72,7 +72,9 @@ Parameters are constants in code. There is no admin setter in the live instance.
   require at least two distinct retained providers within 3% of the final median.
   Log every source, price, failure and drop. Floor the median to 8 decimals; no
   stored-price fallback or manual Clarion price. Each of three keys submits it.
-  Run every 30 minutes from approval until 2026-12-16 13:00 UTC, then pause.
+  Trigger via dedicated Cloudflare Worker every20 minutes at7,27,47 UTC, local
+  systemd dispatch backup at12,32,52 and GitHub cron at17,37,57. Chain signing
+  stays in GitHub. All layers stop at2026-12-16 13:00 UTC, then pause.
   Fallback: [2026-12-17 12:00 UTC, 2026-12-19 00:00 UTC), December 17–18 only.
   Gate dispatched and scheduled runs, key restoration and each submission by
   these windows. Retry read-only RPC queries three times with backoff, fetch
@@ -80,13 +82,20 @@ Parameters are constants in code. There is no admin setter in the live instance.
   Restore Secrets only into an ephemeral keybase and remove it on every exit.
   The tested Onyx Submit uses explicit simulation-skip with the measured20M gas
   limit and strict fee/storage caps; print the exact command before each signing.
-  Budget ≤0.625 GNOT/call (0.025 gas + 0.6 storage), 48 calls/day/key:
-  30 GNOT/day/key, 90 total/day. One-day low-runway warning is 30 GNOT/key;
+  Skip a signer only when its own on-chain sample age is strictly<450 blocks
+  and the new fresh market median differs strictly<0.5% from its sample. No prior
+  sample or either threshold reached requires a post. Log all decisions; verify
+  fresh quorum even with skipped unchanged samples. Skips spend zero GNOT.
+  Budget ≤0.625 GNOT/call (0.025 gas +0.6 storage), up to216 daily opportunities
+  per key across all trigger sources: worst case135 GNOT/day/key,405 total/day
+  when prices move enough on every opportunity. Stable-price heartbeats cost less.
+  One-day conservative low-runway warning is135 GNOT/key;
   funded keys still submit before reporting the warning. Skip only an individual
   key unable to pay its own gas/actual storage; cap storage to its available funds.
   Recalculate primary/fallback funding from actual balances before transfers.
-  The 900-block freshness interval measured 54m06s on December 11; 30 minutes
-  allows 20 minutes queue delay plus about 4 minutes execution, not an uptime SLA.
+  The900-block freshness interval measured54m06s on December11; a20-minute
+  external cadence leaves margin for delay. Freshness is enforced in blocks;
+  neither configured schedules nor skipped posts establish an uptime SLA.
   Demo refresh is local only: imara-dev must never be put in GitHub. The approved
   systemd user timer runs every20 minutes, Persistent=true, with private per-run
   logs, explicit failures and the same primary/fallback cutoff windows. One missed
@@ -96,8 +105,11 @@ Parameters are constants in code. There is no admin setter in the live instance.
   Never send a Demo price to Clarion.
   Mainnet requirement: MN0 is read-only planning in MAINNET.md. No mainnet
   broadcast without exact command, gas and max deposit followed by explicit yes.
-  A mainnet oracle implementation and changes to protocol quorum remain separate
-  future work; current Onyx contracts and three-attester requirement are unchanged.
+  MN1 now authorizes implementing/testing the minimal oracle, generating a
+  mainnet v2 variant with quorum2, new local mainnet keys, an Onyx-only rehearsal,
+  measured budget, hidden mainnet web selection and MAINNET_RUNBOOK.md. Mainnet
+  broadcasts remain unauthorized without a later exact command and explicit yes.
+  Current Onyx Live/Demo contracts keep their existing three-attester rule.
 - Demo instance: DemoFeed with a deployer-set price and the block height it was set; ok only if
   set within the last 900 blocks.
 - **Frozen mode** when !ok: OpenTrove, Borrow, WithdrawColl, Liquidate, Redeem revert with

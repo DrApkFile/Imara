@@ -1,0 +1,12 @@
+{"event": "provider_quote", "source": "CoinGecko", "usd": "0.04389987", "updated_at": "1797073048", "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"}
+{"event": "provider_quote", "source": "CoinMarketCap", "usd": "0.04246402049917299", "updated_at": "1797073053.047", "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"}
+{"event": "sources", "quotes": [{"source": "CoinGecko", "usd": "0.04389987", "updated_at": "1797073048", "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"}, {"source": "CoinMarketCap", "usd": "0.04246402049917299", "updated_at": "1797073053.047", "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"}], "errors": {"Kraken": "<urlopen error [Errno -3] Temporary failure in name resolution>"}}
+{"event": "source_filter", "initial_median_usd": "0.043181945249586495", "retained": ["CoinGecko", "CoinMarketCap"], "dropped": []}
+{"event": "market_consensus", "median_usd": "0.043181945249586495", "price_8_decimals": 4318194, "divergence_percent": "3.381331969861341682245915200", "rounding": "floor", "fetched_at": 1797073073}
+{"event": "rpc_read_failed", "request": "GetSubmissions(\"GNOT/USD\")", "attempt": 1, "reason": "The read operation timed out"}
+{"event": "rpc_read_failed", "request": "posting decision chain status", "attempt": 1, "reason": "The read operation timed out"}
+{"event": "rpc_read_failed", "request": "GetSubmissions(\"GNOT/USD\")", "attempt": 2, "reason": "The read operation timed out"}
+{"event": "rpc_read_failed", "request": "posting decision chain status", "attempt": 2, "reason": "The read operation timed out"}
+{"event": "rpc_read_failed", "request": "GetSubmissions(\"GNOT/USD\")", "attempt": 3, "reason": "The read operation timed out"}
+{"event": "rpc_read_failed", "request": "posting decision chain status", "attempt": 3, "reason": "The read operation timed out"}
+{"event": "refused", "reason": "posting decision chain status: Onyx RPC read failed after three attempts"}

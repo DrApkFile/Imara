@@ -39,21 +39,24 @@ The bot attempts all three providers, drops quotes more than 3% from their media
 and requires at least two fresh retained providers within 3% of the final median.
 Every source price, failure and dropped outlier is logged.
 The first live quorum is verified in [M5 oracle evidence](evidence/M5-oracle.md).
-The workflow posts every 30 minutes from the December 11 approval until
-**2026-12-16 13:00 UTC**, then pauses. The reduced Onyx fallback window is
-**2026-12-17 12:00 UTC to 2026-12-19 00:00 UTC** (December 17–18). Automatic
-and dispatched runs both enforce these cutoffs before each submission. Final
-judging now targets mainnet per the user's update; this operation remains Onyx-only.
-The current maximum is 0.625 GNOT/call (0.025 gas + 0.6 storage):
-**30 GNOT/day per attester, 90 total** at 48 rounds/day. The previously funded
-143.125 GNOT/key covers about 4.77 days at that ceiling. Recalculate remaining
-primary/fallback/reserve needs from actual balances before further transfers;
-see [current operations evidence](evidence/oracle-robustness/README.md).
-Below 30 GNOT, funded keys submit/verify, then fail loudly for low runway.
-Transfer fees and DemoFeed refresh costs are additional. Demo refresh stays local; imara-dev must never enter GitHub. Replacement
-options await approval in [Demo freshness plan](briefing/DEMO_FRESHNESS.md).
-The mainnet read-only assessment and **60 GNOT deploy-only planning target** are
-in [MAINNET.md](briefing/MAINNET.md). No mainnet deployment has been made.
+The dedicated [Cloudflare trigger](scripts/cloudflare/README.md) checks every20
+minutes at7,27,47 UTC, with a local dispatch backup at12,32,52 and GitHub cron at
+17,37,57. Chain signing stays in GitHub. A signer skips only when its own sample
+is less than450 blocks old and the fresh market median moved less than0.5%.
+Otherwise it posts the real guarded median; skipped triggers spend zero GNOT.
+Posting ends **2026-12-16 13:00 UTC**, then pauses until the Onyx fallback
+**2026-12-17 12:00 UTC–2026-12-19 00:00 UTC**. Every layer enforces these windows.
+Final judging targets mainnet; these automation keys and calls remain Onyx-only.
+Each actual post is capped at0.625 GNOT(0.025 gas+0.6 storage). All216 trigger
+opportunities/day could post on sufficient price moves: worst135 GNOT/key/day,
+405 total. Stable-price skips reduce actual spending; no fixed daily expense is
+promised. Recalculate runway from actual balances before any transfer. Funded
+keys post/verify before a conservative one-day runway warning fails the run.
+DemoFeed uses its separate local20-minute timer; imara-dev stays off GitHub and
+Cloudflare. See [Demo freshness](briefing/DEMO_FRESHNESS.md) and
+[funding plan](evidence/R0-funding-final.md).
+The MN0 mainnet assessment and **60 GNOT initial deploy-only planning target** are
+in [MAINNET.md](briefing/MAINNET.md). MN1 authorizes implementation and an Onyx rehearsal; every mainnet transaction still needs exact commands and explicit approval.
 The earlier [R6 verification run](https://github.com/DrApkFile/Imara/actions/runs/48301836714)
 succeeded with `ok=true`. Earlier failures are retained in the evidence; all three
 encrypted repository Secrets are configured.

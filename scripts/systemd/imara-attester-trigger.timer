@@ -1,0 +1,15 @@
+[Unit]
+Description=Back up Imara Cloudflare dispatches five minutes later
+
+[Timer]
+OnCalendar=2026-12-12..15 *:12,32,52:00 UTC
+OnCalendar=2026-12-16 00..12:12,32,52:00 UTC
+OnCalendar=2026-12-17 12..23:12,32,52:00 UTC
+OnCalendar=2026-12-18 *:12,32,52:00 UTC
+Persistent=true
+AccuracySec=1s
+RandomizedDelaySec=0
+Unit=imara-attester-trigger.service
+
+[Install]
+WantedBy=timers.target

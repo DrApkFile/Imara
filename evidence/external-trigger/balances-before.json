@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-12T11:05:46.060372+00:00",
+  "accounts": [
+    {
+      "name": "imara-dev",
+      "address": "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh",
+      "error": "bank/balances/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh: Onyx RPC read failed after three attempts"
+    },
+    {
+      "name": "imara-attester-1",
+      "address": "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk",
+      "error": "bank/balances/g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk: Onyx RPC read failed after three attempts"
+    },
+    {
+      "name": "imara-attester-2",
+      "address": "g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun",
+      "error": "bank/balances/g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun: Onyx RPC read failed after three attempts"
+    },
+    {
+      "name": "imara-attester-3",
+      "address": "g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p",
+      "error": "bank/balances/g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p: Onyx RPC read failed after three attempts"
+    }
+  ],
+  "diagnostics": [
+    "{\"event\": \"rpc_read_failed\", \"request\": \"bank/balances/g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p\", \"attempt\": 1, \"reason\": \"HTTP Error 502: Bad Gateway\"}",
+    "{\"event\": \"rpc_read_failed\", \"request\": \"bank/balances/g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun\", \"attempt\": 1, \"reason\": \"HTTP Error 502: Bad Gateway\"}",
+    "{\"event\": \"rpc_read_failed\", \"request\": \"bank/balances/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\", \"attempt\": 1, \"reason\": \"HTTP Error 502: Bad Gateway\"}",
+    "{\"event\": \"rpc_read_failed\", \"request\": \"bank/balances/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\", \"attempt\": 2, \"reason\": \"HTTP Error 502: Bad Gateway\"}",
+    "{\"event\": \"rpc_read_failed\", \"request\": \"bank/balances/g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun\", \"attempt\": 2, \"reason\": \"HTTP Error 502: Bad Gateway\"}",
+    "{\"event\": \"rpc_read_failed\", \"request\": \"bank/balances/g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p\", \"attempt\": 2, \"reason\": \"HTTP Error 502: Bad Gateway\"}",
+    "{\"event\": \"rpc_read_failed\", \"request\": \"bank/balances/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\", \"attempt\": 3, \"reason\": \"HTTP Error 502: Bad Gateway\"}",
+    "{\"event\": \"rpc_read_failed\", \"request\": \"bank/balances/g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun\", \"attempt\": 3, \"reason\": \"HTTP Error 502: Bad Gateway\"}",
+    "{\"event\": \"rpc_read_failed\", \"request\": \"bank/balances/g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\", \"attempt\": 1, \"reason\": \"The read operation timed out\"}",
+    "{\"event\": \"rpc_read_failed\", \"request\": \"bank/balances/g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\", \"attempt\": 2, \"reason\": \"HTTP Error 502: Bad Gateway\"}",
+    "{\"event\": \"rpc_read_failed\", \"request\": \"bank/balances/g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p\", \"attempt\": 3, \"reason\": \"The read operation timed out\"}",
+    "{\"event\": \"rpc_read_failed\", \"request\": \"bank/balances/g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk\", \"attempt\": 3, \"reason\": \"HTTP Error 502: Bad Gateway\"}"
+  ],
+  "max_daily_cost_per_attester_ugnot": 135000000
+}

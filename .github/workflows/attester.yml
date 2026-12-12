@@ -1,9 +1,22 @@
 name: Clarion attesters (Onyx testnet)
+run-name: Onyx attesters · ${{ github.event_name == 'schedule' && 'github-cron' || inputs.trigger_source || 'external' }} · ${{ inputs.trigger_time || github.run_number }}
 on:
   schedule:
-    # 30 minutes + 20 minutes queue delay leaves ~4 minutes within 900 blocks.
-    - cron: '0,30 * * * *'
+    # Third fallback, offset ten minutes after Cloudflare.
+    - cron: '17,37,57 * * * *'
   workflow_dispatch:
+    inputs:
+      trigger_source:
+        description: Dispatch origin (Cloudflare uses the default ref-only payload)
+        required: false
+        type: choice
+        default: external
+        options: [external, local-backup, manual]
+      trigger_time:
+        description: Local backup dispatch time in UTC
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -18,6 +31,18 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - name: Record trigger metadata
+        env:
+          IMARA_TRIGGER_SOURCE: ${{ github.event_name == 'schedule' && 'github-cron' || inputs.trigger_source || 'external' }}
+          IMARA_TRIGGER_TIME: ${{ inputs.trigger_time }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          print(json.dumps({"event": "trigger", "source": os.environ["IMARA_TRIGGER_SOURCE"],
+              "requested_at": os.environ["IMARA_TRIGGER_TIME"], "run_id": os.environ["GITHUB_RUN_ID"],
+              "actual_at": datetime.now(timezone.utc).isoformat()}))
+          PY
       - id: window
         run: python3 scripts/attester/schedule.py >> "$GITHUB_OUTPUT"
   attest:
