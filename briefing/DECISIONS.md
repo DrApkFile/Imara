@@ -248,3 +248,13 @@ verify the public Live Vercel page and capture desktop/mobile screenshots. Uploa
 the read-only proof as a seven-day Actions artifact; no browser wallet or signing
 capability is involved. This records the requested price proof even if the first
 acceptable market batch occurs after this interactive session.
+
+2026-12-12 — Deployed read-only verification exposed sustained browser RPC
+timeouts and cancellation by the 60-second refresh while queued retries were
+still running. Do not restart a snapshot until its reads settle. Retain a read
+slot across its retries so optional work cannot displace the essential reads.
+Use fixed same-origin Vercel rewrites for status, abci_query and tx, with no-store
+headers, to the existing Onyx RPC; mirror them in Vite development/preview.
+No broadcast endpoint, key, credential, fabricated response or alternative chain
+is introduced. Adena networkInfo remains the canonical Onyx RPC. Preserve the
+failed deployed screenshot/trace and verify the corrected deployment again.

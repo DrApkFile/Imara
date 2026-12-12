@@ -1,0 +1,136 @@
+{
+  "at": "2026-12-11T23:00:04.038Z",
+  "base": "https://imara-omega.vercel.app",
+  "address": "g18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf",
+  "realRPC": true,
+  "wallet": "Public-address selection shim; balances and prices are unmodified real RPC data",
+  "realBroadcasts": 0,
+  "grants": 1,
+  "accounts": 1,
+  "errors": [],
+  "problem": "Error: expect(locator).toContainText(expected) failed\n\nLocator: locator('.detail-row').filter({ has: locator('span').filter({ hasText: 'Available GNOT' }) })\nExpected substring: \"100 GNOT\"\nReceived string:    \"Available GNOT— GNOT\"\nTimeout: 90000ms\n\nCall log:\n  - Expect \"toContainText\" locator('.detail-row').filter({ has: locator('span').filter({ hasText: 'Available GNOT' }) }) with timeout 90000ms\n  - waiting for locator('.detail-row').filter({ has: locator('span').filter({ hasText: 'Available GNOT' }) })\n    180 × locator resolved to <div class=\"detail-row\">…</div>\n        - unexpected value \"Available GNOT— GNOT\"\n",
+  "reads": [],
+  "failures": [
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e4f7261636c6550726963652829",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/status",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a706172616d73",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e4f7261636c6550726963652829",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/status",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a706172616d73",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22bank%2Fbalances%2Fg18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf%22&data=0x",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e47657454726f7665286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e42616c616e63654f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e536176696e67735368617265734f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e53504465706f7369744f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e53504761696e4f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e537572706c75734f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e546f74616c537570706c792829",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a74726f766573",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a736176696e6773",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e44656d6f50726963654d6178416765426c6f636b73",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e4f7261636c6550726963652829",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e4f7261636c6550726963652829",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/status",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f333a706172616d73",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22bank%2Fbalances%2Fg18m7y7a9kdq08k07pcv9jfa7p8s24jk4ha54yrf%22&data=0x",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e47657454726f7665286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e42616c616e63654f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e536176696e67735368617265734f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqeval%22&data=0x676e6f2e6c616e642f722f6731743879726b73646d3332793634716c7479667363636a347878773533646d37656c6d767764682f696d6172612f64656d6f332e53504465706f7369744f66286164647265737328226731386d37793761396b647130386b3037706376396a66613770387332346a6b3468613534797266222929",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "observations": [
+    {
+      "at": "2026-12-11T23:00:04.029Z",
+      "url": "https://imara-omega.vercel.app/borrow?instance=demo",
+      "viewport": "current viewport",
+      "screenshot": "vercel-fresh-check-failed.png",
+      "text": "DemoFeed · reading chain…\nRefresh\nDEMO\nSeparate test instance · Deployer-set price · These prices are for demonstrations.\nStart here\nGet test GNOT\nOpen a trove\nDeposit IMD to the Stability Pool\nEarn in Savings\nYOUR ASSETS, MORE POSSIBILITY\n\nLock GNOT, mint IMD — a dollar-pegged stablecoin on Gno.land.\n\nKeep your GNOT.\nFind your balance.\n\nBorrow IMD against your collateral, with clear rules\nand room to move at your own pace.\n\nGNOT in. Possibility out.\nOPEN A TROVE\nMake room for more\nYour collateral\nGNOT\nYou borrow\nIMD\nCollateral ratio\n—\n0%\n— minimum\n300%+\nOne-time borrowing fee\n— IMD\nLiquidation below\n— USD / GNOT\nTotal debt after action\n— IMD\nRefundable liquidation reserve\n— IMD\nOpen trove\n\nCollateral stays in the realm. Adena shows gas and storage costs before you sign. Leave GNOT for transaction costs.\n\nAT A GLANCE\nA clear view of your position\n\nReading chain data…\n\nYour next chapter starts here\nLocked collateral\n— GNOT\nCurrent collateral ratio\n—\nIMD needed to close\n— IMD\nYour IMD balance\n— IMD\nShortfall to close\n— IMD\nAvailable GNOT\n— GNOT\nStart small. Stay in control.\n\nGet test GNOT from the faucet. The smallest permitted trove currently needs — GNOT collateral, plus transaction costs.\n\nGet test GNOT\n\nThe minimum includes borrowing fee and reserve at the chain price. Keep a buffer above —%.\n\ni.\nA little more certainty. A little more possibility.\nAwaiting chain data · DEMO3\nPrice — · Testnet only. Unaudited."
+    }
+  ]
+}

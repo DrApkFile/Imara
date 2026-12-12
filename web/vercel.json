@@ -1,1 +1,23 @@
-{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+{
+  "rewrites": [
+    {
+      "source": "/rpc/status",
+      "destination": "https://rpc.onyx.testnets.gno.land/status"
+    },
+    {
+      "source": "/rpc/abci_query",
+      "destination": "https://rpc.onyx.testnets.gno.land/abci_query"
+    },
+    {
+      "source": "/rpc/tx",
+      "destination": "https://rpc.onyx.testnets.gno.land/tx"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/rpc/:path*",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    }
+  ]
+}

@@ -22,6 +22,9 @@ let user = address,
   advanced = false,
   revert = false;
 let failures = new Set();
+let slowPage = null,
+  slowSavings = null,
+  slowNativeReads = 0;
 let accountReadsAfterTx = 0;
 let polls = 0;
 const hash = "A".repeat(64);
@@ -65,9 +68,13 @@ const home =
   "Total collateral (ugnot): 0 debt (micro-IMD): 0 troves: 0 Native custody (ugnot): 0 assigned: 0 protocol dust and unsolicited transfers: 0 SP deposits (micro-IMD): 0";
 const savings =
   "Vault assets (micro-IMD): 0 shares: 0 virtual assets and shares: 1000000 Share price (micro-IMD per 1e6 shares, including virtual offset): 1000000 Total fees to savers (micro-IMD): 0 Realised annualised rate since launch: not enough history. Estimate:";
-await context.route("https://rpc.onyx.testnets.gno.land/**", async (route) => {
+// Keep the isolated interaction suite independent of external font hosts.
+await context.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) =>
+  route.abort(),
+);
+await context.route("**/rpc/**", async (route) => {
   const url = new URL(route.request().url());
-  if (url.pathname === "/status") {
+  if (url.pathname === "/rpc/status") {
     if (pendingTx) polls++;
     return route.fulfill({
       json: {
@@ -81,7 +88,7 @@ await context.route("https://rpc.onyx.testnets.gno.land/**", async (route) => {
       },
     });
   }
-  if (url.pathname === "/tx")
+  if (url.pathname === "/rpc/tx")
     return route.fulfill({
       json: {
         result: { height: "300", tx_result: { ResponseBase: { Error: null } } },
@@ -92,6 +99,11 @@ await context.route("https://rpc.onyx.testnets.gno.land/**", async (route) => {
     "hex",
   ).toString();
   if (pendingTx && expr.includes("address(")) accountReadsAfterTx++;
+  if (route.request().frame().page() === slowPage) {
+    if ((url.searchParams.get("path") ?? "").includes("bank/balances"))
+      slowNativeReads++;
+    if (expr.includes("SavingsSharesOf") && slowSavings) await slowSavings;
+  }
   const failed = [...failures].some((fn) => expr.includes(fn));
   if (failed)
     return route.fulfill({
@@ -145,7 +157,9 @@ const row = (label) =>
     .locator(".detail-row")
     .filter({ has: page.locator("span", { hasText: label }) });
 try {
-  await page.goto(base + "/borrow?instance=demo");
+  await page.goto(base + "/borrow?instance=demo", {
+    waitUntil: "domcontentloaded",
+  });
   await expect(page.locator(".wallet-button")).toHaveText("Connect Adena");
   expect(accounts).toBe(0);
   expect(grants).toBe(0);
@@ -177,7 +191,7 @@ try {
   );
   const beforeReloadGrants = grants,
     beforeReloadAccounts = accounts;
-  await page.reload();
+  await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator(".wallet-button")).toContainText("g18m7y7");
   await expect(page.locator("#open-collateral")).toHaveValue("6");
   await expect(page.locator("#open-borrow")).toHaveValue("3");
@@ -190,7 +204,9 @@ try {
   checks.push(
     "Reload restores demo URL, form and wallet after delayed injection, using GetAccount without another AddEstablish",
   );
-  await page.goto(base + "/borrow?instance=live");
+  await page.goto(base + "/borrow?instance=live", {
+    waitUntil: "domcontentloaded",
+  });
   await expect(
     page.getByRole("button", { name: "Live", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -203,17 +219,17 @@ try {
   await page.getByRole("link", { name: "Earn", exact: true }).click();
   await page.locator("#sp-amount").fill("1");
   await page.locator("#savings-amount").fill("2");
-  await page.reload();
+  await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#sp-amount")).toHaveValue("1");
   await expect(page.locator("#savings-amount")).toHaveValue("2");
   expect(new URL(page.url()).pathname).toBe("/earn");
   await page.getByRole("link", { name: "Redeem", exact: true }).click();
   await page.locator("#redeem-amount").fill("0.5");
-  await page.reload();
+  await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#redeem-amount")).toHaveValue("0.5");
   checks.push("Earn and Redeem drafts and page paths survive reloads");
   user = other;
-  await page.reload();
+  await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator(".wallet-button")).toHaveText("Connect Adena");
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem("imara.wallet.v1")))
@@ -228,7 +244,7 @@ try {
   await page.locator(".wallet-button").click();
   await page.getByRole("button", { name: "Disconnect", exact: true }).click();
   const beforeDisconnectAccounts = accounts;
-  await page.reload();
+  await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForTimeout(1100);
   await expect(page.locator(".wallet-button")).toHaveText("Connect Adena");
   expect(accounts).toBe(beforeDisconnectAccounts);
@@ -279,7 +295,9 @@ try {
   );
   const noProvider = await context.newPage();
   const beforeMissing = accounts;
-  await noProvider.goto(base + "/borrow?instance=demo");
+  await noProvider.goto(base + "/borrow?instance=demo", {
+    waitUntil: "domcontentloaded",
+  });
   await expect
     .poll(
       () => noProvider.evaluate(() => localStorage.getItem("imara.wallet.v1")),
@@ -295,6 +313,63 @@ try {
   checks.push(
     "Missing extension on reload waits then clears the flag without a popup or error",
   );
+  await expect(refresh()).toBeEnabled();
+  await page.close();
+  pendingTx = false;
+  advanced = false;
+  slowPage = await context.newPage();
+  slowPage.on("pageerror", (error) => errors.push(String(error)));
+  await slowPage.clock.install();
+  await slowPage.addInitScript((address) => {
+    window.adena = {
+      AddEstablish: async () => ({ code: 0, status: "success", data: {} }),
+      GetAccount: async () => ({
+        code: 0,
+        status: "success",
+        data: { address, chainId: "onyx-1", coins: "" },
+      }),
+      DoContract: async () => {
+        throw Error("Read-only timer regression");
+      },
+    };
+  }, address);
+  let releaseSlow;
+  slowSavings = new Promise((resolve) => {
+    releaseSlow = resolve;
+  });
+  try {
+    await slowPage.goto(base + "/borrow?instance=demo", {
+      waitUntil: "domcontentloaded",
+    });
+    await slowPage.locator(".wallet-button").click();
+    await expect(
+      slowPage.locator(".detail-row").filter({ hasText: "Available GNOT" }),
+    ).toContainText("100 GNOT");
+    await slowPage.locator("#open-collateral").fill("6");
+    await slowPage.locator("#open-borrow").fill("3");
+    await expect(
+      slowPage.getByRole("button", { name: "Open trove", exact: true }),
+    ).toBeEnabled();
+    const before = slowNativeReads;
+    await slowPage.clock.fastForward(61000);
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    expect(slowNativeReads).toBe(before);
+    releaseSlow();
+    await expect(
+      slowPage.getByRole("button", { name: "Refresh", exact: true }),
+    ).toBeEnabled();
+    await slowPage.clock.fastForward(60000);
+    await expect.poll(() => slowNativeReads).toBe(before + 1);
+    await expect(
+      slowPage.getByRole("button", { name: "Refresh", exact: true }),
+    ).toBeEnabled();
+    checks.push(
+      "A read pending beyond 60 seconds is never cancelled by automatic refresh; automatic refresh resumes after completion",
+    );
+  } finally {
+    releaseSlow();
+    await slowPage.close();
+  }
   expect(errors).toEqual([]);
 } finally {
   fs.writeFileSync(

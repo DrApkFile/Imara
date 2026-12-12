@@ -192,6 +192,9 @@ cleared after confirmed success. Remember only connected flag/address; silent
 GetAccount restores only the same address on Onyx, with no connection popup.
 After an included successful transaction, wait for a later chain height and
 refresh all reads. No transaction is resubmitted by this polling.
+Browser RPC reads use uncached same-origin proxies to the canonical Onyx status,
+abci_query and tx endpoints. Automatic refresh waits for active reads to settle;
+wallet signing continues to use the canonical Onyx network URL.
 
 ## 11. Acceptance (rubric → test/evidence IDs)
 | ID | Criterion | Proof |

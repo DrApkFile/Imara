@@ -1,0 +1,96 @@
+{
+  "at": "2026-12-12T02:04:51.724757+00:00",
+  "results": [
+    {
+      "name": "status",
+      "http": 200,
+      "cache_control": "no-store",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": "",
+        "result": {
+          "node_info": {
+            "version_set": [
+              {
+                "Name": "abci",
+                "Version": "v1.0.0-rc.0",
+                "Optional": false
+              },
+              {
+                "Name": "app",
+                "Version": "",
+                "Optional": false
+              },
+              {
+                "Name": "bft",
+                "Version": "v1.0.0-rc.0",
+                "Optional": false
+              },
+              {
+                "Name": "blockchain",
+                "Version": "v1.0.0-rc.0",
+                "Optional": false
+              },
+              {
+                "Name": "p2p",
+                "Version": "v1.0.0-rc.0",
+                "Optional": false
+              }
+            ],
+            "net_address": "g1wfmv7vpgcmkraa303g4hxzkahpt8mjq7ace9zu@0.0.0.0:26656",
+            "network": "onyx-1",
+            "software": "",
+            "version": "v1.0.0-rc.0",
+            "channels": "QCAhIiMwUA==",
+            "moniker": "gno-core-rpc-public-i-02272615f7e72d3cf",
+            "other": {
+              "tx_index": "off",
+              "rpc_address": "tcp://0.0.0.0:26657"
+            }
+          },
+          "sync_info": {
+            "latest_block_hash": "xJdEemrSZZiQ52T6mOhZ4SkU57JdKl6rgv0dOXkFwy4=",
+            "latest_app_hash": "Cackx/lNDm3sAdOT+u97L3YSrTQ+omszNYu5wNYE+Kk=",
+            "latest_block_height": "1795606",
+            "latest_block_time": "2026-12-12T02:04:45.289140223Z",
+            "catching_up": false
+          },
+          "validator_info": {
+            "address": "g1t7d6y8x5y73rs85j3yd2lq5ctx2yfrpd08akr4",
+            "pub_key": {
+              "@type": "/tm.PubKeyEd25519",
+              "value": "TPvuHcxoFQ5wgL+qFvq9AC4GRmU+E5JEtuaHKlgqGZY="
+            },
+            "voting_power": "0"
+          },
+          "build_version": "v1.8.1-rc.1"
+        }
+      }
+    },
+    {
+      "name": "native",
+      "http": 200,
+      "cache_control": "no-store",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": "",
+        "result": {
+          "response": {
+            "ResponseBase": {
+              "Error": null,
+              "Data": "IjEwMDAwMDAwMHVnbm90Ig==",
+              "Events": null,
+              "Log": "",
+              "Info": ""
+            },
+            "Key": null,
+            "Value": null,
+            "Proof": null,
+            "Height": "0"
+          }
+        }
+      },
+      "text": "\"100000000ugnot\""
+    }
+  ]
+}

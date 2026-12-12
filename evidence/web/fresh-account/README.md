@@ -44,3 +44,30 @@ and 0.5 reserve are included. It needs 5.2725 GNOT before transaction costs;
 6 GNOT / 3 IMD passes. The real DemoFeed was stale during the initial raw read,
 so price-dependent actions correctly remain gated by its freshness separately
 from account reads.
+
+## Deployed follow-up and transport correction
+
+The first real-RPC Vercel attempt is retained in `vercel-fresh-account.json`,
+`vercel-live-check.log` and `vercel-fresh-check-failed.png`. It received no RPC
+responses and timed out waiting for the native balance. The 60-second automatic
+refresh aborted snapshots while queued read retries were still pending. Direct
+server status checks also timed out (`rpc-connection-direct.json`).
+
+The follow-up keeps a slot for all attempts of a read, waits for snapshot
+completion before automatic refresh, and uses fixed no-store Vercel read proxies
+for status, abci_query and tx to the same canonical Onyx host. Wallet signing is
+unchanged. Chromium and Firefox each pass the new 12-scenario suite including a
+read delayed beyond 60 seconds; WebKit verification is recorded separately.
+The initial proxy fixture attempts timed out on page loading; the isolated suite
+now aborts external font requests and waits for DOMContentLoaded. Retained failed
+fixture logs are named `browser-proxy-*` and `browser-proxy2-webkit.*`.
+
+Final proxy follow-up: 166 web tests, lint, build and 243 Gno tests pass.
+Chromium and Firefox pass 12 scenarios each in `browser-proxy2-*`;
+WebKit passes 12 with zero browser errors in `browser-proxy4-webkit.*`.
+A prior WebKit run completed all assertions but reported fetch errors during
+clock-test teardown; the harness now waits for reads to finish before closing
+and starts the clock regression after closing the previous page. That earlier
+run is retained in `browser-proxy3-webkit.*`. `proxy-verification.json` indexes
+the successful follow-up runs. GET and POST status probes both returned real
+HTTP 200 responses when connectivity recovered (`rpc-transports-dec12.json`).

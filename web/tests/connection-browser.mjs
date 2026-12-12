@@ -30,7 +30,7 @@ const home =
   "Total collateral (ugnot): 0 debt (micro-IMD): 0 troves: 0 Native custody (ugnot): 0 assigned: 0 protocol dust and unsolicited transfers: 0 SP deposits (micro-IMD): 0";
 const savings =
   "Vault assets (micro-IMD): 0 shares: 0 virtual assets and shares: 1000000 Share price (micro-IMD per 1e6 shares, including virtual offset): 1000000 Total fees to savers (micro-IMD): 0 Realised annualised rate since launch: not enough history. Estimate:";
-await page.route("https://rpc.onyx.testnets.gno.land/**", async (route) => {
+await page.route("**/rpc/**", async (route) => {
   calls++;
   if (mode === "unreachable") return route.abort("failed");
   const url = new URL(route.request().url());
@@ -39,7 +39,7 @@ await page.route("https://rpc.onyx.testnets.gno.land/**", async (route) => {
     "hex",
   ).toString();
   let text;
-  if (url.pathname === "/status")
+  if (url.pathname === "/rpc/status")
     return route.fulfill({
       json: {
         result: {

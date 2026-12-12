@@ -15,5 +15,12 @@ export const config = {
     "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3",
 } as const;
 export type Instance = keyof typeof config.realms;
+export function readRpcURL(method: string) {
+  if (!["status", "abci_query", "tx"].includes(method))
+    throw Error("Unsupported RPC read");
+  return typeof location !== "undefined" && /^https?:$/.test(location.protocol)
+    ? new URL("/rpc/" + method, location.origin)
+    : new URL(config.rpc + "/" + method);
+}
 export const realmLink = (instance: Instance) =>
   config.web + "/" + config.realms[instance].replace("gno.land/", "");

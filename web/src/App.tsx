@@ -92,11 +92,12 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
+    if (busy || state.loading) return;
     const timer = setInterval(() => {
-      if (!busy) setRevision((v) => v + 1);
+      setRevision((v) => v + 1);
     }, 60000);
     return () => clearInterval(timer);
-  }, [busy]);
+  }, [busy, state.loading]);
   const doConnect = useCallback(async () => {
     walletEpoch.current++;
     setWalletError(null);

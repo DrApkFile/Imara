@@ -29,7 +29,11 @@ New wallets normally have no trove and zero IMD, SP and sIMD balances. Each fiel
 updates independently; a failed field stays `—` with the exact read in a small
 Details line. Oracle health is independent of aggregate dashboard totals. Reads
 are limited to four in flight, with price, parameters and GNOT balance queued
-first. Optional SP, savings and IMD reads do not disable Open. A missing price,
+first. A read retains its slot across retries, and the automatic refresh timer
+waits for the current snapshot to settle. Browser reads use uncached same-origin
+`/rpc/status`, `/rpc/abci_query` and `/rpc/tx` rewrites to the canonical Onyx RPC;
+Adena signing keeps the canonical network URL. The rewrites expose no broadcast
+endpoint and hold no credentials. Optional SP, savings and IMD reads do not disable Open. A missing price,
 parameter or native balance is identified explicitly. After transaction inclusion,
 the client waits for a later block before refreshing all reads automatically.
 

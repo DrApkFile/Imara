@@ -1,4 +1,4 @@
-import { config, type Instance } from "./config";
+import { config, readRpcURL, type Instance } from "./config";
 import type { Params, Trove } from "./math";
 export type Reading<T> = { data: T | null; error: string | null };
 export const emptyReading = <T>(): Reading<T> => ({ data: null, error: null });
@@ -53,7 +53,7 @@ export function rpc(
   params: Record<string, string> = {},
   signal?: AbortSignal,
 ): Promise<RpcResult> {
-  const url = new URL(config.rpc + "/" + method);
+  const url = readRpcURL(method);
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
   let scope = signal ? requests.get(signal) : undefined;
   if (signal && !scope) {
@@ -63,10 +63,10 @@ export function rpc(
   const existing = scope?.get(url.href);
   if (existing) return existing;
   const request = (async () => {
-    for (let attempt = 0; ; attempt++) {
-      signal?.throwIfAborted();
-      try {
-        const release = await readSlot(signal);
+    const release = await readSlot(signal);
+    try {
+      for (let attempt = 0; ; attempt++) {
+        signal?.throwIfAborted();
         try {
           const timeout = AbortSignal.timeout(15000);
           const res = await fetch(url, {
@@ -80,27 +80,27 @@ export function rpc(
               raw.error.message + (raw.error.data ? ": " + raw.error.data : ""),
             );
           return raw.result;
-        } finally {
-          release();
+        } catch (error) {
+          if (signal?.aborted || attempt === 2) throw error;
+          await new Promise<void>((resolve, reject) => {
+            const abort = () => {
+              clearTimeout(timer);
+              reject(signal?.reason);
+            };
+            const timer = setTimeout(
+              () => {
+                signal?.removeEventListener("abort", abort);
+                resolve();
+              },
+              300 * 2 ** attempt,
+            );
+            signal?.addEventListener("abort", abort, { once: true });
+            if (signal?.aborted) abort();
+          });
         }
-      } catch (error) {
-        if (signal?.aborted || attempt === 2) throw error;
-        await new Promise<void>((resolve, reject) => {
-          const abort = () => {
-            clearTimeout(timer);
-            reject(signal?.reason);
-          };
-          const timer = setTimeout(
-            () => {
-              signal?.removeEventListener("abort", abort);
-              resolve();
-            },
-            300 * 2 ** attempt,
-          );
-          signal?.addEventListener("abort", abort, { once: true });
-          if (signal?.aborted) abort();
-        });
       }
+    } finally {
+      release();
     }
   })();
   scope?.set(url.href, request);

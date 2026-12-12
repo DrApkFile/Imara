@@ -41,9 +41,21 @@ try {
     "Clarion · price available",
     { timeout: 90000 },
   );
-  await expect(
-    page.locator(".detail-row").filter({ hasText: "Fresh samples" }),
-  ).toContainText("3 / 3 required", { timeout: 60000 });
+  await expect
+    .poll(
+      async () => {
+        const text = await page
+          .locator(".detail-row")
+          .filter({ hasText: "Fresh samples" })
+          .innerText();
+        const samples = text.match(/(\d+)\s*\/\s*(\d+)\s+required/);
+        return (
+          !!samples && Number(samples[1]) >= Math.max(3, Number(samples[2]))
+        );
+      },
+      { timeout: 60000 },
+    )
+    .toBe(true);
   await expect(
     page.locator(".detail-row").filter({ hasText: "Freshness window" }),
   ).toContainText("900 blocks");

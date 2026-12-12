@@ -7,7 +7,7 @@ import {
   rpc,
   waitForNextBlock,
 } from "../src/chain";
-import { config } from "../src/config";
+import { config, readRpcURL } from "../src/config";
 import {
   clearDraft,
   draftKey,
@@ -200,13 +200,11 @@ it("bounds concurrent RPC requests to four while completing every read", async (
 it("restores only the remembered Onyx address without AddEstablish", async () => {
   rememberConnection(address);
   const AddEstablish = vi.fn(),
-    GetAccount = vi
-      .fn()
-      .mockResolvedValue({
-        code: 0,
-        status: "success",
-        data: { address, chainId: "onyx-1", coins: "100000000ugnot" },
-      });
+    GetAccount = vi.fn().mockResolvedValue({
+      code: 0,
+      status: "success",
+      data: { address, chainId: "onyx-1", coins: "100000000ugnot" },
+    });
   vi.stubGlobal("window", { adena: { AddEstablish, GetAccount } });
   expect(await restoreConnection()).toMatchObject({ address });
   expect(AddEstablish).not.toHaveBeenCalled();
@@ -221,16 +219,14 @@ it.each(["changed", "wrong-chain", "rejected"])(
     const GetAccount =
       mode === "rejected"
         ? vi.fn().mockRejectedValue(Error("locked"))
-        : vi
-            .fn()
-            .mockResolvedValue({
-              code: 0,
-              status: "success",
-              data: {
-                address: mode === "changed" ? config.deployer : address,
-                chainId: mode === "wrong-chain" ? "gnoland-1" : "onyx-1",
-              },
-            });
+        : vi.fn().mockResolvedValue({
+            code: 0,
+            status: "success",
+            data: {
+              address: mode === "changed" ? config.deployer : address,
+              chainId: mode === "wrong-chain" ? "gnoland-1" : "onyx-1",
+            },
+          });
     vi.stubGlobal("window", { adena: { AddEstablish, GetAccount } });
     await expect(restoreConnection()).resolves.toBeNull();
     expect(stored(walletKey)).toBeNull();
@@ -275,4 +271,20 @@ it("keeps this visit working when localStorage throws", () => {
   expect(() => store("blocked-fixture", { input: "5" })).not.toThrow();
   expect(stored("blocked-fixture")).toEqual({ input: "5" });
   expect(() => store("blocked-fixture", null)).not.toThrow();
+});
+
+it("uses only the fixed same-origin read endpoints while keeping wallet RPC canonical", () => {
+  vi.stubGlobal("location", {
+    protocol: "https:",
+    origin: "https://imara-omega.vercel.app",
+  });
+  expect(readRpcURL("status").href).toBe(
+    "https://imara-omega.vercel.app/rpc/status",
+  );
+  expect(readRpcURL("abci_query").pathname).toBe("/rpc/abci_query");
+  expect(readRpcURL("tx").pathname).toBe("/rpc/tx");
+  expect(() => readRpcURL("broadcast_tx_commit")).toThrow(
+    "Unsupported RPC read",
+  );
+  expect(config.rpc).toBe("https://rpc.onyx.testnets.gno.land:443");
 });

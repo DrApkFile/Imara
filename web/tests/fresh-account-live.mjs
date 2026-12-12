@@ -41,11 +41,11 @@ await page.addInitScript(() => {
 });
 page.on("pageerror", (e) => errors.push(String(e)));
 page.on("requestfailed", (request) => {
-  if (request.url().includes("rpc.onyx"))
+  if (request.url().includes("/rpc/"))
     failures.push({ url: request.url(), error: request.failure()?.errorText });
 });
 page.on("response", async (response) => {
-  if (!response.url().includes("rpc.onyx")) return;
+  if (!response.url().includes("/rpc/")) return;
   const url = new URL(response.url());
   const expression = Buffer.from(
     (url.searchParams.get("data") ?? "").replace(/^0x/, ""),

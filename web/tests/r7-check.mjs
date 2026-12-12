@@ -205,9 +205,7 @@ try {
     "All four pages at 1440px and 390px; honest rate; no overflow; full-height sidebar background",
   );
   await page.setViewportSize({ width: 1440, height: 1120 });
-  await page.route("https://rpc.onyx.testnets.gno.land/**", (route) =>
-    route.abort("failed"),
-  );
+  await page.route("**/rpc/**", (route) => route.abort("failed"));
   await page.getByRole("button", { name: "Refresh", exact: true }).click();
   await ready();
   await expect(page.locator(".frozen-banner")).toBeVisible();
