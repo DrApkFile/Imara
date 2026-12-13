@@ -23,6 +23,74 @@ concurrency:
   group: imara-clarion-onyx-attesters
   cancel-in-progress: false
 jobs:
+  demo:
+    needs: window
+    if: needs.window.outputs.enabled == 'true' && vars.IMARA_HOSTED_DEMO_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.25.9'
+          cache: false
+      - name: Build pinned public Onyx broadcast and signature-verification tools
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch v1.8.1 https://github.com/gnolang/gno.git "$RUNNER_TEMP/imara-demo-gno"
+          test "$(git -C "$RUNNER_TEMP/imara-demo-gno" rev-parse HEAD)" = '296f29ac3a70e2110bdc84c0975aa43625b31132'
+          mkdir -p "$RUNNER_TEMP/imara-demo-bin"
+          go -C "$RUNNER_TEMP/imara-demo-gno" build -o "$RUNNER_TEMP/imara-demo-bin/gnokey" ./gno.land/cmd/gnokey
+          go -C "$RUNNER_TEMP/imara-demo-gno" build -o "$RUNNER_TEMP/imara-demo-bin/tx-hash" "$GITHUB_WORKSPACE/scripts/attester/tx_hash.go"
+      - name: Prepare one fixed pre-signed Demo call, or skip if fresh
+        id: demo-prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMARA_DEMO_QUEUE_1: ${{ secrets.IMARA_DEMO_QUEUE_1 }}
+          IMARA_DEMO_QUEUE_2: ${{ secrets.IMARA_DEMO_QUEUE_2 }}
+          IMARA_DEMO_QUEUE_3: ${{ secrets.IMARA_DEMO_QUEUE_3 }}
+          IMARA_DEMO_QUEUE_4: ${{ secrets.IMARA_DEMO_QUEUE_4 }}
+          IMARA_DEMO_QUEUE_5: ${{ secrets.IMARA_DEMO_QUEUE_5 }}
+          IMARA_DEMO_QUEUE_6: ${{ secrets.IMARA_DEMO_QUEUE_6 }}
+          IMARA_DEMO_QUEUE_7: ${{ secrets.IMARA_DEMO_QUEUE_7 }}
+          IMARA_DEMO_QUEUE_8: ${{ secrets.IMARA_DEMO_QUEUE_8 }}
+        run: >-
+          python3 scripts/attester/demo_hosted.py prepare
+          --workdir "$RUNNER_TEMP/imara-demo-call"
+          --verifier "$RUNNER_TEMP/imara-demo-bin/tx-hash"
+          --gnokey "$RUNNER_TEMP/imara-demo-bin/gnokey"
+      - name: Durably retain Demo intent before any broadcast
+        id: demo-intent
+        if: steps.demo-prepare.outputs.ready == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: imara-demo-intent
+          path: ${{ runner.temp }}/imara-demo-call/intent.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Broadcast the known Demo hash exactly once
+        if: steps.demo-prepare.outputs.ready == 'true' && steps.demo-intent.outcome == 'success'
+        run: >-
+          python3 scripts/attester/demo_hosted.py broadcast
+          --workdir "$RUNNER_TEMP/imara-demo-call"
+          --verifier "$RUNNER_TEMP/imara-demo-bin/tx-hash"
+          --gnokey "$RUNNER_TEMP/imara-demo-bin/gnokey"
+      - name: Retain Demo result, including failed or uncertain outcomes
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: imara-demo-result-${{ github.run_id }}
+          path: ${{ runner.temp }}/imara-demo-call/result.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Remove signed calls from the ephemeral runner
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/imara-demo-call"
   window:
     runs-on: ubuntu-latest
     outputs:

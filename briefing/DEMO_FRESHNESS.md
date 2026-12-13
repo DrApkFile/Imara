@@ -1,3 +1,12 @@
+# Current handover: hosted submission
+
+The December13 follow-up replaces dependence on the local timer with bounded,
+locally pre-signed Onyx Demo calls submitted by hosted runners. The imara-dev
+key stays local. See [HOSTED_DEMO.md](HOSTED_DEMO.md). The local recovery and
+earlier option estimates below are retained as dated evidence.
+
+## Earlier local operation and option history
+
 > Current authorization (December13): Demo3 refreshes continuously every20 minutes
 > until **2026-12-22 00:00 UTC**, with no December16–17 pause. The older options
 > and measurements below are retained as history. See the

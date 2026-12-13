@@ -419,3 +419,33 @@ Measure net storage and gas from actual successful/failed receipts, distinguish
 observed-rate forecasts from cadence/volatility allowances, and alert on cutoff
 funding in the read-only health script. Mainnet v1 membership is fixed;
 independent operators join through a future opt-in v2 oracle/protocol upgrade.
+
+2026-12-13 hosted Demo follow-up: user requests laptop-independent Live/Demo
+refresh and cutoff funding, with no protocol changes or mainnet transactions.
+Keep imara-dev local. Prepare a finite batch of Onyx-only, zero-send, fixed
+SetDemoPrice(100000000) signatures locally; store only these bounded signed
+transactions in GitHub Secrets. Hosted runners cannot sign arbitrary calls.
+Use existing Cloudflare dispatch/GitHub cron and workflow concurrency. Persist
+each intent in a GitHub artifact before its single broadcast; reconcile the
+last nonce/hash read-only before another submission. Never retry an uncertain
+broadcast. Respect the exclusive December22 cutoff and skip fresh Demo posts.
+Stop local timers only after the hosted path is ready; retain receipt evidence.
+
+2026-12-13 19:54 UTC: user explicitly pauses this task until funding and a later
+OK. Both local timers are stopped/disabled, the dedicated Cloudflare Worker has
+no cron schedules, and attester.yml is disabled_manually. Temporary task
+processes are stopped. Preserve uncommitted work; do not resume signing, hosted
+triggers, transfers, deployment or pushing until the user explicitly continues.
+The offline batch finished and its two bounded signed-call Secrets were uploaded
+before pause; no private wallet key was uploaded, no hosted Demo post occurred,
+and no new funding transfer was made in this follow-up.
+
+2026-12-13 clarification: user meant pause local work/processes, not hosted
+feeds. Restored and verified the existing Cloudflare cron 7,27,47 and enabled
+attester.yml (active). These existing hosted operations remain authorized.
+Local task processes/timers and unfinished development/funding remain paused
+until the user resumes. This supersedes the preceding hosted-pause instruction.
+
+2026-12-13 22:02 UTC: user confirms funding and explicitly resumes the task.
+Verified dev Onyx bank balance340.700254 GNOT. Keep hosted feeds active and local
+timers stopped; complete refreshed cutoff funding and the hosted Demo proof.

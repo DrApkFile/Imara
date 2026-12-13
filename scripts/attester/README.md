@@ -214,6 +214,14 @@ See [mainnet automation](../../briefing/MAINNET_AUTOMATION.md). No mainnet signi
 is enabled and no mainnet transaction was made.
 
 
+## Hosted Demo handover
+
+Demo3 now has a hosted submission job alongside Live, using the existing
+Cloudflare dispatch and GitHub cron fallback. The imara-dev key remains local:
+GitHub receives only a finite batch of fixed Onyx Demo-call signatures, never
+the wallet key or its password. See [the hosted design](../../briefing/HOSTED_DEMO.md).
+Local Demo/dispatch timers remain stopped for the hosted handover proof.
+
 ## December 13 receipt-based Demo recovery and funding
 
 [The recovery report](../../evidence/feed-recovery-20261213/README.md) supersedes

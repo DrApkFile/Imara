@@ -10,6 +10,25 @@ from demo_local import REALM as DEMO, query, rpc_read
 from monitor_live import oracle_value
 from posting import parse_submissions
 from cutoff_budget import probe as funding_probe
+import demo_queue
+
+def queue_runway(funding):
+    demo = next((row for row in funding.get('accounts', []) if row.get('address') == demo_queue.demo.ADDRESS), None)
+    if not demo_queue.MANIFEST.exists() or demo is None:
+        return None
+    try:
+        manifest = json.loads(demo_queue.MANIFEST.read_text())
+        demo_queue.validate_manifest(manifest)
+        number, sequence = demo_queue.account()
+        if number != manifest['account_number'] or sequence < manifest['start_sequence']:
+            raise ValueError('Onyx account/sequence does not match the Demo queue')
+        remaining = max(0, manifest['start_sequence']+manifest['count']-sequence)
+        required = (demo['remaining_posts']*120+99)//100
+        return {'state':'AVAILABLE' if remaining >= required else 'LOW_CAPACITY',
+                'remaining_signed_calls':remaining,'required_with_20_percent_reserve':required,
+                'wallet_key_in_ci':False}
+    except Exception as error:
+        return {'state':'UNVERIFIABLE','details':str(error)}
 
 LIVE = DEMO.rsplit('/', 1)[0] + '/v2'
 CLARION = 'gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3'
@@ -87,8 +106,9 @@ def probe():
             rows.append(summarize(name, values, height))
         except Exception as error:
             rows.append({'instance': name, 'state': 'UNREACHABLE', 'height': height, 'details': str(error)})
+    funding = funding_probe() if not status_error else {'state': 'UNVERIFIABLE', 'details': 'Funding RPC chain could not be verified', 'accounts': []}
     return {'at': datetime.now(timezone.utc).isoformat(), 'network': 'onyx-1', 'read_only': True, 'instances': rows,
-            'funding': funding_probe() if not status_error else {'state': 'UNVERIFIABLE', 'details': 'Funding RPC chain could not be verified', 'accounts': []}}
+            'funding': funding, 'demo_hosted_queue':queue_runway(funding)}
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -120,8 +140,11 @@ def main(argv=None):
                   f"shortfall {gnot(row['shortfall_ugnot'])} GNOT | "
                   f"projected exhaustion {row['projected_exhaustion_at']}")
     states = [row['state'] for row in report['instances']]
-    unknown = funding.get('state') == 'UNVERIFIABLE' or funding.get('cost_data_stale')
-    short = any(row['state'] != 'FUNDED' for row in funding.get('accounts', []))
+    queue = report.get('demo_hosted_queue') or {}
+    if not args.json and queue:
+        print('Hosted Demo signed-call capacity: '+json.dumps(queue))
+    unknown = funding.get('state') == 'UNVERIFIABLE' or funding.get('cost_data_stale') or queue.get('state') == 'UNVERIFIABLE'
+    short = any(row['state'] != 'FUNDED' for row in funding.get('accounts', [])) or queue.get('state') == 'LOW_CAPACITY'
     return 2 if 'UNREACHABLE' in states or unknown else 1 if 'FROZEN' in states or short else 0
 
 if __name__ == '__main__':

@@ -101,11 +101,15 @@ Parameters are constants in code. There is no admin setter in the live instance.
   The900-block freshness interval measured54m06s on December11; a20-minute
   external cadence leaves margin for delay. Freshness is enforced in blocks;
   neither configured schedules nor skipped posts establish an uptime SLA.
-  Demo refresh is local only: imara-dev must never be put in GitHub. The approved
-  systemd user timer runs every20 minutes, Persistent=true, with private per-run
-  logs, explicit failures and the same uninterrupted cutoff, December22 00:00 UTC,
-  as Live. It remains local-only; a sleeping/offline laptop cannot sign. One missed
-  slot leaves40 minutes between refreshes. Cap0.035 GNOT/call (0.025gas+0.01storage),
+  imara-dev must never be put in GitHub. Demo's hosted runner submits only a
+  finite batch of locally signed, fixed$1 Onyx Demo3 calls (no native send,
+  no arbitrary signing key), held in GitHub Secrets. Cloudflare dispatch and
+  GitHub cron share workflow concurrency. Save a durable artifact intent before
+  each single broadcast; an unresolved current-nonce intent blocks another send.
+  A consumed nonce is reconciled read-only before choosing the next signed call.
+  Stop at December22 00:00 UTC; skip a correct fresh Demo price younger than450
+  blocks. Local timers are stopped for the hosted proof, and remain an explicitly
+  enabled recovery option. Cap0.035 GNOT/call (0.025gas+0.01storage),
   72/day:2.52 GNOT/day maximum,1.8/day at observed unchanged-storage cost.
   Longer-freshness Demo is deferred until after mainnet, subject to approval.
   Never send a Demo price to Clarion.

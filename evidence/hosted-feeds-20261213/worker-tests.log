@@ -1,0 +1,24 @@
+
+> test
+> node --test worker.test.mjs
+
+✔ only the approved UTC windows are active, with exclusive cutoffs (33.896389ms)
+✔ dispatch pins repository, workflow, branch and required headers; logs 204 without secrets (277.555726ms)
+✔ a delayed event after cutoff does not call GitHub (1.148954ms)
+✔ missing secret cannot dispatch and is reported without credentials (3.30672ms)
+✔ GitHub rejection logs status only and is never retried (10.01438ms)
+✔ transport timeout is never retried and never prints the error or token (2.379475ms)
+✔ public requests cannot invoke the manual trigger (11.020024ms)
+✔ Onyx has no December 16–19 gap and stops exactly December 22 (1.36447ms)
+✔ mainnet trigger is disabled by default and cannot call GitHub or a chain (4.011182ms)
+✔ enabled mainnet trigger dispatches only the separate public planning workflow (3.830127ms)
+✔ mainnet trigger refuses the judging cutoff even if enabled (1.614307ms)
+✔ public readiness reports the deployed cutoff without exposing any secret (9.420108ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1741.544679

@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/attester/demo_queue.py", line 122, in <module>
+    build(parser.parse_args())
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/attester/demo_queue.py", line 82, in build
+    built=subprocess.run(['go','-C',str(Path.home()/'.gno/src'),'build','-o',str(signer),
+                          str(Path(__file__).with_name('demo_presign.go'))],capture_output=True,timeout=120)
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['go', '-C', '/home/kingghidorah/.gno/src', 'build', '-o', '/home/kingghidorah/.local/state/imara/demo-hosted/20261213-batch/local-presigner', '/home/kingghidorah/Documents/projects/bounties/imara/scripts/attester/demo_presign.go']' timed out after 120 seconds

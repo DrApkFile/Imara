@@ -19,10 +19,10 @@ ACTIVE = datetime(2026, 12, 12, tzinfo=UTC)
 
 
 class WindowTests(unittest.TestCase):
-    def test_workflow_requests_only_the_three_testnet_attester_secrets(self):
+    def test_workflow_requests_only_onyx_attesters_and_bounded_demo_signatures(self):
         workflow = Path(__file__).resolve().parents[2] / '.github/workflows/attester.yml'
         names = set(re.findall(r'secrets\.([A-Z0-9_]+)', workflow.read_text()))
-        self.assertEqual(names, {f'IMARA_ATTESTER_{i}_MNEMONIC' for i in range(1, 4)})
+        self.assertEqual(names, {f'IMARA_ATTESTER_{i}_MNEMONIC' for i in range(1, 4)} | {f'IMARA_DEMO_QUEUE_{i}' for i in range(1, 9)})
 
     def test_both_windows_include_start_and_exclude_stop(self):
         for start, stop in schedule.WINDOWS:
