@@ -50,7 +50,7 @@ Off-chain verification helper corrections (Amino signed gas encoding, storage-ev
 
 Opening Q96 square-root price: **403562992171650690108994391053**, taken from the recorded real market median **$0.038542201485734373 per GNOT** (CoinGecko and CoinMarketCap agreed; Kraken lookup failed). Three independent sources were attempted and two agreed within the existing 3% guard. The initialization targets $1 per IMD; it is not an executed trade at $1. No price was posted to Clarion.
 
-The app reads the actual pool Q96 price and nonzero liquidity using its resilient RPC transport, then shows GNOT per IMD beside the $1 target peg. USD appears only with fresh pool and protocol oracle reads; if the oracle is frozen, the GNOT rate remains available and USD is explicitly unavailable. The pool does not feed the protocol oracle. Cached readings carry a historical block/time and refreshing label. The link uses GnoSwap’s actual `from` / `to` query fields; users must select the matching network. Demo never displays this as a Demo IMD market.
+The app reads the actual pool Q96 price and nonzero liquidity using its resilient RPC transport, then shows GNOT per IMD beside the $1 target peg. USD appears only with fresh pool and protocol oracle reads; if the oracle is frozen, the GNOT rate remains available and USD is explicitly unavailable. The pool does not feed the protocol oracle. Cached readings carry a historical block/time and refreshing label. The link uses GnoSwap’s actual `from` / `to` query fields; the host is pinned to `onyx.gnoswap.io` for Onyx and `gnoswap.io` for mainnet. Demo never displays this as a Demo IMD market.
 
 ## Mainnet preparation
 
@@ -61,7 +61,7 @@ Reserve **60 mainnet GNOT + 1 IMD** if buying GNS, or **100 GNS + 35 mainnet GNO
 ## Validation
 
 - Full Gno suite: **379 passed** (`gno-tests.log`, exit code 0); no Gno files changed.
-- Web: **224 tests passed**, ESLint zero warnings, TypeScript/Vite production build passed.
+- Web: **225 tests passed**, ESLint zero warnings, TypeScript/Vite production build passed.
 - Pool scripts: **12 tests passed**, including exact-yes gate, no broadcast in planning/declined modes, pending-intent refusal, pinned chain/key, correct allowance spender and real receipt encodings.
 - `local-browser.json` and desktop/mobile screenshots use actual Onyx reads, no wallet shim or signing.
 - Deployed app verification is recorded after the code push.
@@ -69,3 +69,9 @@ Reserve **60 mainnet GNOT + 1 IMD** if buying GNS, or **100 GNS + 35 mainnet GNO
 ## Source provenance
 
 Files under `source/` are public on-chain GnoSwap code/render responses or public upstream interface research, retained as evidence rather than imported into Imara. GnoSwap contract source is from [gnoswap-labs/gnoswap](https://github.com/gnoswap-labs/gnoswap) (AGPL-3.0); interface source is from [gnoswap-labs/gnoswap-interface](https://github.com/gnoswap-labs/gnoswap-interface) (GPL-3.0). These upstream materials retain their upstream licensing and are not relicensed by Imara’s MIT license. The deployed chain code, not a moving upstream branch, determined the calls.
+
+## Public deployment and link verification
+
+The first deployed build (`6b3d588`) passed four actual-chain UI checks on Vercel and matched the local assets byte for byte. A separate check showed that `gnoswap.io` is a mainnet-only build and therefore cannot preselect the Onyx token. Inspection of GnoSwap’s public network configuration identified the dedicated Onyx host, `https://onyx.gnoswap.io`. Its deployed client explicitly selects `onyx-1` and canonical Onyx RPC (`gnoswap-onyx-network.json`). The app link was corrected to this network-specific host and tested for both networks. Earlier mainnet-host observations remain in `gnoswap-link-check.json`; they are not evidence of an Onyx pool problem.
+
+The dedicated Onyx GnoSwap page was then verified read-only: **IMD and wugnot were preselected** with the exact Live token paths (`gnoswap-onyx-link-check.json`, no wallet connected and no transactions). The matching chain was verified independently from the deployed client configuration.

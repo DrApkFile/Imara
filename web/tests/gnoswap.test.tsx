@@ -20,7 +20,7 @@ it("rejects missing pools and returned getter errors instead of inventing a pric
 });
 it("links the precise Live IMD token and wrapped GNOT using GnoSwap's real from/to fields", () => {
   const url = new URL(tradeLink());
-  expect(url.origin).toBe("https://gnoswap.io");
+  expect(url.origin).toBe("https://onyx.gnoswap.io");
   expect(url.searchParams.get("from")).toBe(config.realms.live + ".IMD");
   expect(url.searchParams.get("from")).not.toContain("demo");
   expect(url.searchParams.get("to")).toBe("gno.land/r/gnoland/wugnot.wugnot");
@@ -49,4 +49,9 @@ it("reads only the selected immutable Live pool and checks nonzero liquidity and
 it("rejects a wrong-chain pool result", async () => {
   vi.stubGlobal("fetch", vi.fn(async (input:URL) => new Response(JSON.stringify({result:input.pathname.endsWith("status")?{node_info:{network:"gnoland-1"},sync_info:{catching_up:false}}:{response:{ResponseBase:{Data:btoa(`("${sqrt}" string)\n(undefined)`),Error:null}}}}))));
   await expect(readPoolQuote()).rejects.toThrow("expected onyx-1");
+});
+
+it("links mainnet to the mainnet GnoSwap host without leaking Onyx", () => {
+  vi.spyOn(config, "network", "get").mockReturnValue("mainnet");
+  expect(new URL(tradeLink()).origin).toBe("https://gnoswap.io");
 });

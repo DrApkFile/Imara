@@ -20,7 +20,7 @@ try {
   await expect(market).toContainText("Observed pool");
   await expect(market).toContainText("Target peg");
   await expect(market).toContainText("$1");
-  await expect(market.getByRole("link", { name: "Trade on GnoSwap" })).toHaveAttribute("href", /from=.*imara.*v2.IMD/);
+  await expect(market.getByRole("link", { name: "Trade on GnoSwap" })).toHaveAttribute("href", /^https:\/\/onyx\.gnoswap\.io\/swap\?from=.*imara.*v2.IMD/);
   checks.push({ check: "Real Live IMD pool spot rate, separate dollar target, matching swap tokens", text: await market.innerText() });
   await page.screenshot({ path: output + "/pool-price-desktop.png", fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });

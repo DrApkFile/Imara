@@ -5,7 +5,7 @@ export const wrappedGnot = "gno.land/r/gnoland/wugnot.wugnot";
 export const swapFee = 3000;
 export const imdPool = () => config.realms.live + ".IMD:" + wrappedGnot + ":" + swapFee;
 export function tradeLink() {
-  const url = new URL("https://gnoswap.io/swap");
+  const url = new URL(config.network === "onyx" ? "https://onyx.gnoswap.io/swap" : "https://gnoswap.io/swap");
   url.searchParams.set("from", config.realms.live + ".IMD");
   url.searchParams.set("to", wrappedGnot);
   return url.href;

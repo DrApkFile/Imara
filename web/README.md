@@ -351,7 +351,7 @@ node tests/verify-user-balance.mjs
 
 The Live instance shows its actual IMD/wugnot 0.3% pool spot price beside the
 $1 target peg, plus a token-specific Trade on GnoSwap link. Select the matching
-network on GnoSwap. Demo IMD is a different token and has no market quote here.
+network through its verified host: `onyx.gnoswap.io` for Onyx, `gnoswap.io` for mainnet. Demo IMD is a different token and has no market quote here.
 The native rate comes from the pool's Q96 price and is accepted only with
 nonzero pool liquidity. wugnot's base unit is ugnot: its registry decimals are
 zero, while the displayed GNOT conversion still uses 1e6 ugnot/GNOT.

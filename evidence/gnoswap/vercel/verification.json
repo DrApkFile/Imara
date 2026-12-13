@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-13T02:09:26.626Z",
+  "base": "https://imara-omega.vercel.app",
+  "checks": [
+    {
+      "check": "Real Live IMD pool spot rate, separate dollar target, matching swap tokens",
+      "text": "IMD on GnoSwap\n$1.000133\n25.94558691 GNOT / IMD\nTarget peg\n$1\nPool spot price · 0.3% fee · small initial position · Onyx testnet\nTrade on GnoSwap\nSelect Onyx testnet on GnoSwap.\n\nObserved pool · block 1819990 · 12/13/2026, 3:09:19 AM. USD uses the current protocol GNOT/USD oracle. Thin liquidity; execution includes fees and slippage. This price does not set the protocol oracle."
+    },
+    {
+      "check": "Induced pool-read transport failure retains the last actual spot rate",
+      "text": "IMD on GnoSwap\n25.94558691 GNOT\nGNOT per IMD · USD unavailable · refreshing\nTarget peg\n$1\nPool spot price · 0.3% fee · small initial position · Onyx testnet\nTrade on GnoSwap\nSelect Onyx testnet on GnoSwap.\n\nLast pool read · block 1819990 · 12/13/2026, 3:09:19 AM. USD conversion needs fresh pool and GNOT/USD oracle reads. Thin liquidity; execution includes fees and slippage. This price does not set the protocol oracle."
+    },
+    {
+      "check": "Reload retains the scoped pool quote while refreshing"
+    },
+    {
+      "check": "Demo never presents the Live pool as Demo IMD liquidity"
+    }
+  ],
+  "errors": [],
+  "failure": null,
+  "realRPC": true,
+  "inducedPoolTransportFailures": true,
+  "transactions": 0
+}

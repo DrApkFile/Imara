@@ -31,7 +31,7 @@ export function MarketStrip({ instance, revision, oracle }: { instance: Instance
     <div><span>IMD on GnoSwap</span><strong>{sqrt !== null && freshUsd ? "$" + fmt(imdUsd8(sqrt, oracle.data!.price), 8, 6) : sqrt !== null ? fmt(gnotPerImd8(sqrt), 8, 8) + " GNOT" : "—"}</strong>
       <small>{sqrt !== null ? freshUsd ? fmt(gnotPerImd8(sqrt), 8, 8) + " GNOT / IMD" : "GNOT per IMD · USD unavailable" : state.error ? "Pool quote unavailable" : "Reading pool price…"}{refreshing && quote ? " · refreshing" : ""}</small></div>
     <div><span>Target peg</span><strong>$1</strong><small>Pool spot price · 0.3% fee · small initial position{config.network === "onyx" ? " · Onyx testnet" : ""}</small></div>
-    <div><Outside href={tradeLink()}>Trade on GnoSwap</Outside><small>Select {config.label} on GnoSwap.</small></div>
+    <div><Outside href={tradeLink()}>Trade on GnoSwap</Outside><small>Opens {config.label} on GnoSwap.</small></div>
     <p className="fine-print">{quote ? (refreshing ? "Last pool read" : "Observed pool") + " · block " + quote.height + " · " + new Date(quote.at).toLocaleString() + ". " : ""}
       {freshUsd ? "USD uses the current protocol GNOT/USD oracle. " : "USD conversion needs fresh pool and GNOT/USD oracle reads. "}
       Thin liquidity; execution includes fees and slippage. This price does not set the protocol oracle.</p>
