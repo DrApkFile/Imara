@@ -1,5 +1,8 @@
 # Demo recovery and receipt-based attester funding — December 13, 2026
 
+Later funding and hosted handover supersede the outstanding-funding/local-host
+status in this dated snapshot: [current report](../hosted-feeds-20261213/README.md).
+
 Onyx only. No protocol contract source changes or mainnet transactions. This
 report supersedes the earlier cap-only funding estimate in
 [judging-readiness](../judging-readiness/README.md); that dated evidence is retained.

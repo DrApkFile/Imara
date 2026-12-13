@@ -255,7 +255,8 @@ Reconciliation verifies the exact included receipt where available; it never
 blindly resends a transaction. imara-dev is refused in CI, including by the
 signing helper. No key was put in GitHub or Cloudflare by this task.
 
-The installed timer now covers every20 minutes through the exclusive cutoff
-**2026-12-22 00:00 UTC**, Persistent=true. It remains local: keep this host awake
-and online during judging. A sleeping/offline host cannot sign, and the feed
-expires after900 blocks. No protocol realm or mainnet transaction was changed.
+The earlier local recovery installed a20-minute Persistent=true timer through
+**2026-12-22 00:00 UTC**. The hosted handover above supersedes it; local timers
+remain disabled. Keep this host awake/online only if deliberately using local
+recovery. Feed expiry remains900 blocks. No protocol realm or mainnet
+transaction was changed.

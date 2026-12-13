@@ -455,3 +455,11 @@ signers'450. At the measured block rate this keeps normal paid Demo refreshes
 near20 minutes, skips the10-minute fallback duplicate, and leaves margin for a
 late external run. Keep the existing72/day Demo funding forecast and20% reserve.
 Live's authorized450-block heartbeat and real-market rules are unchanged.
+
+2026-12-13 22:30 UTC: hosted handover verified with two included Demo calls,
+including the Cloudflare-scheduled22:27 round, and three real-market Clarion
+posts from that hosted round. Local timers/services remain inactive/disabled;
+Cloudflare cron and GitHub workflow remain active. health.py exits0 with all
+four accounts covering the cutoff forecast plus20% reserve. imara-dev stayed
+local; only the bounded Demo signatures entered GitHub Secrets. No protocol
+changes or mainnet transactions. See evidence/hosted-feeds-20261213/README.md.

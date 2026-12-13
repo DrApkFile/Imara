@@ -1,0 +1,27 @@
+{
+  "event": "hosted_demo_result",
+  "chain": "onyx-1",
+  "address": "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh",
+  "account_number": 6699,
+  "sequence": 146,
+  "hash": "fuKofYytaoQjELSQ/UYxn4KvbWcGW/12W54++WhgHaw=",
+  "before_height": 1840525,
+  "queue_sha256": "bf0f0f33678b75c01023a40445d947c2ccbdbe5f150944997a07a54536ad5fbc",
+  "run_id": "49172512658",
+  "remaining_signed_calls": 765,
+  "state": "confirmed",
+  "exit_code": 0,
+  "output": "\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   4053687\nHEIGHT:     1840527\nEVENTS:     [{\"type\":\"demo_price\",\"attrs\":[{\"key\":\"price\",\"value\":\"100000000\"},{\"key\":\"height\",\"value\":\"1840527\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3\"}]\nINFO:       \nTX HASH:    fuKofYytaoQjELSQ/UYxn4KvbWcGW/12W54++WhgHaw=\n",
+  "height": 1840527,
+  "price_after": {
+    "available": true,
+    "dollar": true,
+    "height": 1840527,
+    "source": "https://gnoland-testnet-rpc.itrocket.net",
+    "raw": {
+      "oracle": "(100000000 uint64)\n(true bool)\n(\"DEMO DemoFeed; set at height 1840527\" string)",
+      "stored_height": "(1840527 int64)",
+      "stored_price": "(100000000 uint64)"
+    }
+  }
+}

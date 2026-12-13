@@ -579,3 +579,23 @@ stopped/disabled. Only bounded fixed-call signatures entered GitHub Secrets;
 the imara-dev wallet key/password stayed local. Cloudflare/GitHub remain active
 through the exclusive December22 cutoff. No contract changes or mainnet
 transactions. The scheduled follow-up receipts will extend this handover record.
+
+Scheduled Cloudflare follow-up at22:27 UTC, GitHub run49172512658, completed
+successfully with all local timers/services inactive:
+
+| Hosted action | Hash | Height | Actual gas | Fee / storage GNOT |
+|---|---|---:|---:|---:|
+| Demo3 fixed$1 refresh,22:28:36 UTC | `fuKofYytaoQjELSQ/UYxn4KvbWcGW/12W54++WhgHaw=` | 1840527 | 4,053,687 | 0.025 / 0 |
+| Live1 Clarion Submit | `dpmqmIQU2g6fvMnCjKvs/EOkFFtG0K8RJU9vg9L1QC4=` | 1840526 | 17,183,229 | 0.025 / 0.5158 |
+| Live2 Clarion Submit | `c9RTqfACk98ciRG8tqQ/ZEldkrLl4B6Wm5dKvFNQxAo=` | 1840527 | 17,178,120 | 0.025 / 0.5158 |
+| Live3 Clarion Submit | `DsgWKbhALvwIKfDmhyLUpW1Yx1+a9ltjIQtiMdCNG3Y=` | 1840528 | 17,309,982 | 0.025 / 0.5158 |
+
+Every hosted hash/payload/result/gas/storage is verified against raw Onyx blocks
+and results. Two hosted Demo posts plus three Live posts cost1.6724 GNOT;
+new native funding fees cost0.05 GNOT. At22:30:43 UTC health.py returned0:
+both feeds AVAILABLE, all four accounts FUNDED through December22 plus20%
+reserve. Final balances: Live1 **237.236800**, Live2 **235.235400**, Live3
+**283.180000**, Demo/dev **60.600254** GNOT. The queue has764 remaining signed
+calls against698 projected including reserve. Vercel Demo price-available
+desktop/mobile screenshots, Worker HTTP204 timing and all exact receipts:
+[completed hosted handover](hosted-feeds-20261213/README.md).
