@@ -1,0 +1,27 @@
+● imara-demo-refresh.timer - Refresh Imara Demo3 every 20 minutes during approved Onyx windows
+     Loaded: loaded (/home/kingghidorah/.config/systemd/user/imara-demo-refresh.timer; enabled; preset: enabled)
+     Active: active (waiting) since Sun 2026-12-13 19:20:03 WAT; 3min 7s ago
+ Invocation: 7ed6655a89f942ec9904ff7f3cd40e3a
+    Trigger: Sun 2026-12-13 19:40:00 WAT; 16min left
+   Triggers: ● imara-demo-refresh.service
+
+Dec 13 19:20:03 archlinux systemd[1760]: Started Refresh Imara Demo3 every 20 minutes during approved Onyx windows.
+
+○ imara-demo-refresh.service - Refresh Imara Demo3 fixed $1 price on Onyx (local key only)
+     Loaded: loaded (/home/kingghidorah/.config/systemd/user/imara-demo-refresh.service; static)
+     Active: inactive (dead) since Sun 2026-12-13 19:20:59 WAT; 2min 15s ago
+ Invocation: 8a69b727e10043549d74c93f32afea14
+TriggeredBy: ● imara-demo-refresh.timer
+    Process: 186011 ExecStart=/usr/bin/python3 /home/kingghidorah/Documents/projects/bounties/imara/scripts/attester/demo_local.py --submit --gnokey /home/kingghidorah/.gno/bin/gnokey (code=exited, status=0/SUCCESS)
+   Main PID: 186011 (code=exited, status=0/SUCCESS)
+   Mem peak: 196.7M
+        CPU: 5.861s
+
+Dec 13 19:20:03 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 13 19:20:05 archlinux python3[186011]: Demo3 $1 refresh command: /home/kingghidorah/.gno/bin/gnokey maketx call -home /home/kingghidorah/.config/gno -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3 -func SetDemoPrice -args 100000000 -gas-fee 25000ugnot -gas-wanted 20000000 -max-deposit 10000ugnot -simulate skip -chainid onyx-1 -remote https://gnoland-testnet-rpc.itrocket.net -broadcast imara-dev
+Dec 13 19:20:05 archlinux python3[186011]: Maximum cost: 0.035 GNOT (0.025 gas + 0.01 storage).
+Dec 13 19:20:53 archlinux python3[186011]: Signed Onyx transaction hash before broadcast: 3baI7fNsLQHHj72DnmBSP6WNzgEuxEzIQ7LgG0Rx+tg=
+Dec 13 19:20:59 archlinux python3[186011]: Demo3 refreshed to $1 at height 1836368; tx 3baI7fNsLQHHj72DnmBSP6WNzgEuxEzIQ7LgG0Rx+tg=
+Dec 13 19:20:59 archlinux python3[186011]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261213T182004.120229Z-186011.json
+Dec 13 19:20:59 archlinux systemd[1760]: Finished Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 13 19:20:59 archlinux systemd[1760]: imara-demo-refresh.service: Consumed 5.861s CPU time over 56.105s wall clock time, 196.7M memory peak.

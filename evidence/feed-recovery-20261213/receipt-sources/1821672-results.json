@@ -1,0 +1,68 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1821672",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "5152",
+                "fee_delta": "515200ugnot",
+                "pkg_path": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "20000000",
+          "GasUsed": "16812814"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "107",
+                "fee_delta": "10700ugnot",
+                "pkg_path": "gno.land/r/g1gh6m2p48nrtdkp2l2yu295047vwek4cvxxcpnj/hexhold/world/v5"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "19648932",
+          "GasUsed": "13099278"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

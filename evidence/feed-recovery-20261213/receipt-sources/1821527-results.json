@@ -1,0 +1,106 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1821527",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/bank.TransferEvent",
+                "from": "g1z7xytz7gpprsu02vd4sh93v9z5jlnnv64fa5qa",
+                "to": "g1dmpjrpxmj740qz8zvmh4nl85zp27mdln5zn96v",
+                "coins": "200000ugnot"
+              },
+              {
+                "@type": "/tm.Event",
+                "type": "BetPlaced",
+                "attrs": [
+                  {
+                    "key": "market",
+                    "value": "166"
+                  },
+                  {
+                    "key": "outcome",
+                    "value": "1"
+                  },
+                  {
+                    "key": "amount",
+                    "value": "200000"
+                  },
+                  {
+                    "key": "bettor",
+                    "value": "g1z7xytz7gpprsu02vd4sh93v9z5jlnnv64fa5qa"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g194pvmjj3saxcp675ucp2atq0t9ls8djsuuantz/kibitz"
+              },
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "14",
+                "fee_delta": "1400ugnot",
+                "pkg_path": "gno.land/r/g194pvmjj3saxcp675ucp2atq0t9ls8djsuuantz/kibitz"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "30000000",
+          "GasUsed": "13826579"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "demo_price",
+                "attrs": [
+                  {
+                    "key": "price",
+                    "value": "100000000"
+                  },
+                  {
+                    "key": "height",
+                    "value": "1821527"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "20000000",
+          "GasUsed": "4053718"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

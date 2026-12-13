@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-13T18:12:32.493228+00:00",
+  "network": "onyx-1",
+  "read_only": true,
+  "instances": [
+    {
+      "price_8_decimals": 3889781,
+      "available": true,
+      "source": "Clarion GNOT/USD; freshness enforced by Clarion (900 blocks)",
+      "instance": "Live",
+      "state": "AVAILABLE",
+      "height": 1836226,
+      "youngest_age_blocks": 395,
+      "oldest_age_blocks": 397,
+      "fresh": 3,
+      "required": 3,
+      "sample_kind": "attesters",
+      "window_blocks": 900
+    },
+    {
+      "price_8_decimals": 100000000,
+      "available": true,
+      "source": "DEMO DemoFeed; set at height 1836211",
+      "instance": "Demo",
+      "state": "AVAILABLE",
+      "height": 1836226,
+      "youngest_age_blocks": 15,
+      "oldest_age_blocks": 15,
+      "fresh": 1,
+      "required": 1,
+      "sample_kind": "DemoFeed post",
+      "window_blocks": 900
+    }
+  ],
+  "funding": {
+    "at": "2026-12-13T18:12:32.493307+00:00",
+    "cutoff_exclusive": "2026-12-22T00:00:00+00:00",
+    "measured_until": "2026-12-13T18:00:28.910989+00:00",
+    "cost_data_stale": false,
+    "forecast": "Measured net cost including failed included fees; max observed 24h/active-48h rate, floored at healthy 450-block heartbeat demand. Demo 72/day. 20% reserve; not every trigger is assumed paid. Market volatility can exceed the forecast.",
+    "accounts": [
+      {
+        "name": "imara-attester-1",
+        "address": "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk",
+        "balance_ugnot": 124278900,
+        "measured_cost_per_post_ugnot": 448717,
+        "planned_daily_posts": 54,
+        "remaining_posts": 446,
+        "projected_cost_ugnot": 200127782,
+        "target_with_20_percent_buffer_ugnot": 240153339,
+        "shortfall_ugnot": 115874439,
+        "would_run_out_before_cutoff": true,
+        "projected_exhaustion_at": "2026-12-18T21:18:15.493307+00:00",
+        "state": "SHORTFALL"
+      },
+      {
+        "name": "imara-attester-2",
+        "address": "g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun",
+        "balance_ugnot": 124277500,
+        "measured_cost_per_post_ugnot": 448750,
+        "planned_daily_posts": 54,
+        "remaining_posts": 446,
+        "projected_cost_ugnot": 200142500,
+        "target_with_20_percent_buffer_ugnot": 240171000,
+        "shortfall_ugnot": 115893500,
+        "would_run_out_before_cutoff": true,
+        "projected_exhaustion_at": "2026-12-18T21:17:38.493307+00:00",
+        "state": "SHORTFALL"
+      },
+      {
+        "name": "imara-attester-3",
+        "address": "g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p",
+        "balance_ugnot": 120424800,
+        "measured_cost_per_post_ugnot": 540481,
+        "planned_daily_posts": 54,
+        "remaining_posts": 446,
+        "projected_cost_ugnot": 241054526,
+        "target_with_20_percent_buffer_ugnot": 289265432,
+        "shortfall_ugnot": 168840632,
+        "would_run_out_before_cutoff": true,
+        "projected_exhaustion_at": "2026-12-17T21:14:08.493307+00:00",
+        "state": "SHORTFALL"
+      },
+      {
+        "name": "imara-dev",
+        "address": "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh",
+        "balance_ugnot": 157999654,
+        "measured_cost_per_post_ugnot": 25000,
+        "planned_daily_posts": 72,
+        "remaining_posts": 594,
+        "projected_cost_ugnot": 14850000,
+        "target_with_20_percent_buffer_ugnot": 17820000,
+        "shortfall_ugnot": 0,
+        "would_run_out_before_cutoff": false,
+        "projected_exhaustion_at": "2027-03-11T12:52:15.493307+00:00",
+        "state": "FUNDED"
+      }
+    ]
+  }
+}

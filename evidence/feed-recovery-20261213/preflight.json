@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-13T17:54:28.037373+00:00",
+  "status": {
+    "jsonrpc": "2.0",
+    "id": "",
+    "result": {
+      "node_info": {
+        "version_set": [
+          {
+            "Name": "abci",
+            "Version": "v1.0.0-rc.0",
+            "Optional": false
+          },
+          {
+            "Name": "app",
+            "Version": "",
+            "Optional": false
+          },
+          {
+            "Name": "bft",
+            "Version": "v1.0.0-rc.0",
+            "Optional": false
+          },
+          {
+            "Name": "blockchain",
+            "Version": "v1.0.0-rc.0",
+            "Optional": false
+          },
+          {
+            "Name": "p2p",
+            "Version": "v1.0.0-rc.0",
+            "Optional": false
+          }
+        ],
+        "net_address": "g17537c8pzk3y4gtam8jvk4tf8jcavy80n2zax5w@65.109.30.26:54656",
+        "network": "onyx-1",
+        "software": "",
+        "version": "v1.0.0-rc.0",
+        "channels": "QCAhIiMwUA==",
+        "moniker": "test",
+        "other": {
+          "tx_index": "off",
+          "rpc_address": "tcp://0.0.0.0:54657"
+        }
+      },
+      "sync_info": {
+        "latest_block_hash": "+nRSF7qBVfEybm99DSCE2vuZ4yqHtwl3UUF+g2YJCac=",
+        "latest_app_hash": "2JV0Pf0bNd/crO2qKNXZUUgs0tvbJt1ao1j02knXCQE=",
+        "latest_block_height": "1835924",
+        "latest_block_time": "2026-12-13T17:54:25.868729167Z",
+        "catching_up": false
+      },
+      "validator_info": {
+        "address": "g130devv07fhk7zghv9shyd4fsf8z6r7qmz0jse0",
+        "pub_key": {
+          "@type": "/tm.PubKeyEd25519",
+          "value": "/0YBZzs29gni/6DU1DjkVUvw7oqLBR5YAeNsgZAXV74="
+        },
+        "voting_power": "0"
+      },
+      "build_version": "v1.8.0"
+    }
+  },
+  "indexer": {
+    "data": {
+      "latestBlockHeight": 1835924
+    }
+  },
+  "demo_height": [
+    "(1821527 int64)",
+    {
+      "jsonrpc": "2.0",
+      "id": "",
+      "result": {
+        "response": {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "KDE4MjE1MjcgaW50NjQp",
+            "Events": null,
+            "Log": "",
+            "Info": ""
+          },
+          "Key": null,
+          "Value": null,
+          "Proof": null,
+          "Height": "0"
+        }
+      }
+    }
+  ],
+  "dev_bank": [
+    "\"158024654ugnot\"",
+    {
+      "jsonrpc": "2.0",
+      "id": "",
+      "result": {
+        "response": {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "IjE1ODAyNDY1NHVnbm90Ig==",
+            "Events": null,
+            "Log": "",
+            "Info": ""
+          },
+          "Key": null,
+          "Value": null,
+          "Proof": null,
+          "Height": "0"
+        }
+      }
+    }
+  ]
+}

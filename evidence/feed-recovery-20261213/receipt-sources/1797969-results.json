@@ -1,0 +1,111 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1797969",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": {
+              "@type": "/std.OutOfGasError"
+            },
+            "Data": null,
+            "Events": null,
+            "Log": "gas used (10513890) exceeds tx's gas wanted (10500000) during operation: Delete; simulate with consensus maximum (3000000000) to get real transaction usage",
+            "Info": ""
+          },
+          "GasWanted": "10500000",
+          "GasUsed": "10513890"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": null,
+            "Events": null,
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "14110822",
+          "GasUsed": "13438848"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "MarketResolved",
+                "attrs": [
+                  {
+                    "key": "market",
+                    "value": "50"
+                  },
+                  {
+                    "key": "winner",
+                    "value": "0"
+                  },
+                  {
+                    "key": "refund",
+                    "value": "false"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g194pvmjj3saxcp675ucp2atq0t9ls8djsuuantz/kibitz"
+              },
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "6",
+                "fee_delta": "600ugnot",
+                "pkg_path": "gno.land/r/g194pvmjj3saxcp675ucp2atq0t9ls8djsuuantz/kibitz"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "33000000",
+          "GasUsed": "12877310"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "5128",
+                "fee_delta": "512800ugnot",
+                "pkg_path": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "20000000",
+          "GasUsed": "14054685"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

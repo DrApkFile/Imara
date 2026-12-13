@@ -8,10 +8,10 @@ import mainnet_plan
 import schedule
 
 class JudgingTests(unittest.TestCase):
-    def test_demo_authorization_still_pauses_while_market_feed_is_continuous(self):
+    def test_demo_and_market_share_the_continuous_judging_window(self):
         now = datetime(2026, 12, 16, 14, tzinfo=timezone.utc)
         self.assertIsNotNone(schedule.active_window(now))
-        self.assertIsNone(demo_schedule.active_window(now))
+        self.assertIsNotNone(demo_schedule.active_window(now))
 
     def test_funding_distinguishes_gas_from_storage_and_all_trigger_sources(self):
         balances = {address: 100_000_000 for _, address in funding.bot.KEYS}

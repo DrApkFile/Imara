@@ -1,0 +1,104 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1808217",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "3131",
+                "fee_delta": "313100ugnot",
+                "pkg_path": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "20000000",
+          "GasUsed": "11247524"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "NoQuorum",
+                "attrs": [
+                  {
+                    "key": "pair",
+                    "value": "ETH-USD"
+                  },
+                  {
+                    "key": "round",
+                    "value": "1996759"
+                  },
+                  {
+                    "key": "reports",
+                    "value": "1"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1wdkzlexhwjvltvzkfmexyrm6jf5syzrrg0ymzy/tapster/v0"
+              },
+              {
+                "@type": "/tm.Event",
+                "type": "Submit",
+                "attrs": [
+                  {
+                    "key": "pair",
+                    "value": "ETH-USD"
+                  },
+                  {
+                    "key": "reporter",
+                    "value": "g162adqexkwlxsl4yq20hxkw968xk6ukht0kxa6s"
+                  },
+                  {
+                    "key": "price",
+                    "value": "1472940000"
+                  },
+                  {
+                    "key": "round",
+                    "value": "1996762"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1wdkzlexhwjvltvzkfmexyrm6jf5syzrrg0ymzy/tapster/v0"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "9238045",
+          "GasUsed": "7943647"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

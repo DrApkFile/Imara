@@ -519,3 +519,36 @@ are inert/pending; GPAS is degraded with its last checker pass December 12
 05:11:28 UTC and no verdict for either new path. No live checkout payment is
 claimed while activation is blocked. Full receipts/status, 405 passing Gno tests,
 8 passing operation tests and clean lint: [payments/README.md](payments/README.md).
+
+## Demo feed recovery and attester funding — Onyx, 13 December 2026
+
+Reconciled the old 06:37 unknown Demo intent read-only before signing again.
+Its old nonce was consumed, proven using the included sequence-135 payments
+transaction signature and the current sequence137; no recovery rebroadcast.
+No protocol source or mainnet transaction changes. Exact commands and amounts
+were shown before the manual Demo call and native funding transfer.
+
+| Action | Hash | Height | Actual gas | Fee / storage GNOT |
+|---|---|---:|---:|---:|
+| Demo3 SetDemoPrice(100000000), manual | `M7B4QTC4NpVO5cwTBKwAn8DF+XWIatk+RUJkCOTfnFc=` | 1836211 | 4,053,718 | 0.025 / 0 |
+| Demo3, scheduled 18:20 UTC | `3baI7fNsLQHHj72DnmBSP6WNzgEuxEzIQ7LgG0Rx+tg=` | 1836368 | 4,053,718 | 0.025 / 0 |
+| Demo3, scheduled 18:40 UTC | `0/1iA6gxn2/WhCY4eX/GKXLrxL3lrGHhkYM4Hpe3nuE=` | 1836696 | 4,053,687 | 0.025 / 0 |
+| Demo3, scheduled 19:00 UTC | `jBDTwEdvtgp77BpD/+p7wNyuSmf5KMh69EHAj2mDF78=` | 1837031 | 4,053,687 | 0.025 / 0 |
+| Dev → attester1, 116 test GNOT | `mMvbpONeujynXGIg9Yc4QmkNDMCKKasEgsXtQ8+RvPc=` | 1836413 | 934,699 | 0.025 / 0 |
+
+Every hash/payload/success/gas/storage is checked against actual block bytes
+and results in [verified operations](feed-recovery-20261213/verified-recovery-operations.json).
+The real Vercel Demo showed **DemoFeed · price available** at19:04 UTC;
+desktop/mobile screenshots and assertions are in the
+[recovery report](feed-recovery-20261213/README.md).
+
+The local Persistent=true Demo timer is enabled every20 minutes through the
+exclusive December22 00:00 UTC cutoff, without the old December16–17 gap.
+The dev key remains local; this host must stay awake/online.
+
+Verified155 feed receipts in the preceding48h: mean actual post costs were
+0.448717 / 0.448750 / 0.540481 GNOT for Live1/2/3 and0.025 GNOT for Demo.
+Receipt-based health now alerts on cutoff exhaustion/low reserves/stale data.
+At19:02 UTC Live2/3 still need115.898100 /168.625077 GNOT including20% reserve
+(rounded proposed topups116 /169). Those transfers remain unsent pending a
+human Onyx-faucet CAPTCHA; no faucet receipt or fully funded status is claimed.

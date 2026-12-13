@@ -1,0 +1,91 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1835830",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "5158",
+                "fee_delta": "515800ugnot",
+                "pkg_path": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "20000000",
+          "GasUsed": "17161125"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "MessagePosted",
+                "attrs": [
+                  {
+                    "key": "tableId",
+                    "value": "6"
+                  },
+                  {
+                    "key": "round",
+                    "value": "3"
+                  },
+                  {
+                    "key": "from",
+                    "value": "0"
+                  },
+                  {
+                    "key": "text",
+                    "value": "Everyone, the Accountant\u2019s frantic rule\u2011spouting proves he can\u2019t handle the true foot\u2011traffic haven. He\u2019s the imposter\u2014vote him out!"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g17y5g2dh5vht0smrpjjdx4ancu4p7853s9g63qp/imposterinn"
+              },
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "821",
+                "fee_delta": "82100ugnot",
+                "pkg_path": "gno.land/r/g17y5g2dh5vht0smrpjjdx4ancu4p7853s9g63qp/imposterinn"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "25000000",
+          "GasUsed": "15756943"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

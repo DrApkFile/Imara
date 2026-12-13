@@ -85,7 +85,8 @@ start through **2026-12-22 00:00 UTC**, excluding the cutoff. There is no Decemb
 16–17 pause. The workflow, key restoration and every submission enforce the
 same window using `schedule.py`. Read-only previews remain available afterward.
 Cloudflare and GitHub keep running while the laptop is off; the local dispatcher
-is only a backup. Demo uses `demo_schedule.py` to retain its original windows.
+is only a backup. Demo uses `demo_schedule.py` with the same continuous cutoff, while keeping its
+key local.
 These keys and this workflow remain testnet-only.
 Cloudflare7,27,47 is primary; local systemd12,32,52 is backup; GitHub cron
 `17,37,57 * * * *` is the third fallback. See[trigger setup](../cloudflare/README.md).
@@ -164,7 +165,7 @@ charge; at 72 rounds/day this is1.8 GNOT/day. Keep 20M gas and a0.01 GNOT deposi
 cap: at most0.035 per call,2.52/day. No cheaper gas fee has been validated.
 
 The user approved the existing Demo3 local systemd timer, every20 minutes,
-Persistent=true, with cutoff windows, per-run logs and no duplicate unresolved
+Persistent=true, through December22 00:00 UTC without a gap, with per-run logs and no duplicate unresolved
 broadcast. It is installed and enabled. See
 [Demo operation](../../briefing/DEMO_FRESHNESS.md) for units and check/stop commands.
 The longer-window option is deferred until after mainnet; no replacement realm
@@ -211,3 +212,42 @@ disabled, public-plan-only workflow. The prepared fixed oracle requires two
 fresh samples out of three, but membership cannot be changed through params.
 See [mainnet automation](../../briefing/MAINNET_AUTOMATION.md). No mainnet signing
 is enabled and no mainnet transaction was made.
+
+
+## December 13 receipt-based Demo recovery and funding
+
+[The recovery report](../../evidence/feed-recovery-20261213/README.md) supersedes
+the earlier cap-only funding estimate. It verifies155 feed receipts over48h,
+including actual gas fees, storage deposits/refunds and per-account averages.
+Live demand is floored at the measured450-block heartbeat rate, so an outage in
+the measurement period does not make a healthy future feed look free. Demo is
+budgeted at72 refreshes/day, with a20% reserve. This is a forecast; volatility
+can cause additional posts. Native bank balances exclude stake/collateral.
+
+```sh
+# Public reads only; refresh the measured profile if health says it is stale:
+python3 scripts/attester/receipts.py --install-profile
+python3 scripts/attester/health.py
+python3 scripts/attester/health.py --json
+```
+
+Health now includes all three Live accounts and the one local Demo signer,
+imara-dev. SHORTFALL means projected exhaustion before December22; LOW_RESERVE
+means expected cost is covered but the20% buffer is not. Both return exit1.
+Unverifiable balances or cost data older than48h return exit2 without inventing
+zero balances; other readable accounts still appear. Oracle freshness remains
+separate from funding status.
+
+Demo reads now use the verified ITRocket Onyx endpoint, with read-only retry/
+fallback to canonical Onyx. The local runner prepares an unsigned fixed$1 Demo
+call, signs with an explicit Onyx account/sequence, verifies its signature/hash
+using the matching local Gno checkout, and persists that hash **before** the one
+broadcast. An uncertain result keeps the known hash and blocks new signing.
+Reconciliation verifies the exact included receipt where available; it never
+blindly resends a transaction. imara-dev is refused in CI, including by the
+signing helper. No key was put in GitHub or Cloudflare by this task.
+
+The installed timer now covers every20 minutes through the exclusive cutoff
+**2026-12-22 00:00 UTC**, Persistent=true. It remains local: keep this host awake
+and online during judging. A sleeping/offline host cannot sign, and the feed
+expires after900 blocks. No protocol realm or mainnet transaction was changed.

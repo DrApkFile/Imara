@@ -1,0 +1,123 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1815768",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "SetQuote",
+                "attrs": [
+                  {
+                    "key": "ugnot",
+                    "value": "422749053"
+                  },
+                  {
+                    "key": "usdCents",
+                    "value": "2500"
+                  },
+                  {
+                    "key": "expiresAt",
+                    "value": "1797113709"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g14wv9hyngyrzpxn3ztvnx2jygs50m0240qncm8j/access"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "4064596",
+          "GasUsed": "3126673"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "KCJrZXB0IDEiIHN0cmluZykKCg==",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "Prices",
+                "attrs": [
+                  {
+                    "key": "kept",
+                    "value": "1"
+                  },
+                  {
+                    "key": "skipped",
+                    "value": "0"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1cme0uz73ppf59x8ndfzys94z4aqg5fv20j7lc7/feed"
+              },
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "15",
+                "fee_delta": "1500ugnot",
+                "pkg_path": "gno.land/r/g1cme0uz73ppf59x8ndfzys94z4aqg5fv20j7lc7/feed"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "13125000",
+          "GasUsed": "11223083"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "demo_price",
+                "attrs": [
+                  {
+                    "key": "price",
+                    "value": "100000000"
+                  },
+                  {
+                    "key": "height",
+                    "value": "1815768"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "20000000",
+          "GasUsed": "4053687"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

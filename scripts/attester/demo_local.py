@@ -19,10 +19,16 @@ from bot import Refused, clean_environment, fetch_json
 import demo_schedule as schedule
 
 RPC = 'https://rpc.onyx.testnets.gno.land:443'
+BACKUP_RPC = 'https://gnoland-testnet-rpc.itrocket.net'
+_selected_rpc = BACKUP_RPC
+
+def selected_rpc():
+    return _selected_rpc
 ADDRESS = 'g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh'
 REALM = 'gno.land/r/' + ADDRESS + '/imara/demo3'
 FEE, DEPOSIT = 25000, 10000
 STATE = Path.home() / '.local/state/imara/demo-feed'
+TOPUP_STATE = Path.home() / '.local/state/imara/feed-topups'
 INDEXER = 'https://indexer.onyx.testnets.gno.land/graphql/query'
 WEB = 'https://onyx.testnets.gno.land/' + REALM.replace('gno.land/', '')
 
@@ -42,13 +48,20 @@ def retry_read(operation, label):
             time.sleep(2 ** (attempt + 1))
 
 def rpc_read(path, label):
+    attempts = 0
     def fetch():
-        raw = fetch_json(RPC + path)
+        nonlocal attempts
+        global _selected_rpc
+        endpoint = _selected_rpc if attempts % 2 == 0 else (RPC if _selected_rpc == BACKUP_RPC else BACKUP_RPC)
+        attempts += 1
+        raw = fetch_json(endpoint + path)
         if not isinstance(raw, dict) or raw.get('error') or not isinstance(raw.get('result'), dict):
             reason = raw.get('error') if isinstance(raw, dict) else 'invalid response body'
             raise OSError('Onyx RPC ' + label + ': ' + str(reason or 'missing result'))
+        _selected_rpc = endpoint
         return raw
     return retry_read(fetch, label)
+
 
 def indexed_status(now=None):
     def read(query_text):
@@ -70,7 +83,8 @@ def indexed_status(now=None):
     if not -30 <= age <= 120:
         raise Refused('official Onyx indexer block is stale or future-dated')
     return {'node_info': {'network': 'onyx-1'}, 'sync_info': {
-        'catching_up': False, 'latest_block_height': str(height)}, 'indexed_block': blocks[0]}
+        'catching_up': False, 'latest_block_height': str(height),
+        'latest_block_time': blocks[0]['time']}, 'indexed_block': blocks[0]}
 
 def query(path, data=''):
     raw = rpc_read('/abci_query?' + urlencode({'path': json.dumps(path),
@@ -83,25 +97,26 @@ def query(path, data=''):
     return base64.b64decode(base['Data'], validate=True).decode()
 
 def price():
-    request = Request(WEB, headers={'Accept': 'text/markdown', 'Cache-Control': 'no-cache'})
-    def fetch():
-        with urlopen(request, timeout=15) as response:
-            return response.read(100001)
-    raw = retry_read(fetch, 'Demo render readback')
-    text = raw.decode()
-    if len(raw) > 100000 or not text.startswith('# Imara') or '**DEMO' not in text:
-        raise Refused('invalid official Onyx Demo render')
-    match = re.search(r'set at height (\d+)', text)
-    amount = re.search(r'Price \(USD/GNOT, 8 decimals\): (\d+)', text)
-    return {'available': bool(match and amount and 'Frozen: price unavailable' not in text),
-            'dollar': bool(amount and amount[1] == '100000000'),
-            'height': int(match[1]) if match else None, 'source': WEB, 'raw': text}
+    # Render omits the stored height when frozen, and the canonical endpoint
+    # was timing out. Read the actual scalar state through the healthy Onyx RPC.
+    oracle = query('vm/qeval', REALM + '.OraclePrice()')
+    height_text = query('vm/qeval', REALM + '.demoHeight')
+    stored = query('vm/qeval', REALM + '.demoPrice')
+    match = re.match(r'\((\d+) uint64\)\s*\((true|false) bool\)', oracle)
+    height = re.fullmatch(r'\((\d+) int64\)\s*', height_text)
+    amount = re.fullmatch(r'\((\d+) uint64\)\s*', stored)
+    if not match or not height or not amount:
+        raise Refused('invalid Demo scalar readback')
+    return {'available': match[2] == 'true', 'dollar': amount[1] == '100000000',
+            'height': int(height[1]), 'source': selected_rpc(),
+            'raw': {'oracle': oracle, 'stored_height': height_text, 'stored_price': stored}}
+
 
 def chain_status(record):
     for attempt in range(3):
         try:
             status = rpc_read('/status', 'local Demo chain status')['result']
-            record['status_source'] = RPC
+            record['status_source'] = selected_rpc()
         except ReadUnavailable as error:
             record['rpc_status_error'] = str(error)
             status = indexed_status()
@@ -115,6 +130,9 @@ def chain_status(record):
             height = int(status['sync_info']['latest_block_height'])
             if height <= 0:
                 raise Refused('invalid Onyx block height')
+            block_at = datetime.fromisoformat(status['sync_info']['latest_block_time'].replace('Z', '+00:00'))
+            if not -30 <= (datetime.now(timezone.utc)-block_at).total_seconds() <= 120:
+                raise Refused('Onyx RPC block header is stale or future-dated')
             return status
         if syncing is not True and syncing != 'true':
             raise Refused('invalid Onyx catching_up flag')
@@ -134,12 +152,6 @@ def confirmed_price(height):
             time.sleep(2 ** (attempt + 1))
     raise Refused('transaction confirmed but fresh $1 readback not verified; pending intent retained')
 
-def account_read_failed_before_broadcast(output):
-    # gnokey wraps QueryHandler errors at this stack frame BEFORE signing.
-    # A broadcast trace, positive height or receipt makes the outcome uncertain.
-    return (bool(re.search(r' - query account(?:\s|$)', output))
-            and not re.search(r'broadcasting bytes|broadcast_tx_|TX HASH:\s*\S+|HEIGHT:\s*[1-9]', output))
-
 def write_json(path, value):
     temporary = path.with_suffix('.tmp')
     fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
@@ -152,38 +164,39 @@ def write_json(path, value):
 
 def reconcile(pending, record):
     intent = json.loads(pending.read_text())
-    observed = price()
-    record['reconciliation'] = observed
-    # A stale price may still prove the previous write landed. Read its stored
-    # height directly rather than treating expiry as an uncertain transaction.
-    at = observed['height']
-    dollar = observed['dollar']
-    if at is None:
-        text = query('vm/qeval', REALM + '.demoHeight')
-        match = re.fullmatch(r'\((\d+) int64\)\s*', text)
-        at = int(match[1]) if match else None
-        stored = query('vm/qeval', REALM + '.demoPrice')
-        dollar = bool(re.fullmatch(r'\(100000000 uint64\)\s*', stored))
-        record['reconciliation'].update(stored_height=at, stored_dollar=dollar)
-    if dollar and at is not None and at > intent['before_height']:
-        pending.unlink()
-        record['state'] = 'prior refresh observed; no new transaction'
-        record['message'] = 'Prior Demo refresh height verified on-chain; pending intent cleared; no new transaction.'
-        return
-    raise Refused('earlier refresh is unresolved; no new transaction. Inspect ' + str(pending)
-                  + ' and run --reconcile after checking the chain; do not blindly delete the intent')
+    if not intent.get('tx_hash'):
+        raise Refused('legacy pending intent has no hash; explicit receipt/nonce reconciliation required; no new signing')
+    from receipts import receipt_for_hash
+    receipt = receipt_for_hash(intent['tx_hash'], pending.parent/'reconciled-receipts',
+                               before_height=intent.get('before_height'), known_height=intent.get('tx_height'))
+    if receipt is None:
+        raise Refused('known transaction hash is not confirmed yet; pending intent retained; no new signing')
+    if receipt['caller'] != ADDRESS or receipt['realm'] != REALM or receipt['func'] != 'SetDemoPrice' or receipt['args'] != ['100000000']:
+        raise Refused('known hash is not the approved Demo transaction')
+    record['reconciled_receipt'] = receipt
+    pending.rename(pending.with_name('confirmed-'+receipt['hash_hex']+'.json'))
+    if not receipt['success']:
+        raise Refused('prior Demo transaction failed on chain; exact receipt reconciled; no new broadcast this run')
+    record.update(state='prior refresh receipt confirmed; no new transaction', message='Prior Demo receipt verified; pending hash reconciled; no new transaction.')
+
 
 def command(args):
     return [args.gnokey, 'maketx', 'call', '-home', str(args.keybase),
             '-insecure-password-stdin', '-pkgpath', REALM, '-func', 'SetDemoPrice',
             '-args', '100000000', '-gas-fee', '25000ugnot', '-gas-wanted', '20000000',
             '-max-deposit', '10000ugnot', '-simulate', 'skip', '-chainid', 'onyx-1',
-            '-remote', RPC, '-broadcast', 'imara-dev']
+            '-remote', selected_rpc(), '-broadcast', 'imara-dev']
+
+def prepare_signed(args, record, password, run):
+    from demo_tx import prepare
+    return prepare(args, record, password, run)
 
 def refresh(args, record, run=None):
     run = subprocess.run if run is None else run
     if args.submit and os.environ.get('GITHUB_ACTIONS') == 'true':
         raise Refused('imara-dev signing is LOCAL ONLY; never put this key in GitHub')
+    if args.submit and list(TOPUP_STATE.glob('*.pending.json')):
+        raise Refused('imara-dev funding transfer is unresolved; reconcile its known hash before any new signing')
     pending = args.state_dir / 'pending.json'
     if pending.exists():
         reconcile(pending, record)
@@ -215,29 +228,28 @@ def refresh(args, record, run=None):
     record.update(state='broadcast intent', command=args_list, max_cost_ugnot=FEE + DEPOSIT)
     print('Demo3 $1 refresh command: ' + ' '.join(args_list), flush=True)
     print('Maximum cost: 0.035 GNOT (0.025 gas + 0.01 storage).', flush=True)
-    for attempt in range(3):
-        schedule.require_window()
-        write_json(pending, {'at': record['at'], 'before_height': record['before_height'],
-                             'command': args_list, 'max_cost_ugnot': FEE + DEPOSIT})
-        try:
-            result = run(args_list, input=password + '\n', text=True, stdout=subprocess.PIPE,
-                         stderr=subprocess.STDOUT, timeout=90, env=clean_environment())
-        except subprocess.TimeoutExpired:
-            raise Refused('transaction timed out; pending intent retained; no automatic retry') from None
-        output = result.stdout.replace(password, '[REDACTED]')
-        record.update(exit_code=result.returncode, output=output)
-        if not result.returncode or not account_read_failed_before_broadcast(output):
-            break
-        record.setdefault('prebroadcast_account_failures', []).append(output)
-        pending.unlink()
-        if attempt == 2:
-            raise Refused('account read failed before broadcast after 3 attempts; no transaction sent')
-        print('Account read failed BEFORE signing/broadcast; retrying only this proven prebroadcast failure.', flush=True)
-        time.sleep(2 ** (attempt + 1))
+    broadcast = prepare_signed(args, record, password, run)
+    chain_status(record)
+    schedule.require_window()
+    write_json(pending, {'at': record['at'], 'before_height': record['before_height'],
+                         'command': args_list, 'broadcast_command': broadcast,
+                         'tx_hash': record['tx_hash'], 'account_number': record['account_number'],
+                         'account_sequence': record['account_sequence'],
+                         'signed_document': record['signed_document'], 'max_cost_ugnot': FEE + DEPOSIT})
+    print('Signed Onyx transaction hash before broadcast: ' + record['tx_hash'], flush=True)
+    try:
+        result = run(broadcast, text=True, stdout=subprocess.PIPE,
+                     stderr=subprocess.STDOUT, timeout=90, env=clean_environment())
+    except subprocess.TimeoutExpired:
+        raise Refused('transaction timed out; pending hash retained; no automatic retry') from None
+    output = result.stdout.replace(password, '[REDACTED]')
+    record.update(exit_code=result.returncode, output=output)
     match = re.search(r'TX HASH:\s*(\S+)', output)
     height = re.search(r'HEIGHT:\s*(\d+)', output)
     if result.returncode or 'OK!' not in output or not match or not height:
         raise Refused('transaction not confirmed; pending intent retained; reconcile before retry')
+    if match[1] != record['tx_hash']:
+        raise Refused('receipt hash differs from the pre-broadcast signed hash; intent retained')
     record.update(tx_hash=match[1], tx_height=int(height[1]))
     write_json(pending, {'at': record['at'], 'before_height': record['before_height'],
                         'command': args_list, 'tx_hash': match[1], 'tx_height': int(height[1])})

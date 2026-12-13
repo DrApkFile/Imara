@@ -1,3 +1,6 @@
+> Superseded for Demo freshness and funding by the [December13 recovery report](../feed-recovery-20261213/README.md).
+> The statuses and ceiling-only calculations below are retained at their original timestamps.
+
 # Design, security, judging feed and Usage — 13 December 2026
 
 No protocol Gno source, mainnet path or deployment runbook was changed.

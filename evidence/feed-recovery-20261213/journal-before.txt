@@ -1,0 +1,30 @@
+Dec 13 17:56:57 archlinux python3[178970]: {"event": "demo_read_failed", "request": "Demo render readback", "attempt": 2, "reason": "<urlopen error [Errno -3] Temporary failure in name resolution>"}
+Dec 13 17:57:27 archlinux python3[178970]: {"event": "demo_read_failed", "request": "vm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.demoHeight", "attempt": 1, "reason": "The read operation timed out"}
+Dec 13 17:57:44 archlinux python3[178970]: {"event": "demo_read_failed", "request": "vm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.demoHeight", "attempt": 2, "reason": "The read operation timed out"}
+Dec 13 17:58:03 archlinux python3[178970]: {"event": "demo_read_failed", "request": "vm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.demoHeight", "attempt": 3, "reason": "The read operation timed out"}
+Dec 13 17:58:04 archlinux python3[178970]: DEMO REFRESH FAILED: vm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.demoHeight: read failed after 3 attempts: The read operation timed out
+Dec 13 17:58:04 archlinux python3[178970]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261213T165652.351830Z-178970.json
+Dec 13 17:58:04 archlinux systemd[1760]: imara-demo-refresh.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 17:58:04 archlinux systemd[1760]: imara-demo-refresh.service: Failed with result 'exit-code'.
+Dec 13 17:58:04 archlinux systemd[1760]: Failed to start Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 13 18:00:00 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 13 18:00:26 archlinux python3[179600]: {"event": "demo_read_failed", "request": "vm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.demoHeight", "attempt": 1, "reason": "The read operation timed out"}
+Dec 13 18:00:44 archlinux python3[179600]: {"event": "demo_read_failed", "request": "vm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.demoHeight", "attempt": 2, "reason": "The read operation timed out"}
+Dec 13 18:01:03 archlinux python3[179600]: {"event": "demo_read_failed", "request": "vm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.demoHeight", "attempt": 3, "reason": "The read operation timed out"}
+Dec 13 18:01:03 archlinux python3[179600]: DEMO REFRESH FAILED: vm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.demoHeight: read failed after 3 attempts: The read operation timed out
+Dec 13 18:01:03 archlinux python3[179600]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261213T170000.773723Z-179600.json
+Dec 13 18:01:03 archlinux systemd[1760]: imara-demo-refresh.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 18:01:03 archlinux systemd[1760]: imara-demo-refresh.service: Failed with result 'exit-code'.
+Dec 13 18:01:03 archlinux systemd[1760]: Failed to start Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 13 18:20:00 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 13 18:20:14 archlinux python3[180844]: DEMO REFRESH FAILED: earlier refresh is unresolved; no new transaction. Inspect /home/kingghidorah/.local/state/imara/demo-feed/pending.json and run --reconcile after checking the chain; do not blindly delete the intent
+Dec 13 18:20:14 archlinux python3[180844]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261213T172001.800025Z-180844.json
+Dec 13 18:20:14 archlinux systemd[1760]: imara-demo-refresh.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 18:20:14 archlinux systemd[1760]: imara-demo-refresh.service: Failed with result 'exit-code'.
+Dec 13 18:20:14 archlinux systemd[1760]: Failed to start Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 13 18:40:00 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 13 18:40:14 archlinux python3[181883]: DEMO REFRESH FAILED: earlier refresh is unresolved; no new transaction. Inspect /home/kingghidorah/.local/state/imara/demo-feed/pending.json and run --reconcile after checking the chain; do not blindly delete the intent
+Dec 13 18:40:14 archlinux python3[181883]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261213T174002.091642Z-181883.json
+Dec 13 18:40:14 archlinux systemd[1760]: imara-demo-refresh.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 18:40:14 archlinux systemd[1760]: imara-demo-refresh.service: Failed with result 'exit-code'.
+Dec 13 18:40:14 archlinux systemd[1760]: Failed to start Refresh Imara Demo3 fixed $1 price on Onyx (local key only).

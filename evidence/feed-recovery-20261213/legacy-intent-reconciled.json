@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-13T18:10:02.108166+00:00",
+  "old_intent": {
+    "at": "2026-12-13T06:37:16.594308+00:00",
+    "before_height": 1824512,
+    "command": [
+      "/home/kingghidorah/.gno/bin/gnokey",
+      "maketx",
+      "call",
+      "-home",
+      "/home/kingghidorah/.config/gno",
+      "-insecure-password-stdin",
+      "-pkgpath",
+      "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3",
+      "-func",
+      "SetDemoPrice",
+      "-args",
+      "100000000",
+      "-gas-fee",
+      "25000ugnot",
+      "-gas-wanted",
+      "20000000",
+      "-max-deposit",
+      "10000ugnot",
+      "-simulate",
+      "skip",
+      "-chainid",
+      "onyx-1",
+      "-remote",
+      "https://rpc.onyx.testnets.gno.land:443",
+      "-broadcast",
+      "imara-dev"
+    ],
+    "max_cost_ugnot": 35000
+  },
+  "witness": {
+    "account_number": 6699,
+    "account_sequence": 135,
+    "chain": "onyx-1",
+    "hash_base64": "JElbVt/2hRX38laZAX5bHEi/aM+7VE2ddA2e3y3ctQM=",
+    "hash_hex": "24495b56dff68515f7f25699017e5b1c48bf68cfbb544d9d740d9edf2ddcb503",
+    "signature_verified": true,
+    "signer": "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh"
+  },
+  "witness_time": "2026-12-13T07:04:52.325596230Z",
+  "current_sequence": 137,
+  "current_height": "1836184",
+  "old_submit_used_default_queried_sequence": true,
+  "no_included_demo_call_after_old_intent_in_complete_scan": true,
+  "decision": "old queried nonce <=135 is consumed; old signature cannot land; archive without rebroadcast"
+}

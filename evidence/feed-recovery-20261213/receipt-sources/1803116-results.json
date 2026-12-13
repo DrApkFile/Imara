@@ -1,0 +1,155 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1803116",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "KDY2MCBpbnQ2NCkKCg==",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "Transfer",
+                "attrs": [
+                  {
+                    "key": "token",
+                    "value": "gno.land/r/g1rjw4nel8mu4x90nxe5prl78x04q64vs2ukfmmf/hearth/husd.HUSD.0000000"
+                  },
+                  {
+                    "key": "from",
+                    "value": "g180vezrhmxtxnw3h3r6slem3ayv5w9tg4racgt5"
+                  },
+                  {
+                    "key": "to",
+                    "value": "g1v8l2qa40hrcqzqmj4ts9frjc3pq6h34z8ypayj"
+                  },
+                  {
+                    "key": "value",
+                    "value": "482000000"
+                  }
+                ],
+                "pkg_path": "gno.land/p/nt/grc20/v0"
+              },
+              {
+                "@type": "/tm.Event",
+                "type": "PositionOpened",
+                "attrs": [
+                  {
+                    "key": "id",
+                    "value": "660"
+                  },
+                  {
+                    "key": "trader",
+                    "value": "g180vezrhmxtxnw3h3r6slem3ayv5w9tg4racgt5"
+                  },
+                  {
+                    "key": "market",
+                    "value": "GNOT"
+                  },
+                  {
+                    "key": "side",
+                    "value": "short"
+                  },
+                  {
+                    "key": "size",
+                    "value": "2410000000"
+                  },
+                  {
+                    "key": "price",
+                    "value": "4442939"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1rjw4nel8mu4x90nxe5prl78x04q64vs2ukfmmf/hearth/perp"
+              },
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "5379",
+                "fee_delta": "537900ugnot",
+                "pkg_path": "gno.land/r/g1rjw4nel8mu4x90nxe5prl78x04q64vs2ukfmmf/hearth/perp"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "53654098",
+          "GasUsed": "47682221"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "KCJ0dXJuIDMxIHJlc29sdmVkIiBzdHJpbmcpCgo=",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "Turn",
+                "attrs": [
+                  {
+                    "key": "turn",
+                    "value": "31"
+                  },
+                  {
+                    "key": "hash",
+                    "value": "a87334bf82674c7059ec6ef0516626c810abf5615f67184e2a2b18a592eaaec5"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1gh6m2p48nrtdkp2l2yu295047vwek4cvxxcpnj/hexhold/world/v5"
+              },
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "1384",
+                "fee_delta": "138400ugnot",
+                "pkg_path": "gno.land/r/g1gh6m2p48nrtdkp2l2yu295047vwek4cvxxcpnj/hexhold/world/v5"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "323262377",
+          "GasUsed": "292965787"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "3107",
+                "fee_delta": "310700ugnot",
+                "pkg_path": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "20000000",
+          "GasUsed": "11010093"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+Scanned feed history through block 1788850
+Scanned feed history through block 1789358
+Scanned feed history through block 1789917
+Scanned feed history through block 1790827
+Scanned feed history through block 1791567
+Scanned feed history through block 1793041
+Scanned feed history through block 1793574
+Scanned feed history through block 1795378
+Scanned feed history through block 1796600
+Scanned feed history through block 1797762
+Scanned feed history through block 1798525
+Scanned feed history through block 1800091
+Scanned feed history through block 1801980
+Scanned feed history through block 1803925
+Scanned feed history through block 1805707
+Scanned feed history through block 1807899
+Scanned feed history through block 1809511
+Scanned feed history through block 1810435
+Scanned feed history through block 1811820
+Scanned feed history through block 1813608
+Scanned feed history through block 1815085
+Scanned feed history through block 1816035
+Scanned feed history through block 1817646
+Scanned feed history through block 1819654
+Scanned feed history through block 1821223
+Scanned feed history through block 1822865
+Scanned feed history through block 1824237
+Scanned feed history through block 1826523
+Scanned feed history through block 1829219
+Scanned feed history through block 1832117
+Scanned feed history through block 1834265
+Scanned feed history through block 1835594
+Scanned feed history through block 1836025
+Traceback (most recent call last):
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/attester/receipts.py", line 184, in <module>
+    if __name__ == '__main__': main()
+                               ~~~~^^
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/attester/receipts.py", line 178, in main
+    with ThreadPoolExecutor(max_workers=4) as pool: receipts = list(pool.map(lambda tx: verify(tx, source), txs))
+                                                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 645, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 312, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 454, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/attester/receipts.py", line 178, in <lambda>
+    with ThreadPoolExecutor(max_workers=4) as pool: receipts = list(pool.map(lambda tx: verify(tx, source), txs))
+                                                                                        ~~~~~~^^^^^^^^^^^^
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/attester/receipts.py", line 94, in verify
+    results = fetch(ONYX + '/block_results?height=' + str(height))
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/gnoswap/read.py", line 12, in fetch
+    with urlopen(Request(url,headers={'User-Agent':'Imara-GnoSwap-readonly/1.0'}),timeout=20) as response:return json.load(response)
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 429: Too Many Requests

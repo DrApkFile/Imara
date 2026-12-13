@@ -8,7 +8,7 @@ or Cloudflare. The Worker contains no chain client or price input.
 
 All market-attester trigger layers run continuously until **2026-12-22 00:00 UTC**
 (exclusive), with no December 16–17 gap. Actual signing checks this window before
-every call. Demo retains its separate original local refresh windows. A sleeping local host catches up
+every call. Demo's local timer uses the same uninterrupted cutoff. A sleeping local host catches up
 with Persistent=true, but cannot trigger GitHub while asleep/offline.
 
 ## Existing Cloudflare account

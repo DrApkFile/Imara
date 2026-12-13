@@ -14,6 +14,8 @@ a new, separately reviewed deployment; it cannot change an existing realm.
 | No administrative pause | Live Imara has no pause key, admin parameter setters or upgrade switch. Availability failures are governed by explicit oracle checks, not an operator's discretionary pause. Demo's separate price setter is not Live governance. | Monitoring, private disclosure and opt-in migration to a new immutable path if needed. A code bug cannot be repaired or paused in place. |
 | Unaudited; small mainnet amounts until review | Local tests and real Onyx transactions establish specific behavior, not audit assurance. Mainnet GNOT has real value and may be lost through bugs, oracle failures, poor liquidity or chain disruption. | Obtain an independent security review before encouraging larger amounts. Until then use only small amounts you can afford to lose; there is no enforced deposit cap and no promised recovery or reimbursement. See [SECURITY.md](../SECURITY.md). |
 
+**The mainnet attester set is fixed in v1. Independent attesters join through a v2 upgrade:** a reviewed new oracle/protocol deployment with their own keys and opt-in migration. This is not a parameter change or an in-place upgrade; existing v1 membership and rules remain unchanged.
+
 Implementation references:
 
 - [Live oracle adapter](../gno/r/imara/v2/oracle.gno),

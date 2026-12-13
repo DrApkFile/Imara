@@ -69,7 +69,7 @@ class HealthTests(unittest.TestCase):
                                 'latest_block_time': datetime.now(timezone.utc).isoformat()}}}
         with patch.object(health, 'query', side_effect=read), \
              patch.object(health, 'rpc_read', side_effect=OSError('status timeout') if failed_status else None,
-                          return_value=status), patch('demo_local.subprocess.run') as signing:
+                          return_value=status), patch('demo_local.subprocess.run') as signing, patch.object(health, 'funding_probe', return_value={'accounts': []}):
             result = health.probe()
             signing.assert_not_called()
             return result

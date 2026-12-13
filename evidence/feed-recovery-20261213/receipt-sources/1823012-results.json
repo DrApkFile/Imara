@@ -1,0 +1,83 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1823012",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "3131",
+                "fee_delta": "313100ugnot",
+                "pkg_path": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "20000000",
+          "GasUsed": "11842031"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "KDEwIGludCkKCg==",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "NewTip",
+                "attrs": [
+                  {
+                    "key": "height",
+                    "value": "166249"
+                  },
+                  {
+                    "key": "hash",
+                    "value": "00000000dd8aabf32693170e4750482c88fac6d14f8d2aa88e5d8d720269ec13"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1wfpq2adp2wyrylesqrqyxjnav5jjzcphf9clma/testnet4/btcrelay/v2"
+              },
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "33010",
+                "fee_delta": "3301000ugnot",
+                "pkg_path": "gno.land/r/g1wfpq2adp2wyrylesqrqyxjnav5jjzcphf9clma/testnet4/btcrelay/v2"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "53030776",
+          "GasUsed": "36946731"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1809707",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": null,
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "15000000",
+          "GasUsed": "9360045"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "demo_price",
+                "attrs": [
+                  {
+                    "key": "price",
+                    "value": "100000000"
+                  },
+                  {
+                    "key": "height",
+                    "value": "1809707"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "20000000",
+          "GasUsed": "4053687"
+        },
+        {
+          "ResponseBase": {
+            "Error": {
+              "@type": "/abci.StringError",
+              "value": "astrooracle/verifier_v2: observation exceeds max publish age"
+            },
+            "Data": null,
+            "Events": null,
+            "Log": "msg:0,success:false,log:--= Error =--\nData: errors.FmtError{format:\"astrooracle/verifier_v2: observation exceeds max publish age\", args:[]interface {}(nil)}\nMsg Traces:\n    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - VM panic: astrooracle/verifier_v2: observation exceeds max publish age\nStacktrace:\npanic: astrooracle/verifier_v2: observation exceeds max publish age\nUpdatePricesBatchPacked at gno.land/r/g1fh3ywykhh6lsfe8w35wd2jewux7v9sf2jec68x/astrooracle/oracle_v2/oracle.gno:524\n\n\nStack Trace:\n    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:88\n    1  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103\n    2  github.com/gnolang/gno/gno.land/pkg/sdk/vm/keeper.go:1560\n    3  github.com/gnolang/gno/gno.land/pkg/sdk/vm/keeper.go:1514\n    4  runtime/panic.go:783\n    5  github.com/gnolang/gno/gnovm/pkg/gnolang/machine.go:1880\n... 26 more lines elided,events:[]",
+            "Info": "vm.version=v1.8.0"
+          },
+          "GasWanted": "182500000",
+          "GasUsed": "123815808"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

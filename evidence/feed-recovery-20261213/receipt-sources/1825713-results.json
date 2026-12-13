@@ -1,0 +1,137 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1825713",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "PriceSet",
+                "attrs": [
+                  {
+                    "key": "key",
+                    "value": "BTC"
+                  },
+                  {
+                    "key": "price",
+                    "value": "4860757000000"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1rjw4nel8mu4x90nxe5prl78x04q64vs2ukfmmf/hearth/oracle"
+              },
+              {
+                "@type": "/tm.Event",
+                "type": "PriceSet",
+                "attrs": [
+                  {
+                    "key": "key",
+                    "value": "ETH"
+                  },
+                  {
+                    "key": "price",
+                    "value": "149302000000"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1rjw4nel8mu4x90nxe5prl78x04q64vs2ukfmmf/hearth/oracle"
+              },
+              {
+                "@type": "/tm.Event",
+                "type": "PriceSet",
+                "attrs": [
+                  {
+                    "key": "key",
+                    "value": "ugnot"
+                  },
+                  {
+                    "key": "price",
+                    "value": "3928067"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1rjw4nel8mu4x90nxe5prl78x04q64vs2ukfmmf/hearth/oracle"
+              },
+              {
+                "@type": "/tm.Event",
+                "type": "PriceSet",
+                "attrs": [
+                  {
+                    "key": "key",
+                    "value": "gno.land/r/g1rjw4nel8mu4x90nxe5prl78x04q64vs2ukfmmf/hearth/hlum.HLUM"
+                  },
+                  {
+                    "key": "price",
+                    "value": "428070000"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1rjw4nel8mu4x90nxe5prl78x04q64vs2ukfmmf/hearth/oracle"
+              },
+              {
+                "@type": "/tm.Event",
+                "type": "PriceSet",
+                "attrs": [
+                  {
+                    "key": "key",
+                    "value": "gno.land/r/g1rjw4nel8mu4x90nxe5prl78x04q64vs2ukfmmf/hearth/husd.HUSD"
+                  },
+                  {
+                    "key": "price",
+                    "value": "100000000"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1rjw4nel8mu4x90nxe5prl78x04q64vs2ukfmmf/hearth/oracle"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "50526716",
+          "GasUsed": "44889915"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "5158",
+                "fee_delta": "515800ugnot",
+                "pkg_path": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "20000000",
+          "GasUsed": "16761427"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

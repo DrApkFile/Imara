@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-13T06:37:16.594308+00:00",
+  "pid": 160025,
+  "state": "failed",
+  "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3",
+  "rpc_status_error": "local Demo chain status: read failed after 3 attempts: The read operation timed out",
+  "status_source": "https://indexer.onyx.testnets.gno.land/graphql/query",
+  "indexed_block": {
+    "height": 1824512,
+    "chain_id": "onyx-1",
+    "time": "2026-12-13T06:37:44.480399775Z"
+  },
+  "before_height": 1824512,
+  "command": [
+    "/home/kingghidorah/.gno/bin/gnokey",
+    "maketx",
+    "call",
+    "-home",
+    "/home/kingghidorah/.config/gno",
+    "-insecure-password-stdin",
+    "-pkgpath",
+    "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3",
+    "-func",
+    "SetDemoPrice",
+    "-args",
+    "100000000",
+    "-gas-fee",
+    "25000ugnot",
+    "-gas-wanted",
+    "20000000",
+    "-max-deposit",
+    "10000ugnot",
+    "-simulate",
+    "skip",
+    "-chainid",
+    "onyx-1",
+    "-remote",
+    "https://rpc.onyx.testnets.gno.land:443",
+    "-broadcast",
+    "imara-dev"
+  ],
+  "max_cost_ugnot": 35000,
+  "exit_code": 1,
+  "output": "Enter password.\n--= Error =--\nData: unable to call RPC method broadcast_tx_commit, unable to send request, Post \"https://rpc.onyx.testnets.gno.land:443\": context deadline exceeded\nMsg Traces:\n    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/broadcast.go:174 - broadcasting bytes\n    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:362 - broadcast tx\n--= /Error =--\n\n",
+  "prebroadcast_account_failures": [
+    "Enter password.\n--= Error =--\nData: unable to call RPC method abci_query, unable to send request, Post \"https://rpc.onyx.testnets.gno.land:443\": context deadline exceeded\nMsg Traces:\n    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/query.go:110 - querying\n    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:216 - query account\n    2  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:362 - broadcast tx\n--= /Error =--\n\n"
+  ],
+  "message": "DEMO REFRESH FAILED: transaction not confirmed; pending intent retained; reconcile before retry",
+  "finished_at": "2026-12-13T06:40:05.743166+00:00"
+}

@@ -1,0 +1,95 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1812189",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "StakeAllocated",
+                "attrs": [
+                  {
+                    "key": "charterID",
+                    "value": "7"
+                  },
+                  {
+                    "key": "prID",
+                    "value": "15"
+                  },
+                  {
+                    "key": "member",
+                    "value": "g1x22tcjqm3y2lqqrjnr33aeg0frz08y3hhjyspc"
+                  },
+                  {
+                    "key": "amount",
+                    "value": "600"
+                  },
+                  {
+                    "key": "prTotalStaked",
+                    "value": "600"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g1gd99p6w5y6ydj5wajt5pn3rvgc0ec0j7c67fkc/colophon"
+              },
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "6",
+                "fee_delta": "600ugnot",
+                "pkg_path": "gno.land/r/g1gd99p6w5y6ydj5wajt5pn3rvgc0ec0j7c67fkc/colophon"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "12940538",
+          "GasUsed": "11764816"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "5158",
+                "fee_delta": "515800ugnot",
+                "pkg_path": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "20000000",
+          "GasUsed": "16193539"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

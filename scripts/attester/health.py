@@ -9,6 +9,7 @@ import re
 from demo_local import REALM as DEMO, query, rpc_read
 from monitor_live import oracle_value
 from posting import parse_submissions
+from cutoff_budget import probe as funding_probe
 
 LIVE = DEMO.rsplit('/', 1)[0] + '/v2'
 CLARION = 'gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3'
@@ -20,6 +21,9 @@ READS = {
     'demo_height': DEMO + '.demoHeight',
     'demo_window': DEMO + '.DemoPriceMaxAgeBlocks',
 }
+
+def gnot(value):
+    return str(value // 1000000) + "." + str(value % 1000000).zfill(6)
 
 def integers(text):
     return [int(value) for value in re.findall(r'\((-?\d+) (?:u?int64|int)\)', text)]
@@ -83,7 +87,8 @@ def probe():
             rows.append(summarize(name, values, height))
         except Exception as error:
             rows.append({'instance': name, 'state': 'UNREACHABLE', 'height': height, 'details': str(error)})
-    return {'at': datetime.now(timezone.utc).isoformat(), 'network': 'onyx-1', 'read_only': True, 'instances': rows}
+    return {'at': datetime.now(timezone.utc).isoformat(), 'network': 'onyx-1', 'read_only': True, 'instances': rows,
+            'funding': funding_probe() if not status_error else {'state': 'UNVERIFIABLE', 'details': 'Funding RPC chain could not be verified', 'accounts': []}}
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -102,8 +107,22 @@ def main(argv=None):
             age = '— (unset)' if youngest is None else str(youngest) if youngest == oldest else f'{youngest}–{oldest}'
             print(f"{row['instance']}: {row['state']} | age {age} blocks | fresh {row['sample_kind']} "
                   f"{row['fresh']}/{row['required']} | window {row['window_blocks']} | block {row['height']}")
+    funding = report.get('funding', {})
+    if not args.json and funding:
+        print('Funding through ' + funding.get('cutoff_exclusive', '2026-12-22 00:00 UTC') + ' (measured costs + 20% reserve)')
+        if funding.get('state') == 'UNVERIFIABLE': print('FUNDING UNVERIFIABLE: ' + funding['details'])
+        if funding.get('cost_data_stale'): print('FUNDING COST DATA STALE: refresh receipts.py before relying on this forecast')
+        for row in funding.get('accounts', []):
+            if row['state'] == 'UNVERIFIABLE':
+                print(row['name'] + ': FUNDING UNVERIFIABLE — ' + row.get('details', 'balance unavailable'))
+                continue
+            print(f"{row['name']}: {row['state']} | balance {gnot(row['balance_ugnot'])} GNOT | "
+                  f"shortfall {gnot(row['shortfall_ugnot'])} GNOT | "
+                  f"projected exhaustion {row['projected_exhaustion_at']}")
     states = [row['state'] for row in report['instances']]
-    return 2 if 'UNREACHABLE' in states else 1 if 'FROZEN' in states else 0
+    unknown = funding.get('state') == 'UNVERIFIABLE' or funding.get('cost_data_stale')
+    short = any(row['state'] != 'FUNDED' for row in funding.get('accounts', []))
+    return 2 if 'UNREACHABLE' in states or unknown else 1 if 'FROZEN' in states or short else 0
 
 if __name__ == '__main__':
     raise SystemExit(main())

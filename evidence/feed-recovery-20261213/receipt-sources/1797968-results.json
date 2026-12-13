@@ -1,0 +1,109 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1797968",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "3113",
+                "fee_delta": "311300ugnot",
+                "pkg_path": "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "20000000",
+          "GasUsed": "10699007"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "KDUxIGludCkKCg==",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "MarketOpened",
+                "attrs": [
+                  {
+                    "key": "market",
+                    "value": "51"
+                  },
+                  {
+                    "key": "game",
+                    "value": "2"
+                  },
+                  {
+                    "key": "ply",
+                    "value": "112"
+                  }
+                ],
+                "pkg_path": "gno.land/r/g194pvmjj3saxcp675ucp2atq0t9ls8djsuuantz/kibitz"
+              },
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "6942",
+                "fee_delta": "694200ugnot",
+                "pkg_path": "gno.land/r/g194pvmjj3saxcp675ucp2atq0t9ls8djsuuantz/kibitz"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "60000000",
+          "GasUsed": "29443548"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": null,
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "15000000",
+          "GasUsed": "8576630"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": null,
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "17000000",
+          "GasUsed": "12603709"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

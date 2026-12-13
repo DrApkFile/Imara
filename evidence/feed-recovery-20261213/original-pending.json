@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-13T06:37:16.594308+00:00",
+  "before_height": 1824512,
+  "command": [
+    "/home/kingghidorah/.gno/bin/gnokey",
+    "maketx",
+    "call",
+    "-home",
+    "/home/kingghidorah/.config/gno",
+    "-insecure-password-stdin",
+    "-pkgpath",
+    "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3",
+    "-func",
+    "SetDemoPrice",
+    "-args",
+    "100000000",
+    "-gas-fee",
+    "25000ugnot",
+    "-gas-wanted",
+    "20000000",
+    "-max-deposit",
+    "10000ugnot",
+    "-simulate",
+    "skip",
+    "-chainid",
+    "onyx-1",
+    "-remote",
+    "https://rpc.onyx.testnets.gno.land:443",
+    "-broadcast",
+    "imara-dev"
+  ],
+  "max_cost_ugnot": 35000
+}

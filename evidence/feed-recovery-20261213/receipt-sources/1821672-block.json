@@ -1,0 +1,805 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "block_meta": {
+      "block_id": {
+        "hash": "kS+wlopzP/ub8voaOUhsELIPPpEI/6Ir7flbJtKqrbg=",
+        "parts": {
+          "total": "1",
+          "hash": "n4oB83UqCEWC2v5mLZ/t26wUblicCw5mhgsTtcbdsvc="
+        }
+      },
+      "header": {
+        "version": "v1.0.0-rc.0",
+        "chain_id": "onyx-1",
+        "height": "1821672",
+        "time": "2026-12-13T03:48:44.633364942Z",
+        "num_txs": "2",
+        "total_txs": "94514",
+        "app_version": "",
+        "last_block_id": {
+          "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+          "parts": {
+            "total": "1",
+            "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+          }
+        },
+        "last_commit_hash": "yDeww9IFSNsVNF18jGifg4sMe96Qd/jzboA8FPi4Wew=",
+        "data_hash": "onCk8Hpm7EXGO1+/DzapJHgcnmEYhuaxsEhOCb3LUQM=",
+        "validators_hash": "B/ybnpNCBdyW2YsY6Ghy2Q6wbnqSvPezZIsQxlU+YPg=",
+        "next_validators_hash": "B/ybnpNCBdyW2YsY6Ghy2Q6wbnqSvPezZIsQxlU+YPg=",
+        "consensus_hash": "uJmaP/mPzdzmA1t3/6z5QWOFFzl4v14QsTCvjvJoZ7A=",
+        "app_hash": "1u8XqtgvSMQBiIP307TjtVCJLIjm7wQYUmrMj+0FqeM=",
+        "last_results_hash": "xMh4r+n/oidxoKyzFGeBTntXVMwsfhHahSIqpXjf9bw=",
+        "proposer_address": "g1e8pkwrxd7ttthqymq0605l7xkjvj2cc6yfcqk9"
+      }
+    },
+    "block": {
+      "header": {
+        "version": "v1.0.0-rc.0",
+        "chain_id": "onyx-1",
+        "height": "1821672",
+        "time": "2026-12-13T03:48:44.633364942Z",
+        "num_txs": "2",
+        "total_txs": "94514",
+        "app_version": "",
+        "last_block_id": {
+          "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+          "parts": {
+            "total": "1",
+            "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+          }
+        },
+        "last_commit_hash": "yDeww9IFSNsVNF18jGifg4sMe96Qd/jzboA8FPi4Wew=",
+        "data_hash": "onCk8Hpm7EXGO1+/DzapJHgcnmEYhuaxsEhOCb3LUQM=",
+        "validators_hash": "B/ybnpNCBdyW2YsY6Ghy2Q6wbnqSvPezZIsQxlU+YPg=",
+        "next_validators_hash": "B/ybnpNCBdyW2YsY6Ghy2Q6wbnqSvPezZIsQxlU+YPg=",
+        "consensus_hash": "uJmaP/mPzdzmA1t3/6z5QWOFFzl4v14QsTCvjvJoZ7A=",
+        "app_hash": "1u8XqtgvSMQBiIP307TjtVCJLIjm7wQYUmrMj+0FqeM=",
+        "last_results_hash": "xMh4r+n/oidxoKyzFGeBTntXVMwsfhHahSIqpXjf9bw=",
+        "proposer_address": "g1e8pkwrxd7ttthqymq0605l7xkjvj2cc6yfcqk9"
+      },
+      "data": {
+        "txs": [
+          "CqgBCgovdm0ubV9jYWxsEpkBCihnMXlrdXQ3cWhkazZ2NWpmOHplOXJuNmhwM3Y4cW1kcGxsOHhmejJwGgs2MDAwMDB1Z25vdCJFZ25vLmxhbmQvci9nMXNwOGhmcHVlcXo3OXZ5ZG1qeWEza3prNXJ4N3BlbjJwdTVud3QwL2NsYXJpb24vb3JhY2xlL3YzKgZTdWJtaXQyCEdOT1QvVVNEMgczNjg2NDgzEhEIgLSJExIKMjUwMDB1Z25vdBp+CjoKEy90bS5QdWJLZXlTZWNwMjU2azESIwohAmB/Vdy2as1C+qKL+fO72+G3N72d7nh8T5DTP7+BbebBEkArBBhhnT+bgRcKfWkvF3Tc3gnLA3QWVZFChOBEn8tLPDdbkGBqWa4Otp722aq9SkJIcpv+o29M04wUW3BnQtkr",
+          "Cu4BCgovdm0ubV9jYWxsEt8BCihnMXg1Y2d4ODZjNGNhNTRwNm1tcmNmZTBnaDRsYThqdHo1eTJ3czVzIkRnbm8ubGFuZC9yL2cxZ2g2bTJwNDhucnRka3AybDJ5dTI5NTA0N3Z3ZWs0Y3Z4eGNwbmovaGV4aG9sZC93b3JsZC92NSoEUGxheTIBOTJAOWRiNDQ4ZWU3NTZlNzQ1YmJlNTZmYTI4YWZkYWM1OTU3YmU2ZGE5NzU2YWJhMTkyNjI4NjRiNDQzOTc0YmVjMDIIUjo1NzowOjIyGDFlMTg5ZDlmNTg2ZGM0MWM1OGZiNDAwYxIRCMjG3hISCjM5Mjk4dWdub3Qafgo6ChMvdG0uUHViS2V5U2VjcDI1NmsxEiMKIQLkLJ/kEoKAInpkUOrCKOHgVvXK3qLiIQNaagAtBDi0eRJAt+9lxYFf/QGkfrlPPj5eZ2R9IUF7YY5JP+Yj4Hq/0f1+Z4zOCDtCJhwq63KyzyZ82Qez2zgi9ebR0UHx+PAGeA=="
+        ]
+      },
+      "last_commit": {
+        "block_id": {
+          "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+          "parts": {
+            "total": "1",
+            "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+          }
+        },
+        "precommits": [
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.634419142Z",
+            "validator_address": "g1q927wy6huea9h7mn287z5s9kwznq785gwpe9u8",
+            "validator_index": "0",
+            "signature": "YmbplRCv67xwX5loSF4/lzaAyp+7DdgyO5zsuaoyM1nY0Hpb+wh/Aep1BB1qYajK/SzrODm35erd5JaprRPrDQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.638245034Z",
+            "validator_address": "g1pg4eq43rday0u6dl585jla90e5hvktlmttmxkl",
+            "validator_index": "1",
+            "signature": "FqKhbHk7v/iCfYSm8RQ54LY0hu9W3mYF4/w16CX6mmhT5o0NJCJDxtlWVSPDPHJR+sArSM0fOVC1dgNcGw6qAw=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.640274474Z",
+            "validator_address": "g1r9e239zxfdxwywyru8twpyh8dze5z0xh8kyt7s",
+            "validator_index": "2",
+            "signature": "gEtMk2tZtdo55YP860tdBiLMz0IJi6/oNNbteG2oml+/vzLmY7zu9BtPKm8jitKB8J3Lze5WlN99jeB8aBVwAQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.632449703Z",
+            "validator_address": "g1rfu5paz2dt3pz77de6wgpg9wtuhdtlhnv42fem",
+            "validator_index": "3",
+            "signature": "Bpy5TkuvsLN3waGEkX++A+tAQWGKMMLlaQdTXgwzFv//nD+vzqJWhGE0o/prxtRS9Ayl+KKJrBsC/7JVQFWhCg=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.755061680Z",
+            "validator_address": "g1r3hst33nz5txj5rp3scvf4uzvcd2kylhyq8lxq",
+            "validator_index": "4",
+            "signature": "7fiddkXXqjQov4cB+VlLPQAhrp7ZYAKkjz/xEY53y5qcCJeB/5IKSdov49V37wlcN9dKM2sybSUsKskeH4kWBQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.630080690Z",
+            "validator_address": "g1re5g2h0mzwg8keladjvqu75l7ee8c0a6qc985v",
+            "validator_index": "5",
+            "signature": "4vhCWsO8ue4CK4MivS4tDijceDBKkpDPwpuvCITC8avUcK5rO2ykqWuLenKmgcVaKJV12xVWHoKET6h8n8g1Dw=="
+          },
+          null,
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.629624668Z",
+            "validator_address": "g1y5h68kuhhytr4ftyysuhulu9q97cltujgwx3qu",
+            "validator_index": "7",
+            "signature": "KCNCZjOEJYHn20a+EMdZslnqK3hu9tvbUZ8uOwoB0/mlNF1XKE2xo4Ewp2VJfA1uZ7YKkg42xKidFJmYT01UBA=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.633364942Z",
+            "validator_address": "g19qag5aam2nccmfka5gc0zsjqvmm82mqt5ru07z",
+            "validator_index": "8",
+            "signature": "5KE38iCFFHsHsXUAek902XLte/M6z7nnasjpqBTGRjPXLSlSDUDrl8KxtM4WAPVET4W83dhZQ5h4C0pQf6nEDQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.571569778Z",
+            "validator_address": "g19429enajcectdlhwulwza8x2h6mkygu0hpt6y4",
+            "validator_index": "9",
+            "signature": "5qvEAyStJbXSp36LdquJokhdGG3sWvbDWWVYmjr+EJT99gW9dOnvAWzzD5LFBhV2dg87A8ZjFGq6PtdNY0pOAg=="
+          },
+          null,
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.743665163Z",
+            "validator_address": "g1xhnclaakglyge0p5d7dzz2h9trplqamas8numq",
+            "validator_index": "11",
+            "signature": "3ZznBanZbe4YU7NTfeTmf6qGcq9PbjXVnkzHSe+jwBvmMGnH18roFj+QvT5w5QIzSZeqoMYn0IddzFLmm2NmAQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.625192925Z",
+            "validator_address": "g1x6lxs086qn56g2mav200hqs407zzthj6varjxd",
+            "validator_index": "12",
+            "signature": "sjbmBgeNBkr7FdwKPeL3uBXKjF8ZGzQLtiCkih9U0fZMt04qDdndx+ve4rF0nh+kuJEG6ajW0C2EviOOnqJRDQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.659143137Z",
+            "validator_address": "g1ffdn2xnaz2uwx8evrnse9mudjpqdg32mf2sew6",
+            "validator_index": "13",
+            "signature": "ht74JU0C2J3KFfUKXB7dpjEwradYaPh7prmc/+1YXs8EWgtR9MvkUwfLo0GxFd5jQp6d+2yOZm+v67FAOSXFAg=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.642004477Z",
+            "validator_address": "g1veqx5xm2ssx9dfvw6s89fg8nwaprxgx5l2wwkr",
+            "validator_index": "14",
+            "signature": "gFCaVq55ZLTYKynJKw+rSF3vNDexPoBIk6tFBSB6RAaxSfEDq5GCuzUeh0FujitvpiByHbVN0Qix6ZZTVo3DAw=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.622270344Z",
+            "validator_address": "g1dqqsa7kps5kctwpylpmv7lfjsuvp2zayj5js5m",
+            "validator_index": "15",
+            "signature": "JAS61wKtSLPntgYBkSTF/gUvlselGMVvMbA5rmQ++rh1kj7EUmwaIxViUntr+MpPfLGjGV/9GA1I788EOVKrCQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.630156691Z",
+            "validator_address": "g1dkjn6mmn82gsyn34gpyrggr0w2rzu5a3xrfqkr",
+            "validator_index": "16",
+            "signature": "nqx8JcrpdbNo4bTX0kiR+Im+4b2AQ2w5BUq/0VnXptj+qdf3OA/hJCuEKVjv/JN+QSt8Fs51deHn6sVFcA3OCg=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.640483028Z",
+            "validator_address": "g1w8et69cmqhqrdysvrr95jyw2wnvgmp8xzg8q5u",
+            "validator_index": "17",
+            "signature": "AiI8rXF1v9MANkwFItULjrztpnVrAAf2gU5aI5VFPsS8HIUSpu9eBO0tsCyLuJzESDQoCtyswp5N396y6nO/Bg=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.629082269Z",
+            "validator_address": "g1w009t8gkaexhu0xwasq4rqgppgfkjrl5km5yp0",
+            "validator_index": "18",
+            "signature": "G63V0B4DAERhYZ+AIZHjNYmq0jkyS0g5fMYhunLgpLkycf82ONChp/sUlb4p52jbDR52zgIaRLR24R1BbGkuBg=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.627155928Z",
+            "validator_address": "g10eq6sqcv5cx0h2xy4vgfng7mkupl8ylkflq90n",
+            "validator_index": "19",
+            "signature": "dE0NOEjkX1V5giYUCumqVu+oqkpk9AX6DI1O7VE4oHIOTONym2uFe+9p+zJtn3KHgJI5gw1hKUw90HwcR4TyBg=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.652402229Z",
+            "validator_address": "g1sgu52u6hfffg9tyck7v3zgd27hhv2paf9rgamr",
+            "validator_index": "20",
+            "signature": "lsmWRrYkGPh24/fTqx78+xRuCQR1WQa2zXA3f7SCC9ENk/q+ajWUdjW+19HyBuDdJ/OigBS8aTOcxghfgfy8Cw=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.730554271Z",
+            "validator_address": "g1svwt7l54jmg0dq0wkzr8u09mn5pp9yyx3kgsj9",
+            "validator_index": "21",
+            "signature": "VfysMesND+GKYzpecyCXro1ubMEZiUaLTboYfFI76FbcOC8nEIptP+x94/i3Blmvt0fC8L0wKKApXOwO5oeYDA=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.646097306Z",
+            "validator_address": "g1swe9uarlu2ssrhlmd5ykcz8xeta2nhd83d8kpl",
+            "validator_index": "22",
+            "signature": "c+FNLgFygaoEyPk8/lIRLVZJx2pQTKSdUVR+ppMX4/BFFzJk7OBY+diR19mZlWR75fqkPqtzzai/hxB4Uq10AQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.667769731Z",
+            "validator_address": "g1jr6p6zssknzefmq24esdzmhuku0qx3k0j5wr3k",
+            "validator_index": "23",
+            "signature": "y5wOUja8aJrdgDyYAi+wHrxoH7iPoFN3CgJdj3M7IjH0AO1HTGaNza0PVemtscTjaEkdNqnRSRCGyGuLxpkGCQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.626660797Z",
+            "validator_address": "g1j246592ysshyufyqfvqv33cjer0m4r569d6wk5",
+            "validator_index": "24",
+            "signature": "KNCWMvZDK/EhZlhC3MiE7GP9FKAbdYnVGzRG0i+HXZHb6dWCU8fH9IszQjviYeF7ulP/XXPPcIxaeMyYv9HNAg=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.633146871Z",
+            "validator_address": "g1jcgeg4eane7c36q5ldn3f5pe7yenqn47wsen0h",
+            "validator_index": "25",
+            "signature": "4P8n6v+B/UFMvsnY2LEX9c8OGzUj6tgDXkiE4UIoT2h/fThtvpolouhJPFsYMulMleNWxNR5d055XYQ301lCAg=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.637686011Z",
+            "validator_address": "g1nht6zfm7j8ajmgd2ze86vsm7r96yrrdazf6m4l",
+            "validator_index": "26",
+            "signature": "liLjD2uNm6DBMLW/OY+6j/FHv7EAhQfAiW/uuFPv/nlre8J6hZn2bXbqI/n99OT/6FOQAmNGaHsaZmXJXr/cBA=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.871887736Z",
+            "validator_address": "g159qmqn8mdnz4rsvycxh7xnw6h055kj976m2dyg",
+            "validator_index": "27",
+            "signature": "oQPT65CQd2sQkqOhiBaLRbpQt2O8bmb1tx7rkO6EwrGLAfFJ9GI1GsF0QwqvxhcCbcrVcRmu/q+LI2z4Fh2VCg=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.635972585Z",
+            "validator_address": "g15h062x0use9la62uk2g68emv5d7ty7m2r82t6l",
+            "validator_index": "28",
+            "signature": "GRcXRd9Iw6YyYqcFQfltf0lRkw9XuQto5joB5KAn9mk1FIwYBRBpEtBVGHKHRWd6tl+Ni3a4VHvY2LThSWpfAg=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.624654397Z",
+            "validator_address": "g15e6xjjhnqyp3r0vdsg84kv5sewpp9alp5c9er2",
+            "validator_index": "29",
+            "signature": "lAgl+ABIvtMMAy8B4OQpO9JBrXmieC/Z8r5tc0jowTi60q6ttmhrYh3LbYCXa0c2nHhWqeLclohitzaASHEZDw=="
+          },
+          null,
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.657531573Z",
+            "validator_address": "g1k86n3hwdnfpffsam6hwsdxpk99x6lzn37n9ra5",
+            "validator_index": "31",
+            "signature": "nNkFNdQ0pEVz/lG9UjgF29A3QaghDgWYZe3VFwuhy7ElBiAQ643gPTPYx/DqTx0jYivzpnQirQMLrIEXhJbgAQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.628494041Z",
+            "validator_address": "g1k6zz4jup7cdl0r9xcv5eg8kcm4qtsk3h4vrxs5",
+            "validator_index": "32",
+            "signature": "aEbMHgvfql+RC3CEiivsqKADhhQRGD48r4jBThjW5uC1N+rICWzjy+CpyqQLRgUkO8TNIwxlhEUlxIrZ6JHEDg=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.630162262Z",
+            "validator_address": "g1km5jl5q2a7exuhxrcur8t2uece7nyrg9s5spvj",
+            "validator_index": "33",
+            "signature": "VKUXMTTKj1U4vs0LEl3JmmQiuq4TFpFQGx8uEr5Thhbr5z7TZmTKwUEKCU9l5T1Z75zWKZpXxyIzWuv1+BQ9DQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.633376096Z",
+            "validator_address": "g1h445gkkp2e8z3y0ysz767zt0wqskm5agsz23ke",
+            "validator_index": "34",
+            "signature": "uNvZlsIwProKTvpRa8kF2XQqYO58ibXPfeZpsg5kcy5mQEaNHJJqAclXqmHvUahFq9oYnLvbMJhdwnDRbCHHDA=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.739675296Z",
+            "validator_address": "g1cvqszyqnjs7h5emr56qhquktmfhspy8auwhxqn",
+            "validator_index": "35",
+            "signature": "fYk2akvhdUZMYW1SIMDIbcPlab1hW/MY99xGcXAtXw1PG2qmKoJTnYB3tQw2cVr98trYQ9I/htK6Z4kDv6SHAw=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.670025384Z",
+            "validator_address": "g1c3pe5xvl2alr9vx4ywh3a3veqr0kg4ypdd88c8",
+            "validator_index": "36",
+            "signature": "nGFUbhsH6ZW0wFkkZK605Q+svs1oon8iHirJQuaybvSwFaJ6f0yjAyul1jXetDd4BmSGcaeGHp90TLI7sxrJDA=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.800806850Z",
+            "validator_address": "g1e8pkwrxd7ttthqymq0605l7xkjvj2cc6yfcqk9",
+            "validator_index": "37",
+            "signature": "m1+Q5L2WQNCLtJCzvm2nwd+utohS4HRc6cDli7GSJSEnV49ZxyZkd/6Iiiqsn630xKwP01/GCvnRk3giDEnWAg=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.643990165Z",
+            "validator_address": "g1ewfucetktjzr6p5tyuq8zw4x5cr7efl67ht8xg",
+            "validator_index": "38",
+            "signature": "XIXHR3WimicWBAH+Z3L1Xa9fyEsTZURck0/rvt+Pw7gk7/wp99zNsAaimJlFSGnx/JVhO1QbeXA6sh8R7dwdAQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.645155162Z",
+            "validator_address": "g1es7ey469gq4lr9nyvajtap4vevar3ma5wrw2qg",
+            "validator_index": "39",
+            "signature": "LuxaIum5Elo4cSQ4uN+k4sJjU21b+AJEE3tNSke9VAFkzxvpL5ogfZChFgkXZC2ASN/LDDRdPqQcH5m5A1IBDQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.665350660Z",
+            "validator_address": "g1ehzj00u39vugyrdpys73f9k6sul46vkvehd5yt",
+            "validator_index": "40",
+            "signature": "Bwh/ehyjU9r0gwimvNp7YOhfyAdLnvWaDx7rLg4nveUxZ2h2jV5ULxgOI+o3OLJ/B0MYzsoh7ol0DbYfCyVJAw=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.633303772Z",
+            "validator_address": "g16nrl33yx9vvc9z0qg570jlfjtyr5apqcagys97",
+            "validator_index": "41",
+            "signature": "JjIVlNYBHzzHPVyzdV++7XglhM4zhF/XXrhY86usQhpS4M+YGyZN6tlmqax1FN1jSsXM+6hBIsozmxzE0ItRAg=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T08:56:15.943240214Z",
+            "validator_address": "g1mj39g0ngg2lkw82c359arvtxknwjxxalh0vh6j",
+            "validator_index": "42",
+            "signature": "R4arxAOlnly3p/UGUcZEUic+n3GQQlU2syYo9gDK4gzsQ695hjEaLjxynQPIp/GpUabZd/5DPnS4smgg5MclDA=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.638069518Z",
+            "validator_address": "g1a2c4jdr7rk08vr5hv7w282m4q62u7wz5fuv27s",
+            "validator_index": "43",
+            "signature": "juZ9rwsgACXnM9y0aUNVB55k/Tx/azmEDXyRMN22LgTBlUvcoSvpdWwmqTRIDsIdRpXozXOVczf0Lo2yQ+NUDA=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.626054418Z",
+            "validator_address": "g1a5nsknqz603w8tq6us6pdhqq0yjs0k59hs9e0j",
+            "validator_index": "44",
+            "signature": "f8gXXYfxD7BSHtloGN/Hxv+HnjvC5hr6OEf3TPZMoNl0zof+EqtAuuJxBcBm/ZME7OYmODm6RLXzcYQ6QX6lBQ=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.690458152Z",
+            "validator_address": "g1aarln997ln4ujq9ut0zm93wkqjql9xzfyss5j7",
+            "validator_index": "45",
+            "signature": "XeUxHDz9iwYleWADseUnMvJc9hroTecfkceKog5zfY2L9zShOSOzGmDUr3D3qVF/l6c0SvsmVMrP+E+VBy0LDw=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.649630223Z",
+            "validator_address": "g17qhte6h4xl5pkax78v3mrwadg78yrwr0c556f3",
+            "validator_index": "46",
+            "signature": "bRn6DHjZzwobaCLQcTRD/Ob5mccRGmjI/SoV3Uzvs4itCNLLtBUOWq5B9gCXqAWi1PUDzygrN4UZfI+m2MsfBA=="
+          },
+          {
+            "type": 2,
+            "height": "1821671",
+            "round": "0",
+            "block_id": {
+              "hash": "E9pAJZvnZNfvs/OilEMaGsTuwO8IJYAogg6qfIWKRxk=",
+              "parts": {
+                "total": "1",
+                "hash": "skE2GagMdhV1vnA8yCG078JAtAbidXTdLhSUJVAqJ4w="
+              }
+            },
+            "timestamp": "2026-12-13T03:48:44.818627282Z",
+            "validator_address": "g175u88cs9ts5hnl542kke3zg6z9dtffutqn4lq3",
+            "validator_index": "47",
+            "signature": "2jHcH04y3VJGhMTLSC7htN+J9lBjutWA5wNoTBbXA7RbhyRFzlVT/ayLQxXrTShCUkLCQGubNDzzPmXXUx8FDg=="
+          }
+        ]
+      }
+    }
+  }
+}

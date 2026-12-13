@@ -1,3 +1,9 @@
+> Current authorization (December13): Demo3 refreshes continuously every20 minutes
+> until **2026-12-22 00:00 UTC**, with no December16–17 pause. The older options
+> and measurements below are retained as history. See the
+> [verified recovery and funding report](../evidence/feed-recovery-20261213/README.md).
+> imara-dev remains local; no key export to CI. Keep the host awake/online.
+
 # Keeping Demo fresh without giving CI the deployer key
 
 December 12, 2026. **Selected: existing Demo3 with a local systemd user timer.**

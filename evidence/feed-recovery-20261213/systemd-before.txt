@@ -1,0 +1,26 @@
+○ imara-demo-refresh.timer - Refresh Imara Demo3 every 20 minutes during approved Onyx windows
+     Loaded: loaded (/home/kingghidorah/.config/systemd/user/imara-demo-refresh.timer; enabled; preset: enabled)
+     Active: inactive (dead) since Sun 2026-12-13 18:54:27 WAT; 16ms ago
+   Duration: 1d 12h 41min 21.226s
+ Invocation: 04f54740055c4fb6bdc6ed42509b559c
+    Trigger: n/a
+   Triggers: ● imara-demo-refresh.service
+
+Dec 12 06:13:06 archlinux systemd[1760]: Started Refresh Imara Demo3 every 20 minutes during approved Onyx windows.
+
+× imara-demo-refresh.service - Refresh Imara Demo3 fixed $1 price on Onyx (local key only)
+     Loaded: loaded (/home/kingghidorah/.config/systemd/user/imara-demo-refresh.service; static)
+     Active: failed (Result: exit-code) since Sun 2026-12-13 18:40:14 WAT; 14min ago
+ Invocation: 94c2a35603f94a96a29f7f1a1310e5a9
+TriggeredBy: ○ imara-demo-refresh.timer
+    Process: 181883 ExecStart=/usr/bin/python3 /home/kingghidorah/Documents/projects/bounties/imara/scripts/attester/demo_local.py --submit --gnokey /home/kingghidorah/.gno/bin/gnokey (code=exited, status=1/FAILURE)
+   Main PID: 181883 (code=exited, status=1/FAILURE)
+   Mem peak: 25.9M
+        CPU: 434ms
+
+Dec 13 18:40:00 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 13 18:40:14 archlinux python3[181883]: DEMO REFRESH FAILED: earlier refresh is unresolved; no new transaction. Inspect /home/kingghidorah/.local/state/imara/demo-feed/pending.json and run --reconcile after checking the chain; do not blindly delete the intent
+Dec 13 18:40:14 archlinux python3[181883]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261213T174002.091642Z-181883.json
+Dec 13 18:40:14 archlinux systemd[1760]: imara-demo-refresh.service: Main process exited, code=exited, status=1/FAILURE
+Dec 13 18:40:14 archlinux systemd[1760]: imara-demo-refresh.service: Failed with result 'exit-code'.
+Dec 13 18:40:14 archlinux systemd[1760]: Failed to start Refresh Imara Demo3 fixed $1 price on Onyx (local key only).

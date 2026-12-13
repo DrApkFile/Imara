@@ -93,14 +93,18 @@ Parameters are constants in code. There is no admin setter in the live instance.
   One-day conservative low-runway warning is135 GNOT/key;
   funded keys still submit before reporting the warning. Skip only an individual
   key unable to pay its own gas/actual storage; cap storage to its available funds.
-  Recalculate primary/fallback funding from actual balances before transfers.
+  Recalculate cutoff funding from verified rolling 48-hour receipts and current
+  bank balances. Operational forecasts use measured net storage/gas, observed
+  posting rate floored at healthy 450-block demand, Demo72/day, and20% reserve.
+  The216-opportunity bound above is a ceiling, not expected spending. Health
+  alerts on projected exhaustion, low reserve, stale cost data and failed reads.
   The900-block freshness interval measured54m06s on December11; a20-minute
   external cadence leaves margin for delay. Freshness is enforced in blocks;
   neither configured schedules nor skipped posts establish an uptime SLA.
   Demo refresh is local only: imara-dev must never be put in GitHub. The approved
   systemd user timer runs every20 minutes, Persistent=true, with private per-run
-  logs, explicit failures and its original December 16/December 17–19 windows
-  (separate from the extended market attesters). One missed
+  logs, explicit failures and the same uninterrupted cutoff, December22 00:00 UTC,
+  as Live. It remains local-only; a sleeping/offline laptop cannot sign. One missed
   slot leaves40 minutes between refreshes. Cap0.035 GNOT/call (0.025gas+0.01storage),
   72/day:2.52 GNOT/day maximum,1.8/day at observed unchanged-storage cost.
   Longer-freshness Demo is deferred until after mainnet, subject to approval.

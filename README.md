@@ -128,7 +128,7 @@ Failed runs and timeouts are kept beside the successful ones on purpose.
 | **Safety** | Checks-effects-interactions on every GNOT send; caller identity only from the realm context; a closed set of error codes; every loop bounded (20 troves per redemption, 10 liquidations per call) |
 | **Oracle** | Clarion v3 with a Python attester bot (median plus outlier guard), run by a Cloudflare Worker cron with a GitHub Actions fallback |
 | **Frontend** | React, TypeScript and Vite on Vercel, Adena wallet API, read-only Onyx RPC proxy, receipts and recent activity |
-| **Tests** | **405 Gno tests**, 238 web tests and 112 attester/operations tests in the judging update, plus 27 other Python tests and 12 Worker tests ([validation](evidence/judging-readiness/README.md)); browser checks in Chromium, Firefox and WebKit |
+| **Tests** | **405 Gno tests**, 238 web tests and 137 attester/operations tests, plus 27 other Python tests and 12 Worker tests ([validation](evidence/feed-recovery-20261213/README.md)); browser checks in Chromium, Firefox and WebKit |
 
 ## What's next
 
@@ -177,7 +177,7 @@ A single 300 GNOT faucet claim can fund a small Live trove at the current market
 
 ## Oracle operations (testnet)
 
-The [Cloudflare trigger](scripts/cloudflare/README.md) checks every 20 minutes at :07, :27 and :47 UTC, with a local backup at :12, :32 and :52 and a GitHub cron at :17, :37 and :57. Chain signing stays in GitHub. A signer skips only when its own sample is under 450 blocks old and the market median moved less than 0.5%; otherwise it posts the guarded median. Skipped runs spend nothing. Each post is capped at 0.625 GNOT (0.025 gas and 0.6 storage). Posting continues without a gap until **2026-12-22 00:00 UTC** (exclusive). Cloudflare and GitHub operate without a laptop. Every attester layer enforces this window, and the feed expires without new posts. Demo's DemoFeed has its own local 20-minute timer ([Demo freshness](briefing/DEMO_FRESHNESS.md)). Budget and keys: [current funding coverage](evidence/judging-readiness/README.md), [attester setup and Secret names](scripts/attester/README.md). These keys and automations are Onyx-only and are never reused on mainnet.
+The [Cloudflare trigger](scripts/cloudflare/README.md) checks every 20 minutes at :07, :27 and :47 UTC, with a local backup at :12, :32 and :52 and a GitHub cron at :17, :37 and :57. Chain signing stays in GitHub. A signer skips only when its own sample is under 450 blocks old and the market median moved less than 0.5%; otherwise it posts the guarded median. Skipped runs spend nothing. Each post is capped at 0.625 GNOT (0.025 gas and 0.6 storage). Posting continues without a gap until **2026-12-22 00:00 UTC** (exclusive). Cloudflare and GitHub operate without a laptop. Every attester layer enforces this window, and the feed expires without new posts. Demo's DemoFeed has its own local 20-minute timer ([Demo freshness](briefing/DEMO_FRESHNESS.md)). Budget and keys: [receipt-based funding coverage](evidence/feed-recovery-20261213/README.md), [attester setup and Secret names](scripts/attester/README.md). These keys and automations are Onyx-only and are never reused on mainnet.
 
 ## License
 

@@ -1,0 +1,424 @@
+
+á‘
+/vm.m_addpkgÏ‘
+(g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh“‘
+paymentsEgno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1Û#
+	README.mdÍ## IMD payments kit
+
+Accept existing Live IMD from another realm. **Onyx testnet only; unaudited.**
+No minting, protocol changes, custody, price oracle or payment fee.
+
+Import:
+
+```go
+import "gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1"
+```
+
+Requests contain micro-IMD amount (1 IMD = 1,000,000), memo (at most 160 UTF-8
+bytes, no ASCII controls), exclusive expiry **block height**, and a payee.
+They are immutable scalar values; getters return copies. The kit accepts only
+the exact existing Live IMD token ID, not Demo IMD or a matching ticker.
+
+A merchant stores requests and paid/cancelled flags privately. At request
+creation, construct and store its value under the merchant's request ID:
+
+```go
+request, code := payments.NewRequest(100000, "Coffee", expiryHeight, shopPayee)
+if code != "" { panic(code) }
+// Store request privately under an ID.
+```
+
+Later, inside the merchant's `func Checkout(cur realm, id uint64)`, load that
+stored request and reject missing, paid or cancelled IDs. Then settle:
+
+```go
+receipt, code := payments.Checkout(0, cur, request,
+    grc20reg.MustGet(payments.IMDTokenKey))
+if code != "" { panic(code) }
+// After success: store the receipt and mark this ID paid, as in the example.
+```
+
+`NewRequest` validates fields. `ValidateAt(height)` tests expiration;
+`payments.Checkout` always uses actual chain height, never a caller-supplied time.
+Each function returns `""` on success or a closed code from `errors.gno`.
+The example's public checkout takes **only the request ID**, so the payer
+cannot substitute amount, memo, expiry, payee or token. Do not rebuild a request
+from payer-supplied values at checkout. The snippet illustrates the library
+calls; use the complete [example realm](../../../r/imara/tipjar) for storage,
+owner authorization, receipts and replay prevention.
+
+Payer flow:
+
+1. Read the immutable request and verify amount, payee, expiry and merchant.
+2. Call Live Imara `Approve(merchantRealmAddress, amount)` with **no GNOT send**.
+3. Call the merchant's `Checkout(id)` with **no GNOT send**. Leave GNOT for gas
+   and storage, which the wallet displays separately. Revoke unused allowances.
+
+Approve the **merchant realm**, not the pure package or Imara token realm.
+The kit forwards the merchant's current realm to canonical `RealmTeller`,
+spending that realm's allowance. Payer identity comes only from its immediate
+verified caller. A realm may pay with its own balance and allowance; proxying
+an EOA does not let that realm spend the EOA's allowance. No payer argument,
+custom teller or callback is accepted. No mutable ledger or tree is exported.
+
+A successful transfer emits `imd_payment` with stable `token`, `merchant`,
+`payer`, `payee`, `amount`, `memo`, `height`, `expires_at` keys and returns a
+value receipt. Transfers go directly to the payee. The concrete canonical GRC20
+token has no external transfer callbacks. All rejecting checks precede the
+transfer; the example then performs only local receipt bookkeeping.
+
+**The pure kit is stateless:** it cannot enforce one-time payment by itself.
+The importing realm must own request IDs and paid/cancelled status. Do not
+expose its mutable store or accept arbitrary caller-supplied payment requests
+as proof of an order. It must propagate checkout errors and grant goods/access
+only after successful settlement. On a failed transaction, reconcile its hash
+before resubmitting; do not treat a timeout as failure to pay.
+
+The [tip-jar example](../../../r/imara/tipjar) implements this flow. Owner-created
+requests may name a treasury/payee distinct from the owner, but each stored
+request's payee is fixed. It exposes `CreateRequest`, `Checkout`, `Cancel`,
+scalar/value getters and escaped, paginated gnoweb checkout links (20 per page).
+Its local error set is separate from the Imara protocol's errors.
+
+Run from the repository root with the installed Gno toolchain:
+
+```sh
+gno test -v ./gno/p/imara/payments ./gno/r/imara/tipjar
+gno lint ./gno/p/imara/payments ./gno/r/imara/tipjar
+```
+
+Tests use a local canonical GRC20 fixture with the exact expected token identity;
+test-only mint/ledger helpers are excluded from runtime compilation. They cover
+bounds, counterfeit tokens, exact amounts, failure atomicity, current-realm
+checks, proxy impersonation, direct realm payments, allowance direction, native
+send refusal, expiry, duplicate checkout, cancellation, rendering and seeded
+payment invariants. Real Onyx deployment/payment evidence is recorded separately
+in [evidence/payments](../../../../evidence/payments).
+ü
+checkout.gnoëpackage payments
+
+import (
+	"chain"
+	"chain/runtime"
+	"chain/runtime/unsafe"
+	"strconv"
+
+	"gno.land/p/nt/grc20/v0"
+)
+
+// Receipt is a value, not a capability to a ledger, teller or request store.
+type Receipt struct {
+	payer address
+	payee address
+	merchant address
+	amount uint64
+	memo string
+	height int64
+}
+
+func (r Receipt) Payer() address { return r.payer }
+func (r Receipt) Payee() address { return r.payee }
+func (r Receipt) Merchant() address { return r.merchant }
+func (r Receipt) Amount() uint64 { return r.amount }
+func (r Receipt) Memo() string { return r.memo }
+func (r Receipt) Height() int64 { return r.height }
+
+// Checkout is non-crossing: forward the consuming realm's own captured cur.
+// The consumer stores its one-time request status and must not accept a request
+// or token supplied by the payer. No interface callbacks execute with its cur.
+func Checkout(_ int, rlm realm, request Request, token *grc20.Token) (Receipt, string) {
+	if !rlm.IsCurrent() || rlm.PkgPath() == "" { return Receipt{}, ErrRealm }
+	if len(unsafe.OriginSend()) != 0 { return Receipt{}, ErrNativeSend }
+	if code := request.ValidateAt(runtime.ChainHeight()); code != "" { return Receipt{}, code }
+	if token == nil || token.ID() != IMDTokenID || token.GetDecimals() != 6 {
+		return Receipt{}, ErrToken
+	}
+	payer := rlm.Previous().Address()
+	if !payer.IsValid() { return Receipt{}, ErrRealm }
+	if payer == request.Payee() { return Receipt{}, ErrSelfPayment }
+	amount := int64(request.Amount())
+	if token.BalanceOf(payer) < amount { return Receipt{}, ErrBalance }
+	if token.Allowance(payer, rlm.Address()) < amount { return Receipt{}, ErrAllowance }
+	if token.BalanceOf(request.Payee()) > int64(MaxAmount)-amount { return Receipt{}, ErrOverflow }
+	if err := token.RealmTeller(0, rlm).TransferFrom(0, rlm, payer, request.Payee(), amount); err != nil {
+		return Receipt{}, ErrTransfer
+	}
+	receipt := Receipt{payer: payer, payee: request.Payee(), merchant: rlm.Address(), amount: request.Amount(), memo: request.Memo(), height: runtime.ChainHeight()}
+	chain.Emit("imd_payment", "token", IMDTokenKey, "merchant", string(receipt.Merchant()),
+		"payer", string(receipt.Payer()), "payee", string(receipt.Payee()),
+		"amount", strconv.FormatUint(receipt.Amount(), 10), "memo", receipt.Memo(),
+		"height", strconv.FormatInt(receipt.Height(), 10), "expires_at", strconv.FormatInt(request.ExpiresAt(), 10))
+	return receipt, ""
+}
+‘D
+checkout_test.gnoûCpackage payments
+
+import (
+	"chain"
+	"strings"
+	"testing"
+
+	"gno.land/p/nt/grc20/v0"
+)
+
+const alice = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
+const bob = address("g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh")
+const testMerchantPath = "gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1"
+var testMerchant = chain.PackageAddress(testMerchantPath)
+
+func tokenFixture(cur realm) (*grc20.Token, *grc20.PrivateLedger) {
+	testing.SetRealm(testing.NewCodeRealm(IMDRealm))
+	token, ledger := grc20.NewToken("Imara Dollar", "IMD", 6, 0, cur)
+	if err := ledger.Mint(alice, 10000000); err != nil { panic(err) }
+	return token, ledger
+}
+
+func paymentFixture(cur realm) (*grc20.Token, *grc20.PrivateLedger) {
+	testing.SetHeight(100)
+	testing.SetOriginSend(chain.Coins{})
+	token, ledger := tokenFixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(alice))
+	return token, ledger
+}
+
+func settle(cur realm, request Request, token *grc20.Token) (Receipt, string) {
+	return Checkout(0, cur, request, token)
+}
+
+func request(t *testing.T, amount uint64, expiry int64) Request {
+	r, code := NewRequest(amount, "coffee", expiry, bob)
+	if code != "" { t.Fatal(code) }
+	return r
+}
+
+func TestCheckout_transfers_exact_IMD_to_fixed_payee(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 300000)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	r, code := settle(cross(cur), request(t, 100000, 101), token)
+	if code != "" { t.Fatal(code) }
+	if token.BalanceOf(alice) != 9900000 || token.BalanceOf(bob) != 100000 || token.Allowance(alice, testMerchant) != 200000 { t.Fatal("wrong transfer or allowance") }
+	if r.Payer() != alice || r.Payee() != bob || r.Amount() != 100000 || r.Height() != 100 || r.Merchant() != testMerchant || r.Memo() != "coffee" { t.Fatal("wrong receipt") }
+	if token.TotalSupply() != 10000000 || token.BalanceOf(testMerchant) != 0 { t.Fatal("minting or custody") }
+}
+
+func TestCheckout_no_allowance_does_not_change_balances(cur realm, t *testing.T) {
+	token, _ := paymentFixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), request(t, 100000, 200), token)
+	if code != ErrAllowance || token.BalanceOf(alice) != 10000000 || token.BalanceOf(bob) != 0 { t.Fatal("unapproved payment changed state", code) }
+}
+
+func TestCheckout_approval_to_another_realm_does_not_authorize_checkout(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	other := chain.PackageAddress("gno.land/r/payments/other")
+	ledger.Approve(alice, other, 100000)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), request(t, 100000, 200), token)
+	if code != ErrAllowance || token.Allowance(alice, other) != 100000 { t.Fatal("wrong spender accepted") }
+}
+
+func TestCheckout_insufficient_balance_preserves_allowance(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 20000000)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), request(t, 10000001, 200), token)
+	if code != ErrBalance || token.Allowance(alice, testMerchant) != 20000000 || token.BalanceOf(bob) != 0 { t.Fatal("failed transfer consumed allowance") }
+}
+
+func TestCheckout_expiry_is_exclusive_and_preserves_allowance(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 100000)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), request(t, 100000, 100), token)
+	if code != ErrExpired || token.Allowance(alice, testMerchant) != 100000 { t.Fatal("expired payment accepted") }
+}
+
+func TestCheckout_never_uses_origin_caller_as_the_payer(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 100000)
+	mallory := chain.PackageAddress("gno.land/r/payments/mallory")
+	testing.SetOriginCaller(alice)
+	testing.SetRealm(testing.NewCodeRealm("gno.land/r/payments/mallory"))
+	_, code := settle(cross(cur), request(t, 100000, 200), token)
+	if code != ErrBalance || token.BalanceOf(alice) != 10000000 || token.Allowance(alice, testMerchant) != 100000 || token.BalanceOf(mallory) != 0 { t.Fatal("victim was charged through a proxy") }
+}
+
+func TestCheckout_rejects_attached_native_coins(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 100000)
+	for _, coins := range []chain.Coins{{{"ugnot", 1}}, {{"other", 1}}, {{"ugnot", 1}, {"other", 1}}} {
+		testing.SetOriginSend(coins)
+		testing.SetRealm(testing.NewUserRealm(alice))
+		_, code := settle(cross(cur), request(t, 100000, 200), token)
+		if code != ErrNativeSend || token.Allowance(alice, testMerchant) != 100000 { t.Fatal("native payment accepted") }
+	}
+}
+
+func TestCheckout_rejects_self_payment_without_consuming_allowance(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 100000)
+	r, _ := NewRequest(100000, "", 200, alice)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), r, token)
+	if code != ErrSelfPayment || token.Allowance(alice, testMerchant) != 100000 { t.Fatal("self payment") }
+}
+
+func TestCheckout_rejects_nil_and_counterfeit_IMD(cur realm, t *testing.T) {
+	_, _ = paymentFixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), request(t, 1, 200), nil)
+	if code != ErrToken { t.Fatal("nil token accepted") }
+	testing.SetRealm(testing.NewCodeRealm("gno.land/r/payments/counterfeit"))
+	fake, _ := grc20.NewToken("Imara Dollar", "IMD", 6, 0, cur)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code = settle(cross(cur), request(t, 1, 200), fake)
+	if code != ErrToken { t.Fatal("matching symbol accepted as real IMD") }
+}
+
+func TestRequest_rejects_bad_amount_payee_expiry_and_memo(t *testing.T) {
+	cases := []struct{ amount uint64; memo string; expiry int64; payee address; want string }{
+		{0, "", 1, bob, ErrAmount}, {1<<63, "", 1, bob, ErrAmount},
+		{1, "", 1, address(""), ErrPayee}, {1, "", 0, bob, ErrExpiry},
+		{1, "", -1, bob, ErrExpiry}, {1, strings.Repeat("a", 161), 1, bob, ErrMemo},
+		{1, "bad\nrequest", 1, bob, ErrMemo}, {1, "bad\x00request", 1, bob, ErrMemo}, {1, "\xff", 1, bob, ErrMemo},
+	}
+	for _, c := range cases {
+		_, code := NewRequest(c.amount, c.memo, c.expiry, c.payee)
+		if code != c.want { t.Fatal("wrong validation", code, c.want) }
+	}
+}
+
+func TestRequest_bounds_and_unicode_are_preserved(t *testing.T) {
+	r, code := NewRequest(MaxAmount, strings.Repeat("a", 160), 1<<63-1, bob)
+	if code != "" || r.Amount() != MaxAmount || len(r.Memo()) != 160 || r.ExpiresAt() != 1<<63-1 || r.Payee() != bob { t.Fatal("boundary rejected") }
+	if r.ValidateAt(-1) != ErrExpiry || r.ValidateAt(1<<63-1) != ErrExpired || r.ValidateAt(0) != "" { t.Fatal("height boundary") }
+	_, code = NewRequest(1, "Thank you Â· è°¢è°¢", 2, bob)
+	if code != "" { t.Fatal("unicode memo") }
+	var zero Request
+	if zero.ValidateAt(0) != ErrAmount { t.Fatal("zero request accepted") }
+}
+
+func foreignContext(cur realm, r Request, token *grc20.Token) string {
+	_, code := Checkout(0, cur.Previous(), r, token)
+	return code
+}
+
+func TestCheckout_rejects_stale_or_foreign_realm_context(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 100000)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	if code := foreignContext(cross(cur), request(t, 100000, 200), token); code != ErrRealm { t.Fatal("foreign realm accepted", code) }
+	if token.Allowance(alice, testMerchant) != 100000 { t.Fatal("foreign context consumed allowance") }
+}
+
+func TestCheckout_realm_payer_spends_only_its_own_approved_IMD(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	payerPath := "gno.land/r/payments/client"
+	payer := chain.PackageAddress(payerPath)
+	ledger.Mint(payer, 100000)
+	ledger.Approve(payer, testMerchant, 100000)
+	testing.SetOriginCaller(alice)
+	testing.SetRealm(testing.NewCodeRealm(payerPath))
+	r, code := settle(cross(cur), request(t, 100000, 200), token)
+	if code != "" || r.Payer() != payer || token.BalanceOf(payer) != 0 || token.BalanceOf(alice) != 10000000 || token.BalanceOf(bob) != 100000 { t.Fatal("realm payer was misidentified", code) }
+}
+
+func TestCheckout_exact_identity_with_wrong_decimals_is_refused(cur realm, t *testing.T) {
+	testing.SetHeight(100)
+	testing.SetOriginSend(chain.Coins{})
+	testing.SetRealm(testing.NewCodeRealm(IMDRealm))
+	token, _ := grc20.NewToken("Imara Dollar", "IMD", 8, 0, cur)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), request(t, 1, 200), token)
+	if code != ErrToken { t.Fatal("wrong decimals accepted") }
+}
+ñ
+doc.gnoå// Package payments accepts existing Live IMD through the canonical GRC20 token.
+//
+// Import it into a merchant realm. Store immutable Request values privately,
+// with the merchant's own one-time status, then call Checkout(0, cur, request,
+// grc20reg.MustGet(IMDTokenKey)) from its authenticated crossing function.
+// The payer must approve that merchant realm, not this pure package or the
+// token realm. No caller-provided payer, teller or callback is accepted.
+package payments
+Ž
+
+errors.gnoÿpackage payments
+
+const (
+	ErrAmount = "PAYMENTS_ERR_AMOUNT"
+	ErrMemo = "PAYMENTS_ERR_MEMO"
+	ErrPayee = "PAYMENTS_ERR_PAYEE"
+	ErrExpiry = "PAYMENTS_ERR_EXPIRY"
+	ErrExpired = "PAYMENTS_ERR_EXPIRED"
+	ErrRealm = "PAYMENTS_ERR_REALM"
+	ErrNativeSend = "PAYMENTS_ERR_NATIVE_SEND"
+	ErrToken = "PAYMENTS_ERR_TOKEN"
+	ErrSelfPayment = "PAYMENTS_ERR_SELF_PAYMENT"
+	ErrBalance = "PAYMENTS_ERR_BALANCE"
+	ErrAllowance = "PAYMENTS_ERR_ALLOWANCE"
+	ErrOverflow = "PAYMENTS_ERR_OVERFLOW"
+	ErrTransfer = "PAYMENTS_ERR_TRANSFER"
+)
+l
+gnomod.toml]module = "gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1"
+gno = "0.9"
+·
+request.gno§package payments
+
+import "unicode/utf8"
+
+const IMDRealm = "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2"
+const IMDTokenKey = IMDRealm + ".IMD"
+const IMDTokenID = IMDTokenKey + ".0000000"
+const MaxAmount uint64 = 1<<63 - 1
+const MaxMemoBytes = 160
+
+// Request has only immutable scalar values. A copy exposes no spend authority.
+type Request struct {
+	amount uint64
+	memo string
+	expiresAt int64
+	payee address
+}
+
+func NewRequest(amount uint64, memo string, expiresAt int64, payee address) (Request, string) {
+	request := Request{amount: amount, memo: memo, expiresAt: expiresAt, payee: payee}
+	if code := request.validate(); code != "" {
+		return Request{}, code
+	}
+	return request, ""
+}
+
+func (r Request) Amount() uint64 { return r.amount }
+func (r Request) Memo() string { return r.memo }
+func (r Request) ExpiresAt() int64 { return r.expiresAt }
+func (r Request) Payee() address { return r.payee }
+
+func (r Request) validate() string {
+	if r.amount == 0 || r.amount > MaxAmount { return ErrAmount }
+	if len(r.memo) > MaxMemoBytes || !utf8.ValidString(r.memo) { return ErrMemo }
+	for i := 0; i < len(r.memo); i++ {
+		if r.memo[i] < 32 || r.memo[i] == 127 { return ErrMemo }
+	}
+	if !r.payee.IsValid() { return ErrPayee }
+	if r.expiresAt <= 0 { return ErrExpiry }
+	return ""
+}
+
+// ValidateAt uses an exclusive expiry: height == ExpiresAt is already expired.
+func (r Request) ValidateAt(height int64) string {
+	if code := r.validate(); code != "" { return code }
+	if height < 0 { return ErrExpiry }
+	if height >= r.expiresAt { return ErrExpired }
+	return ""
+}
+""
+/gno.MemPackageType
+	MPUserAll"5000000ugnot€œœ9
+75000ugnot~
+:
+/tm.PubKeySecp256k1#
+!¥äšÚÊ³ž,v˜ÀNôÔýEa/¸RìÖÎ¡Çøö@]îSÖg<}aÅEŠ±Äõ®\ìo
+»y'EèÙu2á¯±<Êõ©Ì°Ý‰ugŸ‡ ¿r ·ÿå4V}pJ£ñ­

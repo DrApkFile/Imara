@@ -409,3 +409,13 @@ mainnet execution still needs reviewed exact commands, gas/max deposit and typed
 yes. The immutable fixed-attester oracle has no membership setter. Independent
 Clarion staking is distinct from a future oracle migration. Dynamic fees and
 recovery mode refer to a future product revision, not changes to deployed v2.
+
+2026-12-13: User authorizes restoring the local Demo3 feed, reconciling the old
+unknown broadcast before any signing, extending Demo continuously to December22
+00:00 UTC, and funding all four Onyx feed accounts from faucet/test accounts
+using measured 48-hour receipt costs. Commands/amounts precede transfers. No
+protocol source or mainnet transaction changes. imara-dev stays local, never CI.
+Measure net storage and gas from actual successful/failed receipts, distinguish
+observed-rate forecasts from cadence/volatility allowances, and alert on cutoff
+funding in the read-only health script. Mainnet v1 membership is fixed;
+independent operators join through a future opt-in v2 oracle/protocol upgrade.
