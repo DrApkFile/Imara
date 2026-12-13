@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-13T07:06:11.493726+00:00",
+  "step": "deploy-example",
+  "chain": "onyx-1",
+  "command": "bash scripts/deploy-onyx.sh gno/r/imara/tipjar imara-dev",
+  "expanded": "/home/kingghidorah/.gno/bin/gnokey maketx addpkg -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1 -pkgdir gno/r/imara/tipjar -gas-wanted 60000000 -gas-fee 75000ugnot -max-deposit 5000000ugnot -simulate test -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+  "gas_wanted": 60000000,
+  "gas_fee_ugnot": 75000,
+  "max_deposit_ugnot": 5000000,
+  "send_ugnot": 0,
+  "before_height": "1824992",
+  "balance_before_ugnot": 158099654,
+  "output": "Onyx deployment command: gnokey maketx addpkg -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1 -pkgdir /tmp/tmp.zXUFDHGw9C/tipjar -gas-fee 75000ugnot -gas-wanted 60000000 -max-deposit 5000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev \nEnter password.\nwarning: could not fetch consensus max gas, simulation will use the provided gas-wanted: unable to call RPC method consensus_params, unable to send request, Post \"https://rpc.onyx.testnets.gno.land:443\": context deadline exceeded\n--= Error =--\nData: unable to call RPC method broadcast_tx_commit, unable to send request, Post \"https://rpc.onyx.testnets.gno.land:443\": context deadline exceeded\nMsg Traces:\n    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/broadcast.go:174 - broadcasting bytes\n    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:362 - broadcast tx\n--= /Error =--\nok      ./gno/r/imara/tipjar \t7.59s\n",
+  "exit_code": 1,
+  "hash": "FDnHb8xe1uB48teziFxUyW6xJWn7cXLbpzIJE9iEDeg=",
+  "height": "1825114",
+  "gas_used": "23897718",
+  "storage_fee_ugnot": null,
+  "storage_refund_ugnot": null,
+  "reconciliation": "original timed-out transaction later found successful in canonical Onyx block; no second broadcast",
+  "verified_receipt": {
+    "hash": "FDnHb8xe1uB48teziFxUyW6xJWn7cXLbpzIJE9iEDeg=",
+    "hash_hex": "1439c76fcc5ed6e078f2d7b3885c54c96eb12569fb7172dba7320913d8840de8",
+    "height": 1825114,
+    "gas_used": 23897718,
+    "gas_wanted": 60000000,
+    "block_time": "2026-12-13T07:13:22.079967602Z",
+    "result": {
+      "ResponseBase": {
+        "Error": null,
+        "Data": null,
+        "Events": null,
+        "Log": "msg:0,success:true,log:,events:[]",
+        "Info": ""
+      },
+      "GasWanted": "60000000",
+      "GasUsed": "23897718"
+    }
+  }
+}

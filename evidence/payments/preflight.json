@@ -1,0 +1,173 @@
+{
+  "at": "2026-12-13T07:00:02.706375+00:00",
+  "rpc": "https://gnoland-testnet-rpc.itrocket.net",
+  "status": {
+    "node_info": {
+      "version_set": [
+        {
+          "Name": "abci",
+          "Version": "v1.0.0-rc.0",
+          "Optional": false
+        },
+        {
+          "Name": "app",
+          "Version": "",
+          "Optional": false
+        },
+        {
+          "Name": "bft",
+          "Version": "v1.0.0-rc.0",
+          "Optional": false
+        },
+        {
+          "Name": "blockchain",
+          "Version": "v1.0.0-rc.0",
+          "Optional": false
+        },
+        {
+          "Name": "p2p",
+          "Version": "v1.0.0-rc.0",
+          "Optional": false
+        }
+      ],
+      "net_address": "g17537c8pzk3y4gtam8jvk4tf8jcavy80n2zax5w@65.109.30.26:54656",
+      "network": "onyx-1",
+      "software": "",
+      "version": "v1.0.0-rc.0",
+      "channels": "QCAhIiMwUA==",
+      "moniker": "test",
+      "other": {
+        "tx_index": "off",
+        "rpc_address": "tcp://0.0.0.0:54657"
+      }
+    },
+    "sync_info": {
+      "latest_block_hash": "vrr2O/NMgqDpR/TtRi1SJ/+a72SvO69bdtn2k0SEvWc=",
+      "latest_app_hash": "LVWdM9qfhU2FG5EBns8FGB4opbe5A/2WMioAev3UA8E=",
+      "latest_block_height": "1824890",
+      "latest_block_time": "2026-12-13T07:00:03.275571736Z",
+      "catching_up": false
+    },
+    "validator_info": {
+      "address": "g130devv07fhk7zghv9shyd4fsf8z6r7qmz0jse0",
+      "pub_key": {
+        "@type": "/tm.PubKeyEd25519",
+        "value": "/0YBZzs29gni/6DU1DjkVUvw7oqLBR5YAeNsgZAXV74="
+      },
+      "voting_power": "0"
+    },
+    "build_version": "v1.8.0"
+  },
+  "reads": {
+    "policy": {
+      "text": "\"inert\"",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "",
+        "result": {
+          "response": {
+            "ResponseBase": {
+              "Error": null,
+              "Data": "ImluZXJ0Ig==",
+              "Events": null,
+              "Log": "",
+              "Info": ""
+            },
+            "Key": null,
+            "Value": null,
+            "Proof": null,
+            "Height": "0"
+          }
+        }
+      }
+    },
+    "native": {
+      "text": "\"158174654ugnot\"",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "",
+        "result": {
+          "response": {
+            "ResponseBase": {
+              "Error": null,
+              "Data": "IjE1ODE3NDY1NHVnbm90Ig==",
+              "Events": null,
+              "Log": "",
+              "Info": ""
+            },
+            "Key": null,
+            "Value": null,
+            "Proof": null,
+            "Height": "0"
+          }
+        }
+      }
+    },
+    "IMD": {
+      "text": "(1000000 uint64)",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "",
+        "result": {
+          "response": {
+            "ResponseBase": {
+              "Error": null,
+              "Data": "KDEwMDAwMDAgdWludDY0KQ==",
+              "Events": null,
+              "Log": "",
+              "Info": ""
+            },
+            "Key": null,
+            "Value": null,
+            "Proof": null,
+            "Height": "0"
+          }
+        }
+      }
+    },
+    "payments-meta": {
+      "text": "{\"path\":\"gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1\",\"status\":\"absent\"}",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "",
+        "result": {
+          "response": {
+            "ResponseBase": {
+              "Error": null,
+              "Data": "eyJwYXRoIjoiZ25vLmxhbmQvcC9nMXQ4eXJrc2RtMzJ5NjRxbHR5ZnNjY2o0eHh3NTNkbTdlbG12d2RoL2ltYXJhL3BheW1lbnRzL3YxIiwic3RhdHVzIjoiYWJzZW50In0=",
+              "Events": null,
+              "Log": "",
+              "Info": ""
+            },
+            "Key": null,
+            "Value": null,
+            "Proof": null,
+            "Height": "0"
+          }
+        }
+      }
+    },
+    "tipjar-meta": {
+      "text": "{\"path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1\",\"status\":\"absent\"}",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "",
+        "result": {
+          "response": {
+            "ResponseBase": {
+              "Error": null,
+              "Data": "eyJwYXRoIjoiZ25vLmxhbmQvci9nMXQ4eXJrc2RtMzJ5NjRxbHR5ZnNjY2o0eHh3NTNkbTdlbG12d2RoL2ltYXJhL3RpcGphci92MSIsInN0YXR1cyI6ImFic2VudCJ9",
+              "Events": null,
+              "Log": "",
+              "Info": ""
+            },
+            "Key": null,
+            "Value": null,
+            "Proof": null,
+            "Height": "0"
+          }
+        }
+      }
+    }
+  }
+}

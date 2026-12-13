@@ -18,6 +18,7 @@ Borrow dollars against your GNOT without selling it, from a contract nobody can 
 | P1 | Savings vault (sIMD), fed by borrow fees | feature 2 from the pitch |
 | P1 | Web app (Adena) | Borrow, Earn, Redeem, System pages |
 | P1 | IMD/GNOT pool on GnoSwap, created by script | feature 3; needs 100 GNS fee (S3) |
+| P1 | IMD payments kit and example merchant | separate pure package/new Onyx realm; existing Live GRC20; no protocol changes |
 | P0 | Redistribution when SP coverage is insufficient | Liquity L_GNOT/L_IMD pending rewards |
 | P2 | AI yield autopilot | only if P0+P1 are live by day 6 |
 | — | Recovery mode, borrower-set rates, multi-collateral | ROADMAP only |

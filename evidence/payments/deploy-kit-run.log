@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-13T07:04:46.070637+00:00",
+  "step": "deploy-kit",
+  "chain": "onyx-1",
+  "command": "bash scripts/deploy-onyx.sh gno/p/imara/payments imara-dev",
+  "expanded": "/home/kingghidorah/.gno/bin/gnokey maketx addpkg -insecure-password-stdin -pkgpath gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1 -pkgdir gno/p/imara/payments -gas-wanted 60000000 -gas-fee 75000ugnot -max-deposit 5000000ugnot -simulate test -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+  "gas_wanted": 60000000,
+  "gas_fee_ugnot": 75000,
+  "max_deposit_ugnot": 5000000,
+  "send_ugnot": 0
+}
+Onyx deployment command: gnokey maketx addpkg -insecure-password-stdin -pkgpath gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1 -pkgdir ./gno/p/imara/payments -gas-fee 75000ugnot -gas-wanted 60000000 -max-deposit 5000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev
+Enter password.
+
+OK!
+GAS WANTED: 60000000
+GAS USED:   20144093
+HEIGHT:     1824971
+EVENTS:     []
+INFO:
+TX HASH:    JElbVt/2hRX38laZAX5bHEi/aM+7VE2ddA2e3y3ctQM=
+PKGPATH:    gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1
+ok      ./gno/p/imara/payments 	3.88s

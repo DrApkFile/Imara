@@ -385,3 +385,14 @@ an inert or absent package keeps it hidden. Rehearsal uses separate Onyx paths
 and separate keys. Lower deployment fee/storage caps are permitted on the fixed
 Onyx-only deploy script, bounded by its previous defaults; each command is shown
 before broadcast. Mainnet remains read-only pending separate exact-command approval.
+
+2026-12-13: User-authorized IMD payments kit is a separate pure package and an
+example tip-jar realm on new Onyx-only paths. Existing protocol/math/oracle
+packages, mainnet paths and MAINNET_RUNBOOK.md remain unchanged. Requests are
+immutable value objects; settlement checks the exact Live IMD token identity,
+uses the importing realm's allowance and derives the payer from its verified
+immediate caller. Expiry is an exclusive chain-height bound. The consumer owns
+request IDs and one-time/cancellation state; no ledger, teller, mutable tree or
+callbacks are exposed. The tip jar records one-time checkout and transfers
+straight to its fixed payee. New package/example error codes are isolated from
+Imara's protocol error set. See gno/p/imara/payments/README.md.

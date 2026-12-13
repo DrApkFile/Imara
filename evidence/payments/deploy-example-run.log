@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-13T07:06:11.493726+00:00",
+  "step": "deploy-example",
+  "chain": "onyx-1",
+  "command": "bash scripts/deploy-onyx.sh gno/r/imara/tipjar imara-dev",
+  "expanded": "/home/kingghidorah/.gno/bin/gnokey maketx addpkg -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1 -pkgdir gno/r/imara/tipjar -gas-wanted 60000000 -gas-fee 75000ugnot -max-deposit 5000000ugnot -simulate test -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev",
+  "gas_wanted": 60000000,
+  "gas_fee_ugnot": 75000,
+  "max_deposit_ugnot": 5000000,
+  "send_ugnot": 0
+}
+Onyx deployment command: gnokey maketx addpkg -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1 -pkgdir /tmp/tmp.zXUFDHGw9C/tipjar -gas-fee 75000ugnot -gas-wanted 60000000 -max-deposit 5000000ugnot -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev
+Enter password.
+warning: could not fetch consensus max gas, simulation will use the provided gas-wanted: unable to call RPC method consensus_params, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": context deadline exceeded
+--= Error =--
+Data: unable to call RPC method broadcast_tx_commit, unable to send request, Post "https://rpc.onyx.testnets.gno.land:443": context deadline exceeded
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/broadcast.go:174 - broadcasting bytes
+    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:362 - broadcast tx
+--= /Error =--
+ok      ./gno/r/imara/tipjar 	7.59s
+
+Traceback (most recent call last):
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/payments/onyx.py", line 82, in <module>
+    pending.write_text(json.dumps(record,indent=2)+'\n');pending.rename(STATE/(a.step+'.confirmed.json'))
+                          ^^^^^^
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/payments/onyx.py", line 80, in main
+    (OUT/(a.step+'.json')).write_text(json.dumps(record,indent=2)+'\n');print(output,flush=True)
+                                                                                             ^^^
+RuntimeError: not confirmed; reconcile intent read-only before any new signing

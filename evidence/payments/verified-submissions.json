@@ -1,0 +1,54 @@
+{
+  "rpc": "https://gnoland-testnet-rpc.itrocket.net",
+  "chain": "onyx-1",
+  "receipts": [
+    {
+      "path": "gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1",
+      "hash": "JElbVt/2hRX38laZAX5bHEi/aM+7VE2ddA2e3y3ctQM=",
+      "hash_hex": "24495b56dff68515f7f25699017e5b1c48bf68cfbb544d9d740d9edf2ddcb503",
+      "height": 1824971,
+      "submitted_at": "2026-12-13T07:04:52.325596230Z",
+      "gas_used": 20144093,
+      "gas_wanted": 60000000,
+      "gas_fee_ugnot": 75000,
+      "storage_at_submission_ugnot": 0,
+      "max_deferred_deposit_ugnot": 5000000,
+      "source_SHA256": {
+        "README.md": "eaca9bb320e8e5ba928c8bd255361f17325f85a53d7c596b7765066a6a1c7443",
+        "checkout.gno": "b98c125e639f6acdcac9af929f634f43d91afe2b6434dbdb21846e5aaad7560e",
+        "checkout_test.gno": "951a535afc59babbd57c209a9b451a91c59a4a855f77124c0a8b4e40b4b0ab92",
+        "doc.gno": "65260f4e62a01626ad04d8db68b6e6fbb5e5b27975ce6dceb201e817c629ff28",
+        "errors.gno": "8133915696de5aec9852074d624fc1bc6e06b9239ef18a1bc828880c402adfa9",
+        "gnomod.toml": "bac01f73e0c121186dc541d13d2429e2032c21248bb41e39a8e65ab7f1728588",
+        "request.gno": "c8d6117854c5636e950c7cefba973260c1500fb5f96cc867c2ef49cf9812f2a9"
+      },
+      "verified_success": true
+    },
+    {
+      "path": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1",
+      "hash": "FDnHb8xe1uB48teziFxUyW6xJWn7cXLbpzIJE9iEDeg=",
+      "hash_hex": "1439c76fcc5ed6e078f2d7b3885c54c96eb12569fb7172dba7320913d8840de8",
+      "height": 1825114,
+      "submitted_at": "2026-12-13T07:13:22.079967602Z",
+      "gas_used": 23897718,
+      "gas_wanted": 60000000,
+      "gas_fee_ugnot": 75000,
+      "storage_at_submission_ugnot": 0,
+      "max_deferred_deposit_ugnot": 5000000,
+      "source_SHA256": {
+        "README.md": "5907763ca2b09416d041e383baea008e2f6e4293d4e790dcbab4c0cde636d530",
+        "errors.gno": "c3a94700506937b90fbc3c77b7b5bb8d6193051db6beee3704e80483a74a5eb9",
+        "gnomod.toml": "c2c2d62676ba8b7ffc4587ea68d16978c152b3de9228f8948f566d27fd948e01",
+        "render.gno": "19d9701ea2d3b2adb4ec73ecb47c6e602c7855d480a184a8ebf95b47ba88e9c3",
+        "tipjar.gno": "c83be17fb0ad6cba1cc18c3fb4ca159230a87547fdb1f1f42d0abb769e8bdb3e",
+        "tipjar_test.gno": "804478b5b83d37662ce9f7fcfed08994c9905b106e40892d31b7cc17de58fad3"
+      },
+      "verified_success": true
+    }
+  ],
+  "gas_used": 44041811,
+  "gas_fees_ugnot": 150000,
+  "storage_charged_at_submission_ugnot": 0,
+  "max_total_deferred_deposit_ugnot": 10000000,
+  "note": "successful source submissions, not activation receipts; no duplicate/recovery broadcast"
+}

@@ -484,3 +484,38 @@ No mainnet transactions. The optional mainnet script/launch plan is prepared
 in [LAUNCH_DAY.md](../briefing/LAUNCH_DAY.md), with separate typed yes required
 for every mainnet command. Independent approved feed timers continued operating;
 subsequent dev-wallet balance changes are not attributed to these pool receipts.
+
+## 2026-12-13T07:04:57Z gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1
+```
+Enter password.
+
+OK!
+GAS WANTED: 60000000
+GAS USED:   20144093
+HEIGHT:     1824971
+EVENTS:     []
+INFO:
+TX HASH:    JElbVt/2hRX38laZAX5bHEi/aM+7VE2ddA2e3y3ctQM=
+PKGPATH:    gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1
+```
+
+## IMD payments kit and example — Onyx submissions, 13 December 2026
+
+Separate new paths; no existing Imara package or mainnet path/runbook changed.
+Both source submissions are confirmed, but activation is pending Onyx GPAS:
+
+- `gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1`
+  — `JElbVt/2hRX38laZAX5bHEi/aM+7VE2ddA2e3y3ctQM=`, block 1824971,
+  20,144,093 gas, 0.075 GNOT fee, 5 GNOT deferred storage ceiling.
+- `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1`
+  — `FDnHb8xe1uB48teziFxUyW6xJWn7cXLbpzIJE9iEDeg=`, block 1825114,
+  23,897,718 gas, 0.075 GNOT fee, 5 GNOT deferred storage ceiling.
+
+The example CLI timed out, but the original transaction later landed. Read-only
+reconciliation recovered its exact hash, source bytes and successful block
+result; no retry/recovery broadcast was made. Paid submission fees total 0.15
+GNOT. Actual future activation storage charge remains —. Both metadata records
+are inert/pending; GPAS is degraded with its last checker pass December 12
+05:11:28 UTC and no verdict for either new path. No live checkout payment is
+claimed while activation is blocked. Full receipts/status, 405 passing Gno tests,
+8 passing operation tests and clean lint: [payments/README.md](payments/README.md).

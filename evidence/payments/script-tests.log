@@ -1,0 +1,26 @@
+test_ci_cannot_access_the_local_signer (test_onyx.OnyxOperations.test_ci_cannot_access_the_local_signer) ... ok
+test_confirmed_step_cannot_be_repeated (test_onyx.OnyxOperations.test_confirmed_step_cannot_be_repeated) ... /usr/lib/python3.14/traceback.py:270: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpc9vhrj25/operations.lock' mode='w' encoding='UTF-8'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_dry_plan_does_not_read_chain_keys_or_broadcast (test_onyx.OnyxOperations.test_dry_plan_does_not_read_chain_keys_or_broadcast) ... ok
+test_inert_dependency_blocks_every_payment_before_signing (test_onyx.OnyxOperations.test_inert_dependency_blocks_every_payment_before_signing) ... /usr/lib/python3.14/traceback.py:270: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpz_smfxma/request/operations.lock' mode='w' encoding='UTF-8'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/traceback.py:270: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpz_smfxma/approve/operations.lock' mode='w' encoding='UTF-8'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.14/traceback.py:270: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpz_smfxma/checkout/operations.lock' mode='w' encoding='UTF-8'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_new_deployment_plans_pin_onyx_new_paths_and_caps (test_onyx.OnyxOperations.test_new_deployment_plans_pin_onyx_new_paths_and_caps) ... ok
+test_pending_intent_blocks_new_signing (test_onyx.OnyxOperations.test_pending_intent_blocks_new_signing) ... /usr/lib/python3.14/traceback.py:270: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpcu_r_hoj/operations.lock' mode='w' encoding='UTF-8'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.146s
+
+OK

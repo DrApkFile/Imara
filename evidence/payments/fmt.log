@@ -1,0 +1,897 @@
+package payments
+
+import (
+	"chain"
+	"chain/runtime"
+	"chain/runtime/unsafe"
+	"strconv"
+
+	"gno.land/p/nt/grc20/v0"
+)
+
+// Receipt is a value, not a capability to a ledger, teller or request store.
+type Receipt struct {
+	payer    address
+	payee    address
+	merchant address
+	amount   uint64
+	memo     string
+	height   int64
+}
+
+func (r Receipt) Payer() address    { return r.payer }
+func (r Receipt) Payee() address    { return r.payee }
+func (r Receipt) Merchant() address { return r.merchant }
+func (r Receipt) Amount() uint64    { return r.amount }
+func (r Receipt) Memo() string      { return r.memo }
+func (r Receipt) Height() int64     { return r.height }
+
+// Checkout is non-crossing: forward the consuming realm's own captured cur.
+// The consumer stores its one-time request status and must not accept a request
+// or token supplied by the payer. No interface callbacks execute with its cur.
+func Checkout(_ int, rlm realm, request Request, token *grc20.Token) (Receipt, string) {
+	if !rlm.IsCurrent() || rlm.PkgPath() == "" {
+		return Receipt{}, ErrRealm
+	}
+	if len(unsafe.OriginSend()) != 0 {
+		return Receipt{}, ErrNativeSend
+	}
+	if code := request.ValidateAt(runtime.ChainHeight()); code != "" {
+		return Receipt{}, code
+	}
+	if token == nil || token.ID() != IMDTokenID || token.GetDecimals() != 6 {
+		return Receipt{}, ErrToken
+	}
+	payer := rlm.Previous().Address()
+	if !payer.IsValid() {
+		return Receipt{}, ErrRealm
+	}
+	if payer == request.Payee() {
+		return Receipt{}, ErrSelfPayment
+	}
+	amount := int64(request.Amount())
+	if token.BalanceOf(payer) < amount {
+		return Receipt{}, ErrBalance
+	}
+	if token.Allowance(payer, rlm.Address()) < amount {
+		return Receipt{}, ErrAllowance
+	}
+	if token.BalanceOf(request.Payee()) > int64(MaxAmount)-amount {
+		return Receipt{}, ErrOverflow
+	}
+	if err := token.RealmTeller(0, rlm).TransferFrom(0, rlm, payer, request.Payee(), amount); err != nil {
+		return Receipt{}, ErrTransfer
+	}
+	receipt := Receipt{payer: payer, payee: request.Payee(), merchant: rlm.Address(), amount: request.Amount(), memo: request.Memo(), height: runtime.ChainHeight()}
+	chain.Emit("imd_payment", "token", IMDTokenKey, "merchant", string(receipt.Merchant()),
+		"payer", string(receipt.Payer()), "payee", string(receipt.Payee()),
+		"amount", strconv.FormatUint(receipt.Amount(), 10), "memo", receipt.Memo(),
+		"height", strconv.FormatInt(receipt.Height(), 10), "expires_at", strconv.FormatInt(request.ExpiresAt(), 10))
+	return receipt, ""
+}
+package payments
+
+import (
+	"chain"
+	"strings"
+	"testing"
+
+	"gno.land/p/nt/grc20/v0"
+)
+
+const alice = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
+const bob = address("g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh")
+const testMerchantPath = "gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1"
+
+var testMerchant = chain.PackageAddress(testMerchantPath)
+
+func tokenFixture(cur realm) (*grc20.Token, *grc20.PrivateLedger) {
+	testing.SetRealm(testing.NewCodeRealm(IMDRealm))
+	token, ledger := grc20.NewToken("Imara Dollar", "IMD", 6, 0, cur)
+	if err := ledger.Mint(alice, 10000000); err != nil {
+		panic(err)
+	}
+	return token, ledger
+}
+
+func paymentFixture(cur realm) (*grc20.Token, *grc20.PrivateLedger) {
+	testing.SetHeight(100)
+	testing.SetOriginSend(chain.Coins{})
+	token, ledger := tokenFixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(alice))
+	return token, ledger
+}
+
+func settle(cur realm, request Request, token *grc20.Token) (Receipt, string) {
+	return Checkout(0, cur, request, token)
+}
+
+func request(t *testing.T, amount uint64, expiry int64) Request {
+	r, code := NewRequest(amount, "coffee", expiry, bob)
+	if code != "" {
+		t.Fatal(code)
+	}
+	return r
+}
+
+func TestCheckout_transfers_exact_IMD_to_fixed_payee(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 300000)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	r, code := settle(cross(cur), request(t, 100000, 101), token)
+	if code != "" {
+		t.Fatal(code)
+	}
+	if token.BalanceOf(alice) != 9900000 || token.BalanceOf(bob) != 100000 || token.Allowance(alice, testMerchant) != 200000 {
+		t.Fatal("wrong transfer or allowance")
+	}
+	if r.Payer() != alice || r.Payee() != bob || r.Amount() != 100000 || r.Height() != 100 || r.Merchant() != testMerchant || r.Memo() != "coffee" {
+		t.Fatal("wrong receipt")
+	}
+	if token.TotalSupply() != 10000000 || token.BalanceOf(testMerchant) != 0 {
+		t.Fatal("minting or custody")
+	}
+}
+
+func TestCheckout_no_allowance_does_not_change_balances(cur realm, t *testing.T) {
+	token, _ := paymentFixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), request(t, 100000, 200), token)
+	if code != ErrAllowance || token.BalanceOf(alice) != 10000000 || token.BalanceOf(bob) != 0 {
+		t.Fatal("unapproved payment changed state", code)
+	}
+}
+
+func TestCheckout_approval_to_another_realm_does_not_authorize_checkout(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	other := chain.PackageAddress("gno.land/r/payments/other")
+	ledger.Approve(alice, other, 100000)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), request(t, 100000, 200), token)
+	if code != ErrAllowance || token.Allowance(alice, other) != 100000 {
+		t.Fatal("wrong spender accepted")
+	}
+}
+
+func TestCheckout_insufficient_balance_preserves_allowance(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 20000000)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), request(t, 10000001, 200), token)
+	if code != ErrBalance || token.Allowance(alice, testMerchant) != 20000000 || token.BalanceOf(bob) != 0 {
+		t.Fatal("failed transfer consumed allowance")
+	}
+}
+
+func TestCheckout_expiry_is_exclusive_and_preserves_allowance(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 100000)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), request(t, 100000, 100), token)
+	if code != ErrExpired || token.Allowance(alice, testMerchant) != 100000 {
+		t.Fatal("expired payment accepted")
+	}
+}
+
+func TestCheckout_never_uses_origin_caller_as_the_payer(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 100000)
+	mallory := chain.PackageAddress("gno.land/r/payments/mallory")
+	testing.SetOriginCaller(alice)
+	testing.SetRealm(testing.NewCodeRealm("gno.land/r/payments/mallory"))
+	_, code := settle(cross(cur), request(t, 100000, 200), token)
+	if code != ErrBalance || token.BalanceOf(alice) != 10000000 || token.Allowance(alice, testMerchant) != 100000 || token.BalanceOf(mallory) != 0 {
+		t.Fatal("victim was charged through a proxy")
+	}
+}
+
+func TestCheckout_rejects_attached_native_coins(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 100000)
+	for _, coins := range []chain.Coins{{{"ugnot", 1}}, {{"other", 1}}, {{"ugnot", 1}, {"other", 1}}} {
+		testing.SetOriginSend(coins)
+		testing.SetRealm(testing.NewUserRealm(alice))
+		_, code := settle(cross(cur), request(t, 100000, 200), token)
+		if code != ErrNativeSend || token.Allowance(alice, testMerchant) != 100000 {
+			t.Fatal("native payment accepted")
+		}
+	}
+}
+
+func TestCheckout_rejects_self_payment_without_consuming_allowance(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 100000)
+	r, _ := NewRequest(100000, "", 200, alice)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), r, token)
+	if code != ErrSelfPayment || token.Allowance(alice, testMerchant) != 100000 {
+		t.Fatal("self payment")
+	}
+}
+
+func TestCheckout_rejects_nil_and_counterfeit_IMD(cur realm, t *testing.T) {
+	_, _ = paymentFixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), request(t, 1, 200), nil)
+	if code != ErrToken {
+		t.Fatal("nil token accepted")
+	}
+	testing.SetRealm(testing.NewCodeRealm("gno.land/r/payments/counterfeit"))
+	fake, _ := grc20.NewToken("Imara Dollar", "IMD", 6, 0, cur)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code = settle(cross(cur), request(t, 1, 200), fake)
+	if code != ErrToken {
+		t.Fatal("matching symbol accepted as real IMD")
+	}
+}
+
+func TestRequest_rejects_bad_amount_payee_expiry_and_memo(t *testing.T) {
+	cases := []struct {
+		amount uint64
+		memo   string
+		expiry int64
+		payee  address
+		want   string
+	}{
+		{0, "", 1, bob, ErrAmount}, {1 << 63, "", 1, bob, ErrAmount},
+		{1, "", 1, address(""), ErrPayee}, {1, "", 0, bob, ErrExpiry},
+		{1, "", -1, bob, ErrExpiry}, {1, strings.Repeat("a", 161), 1, bob, ErrMemo},
+		{1, "bad\nrequest", 1, bob, ErrMemo}, {1, "bad\x00request", 1, bob, ErrMemo}, {1, "\xff", 1, bob, ErrMemo},
+	}
+	for _, c := range cases {
+		_, code := NewRequest(c.amount, c.memo, c.expiry, c.payee)
+		if code != c.want {
+			t.Fatal("wrong validation", code, c.want)
+		}
+	}
+}
+
+func TestRequest_bounds_and_unicode_are_preserved(t *testing.T) {
+	r, code := NewRequest(MaxAmount, strings.Repeat("a", 160), 1<<63-1, bob)
+	if code != "" || r.Amount() != MaxAmount || len(r.Memo()) != 160 || r.ExpiresAt() != 1<<63-1 || r.Payee() != bob {
+		t.Fatal("boundary rejected")
+	}
+	if r.ValidateAt(-1) != ErrExpiry || r.ValidateAt(1<<63-1) != ErrExpired || r.ValidateAt(0) != "" {
+		t.Fatal("height boundary")
+	}
+	_, code = NewRequest(1, "Thank you · 谢谢", 2, bob)
+	if code != "" {
+		t.Fatal("unicode memo")
+	}
+	var zero Request
+	if zero.ValidateAt(0) != ErrAmount {
+		t.Fatal("zero request accepted")
+	}
+}
+
+func foreignContext(cur realm, r Request, token *grc20.Token) string {
+	_, code := Checkout(0, cur.Previous(), r, token)
+	return code
+}
+
+func TestCheckout_rejects_stale_or_foreign_realm_context(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	ledger.Approve(alice, testMerchant, 100000)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	if code := foreignContext(cross(cur), request(t, 100000, 200), token); code != ErrRealm {
+		t.Fatal("foreign realm accepted", code)
+	}
+	if token.Allowance(alice, testMerchant) != 100000 {
+		t.Fatal("foreign context consumed allowance")
+	}
+}
+
+func TestCheckout_realm_payer_spends_only_its_own_approved_IMD(cur realm, t *testing.T) {
+	token, ledger := paymentFixture(cross(cur))
+	payerPath := "gno.land/r/payments/client"
+	payer := chain.PackageAddress(payerPath)
+	ledger.Mint(payer, 100000)
+	ledger.Approve(payer, testMerchant, 100000)
+	testing.SetOriginCaller(alice)
+	testing.SetRealm(testing.NewCodeRealm(payerPath))
+	r, code := settle(cross(cur), request(t, 100000, 200), token)
+	if code != "" || r.Payer() != payer || token.BalanceOf(payer) != 0 || token.BalanceOf(alice) != 10000000 || token.BalanceOf(bob) != 100000 {
+		t.Fatal("realm payer was misidentified", code)
+	}
+}
+
+func TestCheckout_exact_identity_with_wrong_decimals_is_refused(cur realm, t *testing.T) {
+	testing.SetHeight(100)
+	testing.SetOriginSend(chain.Coins{})
+	testing.SetRealm(testing.NewCodeRealm(IMDRealm))
+	token, _ := grc20.NewToken("Imara Dollar", "IMD", 8, 0, cur)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	_, code := settle(cross(cur), request(t, 1, 200), token)
+	if code != ErrToken {
+		t.Fatal("wrong decimals accepted")
+	}
+}
+// Package payments accepts existing Live IMD through the canonical GRC20 token.
+//
+// Import it into a merchant realm. Store immutable Request values privately,
+// with the merchant's own one-time status, then call Checkout(0, cur, request,
+// grc20reg.MustGet(IMDTokenKey)) from its authenticated crossing function.
+// The payer must approve that merchant realm, not this pure package or the
+// token realm. No caller-provided payer, teller or callback is accepted.
+package payments
+package payments
+
+const (
+	ErrAmount      = "PAYMENTS_ERR_AMOUNT"
+	ErrMemo        = "PAYMENTS_ERR_MEMO"
+	ErrPayee       = "PAYMENTS_ERR_PAYEE"
+	ErrExpiry      = "PAYMENTS_ERR_EXPIRY"
+	ErrExpired     = "PAYMENTS_ERR_EXPIRED"
+	ErrRealm       = "PAYMENTS_ERR_REALM"
+	ErrNativeSend  = "PAYMENTS_ERR_NATIVE_SEND"
+	ErrToken       = "PAYMENTS_ERR_TOKEN"
+	ErrSelfPayment = "PAYMENTS_ERR_SELF_PAYMENT"
+	ErrBalance     = "PAYMENTS_ERR_BALANCE"
+	ErrAllowance   = "PAYMENTS_ERR_ALLOWANCE"
+	ErrOverflow    = "PAYMENTS_ERR_OVERFLOW"
+	ErrTransfer    = "PAYMENTS_ERR_TRANSFER"
+)
+package payments
+
+import "unicode/utf8"
+
+const IMDRealm = "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2"
+const IMDTokenKey = IMDRealm + ".IMD"
+const IMDTokenID = IMDTokenKey + ".0000000"
+const MaxAmount uint64 = 1<<63 - 1
+const MaxMemoBytes = 160
+
+// Request has only immutable scalar values. A copy exposes no spend authority.
+type Request struct {
+	amount    uint64
+	memo      string
+	expiresAt int64
+	payee     address
+}
+
+func NewRequest(amount uint64, memo string, expiresAt int64, payee address) (Request, string) {
+	request := Request{amount: amount, memo: memo, expiresAt: expiresAt, payee: payee}
+	if code := request.validate(); code != "" {
+		return Request{}, code
+	}
+	return request, ""
+}
+
+func (r Request) Amount() uint64   { return r.amount }
+func (r Request) Memo() string     { return r.memo }
+func (r Request) ExpiresAt() int64 { return r.expiresAt }
+func (r Request) Payee() address   { return r.payee }
+
+func (r Request) validate() string {
+	if r.amount == 0 || r.amount > MaxAmount {
+		return ErrAmount
+	}
+	if len(r.memo) > MaxMemoBytes || !utf8.ValidString(r.memo) {
+		return ErrMemo
+	}
+	for i := 0; i < len(r.memo); i++ {
+		if r.memo[i] < 32 || r.memo[i] == 127 {
+			return ErrMemo
+		}
+	}
+	if !r.payee.IsValid() {
+		return ErrPayee
+	}
+	if r.expiresAt <= 0 {
+		return ErrExpiry
+	}
+	return ""
+}
+
+// ValidateAt uses an exclusive expiry: height == ExpiresAt is already expired.
+func (r Request) ValidateAt(height int64) string {
+	if code := r.validate(); code != "" {
+		return code
+	}
+	if height < 0 {
+		return ErrExpiry
+	}
+	if height >= r.expiresAt {
+		return ErrExpired
+	}
+	return ""
+}
+package tipjar
+
+const (
+	ErrUnauthorized = "TIPJAR_ERR_UNAUTHORIZED"
+	ErrNativeSend   = "TIPJAR_ERR_NATIVE_SEND"
+	ErrMissing      = "TIPJAR_ERR_MISSING"
+	ErrPaid         = "TIPJAR_ERR_PAID"
+	ErrCancelled    = "TIPJAR_ERR_CANCELLED"
+	ErrLimit        = "TIPJAR_ERR_LIMIT"
+	ErrToken        = "TIPJAR_ERR_TOKEN"
+)
+package tipjar
+
+import (
+	"chain"
+	"strconv"
+	"strings"
+
+	"gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1"
+	"gno.land/p/moul/md/v0"
+	"gno.land/p/moul/txlink/v0"
+)
+
+const RealmPath = "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1"
+
+func amountText(amount uint64) string {
+	fraction := strconv.FormatUint(amount%1000000, 10)
+	fraction = strings.Repeat("0", 6-len(fraction)) + fraction
+	return key(amount/1000000) + "." + fraction + " IMD"
+}
+
+func requestText(id uint64) string {
+	request, found := GetRequest(id)
+	if !found {
+		return "Request not found.\n"
+	}
+	out := "## Request " + key(id) + "\n\nStatus: **" + Status(id) + "**\n\n"
+	out += "Amount: " + amountText(request.Amount()) + " (" + key(request.Amount()) + " micro-IMD)\n\n"
+	out += "Memo: " + md.EscapeText(request.Memo()) + "\n\nPayee: `" + string(request.Payee()) + "`\n\n"
+	out += "Expires at block " + strconv.FormatInt(request.ExpiresAt(), 10) + " (exclusive).\n\n"
+	if Status(id) == "open" {
+		approve := txlink.Realm(payments.IMDRealm).Call("Approve", "spender", string(chain.PackageAddress(RealmPath)), "amount", key(request.Amount()))
+		out += "1. [Approve exactly " + amountText(request.Amount()) + "](" + approve + ") to this example realm.\n"
+		out += "2. [Checkout request " + key(id) + "](" + txlink.Realm(RealmPath).Call("Checkout", "id", key(id)) + ").\n\n"
+		out += "Review both transactions in your wallet. No native GNOT send is required; leave GNOT for gas/storage.\n\n"
+	}
+	if receipt, paid := GetReceipt(id); paid {
+		out += "Paid by: `" + string(receipt.Payer()) + "` at block " + strconv.FormatInt(receipt.Height(), 10) + ".\n\n"
+	}
+	return out
+}
+
+func Render(path string) string {
+	out := "# IMD payments example\n\nOnyx testnet only. Unaudited. Uses the existing Live IMD token; no oracle or protocol changes.\n\n"
+	out += "[Payments kit source](/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1$source) · Owner: `" + string(owner) + "`\n\n"
+	out += "Recorded successful payments: " + amountText(totalReceived) + ". Funds go directly to each request's payee; this realm holds no customer funds.\n\n"
+	if strings.HasPrefix(path, "request/") {
+		idText := strings.TrimPrefix(path, "request/")
+		if len(idText) > 20 {
+			return out + "Invalid request ID.\n"
+		}
+		id, err := strconv.ParseUint(idText, 10, 64)
+		if err != nil {
+			return out + "Invalid request ID.\n"
+		}
+		return out + requestText(id)
+	}
+	offset := 0
+	if path != "" {
+		if !strings.HasPrefix(path, "page/") || len(path) > 15 {
+			return out + "Page not found.\n"
+		}
+		n, err := strconv.Atoi(strings.TrimPrefix(path, "page/"))
+		if err != nil || n < 0 || n > orders.Size() {
+			return out + "Invalid page.\n"
+		}
+		offset = n
+	}
+	out += "[Create a request (owner only)](" + txlink.Realm(RealmPath).Call("CreateRequest") + ")\n\n"
+	for i := offset; i < orders.Size() && i < offset+20; i++ {
+		idText, value := orders.GetByIndex(i)
+		entry := value.(order)
+		id, _ := strconv.ParseUint(idText, 10, 64)
+		out += "- [Request " + idText + "](:request/" + idText + "): " + amountText(entry.request.Amount()) + " · " + Status(id) + " · " + md.EscapeText(entry.request.Memo()) + "\n"
+	}
+	if offset+20 < orders.Size() {
+		out += "\n[Next page](:page/" + strconv.Itoa(offset+20) + ")\n"
+	}
+	return out
+}
+package tipjar
+
+import (
+	"chain"
+	"chain/runtime"
+	"chain/runtime/unsafe"
+	"strconv"
+
+	"gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1"
+	"gno.land/p/nt/avl/v0"
+	"gno.land/r/nt/grc20reg/v0"
+)
+
+const MaxLifetimeBlocks int64 = 22600
+
+type order struct {
+	request   payments.Request
+	paid      bool
+	cancelled bool
+	receipt   payments.Receipt
+}
+
+var orders avl.Tree
+var nextID uint64 = 1
+var owner address
+var totalReceived uint64
+
+func init(cur realm) { owner = cur.Previous().Address() }
+
+func Owner() address        { return owner }
+func NextID() uint64        { return nextID }
+func TotalReceived() uint64 { return totalReceived }
+
+func noNative() {
+	if len(unsafe.OriginSend()) != 0 {
+		panic(ErrNativeSend)
+	}
+}
+
+func requireOwner(cur realm) {
+	noNative()
+	if cur.Previous().Address() != owner {
+		panic(ErrUnauthorized)
+	}
+}
+
+func key(id uint64) string { return strconv.FormatUint(id, 10) }
+
+func CreateRequest(cur realm, amount uint64, memo string, expiresAt int64, payee address) uint64 {
+	requireOwner(cur)
+	height := runtime.ChainHeight()
+	if expiresAt <= height || expiresAt-height > MaxLifetimeBlocks || nextID == 1<<64-1 {
+		panic(ErrLimit)
+	}
+	request, code := payments.NewRequest(amount, memo, expiresAt, payee)
+	if code != "" {
+		panic(code)
+	}
+	id := nextID
+	nextID++
+	orders.Set(key(id), order{request: request})
+	chain.Emit("tipjar_request", "id", key(id), "payee", string(payee),
+		"amount", key(amount), "memo", memo, "expires_at", strconv.FormatInt(expiresAt, 10))
+	return id
+}
+
+func Cancel(cur realm, id uint64) {
+	requireOwner(cur)
+	entry := mustOrder(id)
+	if entry.paid {
+		panic(ErrPaid)
+	}
+	if entry.cancelled {
+		panic(ErrCancelled)
+	}
+	entry.cancelled = true
+	orders.Set(key(id), entry)
+	chain.Emit("tipjar_cancel", "id", key(id))
+}
+
+func Checkout(cur realm, id uint64) {
+	noNative()
+	entry := mustOrder(id)
+	if entry.paid {
+		panic(ErrPaid)
+	}
+	if entry.cancelled {
+		panic(ErrCancelled)
+	}
+	if totalReceived > payments.MaxAmount-entry.request.Amount() {
+		panic(ErrLimit)
+	}
+	token := grc20reg.Get(payments.IMDTokenKey)
+	if token == nil {
+		panic(ErrToken)
+	}
+	receipt, code := payments.Checkout(0, cur, entry.request, token)
+	if code != "" {
+		panic(code)
+	}
+	// The canonical concrete token has no external callbacks. All rejecting
+	// checks precede settlement; only local receipt bookkeeping follows it.
+	entry.paid, entry.receipt = true, receipt
+	orders.Set(key(id), entry)
+	totalReceived += receipt.Amount()
+	chain.Emit("tipjar_checkout", "id", key(id), "payer", string(receipt.Payer()),
+		"payee", string(receipt.Payee()), "amount", key(receipt.Amount()),
+		"height", strconv.FormatInt(receipt.Height(), 10))
+}
+
+func mustOrder(id uint64) order {
+	value := orders.Get(key(id))
+	if value == nil {
+		panic(ErrMissing)
+	}
+	return value.(order)
+}
+
+func GetRequest(id uint64) (payments.Request, bool) {
+	value := orders.Get(key(id))
+	if value == nil {
+		return payments.Request{}, false
+	}
+	return value.(order).request, true
+}
+
+func GetReceipt(id uint64) (payments.Receipt, bool) {
+	value := orders.Get(key(id))
+	if value == nil || !value.(order).paid {
+		return payments.Receipt{}, false
+	}
+	return value.(order).receipt, true
+}
+
+func Status(id uint64) string {
+	value := orders.Get(key(id))
+	if value == nil {
+		return "missing"
+	}
+	entry := value.(order)
+	if entry.paid {
+		return "paid"
+	}
+	if entry.cancelled {
+		return "cancelled"
+	}
+	if entry.request.ValidateAt(runtime.ChainHeight()) != "" {
+		return "expired"
+	}
+	return "open"
+}
+package tipjar
+
+import (
+	"chain"
+	"strings"
+	"testing"
+
+	"gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1"
+	"gno.land/p/nt/avl/v0"
+	"gno.land/p/nt/grc20/v0"
+	"gno.land/r/nt/grc20reg/v0"
+)
+
+const alice = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
+const bob = address("g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh")
+
+var mockToken *grc20.Token
+var mockLedger *grc20.PrivateLedger
+var merchant = chain.PackageAddress(RealmPath)
+
+func registerFixture(cur realm) {
+	testing.SetRealm(testing.NewCodeRealm(payments.IMDRealm))
+	mockToken, mockLedger = grc20.NewToken("Imara Dollar", "IMD", 6, 0, cur)
+	grc20reg.Register(cross(cur), mockToken, "")
+}
+
+func fixture(cur realm) {
+	if mockToken == nil {
+		registerFixture(cross(cur))
+	}
+	for _, who := range []address{alice, bob, merchant} {
+		if balance := mockToken.BalanceOf(who); balance > 0 {
+			mockLedger.Burn(who, balance)
+		}
+	}
+	mockLedger.Mint(alice, 10000000)
+	mockLedger.Approve(alice, merchant, 0)
+	orders = avl.Tree{}
+	nextID, totalReceived, owner = 1, 0, bob
+	testing.SetHeight(100)
+	testing.SetOriginSend(chain.Coins{})
+}
+
+func makeRequest(cur realm, amount uint64, expiry int64) uint64 {
+	testing.SetRealm(testing.NewUserRealm(bob))
+	return CreateRequest(cross(cur), amount, "coffee", expiry, bob)
+}
+
+func wantPanic(t *testing.T, code string, fn func()) {
+	if got := revive(fn); got != code {
+		t.Fatalf("want %s got %v", code, got)
+	}
+}
+
+func TestCheckout_imported_kit_settles_real_GRC20_and_records_receipt(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	id := makeRequest(cross(cur), 100000, 200)
+	mockLedger.Approve(alice, merchant, 100000)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	Checkout(cross(cur), id)
+	if Status(id) != "paid" || TotalReceived() != 100000 || mockToken.BalanceOf(bob) != 100000 || mockToken.BalanceOf(alice) != 9900000 {
+		t.Fatal("checkout did not settle")
+	}
+	receipt, found := GetReceipt(id)
+	if !found || receipt.Payer() != alice || receipt.Payee() != bob || receipt.Amount() != 100000 || receipt.Merchant() != merchant {
+		t.Fatal("bad receipt")
+	}
+	if mockToken.BalanceOf(merchant) != 0 || mockToken.TotalSupply() != 10000000 {
+		t.Fatal("custody or supply changed")
+	}
+}
+
+func TestCheckout_request_cannot_be_paid_twice(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	id := makeRequest(cross(cur), 100000, 200)
+	mockLedger.Approve(alice, merchant, 200000)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	Checkout(cross(cur), id)
+	wantPanic(t, ErrPaid, func() { Checkout(cross(cur), id) })
+	if mockToken.BalanceOf(bob) != 100000 || mockToken.Allowance(alice, merchant) != 100000 || totalReceived != 100000 {
+		t.Fatal("replay charged twice")
+	}
+}
+
+func TestCheckout_failure_leaves_request_open_and_balances_unchanged(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	id := makeRequest(cross(cur), 100000, 200)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	wantPanic(t, payments.ErrAllowance, func() { Checkout(cross(cur), id) })
+	if Status(id) != "open" || totalReceived != 0 || mockToken.BalanceOf(bob) != 0 {
+		t.Fatal("failed checkout marked paid")
+	}
+	if _, found := GetReceipt(id); found {
+		t.Fatal("receipt fabricated")
+	}
+	mockLedger.Approve(alice, merchant, 100000)
+	Checkout(cross(cur), id)
+	if Status(id) != "paid" {
+		t.Fatal("valid retry not possible")
+	}
+}
+
+func TestCancel_only_owner_can_cancel_and_cancelled_request_cannot_charge(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	id := makeRequest(cross(cur), 100000, 200)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	wantPanic(t, ErrUnauthorized, func() { Cancel(cross(cur), id) })
+	testing.SetRealm(testing.NewUserRealm(bob))
+	Cancel(cross(cur), id)
+	wantPanic(t, ErrCancelled, func() { Cancel(cross(cur), id) })
+	mockLedger.Approve(alice, merchant, 100000)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	wantPanic(t, ErrCancelled, func() { Checkout(cross(cur), id) })
+	if mockToken.Allowance(alice, merchant) != 100000 || totalReceived != 0 {
+		t.Fatal("cancelled invoice charged")
+	}
+}
+
+func TestCreateRequest_only_owner_can_set_amount_memo_expiry_and_payee(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(alice))
+	wantPanic(t, ErrUnauthorized, func() { CreateRequest(cross(cur), 1, "redirect", 200, alice) })
+	if nextID != 1 || orders.Size() != 0 {
+		t.Fatal("unauthorized request created")
+	}
+	id := makeRequest(cross(cur), 100000, 200)
+	r, found := GetRequest(id)
+	if !found || r.Amount() != 100000 || r.Memo() != "coffee" || r.ExpiresAt() != 200 || r.Payee() != bob {
+		t.Fatal("request values changed")
+	}
+}
+
+func TestCheckout_expires_at_exact_height_without_charging(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	id := makeRequest(cross(cur), 100000, 101)
+	mockLedger.Approve(alice, merchant, 100000)
+	testing.SetHeight(101)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	wantPanic(t, payments.ErrExpired, func() { Checkout(cross(cur), id) })
+	if Status(id) != "expired" || totalReceived != 0 || mockToken.Allowance(alice, merchant) != 100000 {
+		t.Fatal("expiry changed state")
+	}
+}
+
+func TestCheckout_missing_ID_and_payer_impersonation_are_refused(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	id := makeRequest(cross(cur), 100000, 200)
+	mockLedger.Approve(alice, merchant, 100000)
+	testing.SetOriginCaller(alice)
+	testing.SetRealm(testing.NewCodeRealm("gno.land/r/payments/attacker"))
+	wantPanic(t, payments.ErrBalance, func() { Checkout(cross(cur), id) })
+	wantPanic(t, ErrMissing, func() { Checkout(cross(cur), 9999) })
+	if mockToken.BalanceOf(alice) != 10000000 || mockToken.Allowance(alice, merchant) != 100000 {
+		t.Fatal("proxy spent victim's allowance")
+	}
+}
+
+func TestTipjar_native_send_refused_on_every_entry_point(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	id := makeRequest(cross(cur), 1, 200)
+	testing.SetOriginSend(chain.Coins{{"ugnot", 1}})
+	testing.SetRealm(testing.NewUserRealm(bob))
+	wantPanic(t, ErrNativeSend, func() { CreateRequest(cross(cur), 1, "", 200, bob) })
+	wantPanic(t, ErrNativeSend, func() { Cancel(cross(cur), id) })
+	testing.SetRealm(testing.NewUserRealm(alice))
+	wantPanic(t, ErrNativeSend, func() { Checkout(cross(cur), id) })
+	if nextID != 2 || totalReceived != 0 {
+		t.Fatal("native call changed state")
+	}
+}
+
+func TestCreateRequest_bounds_do_not_consume_IDs(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(bob))
+	wantPanic(t, payments.ErrAmount, func() { CreateRequest(cross(cur), 0, "", 200, bob) })
+	wantPanic(t, payments.ErrPayee, func() { CreateRequest(cross(cur), 1, "", 200, address("")) })
+	wantPanic(t, ErrLimit, func() { CreateRequest(cross(cur), 1, "", 100, bob) })
+	wantPanic(t, ErrLimit, func() { CreateRequest(cross(cur), 1, "", 100+MaxLifetimeBlocks+1, bob) })
+	if nextID != 1 || orders.Size() != 0 {
+		t.Fatal("invalid create consumed ID")
+	}
+}
+
+func TestRender_bounded_paging_escape_and_checkout_links(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	testing.SetRealm(testing.NewUserRealm(bob))
+	for i := 0; i < 25; i++ {
+		CreateRequest(cross(cur), 100000, "[bad](javascript:alert)", 200, bob)
+	}
+	first, next := Render(""), Render("page/20")
+	if strings.Count(first, "- [Request ") != 20 || strings.Count(next, "- [Request ") != 5 {
+		t.Fatal("unbounded listing")
+	}
+	if !strings.Contains(first, "Next page") || strings.Contains(first, " · [bad](javascript:alert)") {
+		t.Fatal("unsafe memo")
+	}
+	page := Render("request/1")
+	if !strings.Contains(page, "amount=100000") || !strings.Contains(page, "spender="+string(merchant)) || !strings.Contains(page, "func=Checkout&id=1") {
+		t.Fatal("checkout links not pinned")
+	}
+	if !strings.Contains(Render("request/999"), "not found") || !strings.Contains(Render("request/1x"), "Invalid") || !strings.Contains(Render("page/99999999999999999"), "Page not found") {
+		t.Fatal("invalid route")
+	}
+}
+
+func TestCheckout_seeded_sequence_preserves_payment_invariants(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	ids := make([]uint64, 32)
+	for i := 0; i < 32; i++ {
+		ids[i] = makeRequest(cross(cur), uint64(100+i*17), int64(130+i))
+	}
+	seed := uint64(81731)
+	for step := 0; step < 128; step++ {
+		seed = (seed*1664525 + 1013904223) % 4294967296
+		id := ids[seed%32]
+		if seed%5 == 0 {
+			testing.SetRealm(testing.NewUserRealm(bob))
+			revive(func() { Cancel(cross(cur), id) })
+		} else {
+			r, _ := GetRequest(id)
+			allowance := int64(r.Amount())
+			if seed%3 == 0 {
+				allowance--
+			}
+			mockLedger.Approve(alice, merchant, allowance)
+			testing.SetRealm(testing.NewUserRealm(alice))
+			revive(func() { Checkout(cross(cur), id) })
+		}
+		if step%8 == 0 {
+			testing.SetHeight(int64(100 + step))
+		}
+		var paid uint64
+		for _, check := range ids {
+			if receipt, found := GetReceipt(check); found {
+				request, _ := GetRequest(check)
+				if Status(check) != "paid" || receipt.Amount() != request.Amount() || receipt.Payee() != request.Payee() || receipt.Payer() != alice || receipt.Height() >= request.ExpiresAt() {
+					t.Fatal("wrong or expired receipt")
+				}
+				paid += receipt.Amount()
+			}
+		}
+		if paid != totalReceived || paid != uint64(mockToken.BalanceOf(bob)) || mockToken.BalanceOf(alice)+mockToken.BalanceOf(bob) != mockToken.TotalSupply() || mockToken.TotalSupply() != 10000000 || mockToken.BalanceOf(merchant) != 0 {
+			t.Fatalf("invariant failed at step %d", step)
+		}
+	}
+}
+
+func TestCheckout_total_overflow_is_checked_before_spending(cur realm, t *testing.T) {
+	fixture(cross(cur))
+	id := makeRequest(cross(cur), 1, 200)
+	totalReceived = payments.MaxAmount
+	mockLedger.Approve(alice, merchant, 1)
+	testing.SetRealm(testing.NewUserRealm(alice))
+	wantPanic(t, ErrLimit, func() { Checkout(cross(cur), id) })
+	if mockToken.BalanceOf(bob) != 0 || mockToken.Allowance(alice, merchant) != 1 || Status(id) != "open" {
+		t.Fatal("overflow changed balances or status")
+	}
+}

@@ -1,0 +1,68 @@
+=== RUN   TestCheckout_transfers_exact_IMD_to_fixed_payee
+--- PASS: TestCheckout_transfers_exact_IMD_to_fixed_payee (0.03s)
+--- GAS:  2057840
+=== RUN   TestCheckout_no_allowance_does_not_change_balances
+--- PASS: TestCheckout_no_allowance_does_not_change_balances (0.00s)
+--- GAS:  1538537
+=== RUN   TestCheckout_approval_to_another_realm_does_not_authorize_checkout
+--- PASS: TestCheckout_approval_to_another_realm_does_not_authorize_checkout (0.00s)
+--- GAS:  1602375
+=== RUN   TestCheckout_insufficient_balance_preserves_allowance
+--- PASS: TestCheckout_insufficient_balance_preserves_allowance (0.00s)
+--- GAS:  1593732
+=== RUN   TestCheckout_expiry_is_exclusive_and_preserves_allowance
+--- PASS: TestCheckout_expiry_is_exclusive_and_preserves_allowance (0.00s)
+--- GAS:  1534500
+=== RUN   TestCheckout_never_uses_origin_caller_as_the_payer
+--- PASS: TestCheckout_never_uses_origin_caller_as_the_payer (0.00s)
+--- GAS:  1696204
+=== RUN   TestCheckout_rejects_attached_native_coins
+--- PASS: TestCheckout_rejects_attached_native_coins (0.00s)
+--- GAS:  2182959
+=== RUN   TestCheckout_rejects_self_payment_without_consuming_allowance
+--- PASS: TestCheckout_rejects_self_payment_without_consuming_allowance (0.00s)
+--- GAS:  1453191
+=== RUN   TestCheckout_rejects_nil_and_counterfeit_IMD
+--- PASS: TestCheckout_rejects_nil_and_counterfeit_IMD (0.00s)
+--- GAS:  2069453
+=== RUN   TestRequest_rejects_bad_amount_payee_expiry_and_memo
+--- PASS: TestRequest_rejects_bad_amount_payee_expiry_and_memo (0.00s)
+--- GAS:  930481
+=== RUN   TestRequest_bounds_and_unicode_are_preserved
+--- PASS: TestRequest_bounds_and_unicode_are_preserved (0.01s)
+--- GAS:  6245472
+ok      ./gno/p/imara/payments 	5.63s
+=== RUN   TestCheckout_imported_kit_settles_real_GRC20_and_records_receipt
+--- PASS: TestCheckout_imported_kit_settles_real_GRC20_and_records_receipt (0.02s)
+--- GAS:  2467465
+=== RUN   TestCheckout_request_cannot_be_paid_twice
+--- PASS: TestCheckout_request_cannot_be_paid_twice (0.00s)
+--- GAS:  2108716
+=== RUN   TestCheckout_failure_leaves_request_open_and_balances_unchanged
+--- PASS: TestCheckout_failure_leaves_request_open_and_balances_unchanged (0.00s)
+--- GAS:  2398799
+=== RUN   TestCancel_only_owner_can_cancel_and_cancelled_request_cannot_charge
+--- PASS: TestCancel_only_owner_can_cancel_and_cancelled_request_cannot_charge (0.00s)
+--- GAS:  1742496
+=== RUN   TestCreateRequest_only_owner_can_set_amount_memo_expiry_and_payee
+--- PASS: TestCreateRequest_only_owner_can_set_amount_memo_expiry_and_payee (0.00s)
+--- GAS:  1234009
+=== RUN   TestCheckout_expires_at_exact_height_without_charging
+--- PASS: TestCheckout_expires_at_exact_height_without_charging (0.00s)
+--- GAS:  1601736
+=== RUN   TestCheckout_missing_ID_and_payer_impersonation_are_refused
+--- PASS: TestCheckout_missing_ID_and_payer_impersonation_are_refused (0.00s)
+--- GAS:  1621186
+=== RUN   TestTipjar_native_send_refused_on_every_entry_point
+--- PASS: TestTipjar_native_send_refused_on_every_entry_point (0.00s)
+--- GAS:  1415473
+=== RUN   TestCreateRequest_bounds_do_not_consume_IDs
+--- PASS: TestCreateRequest_bounds_do_not_consume_IDs (0.00s)
+--- GAS:  1083026
+=== RUN   TestRender_bounded_paging_escape_and_checkout_links
+--- PASS: TestRender_bounded_paging_escape_and_checkout_links (0.14s)
+--- GAS:  83762865
+=== RUN   TestCheckout_seeded_sequence_preserves_payment_invariants
+--- PASS: TestCheckout_seeded_sequence_preserves_payment_invariants (2.06s)
+--- GAS:  603930849
+ok      ./gno/r/imara/tipjar 	8.44s
