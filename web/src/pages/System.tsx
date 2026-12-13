@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { config, realmLink } from "../config";
 import { parseTroves, reading, render, type Reading } from "../chain";
@@ -13,13 +13,15 @@ import {
 } from "../components";
 import type { PageProps } from "./types";
 
-export function System({ state, instance, address, busy, submit }: PageProps) {
+export function System({ state, instance, address, busy, submit, canSubmit }: PageProps) {
   const [offset, setOffset] = useState(0);
+  const previousPages = useRef(new Map<string, Trove[]>());
   const [page, setPage] = useState<{ key: string; reading: Reading<Trove[]> }>({
     key: "",
     reading: { data: null, error: null },
   });
   const pageKey = instance + ":" + offset + ":" + state.system.data?.height;
+  const pageScope = config.chainId + ":" + instance + ":" + offset;
   useEffect(() => {
     if (offset === 0) return;
     const controller = new AbortController();
@@ -28,17 +30,25 @@ export function System({ state, instance, address, busy, submit }: PageProps) {
         await render(instance, "troves/" + offset, controller.signal),
       ),
     ).then((result) => {
-      if (!controller.signal.aborted)
+      if (!controller.signal.aborted) {
+        if (result.data) {
+          previousPages.current.set(pageScope, result.data);
+          if (previousPages.current.size > 10) previousPages.current.delete(previousPages.current.keys().next().value!);
+        }
         setPage({ key: pageKey, reading: result });
+      }
     });
     return () => controller.abort();
-  }, [instance, offset, pageKey]);
-  const list =
+  }, [instance, offset, pageKey, pageScope]);
+  const currentList =
     offset === 0
       ? state.troves
       : page.key === pageKey
         ? page.reading
         : { data: null, error: null };
+  const previousList = offset > 0 ? previousPages.current.get(pageScope) : null;
+  const staleList = !currentList.data && !!previousList;
+  const list = staleList ? { data: previousList!, error: null } : currentList;
   const s = state.system.data,
     p = state.params.data,
     o = state.oracle.data;
@@ -63,6 +73,7 @@ export function System({ state, instance, address, busy, submit }: PageProps) {
         <Outside href={realmLink(instance)}>Explore the realm</Outside>
       </div>
       {state.system.error && <Message error>{state.system.error}</Message>}
+      {staleList && <p className="fine-print" role="status">Refreshing this trove list. Showing the last successful page.</p>}
       <div className="metrics-grid">
         <Stat
           label="GNOT / USD"
@@ -211,8 +222,8 @@ export function System({ state, instance, address, busy, submit }: PageProps) {
               </thead>
               <tbody>
                 {list.data.map((t) => {
-                  const icr = s?.available
-                    ? attempt(() => ratio(t.collateral, t.debt, s.price))
+                  const icr = o?.available
+                    ? attempt(() => ratio(t.collateral, t.debt, o.price))
                     : null;
                   const unsafe = icr !== null && p && icr < p.mcr;
                   return (
@@ -234,7 +245,7 @@ export function System({ state, instance, address, busy, submit }: PageProps) {
                         {unsafe ? (
                           <button
                             className="text-button"
-                            disabled={!address || busy}
+                            disabled={!address || busy || staleList || (canSubmit && !canSubmit("Liquidate"))}
                             onClick={() => void submit("Liquidate", [t.owner])}
                           >
                             Liquidate

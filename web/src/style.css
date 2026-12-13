@@ -797,6 +797,19 @@ a:has(> svg) {
   margin-top: 17px;
   color: #8c6c42;
 }
+.refreshing-note {
+  margin: 17px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #eef2e9;
+  color: var(--forest);
+  overflow-wrap: anywhere;
+}
+.refreshing-note strong { font-size: 13px; }
+.refreshing-note p { font-size: 12px; line-height: 1.7; margin: 6px 0; }
+.refreshing-note button { margin-top: 8px; }
+.rpc-source { margin: 8px 0; }
 .frozen-banner > svg {
   flex-shrink: 0;
   margin-top: 3px;

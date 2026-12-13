@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-13T00:47:42.309208+00:00",
+  "endpoint": "https://gnoland-testnet-rpc.itrocket.net",
+  "response": {
+    "jsonrpc": "2.0",
+    "id": "",
+    "result": {
+      "node_info": {
+        "version_set": [
+          {
+            "Name": "abci",
+            "Version": "v1.0.0-rc.0",
+            "Optional": false
+          },
+          {
+            "Name": "app",
+            "Version": "",
+            "Optional": false
+          },
+          {
+            "Name": "bft",
+            "Version": "v1.0.0-rc.0",
+            "Optional": false
+          },
+          {
+            "Name": "blockchain",
+            "Version": "v1.0.0-rc.0",
+            "Optional": false
+          },
+          {
+            "Name": "p2p",
+            "Version": "v1.0.0-rc.0",
+            "Optional": false
+          }
+        ],
+        "net_address": "g17537c8pzk3y4gtam8jvk4tf8jcavy80n2zax5w@65.109.30.26:54656",
+        "network": "onyx-1",
+        "software": "",
+        "version": "v1.0.0-rc.0",
+        "channels": "QCAhIiMwUA==",
+        "moniker": "test",
+        "other": {
+          "tx_index": "off",
+          "rpc_address": "tcp://0.0.0.0:54657"
+        }
+      },
+      "sync_info": {
+        "latest_block_hash": "kPasDUActRrOZnlu14Yos28qv5t4raXaKEAQYEJu+qY=",
+        "latest_app_hash": "TtzEmlZ4qcb9/1wnOrkeyMLG7Nm3MUFiLT9St5j0k5Y=",
+        "latest_block_height": "1818611",
+        "latest_block_time": "2026-12-13T00:47:43.808399934Z",
+        "catching_up": false
+      },
+      "validator_info": {
+        "address": "g130devv07fhk7zghv9shyd4fsf8z6r7qmz0jse0",
+        "pub_key": {
+          "@type": "/tm.PubKeyEd25519",
+          "value": "/0YBZzs29gni/6DU1DjkVUvw7oqLBR5YAeNsgZAXV74="
+        },
+        "voting_power": "0"
+      },
+      "build_version": "v1.8.0"
+    }
+  },
+  "network": "onyx-1",
+  "syncing": false,
+  "height": "1818611",
+  "block_time": "2026-12-13T00:47:43.808399934Z"
+}

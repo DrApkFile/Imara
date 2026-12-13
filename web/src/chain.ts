@@ -1,10 +1,10 @@
-import { config, positionURL, readRpcURL, type Instance } from "./config";
+import { config, positionURL, readRpcURLs, type Instance } from "./config";
 import { mainnetAttesters } from "./networks";
 import type { Params, Trove } from "./math";
 import { hashHex } from "./hash";
 import { indexedHeight, indexedTransaction } from "./indexer";
 export { hashHex } from "./hash";
-export type Reading<T> = { data: T | null; error: string | null };
+export type Reading<T> = { data: T | null; error: string | null; fromCache?: boolean };
 export const emptyReading = <T>(): Reading<T> => ({ data: null, error: null });
 export function errorText(e: unknown) {
   if (
@@ -27,6 +27,48 @@ export async function reading<T>(fn: () => Promise<T>): Promise<Reading<T>> {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type RpcResult = any;
 const requests = new WeakMap<AbortSignal, Map<string, Promise<RpcResult>>>();
+const preferredEndpoints = new Map<string, number>();
+const readSources = new Map<string, string>();
+const usedBackups = new Set<string>();
+const backupChecks = new Map<string, Promise<void>>();
+const verifiedBackups = new Map<string, { at: number; blockAt: number }>();
+export const readSource = () => readSources.get(config.chainId) ?? config.label + " RPC";
+export const backupReadUsed = () => usedBackups.has(config.chainId);
+function untilAbort<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return promise;
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(signal.reason);
+    signal.addEventListener("abort", abort, { once: true });
+    promise.then(value => { signal.removeEventListener("abort", abort); resolve(value); },
+      error => { signal.removeEventListener("abort", abort); reject(error); });
+    if (signal.aborted) abort();
+  });
+}
+async function verifyBackup(url: URL, chainId: string) {
+  const statusURL = new URL(url);
+  statusURL.pathname = statusURL.pathname.replace(/\/[^/]+$/, "/status");
+  statusURL.search = "";
+  const key = chainId + ":" + statusURL.href;
+  const verified = verifiedBackups.get(key);
+  if (verified && Date.now() - verified.at < 30000 && Date.now() - verified.blockAt <= 120000) return;
+  const existing = backupChecks.get(key);
+  if (existing) return existing;
+  const check = (async () => {
+    const response = await fetch(statusURL, { cache: "no-store", signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw Error("Secondary Onyx RPC returned HTTP " + response.status);
+    const raw = await response.json();
+    if (raw.error) throw Error("Secondary Onyx RPC status unavailable");
+    validateNodeStatus(raw.result);
+    const sync = raw.result.sync_info;
+    const blockAt = Date.parse(sync.latest_block_time);
+    if (!Number.isFinite(blockAt) || Date.now() - blockAt > 120000 || blockAt - Date.now() > 30000 ||
+        !/^\d+$/.test(String(sync.latest_block_height)) || BigInt(sync.latest_block_height) <= 0n)
+      throw Error("Secondary Onyx RPC has a stale or invalid block header");
+    verifiedBackups.set(key, { at: Date.now(), blockAt });
+  })();
+  backupChecks.set(key, check);
+  try { await check; } finally { backupChecks.delete(key); }
+}
 let activeReads = 0;
 const waitingReads: (() => void)[] = [];
 function readSlot(signal?: AbortSignal): Promise<() => void> {
@@ -57,21 +99,27 @@ export function rpc(
   params: Record<string, string> = {},
   signal?: AbortSignal,
 ): Promise<RpcResult> {
-  const url = readRpcURL(method);
-  Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+  const urls = readRpcURLs(method);
+  for (const url of urls) Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+  const network = config.chainId;
   let scope = signal ? requests.get(signal) : undefined;
   if (signal && !scope) {
     scope = new Map();
     requests.set(signal, scope);
   }
-  const existing = scope?.get(url.href);
+  const existing = scope?.get(urls[0].href);
   if (existing) return existing;
   const request = (async () => {
     const release = await readSlot(signal);
+    const first = Math.min(preferredEndpoints.get(network) ?? 0, urls.length - 1);
     try {
       for (let attempt = 0; ; attempt++) {
         signal?.throwIfAborted();
         try {
+          const index = (first + attempt) % urls.length;
+          const url = urls[index];
+          if (index > 0) await untilAbort(verifyBackup(url, network), signal);
+          signal?.throwIfAborted();
           const timeout = AbortSignal.timeout(15000);
           const res = await fetch(url, {
             signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
@@ -83,6 +131,10 @@ export function rpc(
             throw Error(
               raw.error.message + (raw.error.data ? ": " + raw.error.data : ""),
             );
+          if (!raw.result || typeof raw.result !== "object") throw Error("RPC returned no result");
+          preferredEndpoints.set(network, index);
+          if (index > 0) usedBackups.add(network);
+          readSources.set(network, index > 0 ? "ITRocket Onyx RPC" : config.label + " RPC");
           return raw.result;
         } catch (error) {
           if (signal?.aborted || attempt === 2) throw error;
@@ -107,8 +159,8 @@ export function rpc(
       release();
     }
   })();
-  scope?.set(url.href, request);
-  void request.catch(() => scope?.delete(url.href));
+  scope?.set(urls[0].href, request);
+  void request.catch(() => scope?.delete(urls[0].href));
   return request;
 }
 export async function query(path: string, data: string, signal?: AbortSignal) {

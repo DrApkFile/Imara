@@ -30,6 +30,7 @@ import {
 } from "./wallet";
 import { clearDraft, initialInstance, instanceKey, store } from "./persistence";
 import { useChain } from "./useChain";
+import { freshForAction, snapshotFields } from "./snapshotCache";
 import { WalletButton } from "./WalletButton";
 import { ChainNotice, chainStatus } from "./ChainNotice";
 import { StartHere } from "./StartHere";
@@ -111,7 +112,7 @@ export default function App() {
   }, []);
   const submit = useCallback(
     async (fn: Action, args: string[] = [], send = 0n) => {
-      if (!address || busy) return;
+      if (!address || busy || !freshForAction(state, fn)) return;
       const selected = instance, formPage = page;
       const account = state.account.data, params = state.params.data;
       const needed = account?.neededToClose ?? (account?.debt != null && params
@@ -157,7 +158,7 @@ export default function App() {
         } else update({ state: "unconfirmed", message: "Confirmation is unavailable: " + lastError + ". Check this hash before retrying." });
       } catch (error) { update({ state: "failed", message: errorText(error) }); }
       finally { setRevision((value) => value + 1); setBusy(false); }
-    }, [address, busy, instance, page, state.account.data, state.params.data],
+    }, [address, busy, instance, page, state],
   );
   const changePage = (p: Page) => {
     if (p !== page)
@@ -166,15 +167,17 @@ export default function App() {
     setMenu(false);
   };
   const props: PageProps = {
-    state,
+    state: { ...state.display, loading: state.loading && state.reused.length === 0 },
     address,
     instance,
     busy,
+    canSubmit: action => freshForAction(state, action),
     submit,
     connect: doConnect,
     changeInstance: setInstance,
   };
   const s = state.oracle.data;
+  const displayedPrice = state.display.oracle.data;
   const health = chainStatus(state.oracle);
   const formKey = instance + ":" + (formVersions[instance + ":" + page] ?? 0);
   return (
@@ -281,7 +284,7 @@ export default function App() {
               key={address}
               address={address}
               busy={busy}
-              account={state.account}
+              account={state.display.account}
               connect={doConnect}
               disconnect={() => {
                 walletEpoch.current++;
@@ -299,23 +302,22 @@ export default function App() {
                 className={"health-dot " + (s?.available ? "available" : "")}
               />
               {instance === "demo" ? "DemoFeed" : config.network === "mainnet" ? "Imara oracle" : "Clarion"}{" "}
-              {health === "loading"
-                ? "· reading chain…"
-                : health === "unreachable"
-                  ? "· connection unavailable"
+              {health === "loading" || health === "unreachable"
+                ? state.cached.oracle.data ? "· refreshing" : "· reading chain…"
                   : s?.available
                     ? "· price available"
                     : "· price unavailable"}
             </span>
             <button
               className="text-button refresh"
-              disabled={state.loading || busy}
+              disabled={busy}
               onClick={() => setRevision((v) => v + 1)}
             >
               <RefreshCw size={14} className={state.loading ? "spin" : ""} />
               Refresh
             </button>
           </div>
+          {state.usedBackup && <p className="fine-print rpc-source">Onyx fallback used: ITRocket RPC.</p>}
           {instance === "demo" && (
             <div className="demo-banner">
               <strong>DEMO</strong>
@@ -330,6 +332,10 @@ export default function App() {
             sourceLabel={instance === "demo" ? "DemoFeed" : "GNOT/USD"}
             system={state.oracle}
             cached={state.cached?.oracle.data}
+            refreshing={state.loading || state.reused.length > 0}
+            updatedAt={state.updatedAt}
+            details={snapshotFields.flatMap(field => state[field].error ? [field + ": " + state[field].error] : [])
+              .concat(Object.entries(state.account.data?.errors ?? {}).map(([field, error]) => field + ": " + error))}
             retry={() => setRevision((value) => value + 1)}
           />
           {walletError && <Message error>{walletError}</Message>}
@@ -360,7 +366,7 @@ export default function App() {
               · {instance === "demo" ? "DEMO3" : "LIVE V2"}
               <br />
               <small>
-                {s?.available ? "GNOT $" + fmt(s.price, 8, 8) : "Price —"} ·
+                {displayedPrice?.available ? (s ? "GNOT $" : "Last GNOT $") + fmt(displayedPrice.price, 8, 8) : "Price —"} ·
                 {config.network === "mainnet" ? "Mainnet. Unaudited." : "Testnet only. Unaudited."}
               </small>
             </span>

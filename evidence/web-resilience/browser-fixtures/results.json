@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-13T01:02:39.566Z",
+  "base": "http://127.0.0.1:4173",
+  "checks": [],
+  "errors": [],
+  "failure": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('100 GNOT', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('100 GNOT', { exact: true }) resolved to 3 elements:\n    1) <strong>…</strong> aka getByText('100 GNOT').first()\n    2) <strong>100 GNOT</strong> aka getByText('GNOT').nth(3)\n    3) <strong>100 GNOT</strong> aka getByText('GNOT').nth(4)\n\nCall log:\n  - Expect \"toBeVisible\" getByText('100 GNOT', { exact: true }) with timeout 5000ms\n  - waiting for getByText('100 GNOT', { exact: true })\n",
+  "primaryRequests": 8,
+  "backupRequests": 0,
+  "backupQueries": 0,
+  "signing": 0,
+  "realBroadcasts": 0,
+  "fixtures": "All RPC/account/wallet responses are isolated fixtures, not chain evidence"
+}

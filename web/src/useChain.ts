@@ -3,11 +3,12 @@ import {
   account,
   oracle,
   freshness,
-  emptyReading,
   parameters,
   parseTroves,
   reading,
   render,
+  readSource,
+  backupReadUsed,
   savings,
   system,
   type Account,
@@ -17,7 +18,8 @@ import {
   type Savings,
   type System,
 } from "./chain";
-import type { Instance } from "./config";
+import { config, type Instance } from "./config";
+import { emptySnapshot, loadSnapshot, rememberReading, saveSnapshot, snapshotView } from "./snapshotCache";
 import type { Params, Trove } from "./math";
 export type Snapshot = {
   oracle: Reading<Oracle>;
@@ -28,28 +30,21 @@ export type Snapshot = {
   savings: Reading<Savings>;
   account: Reading<Account>;
 };
-const blank = (): Snapshot => ({
-  oracle: emptyReading(),
-  system: emptyReading(),
-  freshness: emptyReading(),
-  params: emptyReading(),
-  troves: emptyReading(),
-  savings: emptyReading(),
-  account: emptyReading(),
-});
+const blank = emptySnapshot;
 export function useChain(
   instance: Instance,
   address: string | null,
   revision: number,
 ) {
-  const cache = useRef(new Map<string, Snapshot>());
-  const scope = instance + ":" + address;
+  const cache = useRef(new Map<string, ReturnType<typeof loadSnapshot>>());
+  const scope = config.chainId + ":" + instance + ":" + address;
+  if (!cache.current.has(scope)) cache.current.set(scope, loadSnapshot(instance, address));
   const [state, setState] = useState<{
     key: string;
     value: Snapshot;
     loading: boolean;
   }>({ key: "", value: blank(), loading: true });
-  const key = instance + ":" + address + ":" + revision;
+  const key = scope + ":" + revision;
   useEffect(() => {
     const controller = new AbortController();
     const signal = controller.signal;
@@ -62,6 +57,8 @@ export function useChain(
           ? account(instance, address, signal, (data) => {
               if (signal.aborted) return;
               value.account = { data, error: null };
+              rememberReading(cache.current.get(scope)!, "account", value.account);
+              saveSnapshot(instance, address, cache.current.get(scope)!);
               setState({ key, value: { ...value }, loading: true });
             })
           : Promise.resolve(null),
@@ -79,13 +76,8 @@ export function useChain(
       if (signal.aborted) return;
       Object.assign(value, { [name]: result });
       pending--;
-      if (
-        pending === 0 &&
-        value.oracle.data &&
-        value.params.data &&
-        !value.oracle.error
-      )
-        cache.current.set(scope, { ...value });
+      rememberReading(cache.current.get(scope)!, name, result as Snapshot[K]);
+      saveSnapshot(instance, address, cache.current.get(scope)!);
       setState({ key, value: { ...value }, loading: pending > 0 });
     };
     for (const name of Object.keys(jobs) as (keyof Snapshot)[]) {
@@ -98,5 +90,8 @@ export function useChain(
     state.key === key
       ? { ...state.value, loading: state.loading }
       : { ...blank(), loading: true };
-  return { ...current, cached: cache.current.get(scope) ?? null };
+  const saved = cache.current.get(scope)!;
+  const view = snapshotView(current, saved);
+  return { ...current, cached: saved.value, display: view.value, reused: view.reused,
+    updatedAt: saved.updated.oracle, readSource: readSource(), usedBackup: backupReadUsed() };
 }

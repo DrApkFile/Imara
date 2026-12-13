@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Borrow } from "../src/pages/Borrow";
 import { Earn } from "../src/pages/Earn";
+import { System } from "../src/pages/System";
 import type { PageProps } from "../src/pages/types";
 import { config } from "../src/config";
 
@@ -78,6 +79,14 @@ function fixture(): PageProps {
   };
 }
 describe("R7 judge-facing states", () => {
+  it("uses the current oracle rather than cached system totals to classify a liquidation", () => {
+    const props = fixture();
+    props.state.system.data!.price = 100000000n;
+    Object.defineProperty(props.state, "oracle", { value: { error: null,
+      data: { ...props.state.system.data!, price: 50000000n, height: "2" } } });
+    props.state.troves = { error: null, data: [{ owner: config.deployer, collateral: 4000000n, debt: 2510000n }] };
+    expect(renderToStaticMarkup(<System {...props} />)).toContain("Liquidate</button>");
+  });
   it.each([
     [7500000n, true, "live", false], // Exactly 50 GNOT.
     [7499999n, true, "live", true],

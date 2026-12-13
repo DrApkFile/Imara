@@ -1,0 +1,172 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toBeEnabled() failed
+
+Locator: getByRole('button', { name: 'Open trove', exact: true })
+Expected: enabled
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeEnabled" getByRole('button', { name: 'Open trove', exact: true }) with timeout 5000ms
+  - waiting for getByRole('button', { name: 'Open trove', exact: true })
+
+    at captureRawStack (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright-core/lib/coreBundle.js:9551:17)
+    at callMatcherAsStep (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright/lib/matchers/expect.js:13342:57)
+    at Object.toBeEnabled (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright/lib/matchers/expect.js:13334:23)
+    at /home/kingghidorah/Documents/projects/bounties/imara/web/tests/resilience-browser.mjs:90:79 {
+  matcherResult: {
+    message: 'expect(locator).toBeEnabled() failed\n' +
+      '\n' +
+      "Locator: getByRole('button', { name: 'Open trove', exact: true })\n" +
+      'Expected: enabled\n' +
+      'Timeout: 5000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toBeEnabled" getByRole('button', { name: 'Open trove', exact: true }) with timeout 5000ms\n` +
+      "  - waiting for getByRole('button', { name: 'Open trove', exact: true })\n",
+    pass: false,
+    actual: undefined,
+    name: 'toBeEnabled',
+    expected: 'enabled',
+    log: [
+      `  - Expect "toBeEnabled" getByRole('button', { name: 'Open trove', exact: true }) with timeout 5000ms`,
+      "  - waiting for getByRole('button', { name: 'Open trove', exact: true })"
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- link "Skip to content":\n' +
+      '  - /url: "#main"\n' +
+      '- complementary:\n' +
+      '  - link "Imara home":\n' +
+      '    - /url: /borrow?instance=demo\n' +
+      '    - text: imara.\n' +
+      '  - text: A STEADIER PLACE\n' +
+      '  - navigation "Main navigation":\n' +
+      '    - link "Borrow":\n' +
+      '      - /url: /borrow?instance=demo\n' +
+      '      - img\n' +
+      '      - text: Borrow\n' +
+      '    - link "Earn":\n' +
+      '      - /url: /earn?instance=demo\n' +
+      '      - img\n' +
+      '      - text: Earn\n' +
+      '    - link "Redeem":\n' +
+      '      - /url: /redeem?instance=demo\n' +
+      '      - img\n' +
+      '      - text: Redeem\n' +
+      '    - link "System":\n' +
+      '      - /url: /system?instance=demo\n' +
+      '      - img\n' +
+      '      - text: System\n' +
+      '  - img\n' +
+      '  - heading "Built to hold steady." [level=3]\n' +
+      '  - paragraph: Open source. Immutable rules. Always yours to explore.\n' +
+      '  - link "View on-chain":\n' +
+      '    - /url: https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3\n' +
+      '    - img\n' +
+      '    - text: View on-chain\n' +
+      '    - img\n' +
+      '  - link "About Imara":\n' +
+      '    - /url: https://github.com/DrApkFile/Imara\n' +
+      '    - img\n' +
+      '    - text: About Imara\n' +
+      '    - img\n' +
+      '  - text: ONYX TESTNET · UNAUDITED\n' +
+      '- banner:\n' +
+      '  - strong: Borrow\n' +
+      '  - button "Live"\n' +
+      '  - button "Demo" [pressed]\n' +
+      '  - text: Onyx testnet\n' +
+      '  - button "Connect Adena":\n' +
+      '    - img\n' +
+      '    - text: Connect Adena\n' +
+      '- main:\n' +
+      '  - text: DemoFeed · price available\n' +
+      '  - button "Refresh":\n' +
+      '    - img\n' +
+      '    - text: Refresh\n' +
+      '  - strong: DEMO\n' +
+      '  - text: Separate test instance · Deployer-set price · These prices are for demonstrations.\n' +
+      '  - alert:\n' +
+      '    - img\n' +
+      '    - text: Adena refused the request\n' +
+      '  - region "Start here":\n' +
+      '    - strong: Start here\n' +
+      '    - button "Dismiss Start here":\n' +
+      '      - img\n' +
+      '    - list:\n' +
+      '      - listitem:\n' +
+      '        - link "Get test GNOT":\n' +
+      '          - /url: https://faucet.gno.land\n' +
+      '      - listitem:\n' +
+      '        - link "Open a trove":\n' +
+      '          - /url: /borrow?instance=demo#trove\n' +
+      '      - listitem:\n' +
+      '        - link "Deposit IMD to the Stability Pool":\n' +
+      '          - /url: /earn?instance=demo#stability-pool\n' +
+      '      - listitem:\n' +
+      '        - link "Earn in Savings":\n' +
+      '          - /url: /earn?instance=demo#savings\n' +
+      '  - text: YOUR ASSETS, MORE POSSIBILITY\n' +
+      '  - paragraph: Lock GNOT, mint IMD — a dollar-pegged stablecoin on Gno.land.\n' +
+      '  - heading "Keep your GNOT. Find your balance." [level=1]:\n' +
+      '    - text: Keep your GNOT.\n' +
+      '    - emphasis: Find your balance.\n' +
+      '  - paragraph: Borrow IMD against your collateral, with clear rules and room to move at your own pace.\n' +
+      '  - text: OPEN A TROVE\n' +
+      '  - heading "Make room for more" [level=2]\n' +
+      '  - status: Connect Adena to see your balances and manage your position.\n' +
+      '  - text: Your collateral\n' +
+      '  - textbox "Your collateral GNOT":\n' +
+      '    - /placeholder: "0.00"\n' +
+      '    - text: "6"\n' +
+      '  - text: GNOT\n' +
+      '  - img\n' +
+      '  - text: You borrow\n' +
+      '  - textbox "You borrow IMD":\n' +
+      '    - /placeholder: "0.00"\n' +
+      '    - text: "3"\n' +
+      '  - text: IMD Collateral ratio\n' +
+      '  - strong: 170.69%\n' +
+      '  - meter "Collateral ratio"\n' +
+      '  - text: 0% 150% minimum 300%+ One-time borrowing fee\n' +
+      '  - strong: 0.015 IMD\n' +
+      '  - text: Liquidation below\n' +
+      '  - strong: 0.87875 USD / GNOT\n' +
+      '  - text: Total debt after action\n' +
+      '  - strong: 3.515 IMD\n' +
+      '  - text: Refundable liquidation reserve\n' +
+      '  - strong: 0.5 IMD\n' +
+      '  - button "Connect Adena"\n' +
+      '  - paragraph: Collateral stays in the realm. Adena shows gas and storage costs before you sign. Leave GNOT for transaction costs.\n' +
+      '  - text: AT A GLANCE\n' +
+      '  - heading "A clear view of your position" [level=2]\n' +
+      '  - img\n' +
+      '  - text: Your position, on your terms Locked collateral\n' +
+      '  - strong: — GNOT\n' +
+      '  - text: Current collateral ratio\n' +
+      '  - strong: —\n' +
+      '  - text: IMD needed to close\n' +
+      '  - strong: — IMD\n' +
+      '  - text: Your IMD balance\n' +
+      '  - strong: — IMD\n' +
+      '  - text: Shortfall to close\n' +
+      '  - strong: — IMD\n' +
+      '  - text: Available GNOT\n' +
+      '  - strong: — GNOT\n' +
+      '  - img\n' +
+      '  - heading "Start small. Stay in control." [level=3]\n' +
+      '  - paragraph: Get test GNOT from the faucet. The smallest permitted trove currently needs 3.75 GNOT collateral, plus transaction costs.\n' +
+      '  - link "Get test GNOT":\n' +
+      '    - /url: https://faucet.gno.land\n' +
+      '    - text: Get test GNOT\n' +
+      '    - img\n' +
+      '  - paragraph: The minimum includes borrowing fee and reserve at the chain price. Keep a buffer above 150%.\n' +
+      '  - text: i. A little more certainty. A little more possibility. Observed block 1100 · DEMO3 GNOT $1 ·Testnet only. Unaudited.'
+  }
+}
+
+Node.js v24.19.0

@@ -57,7 +57,7 @@ export function Borrow(props: PageProps) {
   const c = units(coll),
     b = units(borrow),
     n = units(adjust);
-  const frozen = s?.available === false;
+  const frozen = s?.available === false && !state.oracle.fromCache;
   const risky = action === "Borrow" || action === "WithdrawColl";
   const preview = attempt(() => {
     if (!p) return null;
@@ -154,6 +154,8 @@ export function Borrow(props: PageProps) {
   }, [expensiveLive, s?.height]);
   let reason: string | null = !address
     ? "Connect Adena to continue"
+    : props.canSubmit && !props.canSubmit(open ? action : "OpenTrove")
+      ? frozen && (!open || risky) ? "Frozen: price unavailable" : "Refreshing the reads needed for this action…"
     : !p
       ? "Parameters unavailable — retry the chain read"
       : a?.native == null
@@ -404,7 +406,7 @@ export function Borrow(props: PageProps) {
             {a?.surplus != null && a.surplus > 0n && (
               <button
                 className="secondary full"
-                disabled={busy}
+                disabled={busy || (props.canSubmit && !props.canSubmit("ClaimSurplus"))}
                 onClick={() => void submit("ClaimSurplus")}
               >
                 Claim {fmt(a.surplus)} GNOT surplus

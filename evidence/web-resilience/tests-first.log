@@ -1,0 +1,34 @@
+
+> imara-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /home/kingghidorah/Documents/projects/bounties/imara/web
+
+ ❯ tests/connection.test.tsx (16 tests | 1 failed) 182ms
+   × distinguishes a timeout from frozen and marks cached values as historical 94ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/connection.test.tsx > distinguishes a timeout from frozen and marks cached values as historical
+AssertionError: expected '<div class="refreshing-note" role="st…' to contain 'Can&#x27;t reach Onyx right now'
+
+Expected: "Can&#x27;t reach Onyx right now"
+Received: "<div class="refreshing-note" role="status"><div><strong>Refreshing Onyx data…</strong><p>Last successful snapshot · block 123: Historical price: $1. Showing saved values while refreshing. Actions require fresh reads.</p><details class="fine-print"><summary>Connection details</summary>The operation timed out.</details><button class="secondary">Retry</button></div></div>"
+
+ ❯ tests/connection.test.tsx:42:16
+     40|     <ChainNotice system={system} cached={snapshot} retry={() => {}} />,
+     41|   );
+     42|   expect(html).toContain("Can&#x27;t reach Onyx right now");
+       |                ^
+     43|   expect(html).toContain("block 123");
+     44|   expect(html).not.toContain("Frozen:");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 192 passed (193)
+   Start at  01:56:11
+   Duration  6.00s (transform 2.68s, setup 0ms, import 4.66s, tests 3.30s, environment 4ms)
+

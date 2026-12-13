@@ -21,6 +21,7 @@ export function Redeem({
   submit,
   connect,
   instance,
+  canSubmit,
 }: PageProps) {
   const [draft, setDraft] = useDraft("redeem", instance, { amount: "" });
   const amount = draft.amount;
@@ -39,6 +40,7 @@ export function Redeem({
     problem = errorText(e);
   }
   const valid =
+    (!canSubmit || canSubmit("Redeem")) &&
     !!preview &&
     preview.actual > 0n &&
     a?.balance != null &&

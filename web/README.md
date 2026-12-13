@@ -26,12 +26,14 @@ address on `onyx-1` is required; a locked, missing, changed or revoked wallet
 clears the remembered connection without a popup or error. Disconnect clears it.
 
 New wallets normally have no trove and zero IMD, SP and sIMD balances. Each field
-updates independently; a failed field stays `—` with the exact read in a small
-Details line. Oracle health is independent of aggregate dashboard totals. Reads
+updates independently; a failed field keeps its last successful value with a
+refreshing note, or stays `—` if no value has been read. Connection details retain
+the exact failed read. Oracle health is independent of aggregate dashboard totals. Reads
 are limited to four in flight, with price, parameters and GNOT balance queued
 first. A read retains its slot across retries, and the automatic refresh timer
 waits for the current snapshot to settle. Browser reads use uncached same-origin
-`/rpc/status` and `/rpc/abci_query` rewrites to the canonical Onyx RPC;
+`/rpc/status` and `/rpc/abci_query` rewrites to the canonical Onyx RPC,
+with verified read-only failover through `/rpc-backup/` to ITRocket's Onyx node;
 Adena signing keeps the canonical network URL. The rewrites expose no broadcast
 endpoint and hold no credentials. Optional SP, savings and IMD reads do not disable Open. A missing price,
 parameter or native balance is identified explicitly. After transaction inclusion,
@@ -117,11 +119,13 @@ changes are verified immediately before every write; reconnect to display a chan
 wallet account. The app never signs automatically or stores keys.
 
 Fresh oracle data is required for opening, borrowing, withdrawing collateral,
-liquidation and redemption. When unavailable, the app says **Frozen: price
+liquidation and redemption. When a verified oracle read is unavailable, the app says **Frozen: price
 unavailable**, explains why and disables these operations. Repay, AddColl, Close,
 SP and Savings work from independent account/parameter reads. A complete RPC outage
-also prevents reading the state needed to validate a transaction; this is shown as
-an error, with unavailable numbers shown as `—`.
+also prevents reading the state needed to validate a transaction. Last successful
+figures remain visible with a refreshing note and their observation block/time;
+those saved figures do not enable transactions. Fields without any saved read
+remain `—`.
 
 Previews use BigInt and preserve each contract rounding step. GNOT/IMD have six
 decimals; USD prices have eight. Fees round up. ICR first floors collateral value,
@@ -134,8 +138,9 @@ to leave GNOT for gas/storage. Actual transaction costs are shown by Adena.
 
 Independent RPC reads can span blocks. The footer identifies an observed block,
 not an atomic snapshot guarantee. Previews are estimates of current state; execution
-rechecks contract conditions. No stored prices or invented returns are substituted
-on failure. Clarion requires a fresh quorum at query time; attestation availability depends
+rechecks contract conditions. Saved prices are historical, never fresh oracle
+results or permission to transact. No prices or returns are invented.
+Clarion requires a fresh quorum at query time; attestation availability depends
 on the operating schedule described in the repository README.
 
 API formats checked against [Adena transaction docs](https://docs.adena.app/integrations/transactions/sign-and-send-a-transaction)
@@ -201,10 +206,38 @@ reads (and Demo's duplicate oracle read). Independent reading results appear as
 they finish, so optional freshness details do not hold back the status display.
 
 A successful oracle read reporting `available=false` is Frozen. An incomplete or
-failed system read is a connection/read failure with Retry, never a claimed
-protocol pause. The last complete successful snapshot is cached in memory per
-instance and connected address, and shown with its block height during a failure.
-Cached prices are explicitly historical and never drive transaction previews.
+failed read shows a neutral refreshing note with Retry and expandable details,
+never a claimed protocol pause. Each successful reading is saved independently,
+including partial snapshots; blocked storage falls back to this visit's memory.
+Saved values survive reloads, are scoped by chain, immutable realm, instance
+and connected address, and show the last price's block/time. Public protocol
+values can be shared across addresses; cached wallet balances cannot.
+Malformed, mismatched, future-dated and more-than-seven-day-old saved entries
+are ignored. Cached data may appear in estimates while refreshing; each action
+requires its own fresh reads. An optional totals/savings failure does not block
+OpenTrove when price, parameters and native balance are fresh.
+
+Onyx reads fail over to [ITRocket's public Gno testnet RPC](https://itrocket.net/services/testnet/gnoland/)
+through fixed same-origin `/rpc-backup/{status,abci_query,tx}` routes. Live
+probes confirmed synced `onyx-1` and actual Demo realm reads. A secondary-node
+identity check requires that exact chain, an explicit synced flag and a recent
+block before accepting data; it is shared across concurrent reads and renewed
+after 30 seconds. Successful failover prefers that node for following reads.
+The UI identifies ITRocket after failover. A read gets at most three total
+attempts across the two endpoints, with 15-second timeouts and 300/600 ms backoff;
+the shared secondary identity check has its own 15-second timeout.
+Neither proxy exposes a broadcast route;
+Adena retains its canonical signing URL. Mainnet never uses the Onyx fallback.
+
+The official [latest testnet RPC](https://docs.gno.land/resources/gnoland-networks/)
+is an alias, not an independent provider. Provider availability is measured,
+not guaranteed. Probe results and failed attempts remain in
+`evidence/web-resilience/`.
+
+`node tests/resilience-browser.mjs` exercises outage/failover/reload recovery,
+instance isolation, true frozen mode and stale-action guards with isolated
+fixtures. Set `IMARA_BROWSER=firefox` or `webkit` for another engine. Its wallet
+fixture refuses signing; its screenshots are explicitly fixture evidence.
 
 `node tests/connection-browser.mjs` tests missing/delayed wallet injection, all
 three price/connection states, retry recovery and cached block labels. Set

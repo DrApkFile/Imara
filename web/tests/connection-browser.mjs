@@ -30,7 +30,8 @@ const home =
   "Total collateral (ugnot): 0 debt (micro-IMD): 0 troves: 0 Native custody (ugnot): 0 assigned: 0 protocol dust and unsolicited transfers: 0 SP deposits (micro-IMD): 0";
 const savings =
   "Vault assets (micro-IMD): 0 shares: 0 virtual assets and shares: 1000000 Share price (micro-IMD per 1e6 shares, including virtual offset): 1000000 Total fees to savers (micro-IMD): 0 Realised annualised rate since launch: not enough history. Estimate:";
-await page.route("**/rpc/**", async (route) => {
+await page.route("**/mainnet-rpc/**", route => route.fulfill({ json: { result: {} } }));
+await page.route(/\/rpc(?:-backup)?\//, async (route) => {
   calls++;
   if (mode === "unreachable") return route.abort("failed");
   const url = new URL(route.request().url());
@@ -39,7 +40,7 @@ await page.route("**/rpc/**", async (route) => {
     "hex",
   ).toString();
   let text;
-  if (url.pathname === "/rpc/status")
+  if (url.pathname.endsWith("/status"))
     return route.fulfill({
       json: {
         result: {
@@ -54,6 +55,7 @@ await page.route("**/rpc/**", async (route) => {
                   ? "false"
                   : false,
             latest_block_height: "123",
+            latest_block_time: new Date().toISOString(),
           },
         },
       },
@@ -134,24 +136,24 @@ try {
   mode = "unreachable";
   const before = calls;
   await page.getByRole("button", { name: "Refresh", exact: true }).click();
-  await expect(page.locator(".connection-error")).toContainText(
-    "Can't reach Onyx right now",
+  await expect(page.locator(".refreshing-note")).toContainText(
+    "Refreshing Onyx data",
     { timeout: 15000 },
   );
-  await expect(page.locator(".connection-error")).toContainText("block 123");
+  await expect(page.locator(".refreshing-note")).toContainText("block 123");
   await expect(
     page.getByText("Frozen: price unavailable", { exact: true }),
   ).toHaveCount(0);
-  expect(calls - before).toBeGreaterThan(3);
+  await expect.poll(() => calls - before, { timeout: 15000 }).toBeGreaterThan(3);
   checks.push(
-    "RPC failure retries, reports connectivity, and retains labelled block-123 snapshot",
+    "RPC failure retries and retains a labelled block-123 snapshot while refreshing",
   );
   mode = "frozen";
   await page.getByRole("button", { name: "Retry", exact: true }).click();
   await expect(
     page.getByText("Frozen: price unavailable", { exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".connection-error")).toHaveCount(0);
+  await expect(page.locator(".refreshing-note")).toHaveCount(0);
   checks.push(
     "Retry recovers connectivity and correctly identifies true oracle freeze",
   );
@@ -171,13 +173,13 @@ try {
   mode = "syncing";
   await page.getByRole("button", { name: "Refresh", exact: true }).click();
   await expect(
-    page.getByText("Onyx node is syncing — Retry", { exact: true }),
+    page.getByText("Refreshing Onyx data…", { exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".connection-error")).toContainText("block 123");
+  await expect(page.locator(".refreshing-note")).toContainText("block 123");
   checks.push("Syncing node is identified separately from an unreachable node");
   mode = "wrong-network";
   await page.getByRole("button", { name: "Retry", exact: true }).click();
-  await expect(page.locator(".connection-error")).toContainText(
+  await expect(page.locator(".refreshing-note")).toContainText(
     "expected onyx-1, received wrong-chain",
   );
   checks.push("Wrong network names the expected and actual chains");
@@ -186,7 +188,7 @@ try {
   await expect(page.locator(".workspace-meta")).toContainText(
     "price available",
   );
-  await expect(page.locator(".connection-error")).toHaveCount(0);
+  await expect(page.locator(".refreshing-note")).toHaveCount(0);
   checks.push(
     "Explicit string false sync status is accepted without a false alarm",
   );

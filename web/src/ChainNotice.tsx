@@ -18,34 +18,37 @@ export function ChainNotice({
   freshness,
   sourceLabel = "GNOT/USD",
   retry,
+  refreshing = false,
+  updatedAt,
+  details,
 }: {
   system: Reading<Oracle>;
   cached?: Oracle | null;
   freshness?: Reading<Freshness>;
   sourceLabel?: string;
   retry: () => void;
+  refreshing?: boolean;
+  updatedAt?: number;
+  details?: string[];
 }) {
   const status = chainStatus(system);
-  if (status === "unreachable")
+  const problems = details?.length ? details : system.error ? [system.error] : [];
+  if (status !== "frozen" && (status === "unreachable" || (cached && (refreshing || status === "loading"))))
     return (
-      <div className="frozen-banner connection-error" role="status">
+      <div className="refreshing-note" role="status">
         <div>
-          <strong>
-            {system.error?.startsWith("RPC network mismatch")
-              ? "RPC network mismatch — Retry"
-              : system.error?.startsWith(config.label + " RPC is syncing")
-                ? config.label + " node is syncing — Retry"
-                : "Can't reach " + (config.network === "onyx" ? "Onyx" : "Mainnet") + " right now — Retry"}
-          </strong>
-          <p>{system.error}. Oracle status could not be verified.</p>
+          <strong>Refreshing {config.network === "onyx" ? "Onyx" : "Mainnet"} data…</strong>
           {cached && (
             <p>
-              Last successful snapshot · block {cached.height}: Historical
+              Last successful price read · block {cached.height}{updatedAt ? " · " + new Date(updatedAt).toLocaleString() : ""}: Historical
               price: {cached.available ? "$" + fmt(cached.price, 8, 8) : "—"}.
-              Cached data is for reference; transaction previews require fresh
-              reads.
+              {" "}Showing saved values while refreshing. Actions require fresh reads.
             </p>
           )}
+          {!cached && <p>Waiting for the first successful read. Retrying the connection.</p>}
+          {problems.length > 0 && <details className="fine-print"><summary>Connection details</summary>
+            {problems.map((problem, index) => <p key={index}>{problem}</p>)}
+          </details>}
           <button className="secondary" onClick={retry}>
             Retry
           </button>
@@ -57,6 +60,7 @@ export function ChainNotice({
     <div className="frozen-banner" role="status">
       <div>
         <strong>Frozen: price unavailable</strong>
+        {refreshing && <p>Refreshing other chain figures. Saved figures are for reference.</p>}
         {freshness?.data && (
           <p>
             {sourceLabel}: {freshness.data.fresh} of {freshness.data.required}{" "}

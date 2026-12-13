@@ -39,7 +39,9 @@ it("distinguishes a timeout from frozen and marks cached values as historical", 
   const html = renderToStaticMarkup(
     <ChainNotice system={system} cached={snapshot} retry={() => {}} />,
   );
-  expect(html).toContain("Can&#x27;t reach Onyx right now");
+  expect(html).toContain("Refreshing Onyx data");
+  expect(html).toContain("Showing saved values while refreshing");
+  expect(html).not.toContain("connection-error");
   expect(html).toContain("block 123");
   expect(html).not.toContain("Frozen:");
   expect(html).not.toContain("are paused");

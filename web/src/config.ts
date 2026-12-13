@@ -24,6 +24,12 @@ export function readRpcURL(method: string) {
     ? new URL(networkConfig().rpcPrefix + method, location.origin)
     : new URL(config.rpc + "/" + method);
 }
+export function readRpcURLs(method: string): URL[] {
+  const primary = readRpcURL(method);
+  return config.network === "onyx" && typeof location !== "undefined" && /^https?:$/.test(location.protocol)
+    ? [primary, new URL("/rpc-backup/" + method, location.origin)]
+    : [primary];
+}
 export const realmLink = (instance: Instance) =>
   config.web + "/" + config.realms[instance].replace("gno.land/", "");
 export function positionURL(instance: Instance, address: string) {

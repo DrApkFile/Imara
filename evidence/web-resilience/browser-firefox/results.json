@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-13T01:10:38.475Z",
+  "base": "http://127.0.0.1:4173",
+  "engine": "firefox",
+  "checks": [
+    "Initial successful reads display verified fixture values",
+    "Primary failure falls back to a verified secondary chain",
+    "An outage retains last good totals and shows refreshing without an error banner",
+    "Reload restores scoped saved values with their historical block",
+    "Live never inherits Demo's stored values",
+    "Fresh recovery replaces saved values and clears the refresh note",
+    "Saved account and price values never enable a transaction",
+    "A verified unavailable oracle remains genuinely frozen"
+  ],
+  "errors": [],
+  "failure": null,
+  "primaryRequests": 57,
+  "backupRequests": 14,
+  "backupQueries": 7,
+  "signing": 0,
+  "realBroadcasts": 0,
+  "fixtures": "All RPC/account/wallet responses are isolated fixtures, not chain evidence"
+}

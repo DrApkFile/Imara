@@ -13,7 +13,7 @@ let failure = null;
 page.on("pageerror", error => errors.push(String(error)));
 page.on("response", response => {
   const url = new URL(response.url());
-  if (url.pathname.startsWith("/rpc/") && response.status() >= 400)
+  if (/^\/rpc(?:-backup)?\//.test(url.pathname) && response.status() >= 400)
     rpcFailures.push({ at: new Date().toISOString(), path: url.pathname, status: response.status() });
 });
 try {
@@ -25,7 +25,7 @@ try {
       break;
     } catch (error) {
       if (attempt === 2) throw error;
-      const retry = page.locator(".connection-error").getByRole("button", { name: "Retry", exact: true });
+      const retry = page.locator(".connection-error, .refreshing-note").getByRole("button", { name: "Retry", exact: true });
       if (await retry.isVisible()) await retry.click();
       else await page.reload({ waitUntil: "domcontentloaded", timeout: 60000 });
     }

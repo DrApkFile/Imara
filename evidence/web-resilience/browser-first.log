@@ -1,0 +1,48 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toBeVisible() failed
+
+Locator: getByText('100 GNOT', { exact: true })
+Expected: visible
+Error: strict mode violation: getByText('100 GNOT', { exact: true }) resolved to 3 elements:
+    1) <strong>…</strong> aka getByText('100 GNOT').first()
+    2) <strong>100 GNOT</strong> aka getByText('GNOT').nth(3)
+    3) <strong>100 GNOT</strong> aka getByText('GNOT').nth(4)
+
+Call log:
+  - Expect "toBeVisible" getByText('100 GNOT', { exact: true }) with timeout 5000ms
+  - waiting for getByText('100 GNOT', { exact: true })
+
+    at captureRawStack (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright-core/lib/coreBundle.js:9551:17)
+    at callMatcherAsStep (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright/lib/matchers/expect.js:13342:57)
+    at Object.toBeVisible (/home/kingghidorah/Documents/projects/bounties/imara/web/node_modules/playwright/lib/matchers/expect.js:13334:23)
+    at /home/kingghidorah/Documents/projects/bounties/imara/web/tests/resilience-browser.mjs:54:61 {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      "Locator: getByText('100 GNOT', { exact: true })\n" +
+      'Expected: visible\n' +
+      "Error: strict mode violation: getByText('100 GNOT', { exact: true }) resolved to 3 elements:\n" +
+      "    1) <strong>…</strong> aka getByText('100 GNOT').first()\n" +
+      "    2) <strong>100 GNOT</strong> aka getByText('GNOT').nth(3)\n" +
+      "    3) <strong>100 GNOT</strong> aka getByText('GNOT').nth(4)\n" +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toBeVisible" getByText('100 GNOT', { exact: true }) with timeout 5000ms\n` +
+      "  - waiting for getByText('100 GNOT', { exact: true })\n",
+    pass: false,
+    actual: undefined,
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      `  - Expect "toBeVisible" getByText('100 GNOT', { exact: true }) with timeout 5000ms`,
+      "  - waiting for getByText('100 GNOT', { exact: true })"
+    ],
+    timeout: undefined,
+    ariaSnapshot: undefined
+  }
+}
+
+Node.js v24.19.0

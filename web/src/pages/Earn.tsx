@@ -18,6 +18,7 @@ export function Earn({
   submit,
   connect,
   instance,
+  canSubmit,
 }: PageProps) {
   const a = state.account.data,
     vault = state.savings.data;
@@ -46,6 +47,7 @@ export function Earn({
         )
       : null;
   const spValid =
+    (!canSubmit || canSubmit(spMode === "deposit" ? "DepositSP" : "WithdrawSP")) &&
     !!a &&
     sp !== null &&
     sp > 0n &&
@@ -53,6 +55,7 @@ export function Earn({
       ? a.balance !== null && sp <= a.balance
       : a.spDeposit !== null && a.spDeposit > 0n);
   const svValid =
+    (!canSubmit || canSubmit(saveMode === "deposit" ? "DepositSavings" : "WithdrawSavings")) &&
     !!a &&
     !!vault &&
     sv !== null &&
@@ -164,7 +167,7 @@ export function Earn({
           </button>
           <button
             className="secondary full"
-            disabled={busy || a?.spGain == null || a.spGain === 0n}
+            disabled={busy || a?.spGain == null || a.spGain === 0n || (canSubmit && !canSubmit("ClaimSPGains"))}
             onClick={() => void submit("ClaimSPGains")}
           >
             Claim GNOT gains

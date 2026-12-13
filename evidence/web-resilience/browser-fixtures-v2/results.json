@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-13T01:04:54.204Z",
+  "base": "http://127.0.0.1:4173",
+  "checks": [
+    "Initial successful reads display verified fixture values",
+    "Primary failure falls back to a verified secondary chain",
+    "An outage retains last good totals and shows refreshing without an error banner",
+    "Reload restores scoped saved values with their historical block",
+    "Live never inherits Demo's stored values",
+    "Fresh recovery replaces saved values and clears the refresh note"
+  ],
+  "errors": [],
+  "failure": "Error: expect(locator).toBeEnabled() failed\n\nLocator: getByRole('button', { name: 'Open trove', exact: true })\nExpected: enabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('button', { name: 'Open trove', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: 'Open trove', exact: true })\n",
+  "primaryRequests": 36,
+  "backupRequests": 13,
+  "backupQueries": 7,
+  "signing": 0,
+  "realBroadcasts": 0,
+  "fixtures": "All RPC/account/wallet responses are isolated fixtures, not chain evidence"
+}

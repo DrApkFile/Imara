@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-13T00:51:47.340566+00:00",
+  "endpoint": "https://gnoland-testnet-rpc.itrocket.net",
+  "transport": "POST",
+  "http_status": 200,
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "response": {
+        "ResponseBase": {
+          "Error": {
+            "@type": "/std.InternalError"
+          },
+          "Data": null,
+          "Events": null,
+          "Log": "--= Error =--\nData: std.InternalError{abciError:std.abciError{}}\nMsg Traces:\n    0  github.com/gnolang/gno/tm2/pkg/std/errors.go:74 - recovered: expected <pkgpath>.<expression> syntax in query input data\nStack Trace:\n    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:93\n    1  github.com/gnolang/gno/tm2/pkg/std/errors.go:74\n    2  github.com/gnolang/gno/tm2/pkg/sdk/baseapp.go:586\n    3  runtime/panic.go:783\n    4  github.com/gnolang/gno/gno.land/pkg/sdk/vm/handler.go:366\n    5  github.com/gnolang/gno/gno.land/pkg/sdk/vm/handler.go:308\n    6  github.com/gnolang/gno/gno.land/pkg/sdk/vm/handler.go:154\n    7  github.com/gnolang/gno/tm2/pkg/sdk/baseapp.go:641\n    8  github.com/gnolang/gno/tm2/pkg/sdk/baseapp.go:473\n    9  github.com/gnolang/gno/tm2/pkg/bft/abci/client/local_client.go:193\n   10  github.com/gnolang/gno/tm2/pkg/bft/appconn/app_conn.go:144\n... 18 more lines elided",
+          "Info": ""
+        },
+        "Key": null,
+        "Value": null,
+        "Proof": null,
+        "Height": "0"
+      }
+    }
+  }
+}
