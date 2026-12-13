@@ -90,7 +90,7 @@ class HostedTests(unittest.TestCase):
         active=patch.object(schedule,'require_window');active.start();self.addCleanup(active.stop)
 
     def test_fresh_demo_skips_without_restoring_a_wallet_or_reading_queue_secrets(self):
-        with patch.object(hosted.demo,'chain_status',return_value={'sync_info':{'latest_block_height':'500'}}),patch.object(hosted.demo,'price',return_value={'height':100,'available':True,'dollar':True}),patch.object(queue,'decode') as decode,patch.object(hosted,'latest_intent') as history:
+        with patch.object(hosted.demo,'chain_status',return_value={'sync_info':{'latest_block_height':'500'}}),patch.object(hosted.demo,'price',return_value={'height':300,'available':True,'dollar':True}),patch.object(queue,'decode') as decode,patch.object(hosted,'latest_intent') as history:
             self.assertFalse(hosted.prepare(self.args));decode.assert_not_called();history.assert_not_called()
             self.assertEqual(json.loads((self.args.workdir/'result.json').read_text())['cost_ugnot'],0)
 
@@ -111,6 +111,13 @@ class HostedTests(unittest.TestCase):
             self.assertTrue(hosted.prepare(self.args));self.assertEqual(verify.call_args.args[2],102)
             intent=json.loads((self.args.workdir/'intent.json').read_text())
             self.assertEqual(intent['remaining_signed_calls'],1)
+
+    def test_demo_posts_at_300_blocks_to_keep_margin_for_a_late_twenty_minute_trigger(self):
+        manifest,environment=fixture();manifest_path=Path(self.root.name)/'manifest.json';manifest_path.write_text(json.dumps(manifest))
+        for age,expected in [(299,False),(300,True)]:
+            args=Namespace(**{**vars(self.args),'workdir':Path(self.root.name)/str(age)})
+            with patch.object(hosted.demo,'chain_status',return_value={'sync_info':{'latest_block_height':'1000'}}),patch.object(hosted.demo,'price',return_value={'height':1000-age,'available':True,'dollar':True}),patch.object(queue,'account',return_value=(6699,100)),patch.object(hosted,'latest_intent',return_value=None),patch.object(queue,'MANIFEST',manifest_path),patch.dict('os.environ',environment),patch.object(queue,'verify_document',return_value={'hash_base64':'A'*43+'='}):
+                self.assertEqual(hosted.prepare(args),expected)
 
     def test_expired_window_fails_before_any_rpc_secret_or_broadcast(self):
         with patch.object(schedule,'require_window',side_effect=schedule.Paused('cutoff')),patch.object(hosted.demo,'chain_status') as read,patch('subprocess.run') as broadcast:

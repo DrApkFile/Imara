@@ -552,3 +552,30 @@ Receipt-based health now alerts on cutoff exhaustion/low reserves/stale data.
 At19:02 UTC Live2/3 still need115.898100 /168.625077 GNOT including20% reserve
 (rounded proposed topups116 /169). Those transfers remain unsent pending a
 human Onyx-faucet CAPTCHA; no faucet receipt or fully funded status is claimed.
+
+## Cutoff funding and hosted Demo handover — Onyx, 13 December 2026
+
+The preceding19:02 funding snapshot is superseded by the verified22:04 balances
+in [hosted feed evidence](hosted-feeds-20261213/health-after-funding.json).
+All four accounts cover expected costs through December22 plus20% reserve.
+The earlier116 GNOT transfer was correctly for Live1: its **pre-transfer** bank
+balance was124.278900, target240.153339, shortfall115.874439 GNOT. The earlier
+report's zero shortfall was its **post-transfer** state; no reversal was needed.
+
+Exact commands/amounts were shown before these new native transfers. Each was
+signed locally for Onyx, with its hash saved before one broadcast, then checked
+against included block bytes/hash, exact sender/recipient/amount, success and
+actual gas/storage:
+
+| Action | Hash | Height | Actual gas | Fee / storage GNOT |
+|---|---|---:|---:|---:|
+| Incoming300 GNOT credit to dev | `N1n18FyTol+aIiujgE3+FTHG99+seua5KKMsujVCRZ0=` | 1840066 | 935,057 | paid by sender |
+| Dev → Live2,114 GNOT | `dIVhvSPM8PJs+VuzkPMUinLsDl25LLrHlTUyGdSwpE0=` | 1840108 | 934,713 | 0.025 / 0 |
+| Dev → Live3,166 GNOT | `ed21zyjyyWOFu2kf8nyeEMQfZ3pEPCr3gyZFf9e9U4s=` | 1840117 | 934,699 | 0.025 / 0 |
+| Hosted Demo3 SetDemoPrice(100000000),22:10 UTC | `BrtP1ORB9H/DdqvP9X6yORzfVFjR4P/7WzR4sIX6868=` | 1840216 | 4,053,687 | 0.025 / 0 |
+
+The Demo receipt came from GitHub run49170395517 while both local timers were
+stopped/disabled. Only bounded fixed-call signatures entered GitHub Secrets;
+the imara-dev wallet key/password stayed local. Cloudflare/GitHub remain active
+through the exclusive December22 cutoff. No contract changes or mainnet
+transactions. The scheduled follow-up receipts will extend this handover record.

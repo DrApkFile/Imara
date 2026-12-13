@@ -15,6 +15,7 @@ import demo_schedule as schedule
 
 ARTIFACT = 'imara-demo-intent'
 REPO = 'DrApkFile/Imara'
+SKIP_AGE_BLOCKS = 300
 
 def api(path):
     result = subprocess.run(['gh', 'api', 'repos/'+REPO+'/'+path],
@@ -55,7 +56,7 @@ def prepare(args):
     observed=demo.price();height=int(status['sync_info']['latest_block_height'])
     if observed['height'] > height: raise demo.Refused('Demo sample ahead of verified RPC height')
     args.workdir.mkdir(mode=0o700, parents=True, exist_ok=False)
-    if observed['available'] and observed['dollar'] and height-observed['height'] < 450:
+    if observed['available'] and observed['dollar'] and height-observed['height'] < SKIP_AGE_BLOCKS:
         result={'event':'demo_decision', 'decision':'skip', 'age_blocks':height-observed['height'], 'cost_ugnot':0}
         demo.write_json(args.workdir/'result.json',result);print(json.dumps(result))
         return False

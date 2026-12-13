@@ -27,8 +27,10 @@ a Live market-provider/funding failure does not suppress Demo. GitHub's
 17/37/57 schedule is the hosted fallback. All runs share workflow concurrency.
 No attester keys or Demo signing material are stored in Cloudflare.
 
-The Demo job skips when the stored$1 price is available and younger than450
-blocks, so fallback triggers do not create a second paid round. Otherwise it:
+The Demo job skips when the stored$1 price is available and younger than300
+blocks, so the10-minute fallback normally costs nothing while a20-minute primary
+run refreshes the feed. This leaves more freshness margin for a late run than
+copying Live's450-block threshold. Demo remains budgeted at72 posts/day. It:
 
 1. Verifies current synced, recent Onyx headers, price and dev auth state.
 2. Reads the most recent durable hosted intent from GitHub artifacts. If its

@@ -107,7 +107,7 @@ Parameters are constants in code. There is no admin setter in the live instance.
   GitHub cron share workflow concurrency. Save a durable artifact intent before
   each single broadcast; an unresolved current-nonce intent blocks another send.
   A consumed nonce is reconciled read-only before choosing the next signed call.
-  Stop at December22 00:00 UTC; skip a correct fresh Demo price younger than450
+  Stop at December22 00:00 UTC; skip a correct fresh Demo price younger than300
   blocks. Local timers are stopped for the hosted proof, and remain an explicitly
   enabled recovery option. Cap0.035 GNOT/call (0.025gas+0.01storage),
   72/day:2.52 GNOT/day maximum,1.8/day at observed unchanged-storage cost.

@@ -449,3 +449,9 @@ until the user resumes. This supersedes the preceding hosted-pause instruction.
 2026-12-13 22:02 UTC: user confirms funding and explicitly resumes the task.
 Verified dev Onyx bank balance340.700254 GNOT. Keep hosted feeds active and local
 timers stopped; complete refreshed cutoff funding and the hosted Demo proof.
+
+2026-12-13 hosted cadence: Demo skips below300 blocks rather than the Live
+signers'450. At the measured block rate this keeps normal paid Demo refreshes
+near20 minutes, skips the10-minute fallback duplicate, and leaves margin for a
+late external run. Keep the existing72/day Demo funding forecast and20% reserve.
+Live's authorized450-block heartbeat and real-market rules are unchanged.

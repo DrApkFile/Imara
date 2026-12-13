@@ -1,0 +1,68 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1840066",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": null,
+            "Events": [
+              {
+                "@type": "/bank.TransferEvent",
+                "from": "g1jf3xq3yur9tp9ts0h9qkl9t96kptvzq8cwshyw",
+                "to": "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh",
+                "coins": "300000000ugnot"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "5000000",
+          "GasUsed": "935057"
+        },
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": null,
+            "Events": [
+              {
+                "@type": "/tm.StorageDepositEvent",
+                "bytes_delta": "12073",
+                "fee_delta": "1207300ugnot",
+                "pkg_path": "gno.land/p/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/rule"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "7055493",
+          "GasUsed": "5879607"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

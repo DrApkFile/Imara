@@ -25,6 +25,7 @@ test_R0_checks_all_three_and_refuses_unreadable_balances (test_bot.R0RunwayTests
 test_R0_warns_below_one_day (test_bot.R0RunwayTests.test_R0_warns_below_one_day) ... ok
 test_artifact_history_download_reads_only_the_expected_public_intent (test_demo_hosted.HostedTests.test_artifact_history_download_reads_only_the_expected_public_intent) ... ok
 test_broadcast_transport_timeout_is_attempted_once_and_preserves_the_known_hash (test_demo_hosted.HostedTests.test_broadcast_transport_timeout_is_attempted_once_and_preserves_the_known_hash) ... ok
+test_demo_posts_at_300_blocks_to_keep_margin_for_a_late_twenty_minute_trigger (test_demo_hosted.HostedTests.test_demo_posts_at_300_blocks_to_keep_margin_for_a_late_twenty_minute_trigger) ... ok
 test_expired_window_fails_before_any_rpc_secret_or_broadcast (test_demo_hosted.HostedTests.test_expired_window_fails_before_any_rpc_secret_or_broadcast) ... ok
 test_failed_intent_history_read_does_not_permit_an_untracked_broadcast (test_demo_hosted.HostedTests.test_failed_intent_history_read_does_not_permit_an_untracked_broadcast) ... ok
 test_fresh_demo_skips_without_restoring_a_wallet_or_reading_queue_secrets (test_demo_hosted.HostedTests.test_fresh_demo_skips_without_restoring_a_wallet_or_reading_queue_secrets) ... ok
@@ -154,8 +155,10 @@ test_workflow_cron_has_exactly_72_offset_slots_20_minutes_apart (test_schedule.W
 test_workflow_requests_only_onyx_attesters_and_bounded_demo_signatures (test_schedule.WindowTests.test_workflow_requests_only_onyx_attesters_and_bounded_demo_signatures) ... ok
 
 ----------------------------------------------------------------------
-Ran 154 tests in 0.835s
+Ran 155 tests in 0.391s
 
 OK
-{"event": "demo_decision", "decision": "skip", "age_blocks": 400, "cost_ugnot": 0}
+{"event": "demo_decision", "decision": "skip", "age_blocks": 299, "cost_ugnot": 0}
+{"event": "demo_prepared", "chain": "onyx-1", "address": "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh", "account_number": 6699, "sequence": 100, "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=", "before_height": 1000, "queue_sha256": "efab0a50ea7ccadeb211954ffd257d50b6d1fa31d4d901e77ac7c49bd72ff5de", "run_id": null, "remaining_signed_calls": 3, "gas_wanted": 20000000, "gas_fee_ugnot": 25000, "max_deposit_ugnot": 10000, "send_ugnot": 0}
+{"event": "demo_decision", "decision": "skip", "age_blocks": 200, "cost_ugnot": 0}
 {"event": "demo_prepared", "chain": "onyx-1", "address": "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh", "account_number": 6699, "sequence": 102, "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=", "before_height": 1000, "queue_sha256": "efab0a50ea7ccadeb211954ffd257d50b6d1fa31d4d901e77ac7c49bd72ff5de", "run_id": null, "remaining_signed_calls": 1, "gas_wanted": 20000000, "gas_fee_ugnot": 25000, "max_deposit_ugnot": 10000, "send_ugnot": 0}
