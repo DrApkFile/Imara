@@ -1629,3 +1629,8 @@ footer small {
 .recent-activity { margin-top: 34px; }
 .recent-activity h2 { font-size: 20px; }
 .transaction-receipt time { display: block; margin-top: 12px; font-size: 11px; color: #758078; }
+.market-strip { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; padding: 20px; margin: 20px 0 32px; border: 1px solid var(--line, #dedfd5); border-radius: 12px; }
+.market-strip > div { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 180px; }
+.market-strip strong { font-size: 22px; }
+.market-strip small, .market-strip span { color: #6b7667; }
+.market-strip p, .market-strip details { width: 100%; margin: 0; overflow-wrap: anywhere; }

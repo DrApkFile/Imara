@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-13T01:51:16.066918+00:00",
+  "step": "mint",
+  "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/gnoswap/position -func Mint -args gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD -args gno.land/r/gnoland/wugnot.wugnot -args 3000 -args -887220 -args 887220 -args 1000000 -args 27000000 -args 990000 -args 25686131 -args 1797127469 -args g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh -args '' -gas-wanted 300000000 -gas-fee 375000ugnot -max-deposit 10000000ugnot -simulate test -chainid onyx-1 -remote https://gnoland-testnet-rpc.itrocket.net -broadcast imara-dev",
+  "send_ugnot": 0,
+  "gas_fee_ugnot": 375000,
+  "max_deposit_ugnot": 10000000,
+  "chain": "onyx-1"
+}
+GAS WANTED: 300000000
+GAS USED:   80670327
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=v1.8.0, suggested gas-wanted (gas used + 5%): 84703844
+TX HASH:    
+Enter password.
+--= Error =--
+Data: insufficient allowance
+Msg Traces:
+    0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"insufficient allowance", args:[]interface {}(nil)}
+Msg Traces:
+    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - VM panic: insufficient allowance
+Stacktrace:
+panic: insufficient allowance
+SafeGRC20TransferFrom at gno.land/r/gnoswap/common/grc20reg_helper.gno:153
+(*gno.land/r/gnoswap/pool/v1.poolV1).safeTransferFrom at gno.land/r/gnoswap/pool/v1/transfer.gno:113
+(*gno.land/r/gnoswap/pool/v1.poolV1).Mint at gno.land/r/gnoswap/pool/v1/pool.gno:95
+Mint at gno.land/r/gnoswap/pool/proxy.gno:106
+(*gno.land/r/gnoswap/position/v1.positionV1).addLiquidity at gno.land/r/gnoswap/position/v1/liquidity_management.gno:40
+(*gno.land/r/gnoswap/position/v1.positionV1).mint at gno.land/r/gnoswap/position/v1/mint.gno:18
+(*gno.land/r/gnoswap/position/v1.positionV1).Mint at gno.land/r/gnoswap/position/v1/position.gno:105
+Mint at gno.land/r/gnoswap/position/proxy.gno:42
+
+
+... 35 more lines elided,events:[]
+--= /Error =--
+
+
+Traceback (most recent call last):
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/gnoswap/onyx.py", line 63, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/gnoswap/onyx.py", line 61, in main
+    if result.returncode or 'OK!' not in output or not record['hash']:raise RuntimeError('not confirmed; pending intent retained; reconcile before any new signing')
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: not confirmed; pending intent retained; reconcile before any new signing

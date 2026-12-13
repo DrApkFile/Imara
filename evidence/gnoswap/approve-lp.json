@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-13T01:51:09.367723+00:00",
+  "step": "approve-lp",
+  "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/gnoland/wugnot -func Approve -args g1y3uyaa63sjxvah2cx3c2usavwvx97kl8m2v7ye -args 27000000 -gas-wanted 20000000 -gas-fee 25000ugnot -max-deposit 1000000ugnot -simulate test -chainid onyx-1 -remote https://gnoland-testnet-rpc.itrocket.net -broadcast imara-dev",
+  "send_ugnot": 0,
+  "gas_fee_ugnot": 25000,
+  "max_deposit_ugnot": 1000000,
+  "chain": "onyx-1",
+  "before_height": "1819685",
+  "balance_before_ugnot": 161364854,
+  "exit_code": 0,
+  "output": "\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   8677963\nHEIGHT:     1819687\nSTORAGE DELTA:  2158 bytes\nSTORAGE FEE:    215800ugnot\nTOTAL TX COST:  240800ugnot\nEVENTS:     [{\"type\":\"Approval\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/gnoland/wugnot.wugnot.0000000\"},{\"key\":\"owner\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"spender\",\"value\":\"g1y3uyaa63sjxvah2cx3c2usavwvx97kl8m2v7ye\"},{\"key\":\"value\",\"value\":\"27000000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"bytes_delta\":2158,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":215800},\"pkg_path\":\"gno.land/r/gnoland/wugnot\"}]\nINFO:       \nTX HASH:    zUx8wQzK3puptuuUXgyhSWSs6Yr/d5Jq1C5JPD4Tiv4=\nEnter password.\n",
+  "hash": "zUx8wQzK3puptuuUXgyhSWSs6Yr/d5Jq1C5JPD4Tiv4=",
+  "height": "1819687",
+  "gas_used": "8677963",
+  "storage_fee_ugnot": "215800",
+  "storage_bytes": "2158",
+  "balance_after_ugnot": 161124054,
+  "storage_refund_ugnot": 0
+}

@@ -30,6 +30,7 @@ import {
 } from "./wallet";
 import { clearDraft, initialInstance, instanceKey, store } from "./persistence";
 import { useChain } from "./useChain";
+import { MarketStrip } from "./MarketStrip";
 import { freshForAction, snapshotFields } from "./snapshotCache";
 import { WalletButton } from "./WalletButton";
 import { ChainNotice, chainStatus } from "./ChainNotice";
@@ -340,6 +341,7 @@ export default function App() {
           />
           {walletError && <Message error>{walletError}</Message>}
           <StartHere instance={instance} />
+          <MarketStrip key={config.chainId + ":" + instance} instance={instance} revision={revision} oracle={state.oracle} />
           {tx && tx.address === address && <TransactionReceipt key={tx.id + ":" + tx.hash} entry={tx} />}
           {page === "borrow" ? (
             <Borrow key={formKey} {...props} />

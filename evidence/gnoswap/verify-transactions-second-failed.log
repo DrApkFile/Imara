@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/gnoswap/verify_onyx.py", line 62, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/gnoswap/verify_onyx.py", line 58, in main
+    with ThreadPoolExecutor(max_workers=4) as pool:verified=list(pool.map(verify,sorted(records,key=lambda r:int(r['height']))))
+                                                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 645, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 312, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 454, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/gnoswap/verify_onyx.py", line 50, in verify
+    events=base.get('Events') or [];storage=sum(int(e.get('fee_delta',{}).get('amount',0))-int(e.get('fee_refund',{}).get('amount',0)) for e in events)
+                                            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kingghidorah/Documents/projects/bounties/imara/scripts/gnoswap/verify_onyx.py", line 50, in <genexpr>
+    events=base.get('Events') or [];storage=sum(int(e.get('fee_delta',{}).get('amount',0))-int(e.get('fee_refund',{}).get('amount',0)) for e in events)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'

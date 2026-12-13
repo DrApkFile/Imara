@@ -1,0 +1,111 @@
+{
+  "at": "2026-12-13T01:51:16.066918+00:00",
+  "step": "mint",
+  "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/gnoswap/position -func Mint -args gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD -args gno.land/r/gnoland/wugnot.wugnot -args 3000 -args -887220 -args 887220 -args 1000000 -args 27000000 -args 990000 -args 25686131 -args 1797127469 -args g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh -args '' -gas-wanted 300000000 -gas-fee 375000ugnot -max-deposit 10000000ugnot -simulate test -chainid onyx-1 -remote https://gnoland-testnet-rpc.itrocket.net -broadcast imara-dev",
+  "send_ugnot": 0,
+  "gas_fee_ugnot": 375000,
+  "max_deposit_ugnot": 10000000,
+  "chain": "onyx-1",
+  "before_height": "1819687",
+  "balance_before_ugnot": 161124054,
+  "exit_code": 1,
+  "output": "GAS WANTED: 300000000\nGAS USED:   80670327\nHEIGHT:     0\nEVENTS:     []\nINFO:       vm.version=v1.8.0, suggested gas-wanted (gas used + 5%): 84703844\nTX HASH:    \nEnter password.\n--= Error =--\nData: insufficient allowance\nMsg Traces:\n    0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--\nData: errors.FmtError{format:\"insufficient allowance\", args:[]interface {}(nil)}\nMsg Traces:\n    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - VM panic: insufficient allowance\nStacktrace:\npanic: insufficient allowance\nSafeGRC20TransferFrom at gno.land/r/gnoswap/common/grc20reg_helper.gno:153\n(*gno.land/r/gnoswap/pool/v1.poolV1).safeTransferFrom at gno.land/r/gnoswap/pool/v1/transfer.gno:113\n(*gno.land/r/gnoswap/pool/v1.poolV1).Mint at gno.land/r/gnoswap/pool/v1/pool.gno:95\nMint at gno.land/r/gnoswap/pool/proxy.gno:106\n(*gno.land/r/gnoswap/position/v1.positionV1).addLiquidity at gno.land/r/gnoswap/position/v1/liquidity_management.gno:40\n(*gno.land/r/gnoswap/position/v1.positionV1).mint at gno.land/r/gnoswap/position/v1/mint.gno:18\n(*gno.land/r/gnoswap/position/v1.positionV1).Mint at gno.land/r/gnoswap/position/v1/position.gno:105\nMint at gno.land/r/gnoswap/position/proxy.gno:42\n\n\n... 35 more lines elided,events:[]\n--= /Error =--\n\n",
+  "hash": null,
+  "height": "0",
+  "gas_used": "80670327",
+  "storage_fee_ugnot": null,
+  "storage_bytes": null,
+  "balance_after_ugnot": 161124054,
+  "state": "simulation failed before broadcast; zero cost",
+  "reconciliation": {
+    "native": {
+      "text": "\"161124054ugnot\"",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "",
+        "result": {
+          "response": {
+            "ResponseBase": {
+              "Error": null,
+              "Data": "IjE2MTEyNDA1NHVnbm90Ig==",
+              "Events": null,
+              "Log": "",
+              "Info": ""
+            },
+            "Key": null,
+            "Value": null,
+            "Proof": null,
+            "Height": "0"
+          }
+        }
+      }
+    },
+    "imd": {
+      "text": "(2000000 uint64)",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "",
+        "result": {
+          "response": {
+            "ResponseBase": {
+              "Error": null,
+              "Data": "KDIwMDAwMDAgdWludDY0KQ==",
+              "Events": null,
+              "Log": "",
+              "Info": ""
+            },
+            "Key": null,
+            "Value": null,
+            "Proof": null,
+            "Height": "0"
+          }
+        }
+      }
+    },
+    "liquidity": {
+      "text": "(\"0\" string)\n(undefined)",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "",
+        "result": {
+          "response": {
+            "ResponseBase": {
+              "Error": null,
+              "Data": "KCIwIiBzdHJpbmcpCih1bmRlZmluZWQp",
+              "Events": null,
+              "Log": "",
+              "Info": ""
+            },
+            "Key": null,
+            "Value": null,
+            "Proof": null,
+            "Height": "0"
+          }
+        }
+      }
+    },
+    "positions": {
+      "text": "# Gnoswap Position\nPosition records remain stored after burning. The record count includes burned positions and is not a count of active liquidity positions. Use `id/<id>` for one stored record, for example [id/1](/r/gnoswap/position:id/1). The detail route performs one keyed lookup and does not enumerate positions or recompute claimable values.\n\n## Runtime\n| Field | Value |\n| --- | --- |\n| Realm address | `g1y3uyaa63sjxvah2cx3c2usavwvx97kl8m2v7ye` |\n| Active implementation | [gno\\.land/r/gnoswap/position/v1](/r/gnoswap/position/v1) |\n| Position operations halted | false |\n| Withdrawals halted | false |\n## Stored records\n| Field | Value |\n| --- | --- |\n| Stored position records (including burned) | 30 |\n| Next position ID | 31 |\n",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "",
+        "result": {
+          "response": {
+            "ResponseBase": {
+              "Error": null,
+              "Data": "IyBHbm9zd2FwIFBvc2l0aW9uClBvc2l0aW9uIHJlY29yZHMgcmVtYWluIHN0b3JlZCBhZnRlciBidXJuaW5nLiBUaGUgcmVjb3JkIGNvdW50IGluY2x1ZGVzIGJ1cm5lZCBwb3NpdGlvbnMgYW5kIGlzIG5vdCBhIGNvdW50IG9mIGFjdGl2ZSBsaXF1aWRpdHkgcG9zaXRpb25zLiBVc2UgYGlkLzxpZD5gIGZvciBvbmUgc3RvcmVkIHJlY29yZCwgZm9yIGV4YW1wbGUgW2lkLzFdKC9yL2dub3N3YXAvcG9zaXRpb246aWQvMSkuIFRoZSBkZXRhaWwgcm91dGUgcGVyZm9ybXMgb25lIGtleWVkIGxvb2t1cCBhbmQgZG9lcyBub3QgZW51bWVyYXRlIHBvc2l0aW9ucyBvciByZWNvbXB1dGUgY2xhaW1hYmxlIHZhbHVlcy4KCiMjIFJ1bnRpbWUKfCBGaWVsZCB8IFZhbHVlIHwKfCAtLS0gfCAtLS0gfAp8IFJlYWxtIGFkZHJlc3MgfCBgZzF5M3V5YWE2M3NqeHZhaDJjeDNjMnVzYXZ3dng5N2tsOG0ydjd5ZWAgfAp8IEFjdGl2ZSBpbXBsZW1lbnRhdGlvbiB8IFtnbm9cLmxhbmQvci9nbm9zd2FwL3Bvc2l0aW9uL3YxXSgvci9nbm9zd2FwL3Bvc2l0aW9uL3YxKSB8CnwgUG9zaXRpb24gb3BlcmF0aW9ucyBoYWx0ZWQgfCBmYWxzZSB8CnwgV2l0aGRyYXdhbHMgaGFsdGVkIHwgZmFsc2UgfAojIyBTdG9yZWQgcmVjb3Jkcwp8IEZpZWxkIHwgVmFsdWUgfAp8IC0tLSB8IC0tLSB8CnwgU3RvcmVkIHBvc2l0aW9uIHJlY29yZHMgKGluY2x1ZGluZyBidXJuZWQpIHwgMzAgfAp8IE5leHQgcG9zaXRpb24gSUQgfCAzMSB8Cg==",
+              "Events": null,
+              "Log": "",
+              "Info": ""
+            },
+            "Key": null,
+            "Value": null,
+            "Proof": null,
+            "Height": "0"
+          }
+        }
+      }
+    }
+  },
+  "storage_refund_ugnot": 0
+}

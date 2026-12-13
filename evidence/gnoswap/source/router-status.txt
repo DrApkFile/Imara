@@ -1,0 +1,36 @@
+# Gnoswap Router
+
+## Router status
+
+| Field | Value |
+| --- | --- |
+| Router package | [gno\.land/r/gnoswap/router](/r/gnoswap/router) |
+| Realm address | `g1vc883gshu5z7ytk5cdynhc8c2dh67pdp4cszkp` |
+| Active implementation | [gno\.land/r/gnoswap/router/v2](/r/gnoswap/router/v2) |
+| Router halted | false |
+
+## Swap fee configuration
+
+| Field | Value |
+| --- | --- |
+| Swap fee | 15 bps |
+| Maximum swap fee | 1000 bps (10%) |
+| Fee unit | 1 bps = 0.01% of the output-token amount |
+| Amount unit | Integer token base units; decimals are token-specific |
+
+## Swap
+
+[Exact input: single route](/r/gnoswap/router) · [Exact input: multiple routes](/r/gnoswap/router:swap/exact-in) · [Exact output: single route](/r/gnoswap/router:swap/exact-out-single) · [Exact output: multiple routes](/r/gnoswap/router:swap/exact-out)
+
+### Exact-input single-route swap
+
+<gno-form exec="ExactInSingleSwapRoute">
+  <gno-input name="inputToken" type="text" placeholder="Approved input: gno.land/r/gnoland/wugnot.wugnot" required="true" />
+  <gno-input name="outputToken" type="text" placeholder="Output: gno.land/r/gnoswap/gns.GNS" required="true" />
+  <gno-input name="amountIn" type="text" placeholder="Exact input amount (base units)" required="true" />
+  <gno-input name="routeArr" type="text" placeholder="Route: inputToken:outputToken:500" required="true" />
+  <gno-input name="amountOutMin" type="text" placeholder="Minimum output amount (base units)" required="true" />
+  <gno-input name="sqrtPriceLimitX96" type="text" placeholder="Q64.96 sqrt-price limit (0 = no limit)" required="true" />
+  <gno-input name="deadline" type="number" placeholder="Future Unix timestamp (seconds)" required="true" />
+  <gno-input name="referrer" type="text" placeholder="Optional referrer address" />
+</gno-form>

@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-13T01:54:03.135451+00:00",
+  "step": "revoke-position-imd",
+  "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2 -func Approve -args g1y3uyaa63sjxvah2cx3c2usavwvx97kl8m2v7ye -args 0 -gas-wanted 20000000 -gas-fee 25000ugnot -max-deposit 1000000ugnot -simulate test -chainid onyx-1 -remote https://gnoland-testnet-rpc.itrocket.net -broadcast imara-dev",
+  "send_ugnot": 0,
+  "gas_fee_ugnot": 25000,
+  "max_deposit_ugnot": 1000000,
+  "chain": "onyx-1",
+  "before_height": "1819733",
+  "balance_before_ugnot": 158399054,
+  "exit_code": 0,
+  "output": "\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   6311195\nHEIGHT:     1819735\nSTORAGE DELTA:  -6 bytes\nSTORAGE REFUND: 600ugnot\nTOTAL TX COST:  24400ugnot\nEVENTS:     [{\"type\":\"Approval\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD.0000000\"},{\"key\":\"owner\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"spender\",\"value\":\"g1y3uyaa63sjxvah2cx3c2usavwvx97kl8m2v7ye\"},{\"key\":\"value\",\"value\":\"0\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"bytes_delta\":-6,\"fee_refund\":{\"denom\":\"ugnot\",\"amount\":600},\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2\",\"refund_withheld\":false}]\nINFO:       \nTX HASH:    SNDeYcDy3343qXKN3efw7/hXGJJZytVti6DqztQiu+Y=\nEnter password.\n",
+  "hash": "SNDeYcDy3343qXKN3efw7/hXGJJZytVti6DqztQiu+Y=",
+  "height": "1819735",
+  "gas_used": "6311195",
+  "storage_fee_ugnot": null,
+  "storage_bytes": "-6",
+  "balance_after_ugnot": 158374654,
+  "storage_refund_ugnot": 600
+}

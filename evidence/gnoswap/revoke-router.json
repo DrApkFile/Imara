@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-13T01:54:17.993559+00:00",
+  "step": "revoke-router",
+  "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/gnoland/wugnot -func Approve -args g1vc883gshu5z7ytk5cdynhc8c2dh67pdp4cszkp -args 0 -gas-wanted 20000000 -gas-fee 25000ugnot -max-deposit 1000000ugnot -simulate test -chainid onyx-1 -remote https://gnoland-testnet-rpc.itrocket.net -broadcast imara-dev",
+  "send_ugnot": 0,
+  "gas_fee_ugnot": 25000,
+  "max_deposit_ugnot": 1000000,
+  "chain": "onyx-1",
+  "before_height": "1819737",
+  "balance_before_ugnot": 158349654,
+  "exit_code": 0,
+  "output": "\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   8520126\nHEIGHT:     1819739\nEVENTS:     [{\"type\":\"Approval\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/gnoland/wugnot.wugnot.0000000\"},{\"key\":\"owner\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"spender\",\"value\":\"g1vc883gshu5z7ytk5cdynhc8c2dh67pdp4cszkp\"},{\"key\":\"value\",\"value\":\"0\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"}]\nINFO:       \nTX HASH:    W83o5jCNxXOIVlNco/lrmLCbz9W8byR5s8Nfa3UNZrw=\nEnter password.\n",
+  "hash": "W83o5jCNxXOIVlNco/lrmLCbz9W8byR5s8Nfa3UNZrw=",
+  "height": "1819739",
+  "gas_used": "8520126",
+  "storage_fee_ugnot": null,
+  "storage_bytes": null,
+  "balance_after_ugnot": 158324654,
+  "storage_refund_ugnot": 0
+}

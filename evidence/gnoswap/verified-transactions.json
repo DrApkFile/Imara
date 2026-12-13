@@ -1,0 +1,292 @@
+{
+  "rpc": "https://gnoland-testnet-rpc.itrocket.net",
+  "chain": "onyx-1",
+  "verified_at_height": "1819878",
+  "transactions": [
+    {
+      "step": "wrap",
+      "hash": "ewgs8K6mE3EjsxmRjDTSZSDiBDQ9OFHb4mMTE3OUtoo=",
+      "hash_hex": "7b082cf0aea6137123b319918c34d26520e204343d3851dbe26313137394b68a",
+      "height": 1819637,
+      "func": "Deposit",
+      "realm": "gno.land/r/gnoland/wugnot",
+      "args": [],
+      "send": "55000000ugnot",
+      "gas_used": 10746121,
+      "gas_fee_ugnot": 25000,
+      "storage_fee_ugnot": 207800,
+      "total_tx_cost_ugnot": 232800,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    },
+    {
+      "step": "approve-swap",
+      "hash": "fFoeGkPn0kv3yPYojpz77V4DGvzk+YvxCIX26qT3xx0=",
+      "hash_hex": "7c5a1e1a43e7d24bf7c8f6288e9cfbed5e031afce4f98bf10885f6eaa4f7c71d",
+      "height": 1819647,
+      "func": "Approve",
+      "realm": "gno.land/r/gnoland/wugnot",
+      "args": [
+        "g1vc883gshu5z7ytk5cdynhc8c2dh67pdp4cszkp",
+        "26000000"
+      ],
+      "send": "",
+      "gas_used": 8651703,
+      "gas_fee_ugnot": 25000,
+      "storage_fee_ugnot": 215700,
+      "total_tx_cost_ugnot": 240700,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    },
+    {
+      "step": "swap",
+      "hash": "7NY1eAeEQokCiOAWSe+yUgB9nfj7HSzwP2U9JhFU4f0=",
+      "hash_hex": "ecd63578078442890288e01649efb252007d9df8fb1d2cf03f653d261154e1fd",
+      "height": 1819665,
+      "func": "ExactOutSingleSwapRoute",
+      "realm": "gno.land/r/gnoswap/router",
+      "args": [
+        "gno.land/r/gnoland/wugnot.wugnot",
+        "gno.land/r/gnoswap/gns.GNS",
+        "100000000",
+        "gno.land/r/gnoland/wugnot.wugnot:gno.land/r/gnoswap/gns.GNS:3000",
+        "26000000",
+        "0",
+        "1797127469",
+        ""
+      ],
+      "send": "",
+      "gas_used": 166645767,
+      "gas_fee_ugnot": 375000,
+      "storage_fee_ugnot": 473600,
+      "total_tx_cost_ugnot": 848600,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    },
+    {
+      "step": "approve-fee",
+      "hash": "whpsQx/qf7HgYWEEQBdaAHS9oIYzMd8x0P58pgGbneU=",
+      "hash_hex": "c21a6c431fea7fb1e061610440175a0074bda0863331df31d0fe7ca6019b9de5",
+      "height": 1819675,
+      "func": "Approve",
+      "realm": "gno.land/r/gnoswap/gns",
+      "args": [
+        "g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v",
+        "100000000"
+      ],
+      "send": "",
+      "gas_used": 9229063,
+      "gas_fee_ugnot": 25000,
+      "storage_fee_ugnot": 214500,
+      "total_tx_cost_ugnot": 239500,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    },
+    {
+      "step": "create",
+      "hash": "FxBUER6K989U/ZURv4+tBJ+v3leb35juL4If5vwPWsM=",
+      "hash_hex": "171054111e8af7cf54fd9511bf8fad049fafde579bdf98ee2f821fe6fc0f5ac3",
+      "height": 1819677,
+      "func": "CreatePool",
+      "realm": "gno.land/r/gnoswap/pool",
+      "args": [
+        "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD",
+        "gno.land/r/gnoland/wugnot.wugnot",
+        "3000",
+        "403562992171650690108994391053"
+      ],
+      "send": "",
+      "gas_used": 76605485,
+      "gas_fee_ugnot": 375000,
+      "storage_fee_ugnot": 1193500,
+      "total_tx_cost_ugnot": 1568500,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    },
+    {
+      "step": "approve-imd",
+      "hash": "tfAY8BmG7M4K6zBBPrjynWQo5g/IP4f+2l1pl7svfsc=",
+      "hash_hex": "b5f018f01986ecce0aeb30413eb8f29d6428e60fc83f87feda5d6997bb2f7ec7",
+      "height": 1819685,
+      "func": "Approve",
+      "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2",
+      "args": [
+        "g1y3uyaa63sjxvah2cx3c2usavwvx97kl8m2v7ye",
+        "1000000"
+      ],
+      "send": "",
+      "gas_used": 6147255,
+      "gas_fee_ugnot": 25000,
+      "storage_fee_ugnot": 108300,
+      "total_tx_cost_ugnot": 133300,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    },
+    {
+      "step": "approve-lp",
+      "hash": "zUx8wQzK3puptuuUXgyhSWSs6Yr/d5Jq1C5JPD4Tiv4=",
+      "hash_hex": "cd4c7cc10ccade9ba9b6eb945e0ca14964ace98aff77926ad42e493c3e138afe",
+      "height": 1819687,
+      "func": "Approve",
+      "realm": "gno.land/r/gnoland/wugnot",
+      "args": [
+        "g1y3uyaa63sjxvah2cx3c2usavwvx97kl8m2v7ye",
+        "27000000"
+      ],
+      "send": "",
+      "gas_used": 8677963,
+      "gas_fee_ugnot": 25000,
+      "storage_fee_ugnot": 215800,
+      "total_tx_cost_ugnot": 240800,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    },
+    {
+      "step": "approve-pool-imd",
+      "hash": "yYBURuFyy6k4/W0lUzoGwNLGTwn7FNsUqqmtYEEUFdg=",
+      "hash_hex": "c9805446e172cba938fd6d25533a06c0d2c64f09fb14db14aaa9ad60411415d8",
+      "height": 1819709,
+      "func": "Approve",
+      "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2",
+      "args": [
+        "g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v",
+        "1000000"
+      ],
+      "send": "",
+      "gas_used": 6388580,
+      "gas_fee_ugnot": 25000,
+      "storage_fee_ugnot": 213300,
+      "total_tx_cost_ugnot": 238300,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    },
+    {
+      "step": "approve-pool-lp",
+      "hash": "n7QRxIv0b+Wj9RGMdxRU7tKepfk1lXap+v2tO81nhGU=",
+      "hash_hex": "9fb411c48bf46fe5a3f5118c771454eed29ea5f9359576a9fafdad3bcd678465",
+      "height": 1819711,
+      "func": "Approve",
+      "realm": "gno.land/r/gnoland/wugnot",
+      "args": [
+        "g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v",
+        "27000000"
+      ],
+      "send": "",
+      "gas_used": 8677947,
+      "gas_fee_ugnot": 25000,
+      "storage_fee_ugnot": 215100,
+      "total_tx_cost_ugnot": 240100,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    },
+    {
+      "step": "mint-final",
+      "hash": "vG5KSVAFDq6c+Ka/iKK7+ZzyN8EmamjK/MxlpYd1HEY=",
+      "hash_hex": "bc6e4a4950050eae9cf8a6bf88a2bbf99cf237c1266a68cafccc65a587751c46",
+      "height": 1819713,
+      "func": "Mint",
+      "realm": "gno.land/r/gnoswap/position",
+      "args": [
+        "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD",
+        "gno.land/r/gnoland/wugnot.wugnot",
+        "3000",
+        "-887220",
+        "887220",
+        "1000000",
+        "27000000",
+        "990000",
+        "25686131",
+        "1797127469",
+        "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh",
+        ""
+      ],
+      "send": "",
+      "gas_used": 128293250,
+      "gas_fee_ugnot": 375000,
+      "storage_fee_ugnot": 1871600,
+      "total_tx_cost_ugnot": 2246600,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    },
+    {
+      "step": "revoke-position-imd",
+      "hash": "SNDeYcDy3343qXKN3efw7/hXGJJZytVti6DqztQiu+Y=",
+      "hash_hex": "48d0de61c0f2df7e37a9728ddde7f0eff857189259cad56d8ba0eaced422bbe6",
+      "height": 1819735,
+      "func": "Approve",
+      "realm": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2",
+      "args": [
+        "g1y3uyaa63sjxvah2cx3c2usavwvx97kl8m2v7ye",
+        "0"
+      ],
+      "send": "",
+      "gas_used": 6311195,
+      "gas_fee_ugnot": 25000,
+      "storage_fee_ugnot": -600,
+      "total_tx_cost_ugnot": 24400,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    },
+    {
+      "step": "revoke-position-lp",
+      "hash": "VLleEIaofUzb9qD1YWtWSQ8FhTVRRJRlcGnOumLBLP8=",
+      "hash_hex": "54b95e1086a87d4cdbf6a0f5616b56490f058535514494657069ceba62c12cff",
+      "height": 1819737,
+      "func": "Approve",
+      "realm": "gno.land/r/gnoland/wugnot",
+      "args": [
+        "g1y3uyaa63sjxvah2cx3c2usavwvx97kl8m2v7ye",
+        "0"
+      ],
+      "send": "",
+      "gas_used": 8520109,
+      "gas_fee_ugnot": 25000,
+      "storage_fee_ugnot": 0,
+      "total_tx_cost_ugnot": 25000,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    },
+    {
+      "step": "revoke-router",
+      "hash": "W83o5jCNxXOIVlNco/lrmLCbz9W8byR5s8Nfa3UNZrw=",
+      "hash_hex": "5bcde8e6308dc5738856535ca3f96b98b09bcfd5bc6f2479b3c35f6b750d66bc",
+      "height": 1819739,
+      "func": "Approve",
+      "realm": "gno.land/r/gnoland/wugnot",
+      "args": [
+        "g1vc883gshu5z7ytk5cdynhc8c2dh67pdp4cszkp",
+        "0"
+      ],
+      "send": "",
+      "gas_used": 8520126,
+      "gas_fee_ugnot": 25000,
+      "storage_fee_ugnot": 0,
+      "total_tx_cost_ugnot": 25000,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    },
+    {
+      "step": "revoke-pool-lp",
+      "hash": "mri+d5N2RPPgWajV6GJplJCbMcQD0wZL6eAZpYhIapY=",
+      "hash_hex": "9ab8be77937644f3e059a8d5e8626994909b31c403d3064be9e019a588486a96",
+      "height": 1819741,
+      "func": "Approve",
+      "realm": "gno.land/r/gnoland/wugnot",
+      "args": [
+        "g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v",
+        "0"
+      ],
+      "send": "",
+      "gas_used": 8519958,
+      "gas_fee_ugnot": 25000,
+      "storage_fee_ugnot": 0,
+      "total_tx_cost_ugnot": 25000,
+      "success": true,
+      "verified": "block transaction bytes + hash + deliver result + gas + storage events"
+    }
+  ],
+  "gas_used": 461934522,
+  "gas_fee_ugnot": 1400000,
+  "storage_fee_ugnot": 4928600,
+  "total_tx_cost_ugnot": 6328600
+}

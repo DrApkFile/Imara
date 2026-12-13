@@ -1,0 +1,15 @@
+# Gnoswap Position
+Position records remain stored after burning. The record count includes burned positions and is not a count of active liquidity positions. Use `id/<id>` for one stored record, for example [id/1](/r/gnoswap/position:id/1). The detail route performs one keyed lookup and does not enumerate positions or recompute claimable values.
+
+## Runtime
+| Field | Value |
+| --- | --- |
+| Realm address | `g1y3uyaa63sjxvah2cx3c2usavwvx97kl8m2v7ye` |
+| Active implementation | [gno\.land/r/gnoswap/position/v1](/r/gnoswap/position/v1) |
+| Position operations halted | false |
+| Withdrawals halted | false |
+## Stored records
+| Field | Value |
+| --- | --- |
+| Stored position records (including burned) | 30 |
+| Next position ID | 31 |

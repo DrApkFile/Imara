@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-13T01:54:24.925688+00:00",
+  "step": "revoke-pool-lp",
+  "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/gnoland/wugnot -func Approve -args g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v -args 0 -gas-wanted 20000000 -gas-fee 25000ugnot -max-deposit 1000000ugnot -simulate test -chainid onyx-1 -remote https://gnoland-testnet-rpc.itrocket.net -broadcast imara-dev",
+  "send_ugnot": 0,
+  "gas_fee_ugnot": 25000,
+  "max_deposit_ugnot": 1000000,
+  "chain": "onyx-1"
+}
+
+
+
+OK!
+GAS WANTED: 20000000
+GAS USED:   8519958
+HEIGHT:     1819741
+EVENTS:     [{"type":"Approval","attrs":[{"key":"token","value":"gno.land/r/gnoland/wugnot.wugnot.0000000"},{"key":"owner","value":"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh"},{"key":"spender","value":"g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v"},{"key":"value","value":"0"}],"pkg_path":"gno.land/p/nt/grc20/v0"}]
+INFO:       
+TX HASH:    mri+d5N2RPPgWajV6GJplJCbMcQD0wZL6eAZpYhIapY=
+Enter password.
+

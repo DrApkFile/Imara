@@ -1,0 +1,59 @@
+{"event": "provider_quote", "source": "CoinMarketCap", "usd": "0.037996267150454524", "updated_at": "1797127143.298", "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"}
+{"event": "provider_quote", "source": "CoinGecko", "usd": "0.03872017", "updated_at": "1797127102", "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"}
+{"event": "sources", "quotes": [{"source": "CoinGecko", "usd": "0.03872017", "updated_at": "1797127102", "endpoint": "https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd&include_last_updated_at=true"}, {"source": "CoinMarketCap", "usd": "0.037996267150454524", "updated_at": "1797127143.298", "endpoint": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781"}], "errors": {"Kraken": "<urlopen error [Errno -3] Temporary failure in name resolution>"}}
+{"event": "source_filter", "initial_median_usd": "0.038358218575227262", "retained": ["CoinGecko", "CoinMarketCap"], "dropped": []}
+{"event": "market_consensus", "median_usd": "0.038358218575227262", "price_8_decimals": 3835821, "divergence_percent": "1.905194651566756428234852800", "rounding": "floor", "fetched_at": 1797127167}
+Network: gnoland-1; RPC https://rpc.gno.land:443; signer imara-dev g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh
+{
+  "gnot_usd_8": 3835821,
+  "sqrtPriceX96": "404529704755407579124081706183",
+  "imd_micro": 1000000,
+  "wugnot_desired": 27000000,
+  "wugnot_at_open": 26070039,
+  "minWugnot": 25809338,
+  "fee": 3000,
+  "tickLower": -887220,
+  "tickUpper": 887220,
+  "gns_fee": 100000000,
+  "gns_buy": 100000000,
+  "swap_quote": 24585840,
+  "swap_max": 25077557,
+  "lp_max": 27000000,
+  "deadline": 1797128067,
+  "at": "2026-12-13T01:59:27.861838+00:00",
+  "market_median": "0.038358218575227262",
+  "height": "2244156",
+  "wrap": 52077557
+}
+
+wrap: /home/kingghidorah/.gno/bin/gnokey maketx call -pkgpath gno.land/r/gnoland/wugnot -func Deposit -send 52077557ugnot -gas-wanted 20000000 -gas-fee 25000ugnot -max-deposit 1000000ugnot -simulate test -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+{"send_ugnot": 52077557, "gas_wanted": 20000000, "gas_fee_ugnot": 25000, "max_deposit_ugnot": 1000000}
+
+approve-swap: /home/kingghidorah/.gno/bin/gnokey maketx call -pkgpath gno.land/r/gnoland/wugnot -func Approve -args g1vc883gshu5z7ytk5cdynhc8c2dh67pdp4cszkp -args 25077557 -gas-wanted 20000000 -gas-fee 25000ugnot -max-deposit 1000000ugnot -simulate test -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+{"send_ugnot": 0, "gas_wanted": 20000000, "gas_fee_ugnot": 25000, "max_deposit_ugnot": 1000000}
+
+swap: /home/kingghidorah/.gno/bin/gnokey maketx call -pkgpath gno.land/r/gnoswap/router -func ExactOutSingleSwapRoute -args gno.land/r/gnoland/wugnot.wugnot -args gno.land/r/gnoswap/gns.GNS -args 100000000 -args gno.land/r/gnoland/wugnot.wugnot:gno.land/r/gnoswap/gns.GNS:3000 -args 25077557 -args 0 -args 1797128067 -args '' -gas-wanted 300000000 -gas-fee 375000ugnot -max-deposit 10000000ugnot -simulate test -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+{"send_ugnot": 0, "gas_wanted": 300000000, "gas_fee_ugnot": 375000, "max_deposit_ugnot": 10000000}
+
+approve-fee: /home/kingghidorah/.gno/bin/gnokey maketx call -pkgpath gno.land/r/gnoswap/gns -func Approve -args g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v -args 100000000 -gas-wanted 20000000 -gas-fee 25000ugnot -max-deposit 1000000ugnot -simulate test -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+{"send_ugnot": 0, "gas_wanted": 20000000, "gas_fee_ugnot": 25000, "max_deposit_ugnot": 1000000}
+
+create: /home/kingghidorah/.gno/bin/gnokey maketx call -pkgpath gno.land/r/gnoswap/pool -func CreatePool -args gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD -args gno.land/r/gnoland/wugnot.wugnot -args 3000 -args 404529704755407579124081706183 -gas-wanted 300000000 -gas-fee 375000ugnot -max-deposit 10000000ugnot -simulate test -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+{"send_ugnot": 0, "gas_wanted": 300000000, "gas_fee_ugnot": 375000, "max_deposit_ugnot": 10000000}
+
+approve-imd: /home/kingghidorah/.gno/bin/gnokey maketx call -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2 -func Approve -args g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v -args 1000000 -gas-wanted 20000000 -gas-fee 25000ugnot -max-deposit 1000000ugnot -simulate test -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+{"send_ugnot": 0, "gas_wanted": 20000000, "gas_fee_ugnot": 25000, "max_deposit_ugnot": 1000000}
+
+approve-lp: /home/kingghidorah/.gno/bin/gnokey maketx call -pkgpath gno.land/r/gnoland/wugnot -func Approve -args g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v -args 27000000 -gas-wanted 20000000 -gas-fee 25000ugnot -max-deposit 1000000ugnot -simulate test -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+{"send_ugnot": 0, "gas_wanted": 20000000, "gas_fee_ugnot": 25000, "max_deposit_ugnot": 1000000}
+
+mint: /home/kingghidorah/.gno/bin/gnokey maketx call -pkgpath gno.land/r/gnoswap/position -func Mint -args gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD -args gno.land/r/gnoland/wugnot.wugnot -args 3000 -args -887220 -args 887220 -args 1000000 -args 27000000 -args 990000 -args 25809338 -args 1797128067 -args g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh -args '' -gas-wanted 300000000 -gas-fee 375000ugnot -max-deposit 10000000ugnot -simulate test -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+{"send_ugnot": 0, "gas_wanted": 300000000, "gas_fee_ugnot": 375000, "max_deposit_ugnot": 10000000}
+
+clear-router: /home/kingghidorah/.gno/bin/gnokey maketx call -pkgpath gno.land/r/gnoland/wugnot -func Approve -args g1vc883gshu5z7ytk5cdynhc8c2dh67pdp4cszkp -args 0 -gas-wanted 20000000 -gas-fee 25000ugnot -max-deposit 1000000ugnot -simulate test -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+{"send_ugnot": 0, "gas_wanted": 20000000, "gas_fee_ugnot": 25000, "max_deposit_ugnot": 1000000}
+
+clear-lp: /home/kingghidorah/.gno/bin/gnokey maketx call -pkgpath gno.land/r/gnoland/wugnot -func Approve -args g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v -args 0 -gas-wanted 20000000 -gas-fee 25000ugnot -max-deposit 1000000ugnot -simulate test -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+{"send_ugnot": 0, "gas_wanted": 20000000, "gas_fee_ugnot": 25000, "max_deposit_ugnot": 1000000}
+
+READ ONLY PLAN. Optional after protocol activation and normal funding. Re-run --execute STEP; each command requires its own terminal yes.

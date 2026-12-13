@@ -1,0 +1,67 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "height": "1819739",
+    "results": {
+      "deliver_tx": [
+        {
+          "ResponseBase": {
+            "Error": null,
+            "Data": "Cgo=",
+            "Events": [
+              {
+                "@type": "/tm.Event",
+                "type": "Approval",
+                "attrs": [
+                  {
+                    "key": "token",
+                    "value": "gno.land/r/gnoland/wugnot.wugnot.0000000"
+                  },
+                  {
+                    "key": "owner",
+                    "value": "g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh"
+                  },
+                  {
+                    "key": "spender",
+                    "value": "g1vc883gshu5z7ytk5cdynhc8c2dh67pdp4cszkp"
+                  },
+                  {
+                    "key": "value",
+                    "value": "0"
+                  }
+                ],
+                "pkg_path": "gno.land/p/nt/grc20/v0"
+              }
+            ],
+            "Log": "msg:0,success:true,log:,events:[]",
+            "Info": ""
+          },
+          "GasWanted": "20000000",
+          "GasUsed": "8520126"
+        }
+      ],
+      "end_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        },
+        "ValidatorUpdates": null,
+        "ConsensusParams": null,
+        "Events": null
+      },
+      "begin_block": {
+        "ResponseBase": {
+          "Error": null,
+          "Data": null,
+          "Events": null,
+          "Log": "",
+          "Info": ""
+        }
+      }
+    }
+  }
+}

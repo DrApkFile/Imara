@@ -1,0 +1,54 @@
+
+> imara-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /home/kingghidorah/Documents/projects/bounties/imara/web
+
+ ❯ tests/gnoswap.test.tsx (7 tests | 2 failed) 361ms
+   × converts the real Q96 pool ratio using ugnot units without a false 1e6 decimals multiplier 31ms
+   × shows the target peg separately and labels a cached pool ratio historical without USD promotion 149ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gnoswap.test.tsx > converts the real Q96 pool ratio using ugnot units without a false 1e6 decimals multiplier
+AssertionError: expected 2594558691n to be 2594558618n // Object.is equality
+
+- Expected
++ Received
+
+- 2594558618n
++ 2594558691n
+
+ ❯ tests/gnoswap.test.tsx:11:29
+      9| afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); store("…
+     10| it("converts the real Q96 pool ratio using ugnot units without a false…
+     11|   expect(gnotPerImd8(sqrt)).toBe(2594558618n);
+       |                             ^
+     12|   expect(imdUsd8(sqrt, 3854220n)).toBe(99999999n);
+     13| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/gnoswap.test.tsx > shows the target peg separately and labels a cached pool ratio historical without USD promotion
+AssertionError: expected '<section class="market-strip" aria-la…' to contain '25.94558618 GNOT / IMD'
+
+Expected: "25.94558618 GNOT / IMD"
+Received: "<section class="market-strip" aria-label="IMD market price"><div><span>IMD on GnoSwap</span><strong>—</strong><small>25.94558691 GNOT / IMD · refreshing</small></div><div><span>Target peg</span><strong>$1</strong><small>Pool spot price · 0.3% fee · small initial position · Onyx testnet</small></div><div><a href="https://gnoswap.io/swap?from=gno.land%2Fr%2Fg1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh%2Fimara%2Fv2.IMD&amp;to=gno.land%2Fr%2Fgnoland%2Fwugnot.wugnot" target="_blank" rel="noreferrer">Trade on GnoSwap<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a><small>Select Onyx testnet on GnoSwap.</small></div><p class="fine-print">Last pool read · block 1819713 · 12/13/2026, 2:57:08 AM. USD conversion needs fresh pool and GNOT/USD oracle reads. Thin liquidity; execution includes fees and slippage. This price does not set the protocol oracle.</p></section>"
+
+ ❯ tests/gnoswap.test.tsx:34:84
+     32|   store("imara.gnoswap.v1.onyx-1." + imdPool(), quote());
+     33|   const html = renderToStaticMarkup(<MarketStrip instance="live" revis…
+     34|   expect(html).toContain("Target peg"); expect(html).toContain("$1"); …
+       |                                                                                    ^
+     35|   expect(html).toContain("refreshing"); expect(html).toContain("Last p…
+     36|   expect(html).not.toContain("$0.999999");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  2 failed | 222 passed (224)
+   Start at  02:57:04
+   Duration  4.46s (transform 1.53s, setup 0ms, import 3.63s, tests 2.68s, environment 5ms)
+

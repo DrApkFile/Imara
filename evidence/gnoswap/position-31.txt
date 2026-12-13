@@ -1,0 +1,27 @@
+# Gnoswap Position 31
+This page reads one persisted position record. Stored accounting fields are shown as stored; claimable fees and current token balances are recomputed values and are intentionally not queried here.
+
+## Identity
+| Field | Value |
+| --- | --- |
+| Position ID | 31 |
+| Status | Active |
+| Owner | g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh |
+## Pool and range
+| Field | Value |
+| --- | --- |
+| Pool key | `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD:gno.land/r/gnoland/wugnot.wugnot:3000` |
+| Token 0 reference | [gno\.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2\.IMD](/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2) |
+| Token 1 reference | [gno\.land/r/gnoland/wugnot\.wugnot](/r/gnoland/wugnot) |
+| Pool fee (from stored key) | 3000 |
+| Lower tick (stored) | -887220 |
+| Upper tick (stored) | 887220 |
+## Stored accounting
+| Field | Value |
+| --- | --- |
+| Liquidity (stored) | 5093681 |
+| Fee growth token 0 inside, last X128 (stored) | 0 |
+| Fee growth token 1 inside, last X128 (stored) | 0 |
+| Token 0 owed (stored accounting) | 0 |
+| Token 1 owed (stored accounting) | 0 |
+| Claimable fees / current token balances | Not rendered; would require recomputation |

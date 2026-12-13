@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-13T01:51:16.066918+00:00",
+  "step": "mint",
+  "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/gnoswap/position -func Mint -args gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD -args gno.land/r/gnoland/wugnot.wugnot -args 3000 -args -887220 -args 887220 -args 1000000 -args 27000000 -args 990000 -args 25686131 -args 1797127469 -args g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh -args '' -gas-wanted 300000000 -gas-fee 375000ugnot -max-deposit 10000000ugnot -simulate test -chainid onyx-1 -remote https://gnoland-testnet-rpc.itrocket.net -broadcast imara-dev",
+  "send_ugnot": 0,
+  "gas_fee_ugnot": 375000,
+  "max_deposit_ugnot": 10000000,
+  "chain": "onyx-1",
+  "before_height": "1819687",
+  "balance_before_ugnot": 161124054,
+  "exit_code": 1,
+  "output": "GAS WANTED: 300000000\nGAS USED:   80670327\nHEIGHT:     0\nEVENTS:     []\nINFO:       vm.version=v1.8.0, suggested gas-wanted (gas used + 5%): 84703844\nTX HASH:    \nEnter password.\n--= Error =--\nData: insufficient allowance\nMsg Traces:\n    0  /__w/gno/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--\nData: errors.FmtError{format:\"insufficient allowance\", args:[]interface {}(nil)}\nMsg Traces:\n    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - VM panic: insufficient allowance\nStacktrace:\npanic: insufficient allowance\nSafeGRC20TransferFrom at gno.land/r/gnoswap/common/grc20reg_helper.gno:153\n(*gno.land/r/gnoswap/pool/v1.poolV1).safeTransferFrom at gno.land/r/gnoswap/pool/v1/transfer.gno:113\n(*gno.land/r/gnoswap/pool/v1.poolV1).Mint at gno.land/r/gnoswap/pool/v1/pool.gno:95\nMint at gno.land/r/gnoswap/pool/proxy.gno:106\n(*gno.land/r/gnoswap/position/v1.positionV1).addLiquidity at gno.land/r/gnoswap/position/v1/liquidity_management.gno:40\n(*gno.land/r/gnoswap/position/v1.positionV1).mint at gno.land/r/gnoswap/position/v1/mint.gno:18\n(*gno.land/r/gnoswap/position/v1.positionV1).Mint at gno.land/r/gnoswap/position/v1/position.gno:105\nMint at gno.land/r/gnoswap/position/proxy.gno:42\n\n\n... 35 more lines elided,events:[]\n--= /Error =--\n\n",
+  "hash": null,
+  "height": "0",
+  "gas_used": "80670327",
+  "storage_fee_ugnot": null,
+  "storage_bytes": null,
+  "balance_after_ugnot": 161124054,
+  "state": "failed simulation, not broadcast",
+  "storage_refund_ugnot": 0
+}

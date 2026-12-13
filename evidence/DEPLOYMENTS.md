@@ -462,3 +462,25 @@ connection unavailable; no passing price-available screenshot is claimed.
 The00:00 scheduled run exercised the installed backoff, failed3 proven account
 reads before broadcast, sent no transaction and left no pending intent.
 Full receipts, diagnostics, screenshots and tests: [demo-recovery](demo-recovery/README.md).
+
+## IMD / wrapped GNOT pool — Onyx, 13 December 2026
+
+Live v2 IMD registration verified in grc20reg; Demo is a different token.
+Created external GnoSwap 0.3% pool (no Imara code changes):
+`gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD:gno.land/r/gnoland/wugnot.wugnot:3000`.
+
+- CreatePool: `FxBUER6K989U/ZURv4+tBJ+v3leb35juL4If5vwPWsM=`, height 1819677,
+  76,605,485 gas, 1.5685 GNOT tx cost plus 100 GNS creation fee.
+- Mint position #31: `vG5KSVAFDq6c+Ka/iKK7+ZzyN8EmamjK/MxlpYd1HEY=`, height 1819713,
+  128,293,250 gas, 2.2466 GNOT tx cost; actual principal 1 IMD + 25.945587 GNOT.
+- All 14 successful setup/cleanup calls: **6.3286 GNOT** transaction costs, plus
+  **25.284626 GNOT** to buy the 100 GNS fee. Every hash, exact call, gas and
+  storage charge/refund is verified against block bytes/results in
+  [gnoswap/README.md](gnoswap/README.md). Initial insufficient-allowance mint
+  simulation is retained with height 0, no hash and zero spend; corrected
+  allowances target the pool, and all leftover approvals were cleared.
+
+No mainnet transactions. The optional mainnet script/launch plan is prepared
+in [LAUNCH_DAY.md](../briefing/LAUNCH_DAY.md), with separate typed yes required
+for every mainnet command. Independent approved feed timers continued operating;
+subsequent dev-wallet balance changes are not attributed to these pool receipts.

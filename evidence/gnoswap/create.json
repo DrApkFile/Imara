@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-13T01:50:34.155313+00:00",
+  "step": "create",
+  "command": "/home/kingghidorah/.gno/bin/gnokey maketx call -insecure-password-stdin -pkgpath gno.land/r/gnoswap/pool -func CreatePool -args gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD -args gno.land/r/gnoland/wugnot.wugnot -args 3000 -args 403562992171650690108994391053 -gas-wanted 300000000 -gas-fee 375000ugnot -max-deposit 10000000ugnot -simulate test -chainid onyx-1 -remote https://gnoland-testnet-rpc.itrocket.net -broadcast imara-dev",
+  "send_ugnot": 0,
+  "gas_fee_ugnot": 375000,
+  "max_deposit_ugnot": 10000000,
+  "chain": "onyx-1",
+  "before_height": "1819675",
+  "balance_before_ugnot": 163066654,
+  "exit_code": 0,
+  "output": "\n\n\nOK!\nGAS WANTED: 300000000\nGAS USED:   76605485\nHEIGHT:     1819677\nSTORAGE DELTA:  11935 bytes\nSTORAGE FEE:    1193500ugnot\nTOTAL TX COST:  1568500ugnot\nEVENTS:     [{\"type\":\"Transfer\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/gnoswap/gns.GNS.0000000\"},{\"key\":\"from\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"to\",\"value\":\"g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v\"},{\"key\":\"value\",\"value\":\"100000000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"type\":\"PoolCreationFee\",\"attrs\":[{\"key\":\"prevAddr\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"prevRealm\",\"value\":\"\"},{\"key\":\"poolPath\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD:gno.land/r/gnoland/wugnot.wugnot:3000\"},{\"key\":\"feeTokenPath\",\"value\":\"gno.land/r/gnoswap/gns.GNS\"},{\"key\":\"feeAmount\",\"value\":\"100000000\"}],\"pkg_path\":\"gno.land/r/gnoswap/pool/v1\"},{\"type\":\"Approval\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/gnoswap/gns.GNS.0000000\"},{\"key\":\"owner\",\"value\":\"g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v\"},{\"key\":\"spender\",\"value\":\"g1r340tuven27z8wq50u8d20eqrsj470082682tp\"},{\"key\":\"value\",\"value\":\"100000000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"type\":\"Transfer\",\"attrs\":[{\"key\":\"token\",\"value\":\"gno.land/r/gnoswap/gns.GNS.0000000\"},{\"key\":\"from\",\"value\":\"g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v\"},{\"key\":\"to\",\"value\":\"g1r340tuven27z8wq50u8d20eqrsj470082682tp\"},{\"key\":\"value\",\"value\":\"100000000\"}],\"pkg_path\":\"gno.land/p/nt/grc20/v0\"},{\"type\":\"AddToProtocolFee\",\"attrs\":[{\"key\":\"prevAddr\",\"value\":\"g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v\"},{\"key\":\"prevRealm\",\"value\":\"gno.land/r/gnoswap/pool\"},{\"key\":\"tokenPath\",\"value\":\"gno.land/r/gnoswap/gns.GNS\"},{\"key\":\"amount\",\"value\":\"100000000\"}],\"pkg_path\":\"gno.land/r/gnoswap/protocol_fee/v2\"},{\"type\":\"CreatePool\",\"attrs\":[{\"key\":\"prevAddr\",\"value\":\"g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh\"},{\"key\":\"prevRealm\",\"value\":\"\"},{\"key\":\"token0Path\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD\"},{\"key\":\"token1Path\",\"value\":\"gno.land/r/gnoland/wugnot.wugnot\"},{\"key\":\"fee\",\"value\":\"3000\"},{\"key\":\"sqrtPriceX96\",\"value\":\"403562992171650690108994391053\"},{\"key\":\"poolPath\",\"value\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2.IMD:gno.land/r/gnoland/wugnot.wugnot:3000\"},{\"key\":\"tick\",\"value\":\"32561\"},{\"key\":\"tickSpacing\",\"value\":\"60\"}],\"pkg_path\":\"gno.land/r/gnoswap/pool/v1\"},{\"bytes_delta\":-4206,\"fee_refund\":{\"denom\":\"ugnot\",\"amount\":420600},\"pkg_path\":\"gno.land/r/gnoswap/gns\",\"refund_withheld\":false},{\"bytes_delta\":15445,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":1544500},\"pkg_path\":\"gno.land/r/gnoswap/pool\"},{\"bytes_delta\":696,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":69600},\"pkg_path\":\"gno.land/r/gnoswap/pool/v1\"}]\nINFO:       \nTX HASH:    FxBUER6K989U/ZURv4+tBJ+v3leb35juL4If5vwPWsM=\nEnter password.\n",
+  "hash": "FxBUER6K989U/ZURv4+tBJ+v3leb35juL4If5vwPWsM=",
+  "height": "1819677",
+  "gas_used": "76605485",
+  "storage_fee_ugnot": "1193500",
+  "storage_bytes": "11935",
+  "balance_after_ugnot": 161498154,
+  "storage_refund_ugnot": 0
+}

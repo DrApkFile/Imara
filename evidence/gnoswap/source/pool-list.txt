@@ -1,0 +1,27 @@
+# Gnoswap Pool
+
+Pool creation fees are charged in GNS. GNS amounts use the token's six-decimal
+base units; pool token amounts use each token's own base units. Withdrawal fees
+apply to collected swap fees and are expressed in basis points. Protocol fee
+denominators apply to swap fees; zero disables the corresponding token's fee.
+
+## Implementation and operation status
+
+| Field | Value |
+| --- | --- |
+| Realm address | `g1dexaf6aqkkyr9yfy9d5up69lsn7ra80af34g5v` |
+| Active implementation | [gno\.land/r/gnoswap/pool/v1](/r/gnoswap/pool/v1) |
+| Pool operations halted | false |
+| Protocol-fee operations halted | false |
+| Withdrawals halted | false |
+
+## Pools and fee configuration
+
+| Field | Value |
+| --- | --- |
+| Stored pool records | 9 |
+| Pool creation fee (GNS base units; 6 decimals) | 100000000 |
+| Withdrawal fee | 100 bps |
+| Fee tiers (pips) | 100 (0.01%) / 500 (0.05%) / 3000 (0.30%) / 10000 (1.00%) |
+| Tick spacing (ticks; same tier order) | 1 / 10 / 60 / 200 |
+| Protocol fee denominators (token0 / token1) | 0 / 0 |

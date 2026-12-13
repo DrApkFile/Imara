@@ -346,3 +346,25 @@ IMARA_BROWSER=webkit node tests/fresh-account-browser.mjs
 # Production address check: real chain reads; public address only, no signing:
 node tests/verify-user-balance.mjs
 ```
+
+## GnoSwap market quote
+
+The Live instance shows its actual IMD/wugnot 0.3% pool spot price beside the
+$1 target peg, plus a token-specific Trade on GnoSwap link. Select the matching
+network on GnoSwap. Demo IMD is a different token and has no market quote here.
+The native rate comes from the pool's Q96 price and is accepted only with
+nonzero pool liquidity. wugnot's base unit is ugnot: its registry decimals are
+zero, while the displayed GNOT conversion still uses 1e6 ugnot/GNOT.
+
+USD conversion requires a fresh selected protocol GNOT/USD oracle read; otherwise
+the native GNOT/IMD rate stays visible with USD explicitly unavailable. Last
+successful pool quotes survive outages and reloads with a historical block/time
+and refreshing label. Pool reads use the same bounded retry/failover transport,
+start after the essential protocol reads, and do not gate protocol actions.
+This is a thin initial liquidity position, not an oracle or an executable quote
+including slippage. No protocol action uses the GnoSwap price.
+
+[Onyx pool, position #31 and measured costs](../evidence/gnoswap/README.md).
+`node tests/gnoswap-browser.mjs` checks the deployed UI against actual chain reads,
+then induces only pool transport failures to verify cache/reload recovery and
+Live/Demo separation. No wallet is connected and no transaction is signed.
