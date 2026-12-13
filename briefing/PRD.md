@@ -75,10 +75,10 @@ Parameters are constants in code. There is no admin setter in the live instance.
   stored-price fallback or manual Clarion price. Each of three keys submits it.
   Trigger via dedicated Cloudflare Worker every20 minutes at7,27,47 UTC, local
   systemd dispatch backup at12,32,52 and GitHub cron at17,37,57. Chain signing
-  stays in GitHub. All layers stop at2026-12-16 13:00 UTC, then pause.
-  Fallback: [2026-12-17 12:00 UTC, 2026-12-19 00:00 UTC), December 17–18 only.
+  stays in GitHub. All attester layers run continuously until the exclusive cutoff
+  2026-12-22 00:00 UTC, with no December 16–17 pause.
   Gate dispatched and scheduled runs, key restoration and each submission by
-  these windows. Retry read-only RPC queries three times with backoff, fetch
+  this window. Retry read-only RPC queries three times with backoff, fetch
   preflight reads concurrently, and never retry an unknown transaction broadcast.
   Restore Secrets only into an ephemeral keybase and remove it on every exit.
   The tested Onyx Submit uses explicit simulation-skip with the measured20M gas
@@ -99,7 +99,8 @@ Parameters are constants in code. There is no admin setter in the live instance.
   neither configured schedules nor skipped posts establish an uptime SLA.
   Demo refresh is local only: imara-dev must never be put in GitHub. The approved
   systemd user timer runs every20 minutes, Persistent=true, with private per-run
-  logs, explicit failures and the same primary/fallback cutoff windows. One missed
+  logs, explicit failures and its original December 16/December 17–19 windows
+  (separate from the extended market attesters). One missed
   slot leaves40 minutes between refreshes. Cap0.035 GNOT/call (0.025gas+0.01storage),
   72/day:2.52 GNOT/day maximum,1.8/day at observed unchanged-storage cost.
   Longer-freshness Demo is deferred until after mainnet, subject to approval.
@@ -234,6 +235,13 @@ Every action shows amount, state, hash when available, copy control and an Onyx
 explorer link. Persist the latest30 public activity records per connected address
 locally, including failed hashes; no keys. Recent activity describes this browser's
 transactions and does not claim to be complete chain history.
+
+The Usage web page aggregates successful indexed chain events since each realm
+activation: lifetime trove opens, gross IMD minted (including fees/reserves),
+cumulative SP deposits, actual redemptions and distinct participating addresses.
+It shows network/realm, coverage blocks and indexer lag; failed or incomplete
+reads never become zero. Cached verified snapshots remain labelled when stale.
+No on-chain counter or protocol change is required.
 
 ## 11. Acceptance (rubric → test/evidence IDs)
 | ID | Criterion | Proof |

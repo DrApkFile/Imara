@@ -1,0 +1,33 @@
+
+> imara-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /home/kingghidorah/Documents/projects/bounties/imara/web
+
+ ❯ tests/usage.test.tsx (12 tests | 1 failed) 335ms
+   × renders missing metrics as dashes, and labels counts without overstating adoption or current TVL 138ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/usage.test.tsx > renders missing metrics as dashes, and labels counts without overstating adoption or current TVL
+AssertionError: expected '<div class="metrics-grid usage-metric…' to contain '2.510000'
+
+Expected: "2.510000"
+Received: "<div class="metrics-grid usage-metrics"><div class="stat"><span>Troves opened</span><strong>1 </strong><p>Lifetime opens, including positions since closed</p></div><div class="stat"><span>IMD minted</span><strong>2.51 <small>IMD</small></strong><p>Gross minting, including fees and reserves; not current supply</p></div><div class="stat"><span>Stability Pool deposits</span><strong>1 <small>IMD</small></strong><p>1 successful deposits; cumulative, not current TVL</p></div><div class="stat"><span>Redemptions</span><strong>2 <small>IMD</small></strong><p>1 successful calls; actual IMD redeemed</p></div><div class="stat"><span>Unique users</span><strong>1 </strong><p>Distinct participating addresses, including operators; not unique people</p></div></div>"
+
+ ❯ tests/usage.test.tsx:91:16
+     89|   expect(absent).toContain("—"); expect(absent).not.toContain("0 succe…
+     90|   const html = renderToStaticMarkup(<UsageMetrics snapshot={addUsage(s…
+     91|   expect(html).toContain("2.510000"); expect(html).toContain("not curr…
+       |                ^
+     92|   expect(html).toContain("not unique people"); expect(html).toContain(…
+     93| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  1 failed | 236 passed (237)
+   Start at  15:14:10
+   Duration  5.72s (transform 2.21s, setup 0ms, import 5.19s, tests 3.23s, environment 6ms)

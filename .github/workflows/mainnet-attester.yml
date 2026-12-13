@@ -1,0 +1,34 @@
+name: Mainnet attesters (disabled preparation)
+on:
+  schedule:
+    - cron: '17,37,57 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: imara-mainnet-attester-plans
+  cancel-in-progress: false
+jobs:
+  plan:
+    # Repository variable is explicitly false. No key restoration or signing step.
+    # Even after deployment/enabling, this workflow produces public plans ONLY.
+    if: vars.IMARA_MAINNET_ATTESTERS_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Verify judging window
+        run: test "$(python3 scripts/attester/schedule.py)" = 'enabled=true'
+      - name: Print exact public mainnet commands and spending caps
+        run: python3 scripts/attester/mainnet_plan.py
+      # Reserved repository Secrets, installed separately via encrypted stdin:
+      # IMARA_MAINNET_ATTESTER_1_MNEMONIC
+      # IMARA_MAINNET_ATTESTER_2_MNEMONIC
+      # IMARA_MAINNET_ATTESTER_3_MNEMONIC
+      # Do not add a signing step until the user has reviewed each exact command,
+      # gas and max deposit and typed yes. A dispatch/variable toggle is not consent.

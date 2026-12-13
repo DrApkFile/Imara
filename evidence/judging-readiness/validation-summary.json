@@ -1,0 +1,49 @@
+{
+  "gno-tests": {
+    "command": [
+      "gno",
+      "test",
+      "-v",
+      "./gno/..."
+    ],
+    "exit_code": 0,
+    "passing_tests": 405
+  },
+  "gno-lint": {
+    "command": [
+      "gno",
+      "lint",
+      "./gno/..."
+    ],
+    "exit_code": 0
+  },
+  "mainnet-python": {
+    "passing_tests": 5,
+    "exit_code": 0
+  },
+  "payments-python": {
+    "passing_tests": 8,
+    "exit_code": 0
+  },
+  "gnoswap-python": {
+    "passing_tests": 12,
+    "exit_code": 0
+  },
+  "cloudflare-python": {
+    "passing_tests": 2,
+    "exit_code": 0
+  },
+  "attester-python": {
+    "passing_tests": 112,
+    "exit_code": 0
+  },
+  "web": {
+    "passing_tests": 238,
+    "lint": "passed",
+    "production_build": "passed"
+  },
+  "worker": {
+    "passing_tests": 12,
+    "exit_code": 0
+  }
+}

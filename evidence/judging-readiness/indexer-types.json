@@ -1,0 +1,365 @@
+{
+  "data": {
+    "t0": {
+      "inputFields": [
+        {
+          "name": "_and",
+          "type": {
+            "kind": "LIST",
+            "name": null,
+            "ofType": {
+              "kind": "INPUT_OBJECT",
+              "name": "NestedFilterMessageValue"
+            }
+          }
+        },
+        {
+          "name": "_or",
+          "type": {
+            "kind": "LIST",
+            "name": null,
+            "ofType": {
+              "kind": "INPUT_OBJECT",
+              "name": "NestedFilterMessageValue"
+            }
+          }
+        },
+        {
+          "name": "_not",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "NestedFilterMessageValue",
+            "ofType": null
+          }
+        },
+        {
+          "name": "BankMsgSend",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "NestedFilterBankMsgSend",
+            "ofType": null
+          }
+        },
+        {
+          "name": "MsgCall",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "NestedFilterMsgCall",
+            "ofType": null
+          }
+        },
+        {
+          "name": "MsgAddPackage",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "NestedFilterMsgAddPackage",
+            "ofType": null
+          }
+        },
+        {
+          "name": "MsgRun",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "NestedFilterMsgRun",
+            "ofType": null
+          }
+        },
+        {
+          "name": "MsgEnablePackage",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "NestedFilterMsgEnablePackage",
+            "ofType": null
+          }
+        },
+        {
+          "name": "MsgRejectPackage",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "NestedFilterMsgRejectPackage",
+            "ofType": null
+          }
+        }
+      ],
+      "fields": [],
+      "possibleTypes": []
+    },
+    "t1": {
+      "inputFields": [],
+      "fields": [
+        {
+          "name": "type",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        },
+        {
+          "name": "pkg_path",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        },
+        {
+          "name": "attrs",
+          "type": {
+            "kind": "LIST",
+            "name": null,
+            "ofType": {
+              "kind": "NON_NULL",
+              "name": null
+            }
+          }
+        }
+      ],
+      "possibleTypes": []
+    },
+    "t2": {
+      "inputFields": [],
+      "fields": [
+        {
+          "name": "typeUrl",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        },
+        {
+          "name": "route",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        },
+        {
+          "name": "value",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "UNION",
+              "name": "MessageValue"
+            }
+          }
+        }
+      ],
+      "possibleTypes": []
+    },
+    "t3": {
+      "inputFields": [],
+      "fields": [
+        {
+          "name": "caller",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        },
+        {
+          "name": "send",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        },
+        {
+          "name": "pkg_path",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        },
+        {
+          "name": "func",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        },
+        {
+          "name": "args",
+          "type": {
+            "kind": "LIST",
+            "name": null,
+            "ofType": {
+              "kind": "NON_NULL",
+              "name": null
+            }
+          }
+        },
+        {
+          "name": "args_at",
+          "type": {
+            "kind": "LIST",
+            "name": null,
+            "ofType": {
+              "kind": "NON_NULL",
+              "name": null
+            }
+          }
+        },
+        {
+          "name": "max_deposit",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        }
+      ],
+      "possibleTypes": []
+    },
+    "t4": {
+      "inputFields": [],
+      "fields": [],
+      "possibleTypes": [
+        {
+          "name": "BankMsgSend"
+        },
+        {
+          "name": "MsgCall"
+        },
+        {
+          "name": "MsgAddPackage"
+        },
+        {
+          "name": "MsgRun"
+        },
+        {
+          "name": "MsgEnablePackage"
+        },
+        {
+          "name": "MsgRejectPackage"
+        },
+        {
+          "name": "UnexpectedMessage"
+        }
+      ]
+    },
+    "t5": {
+      "inputFields": [],
+      "fields": [
+        {
+          "name": "log",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        },
+        {
+          "name": "info",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        },
+        {
+          "name": "error",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        },
+        {
+          "name": "data",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        },
+        {
+          "name": "events",
+          "type": {
+            "kind": "LIST",
+            "name": null,
+            "ofType": {
+              "kind": "UNION",
+              "name": "Event"
+            }
+          }
+        }
+      ],
+      "possibleTypes": []
+    },
+    "t6": {
+      "inputFields": [],
+      "fields": [
+        {
+          "name": "key",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        },
+        {
+          "name": "value",
+          "type": {
+            "kind": "NON_NULL",
+            "name": null,
+            "ofType": {
+              "kind": "SCALAR",
+              "name": "String"
+            }
+          }
+        }
+      ],
+      "possibleTypes": []
+    }
+  }
+}

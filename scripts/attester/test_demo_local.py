@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 import bot
 import demo_local as demo
-import schedule
+import demo_schedule as schedule
 
 ACTIVE = datetime(2026, 12, 12, tzinfo=timezone.utc)
 STATUS = {'result': {'node_info': {'network': 'onyx-1'}, 'sync_info': {

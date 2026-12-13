@@ -1,0 +1,11 @@
+file:///home/kingghidorah/Documents/projects/bounties/imara/web/src/usageCore.ts:99
+    if (!Array.isArray(data.getTransactions)) throw Error("Usage indexer returned an incomplete page");
+                                                    ^
+
+Error: Usage indexer returned an incomplete page
+    at scanUsage (file:///home/kingghidorah/Documents/projects/bounties/imara/web/src/usageCore.ts:99:53)
+    at async file:///home/kingghidorah/Documents/projects/bounties/imara/scripts/usage/snapshot.mjs:42:20
+    at async Promise.all (index 0)
+    at async file:///home/kingghidorah/Documents/projects/bounties/imara/scripts/usage/snapshot.mjs:35:1
+
+Node.js v24.19.0

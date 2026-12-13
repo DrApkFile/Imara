@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-13T14:23:44.092198+00:00",
+  "network": "onyx-1",
+  "read_only": true,
+  "instances": [
+    {
+      "price_8_decimals": 3635800,
+      "available": true,
+      "source": "Clarion GNOT/USD; freshness enforced by Clarion (900 blocks)",
+      "instance": "Live",
+      "state": "AVAILABLE",
+      "height": 1832375,
+      "youngest_age_blocks": 248,
+      "oldest_age_blocks": 250,
+      "fresh": 3,
+      "required": 3,
+      "sample_kind": "attesters",
+      "window_blocks": 900
+    },
+    {
+      "price_8_decimals": 0,
+      "available": false,
+      "source": "DemoFeed: unset, stale, or price out of range",
+      "instance": "Demo",
+      "state": "FROZEN",
+      "height": 1832375,
+      "youngest_age_blocks": 10848,
+      "oldest_age_blocks": 10848,
+      "fresh": 0,
+      "required": 1,
+      "sample_kind": "DemoFeed post",
+      "window_blocks": 900
+    }
+  ]
+}

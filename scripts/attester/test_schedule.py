@@ -33,18 +33,19 @@ class WindowTests(unittest.TestCase):
                 with self.assertRaises(schedule.Paused):
                     schedule.require_window(stop)
 
-    def test_pause_between_primary_and_fallback_and_after_fallback(self):
+    def test_judging_has_no_former_gap_and_stops_at_december22(self):
         for now in (datetime(2026, 12, 16, 13, tzinfo=UTC),
                     datetime(2026, 12, 17, 11, 59, tzinfo=UTC),
                     datetime(2026, 12, 19, tzinfo=UTC),
-                    datetime(2027, 1, 1, tzinfo=UTC)):
-            with self.assertRaises(schedule.Paused):
-                schedule.require_window(now)
+                    datetime(2026, 12, 21, 23, 59, tzinfo=UTC)):
+            self.assertIsNotNone(schedule.require_window(now))
+        for now in (datetime(2026, 12, 22, tzinfo=UTC), datetime(2027, 1, 1, tzinfo=UTC)):
+            with self.assertRaises(schedule.Paused): schedule.require_window(now)
 
     def test_checks_normalize_offsets_and_refuse_naive_timestamps(self):
         lagos = timezone(timedelta(hours=1))
-        self.assertIsNone(schedule.active_window(datetime(2026, 12, 16, 14, tzinfo=lagos)))
-        self.assertIsNotNone(schedule.active_window(datetime(2026, 12, 16, 13, tzinfo=lagos)))
+        self.assertIsNone(schedule.active_window(datetime(2026, 12, 22, 1, tzinfo=lagos)))
+        self.assertIsNotNone(schedule.active_window(datetime(2026, 12, 22, 0, tzinfo=lagos)))
         with self.assertRaises(ValueError):
             schedule.require_window(datetime(2026, 12, 12))
 
@@ -65,12 +66,12 @@ class WindowTests(unittest.TestCase):
         self.assertEqual([b - a for a, b in zip(slots, slots[1:] + [slots[0] + 1440])], [20] * 72)
 
     def test_counts_all_trigger_opportunities_and_conservative_spending_ceiling(self):
-        primary = 1 + schedule.scheduled_rounds(schedule.PRIMARY_START, schedule.PRIMARY_END)
-        fallback = schedule.scheduled_rounds(schedule.FALLBACK_START, schedule.FALLBACK_END)
-        self.assertEqual((primary, fallback, schedule.RUNS_PER_DAY), (1003, 324, 216))
+        start = datetime(2026, 12, 13, tzinfo=UTC)
+        rounds = schedule.scheduled_rounds(start, schedule.PRIMARY_END)
+        self.assertEqual((rounds, schedule.RUNS_PER_DAY), (1944, 216))
         cap = bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE
         self.assertEqual(cap * schedule.RUNS_PER_DAY, 135_000_000)
-        self.assertEqual(cap * (primary + fallback + schedule.RUNS_PER_DAY), 964_375_000)
+        self.assertEqual(cap * rounds, 1_215_000_000)
 
     def test_manual_submit_after_cutoff_cannot_reach_preflight_or_sources(self):
         with patch.object(schedule, 'utcnow', return_value=schedule.PRIMARY_END), \
@@ -83,7 +84,7 @@ class WindowTests(unittest.TestCase):
     def test_ci_after_cutoff_refuses_before_restoring_keys_or_creating_workdir(self):
         with tempfile.TemporaryDirectory() as parent:
             workdir = Path(parent) / 'ephemeral'
-            with patch.object(schedule, 'utcnow', return_value=schedule.FALLBACK_END), \
+            with patch.object(schedule, 'utcnow', return_value=schedule.PRIMARY_END), \
                  patch.object(run_ci.subprocess, 'run') as run:
                 with self.assertRaises(schedule.Paused):
                     run_ci.execute('gnokey', workdir, [])
@@ -136,7 +137,7 @@ class SubmissionTests(unittest.TestCase):
             self.assertEqual(run.call_args.args[0][-1], bot.KEYS[0][0])
 
     def test_direct_submit_outside_window_never_broadcasts(self):
-        with patch.object(schedule, 'utcnow', return_value=schedule.FALLBACK_END), \
+        with patch.object(schedule, 'utcnow', return_value=schedule.PRIMARY_END), \
              patch.object(bot.subprocess, 'run') as run:
             with self.assertRaisesRegex(bot.Refused, 'paused'):
                 self.submit()

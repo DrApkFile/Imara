@@ -80,16 +80,13 @@ The workflow does not need local encryption passphrases or an exchange API key.
 These three repository Secrets are configured using GitHub public-key encryption.
 Their plaintext values are never logged or committed.
 
-`.github/workflows/attester.yml` is externally dispatched in two approved UTC windows:
-
-- Primary: December 11 approval (2026-12-11 21:47 UTC) to **2026-12-16 13:00 UTC**.
-- Onyx fallback: **2026-12-17 12:00 UTC to 2026-12-19 00:00 UTC**, covering December 17–18.
-
-Both windows include their start and exclude their end. The bot pauses between
-and after them. Dispatch does not bypass the schedule: the workflow, key restoration,
-and every submission enforce the window using `schedule.py`. A read-only preview
-remains available outside the windows. Final judging targets mainnet per the
-user's December 11 update; these keys and this workflow remain testnet-only.
+`.github/workflows/attester.yml` runs continuously from the existing December 11
+start through **2026-12-22 00:00 UTC**, excluding the cutoff. There is no December
+16–17 pause. The workflow, key restoration and every submission enforce the
+same window using `schedule.py`. Read-only previews remain available afterward.
+Cloudflare and GitHub keep running while the laptop is off; the local dispatcher
+is only a backup. Demo uses `demo_schedule.py` to retain its original windows.
+These keys and this workflow remain testnet-only.
 Cloudflare7,27,47 is primary; local systemd12,32,52 is backup; GitHub cron
 `17,37,57 * * * *` is the third fallback. See[trigger setup](../cloudflare/README.md).
 Actions are pinned to verified v6 commit IDs. The workflow builds gnokey from the pinned
@@ -198,3 +195,19 @@ exit2 means at least one required read is unavailable/unverifiable. An RPC
 timeout is **UNREACHABLE**, never evidence of an oracle freeze. Failed reads
 include their exact field/query. Transport reads retry3 times with2/4-second
 backoff. One failed instance does not hide the other one's result.
+
+
+## Extended judging funding and mainnet preparation
+
+Run `python3 scripts/attester/funding.py` for read-only gas **and storage** coverage
+to December 22. Gas-only coverage does not establish total transaction coverage.
+The December 13 report finds enough for gas alone, but not for the conservative
+all-trigger gas-plus-storage ceiling. See
+[judging readiness](../../evidence/judging-readiness/README.md) for balances and
+shortfalls. No top-up transfer was made by this update.
+
+Mainnet has three separate encrypted repository Secrets and an explicitly
+disabled, public-plan-only workflow. The prepared fixed oracle requires two
+fresh samples out of three, but membership cannot be changed through params.
+See [mainnet automation](../../briefing/MAINNET_AUTOMATION.md). No mainnet signing
+is enabled and no mainnet transaction was made.

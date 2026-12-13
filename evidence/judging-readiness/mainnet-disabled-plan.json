@@ -1,0 +1,42 @@
+{
+  "chain": "gnoland-1",
+  "rpc": "https://rpc.gno.land:443",
+  "oracle": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1",
+  "quorum": 2,
+  "broadcast_enabled": false,
+  "packages": [
+    {
+      "path": "gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1",
+      "status": "absent"
+    },
+    {
+      "path": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1",
+      "status": "absent"
+    },
+    {
+      "path": "gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2",
+      "status": "absent"
+    }
+  ],
+  "secret_names": [
+    "IMARA_MAINNET_ATTESTER_1_MNEMONIC",
+    "IMARA_MAINNET_ATTESTER_2_MNEMONIC",
+    "IMARA_MAINNET_ATTESTER_3_MNEMONIC"
+  ],
+  "attesters": [
+    [
+      "imara-mainnet-attester-1",
+      "g1nvjgkpzak2kuc732zehp9zs9jczc288q9lprur"
+    ],
+    [
+      "imara-mainnet-attester-2",
+      "g1wtew5qxgqzt99qspldctzlk4y8mkmzv9dla677"
+    ],
+    [
+      "imara-mainnet-attester-3",
+      "g16zdeexk6qhtc5vp9vuwh5sjyx6nlw8l7ckgal5"
+    ]
+  ],
+  "state": "not_deployed",
+  "commands": []
+}

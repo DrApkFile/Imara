@@ -1,7 +1,6 @@
 export const workflowURL = 'https://api.github.com/repos/DrApkFile/Imara/actions/workflows/attester.yml/dispatches';
 export const windows = [
-  [Date.parse('2026-12-11T21:47:00Z'), Date.parse('2026-12-16T13:00:00Z')],
-  [Date.parse('2026-12-17T12:00:00Z'), Date.parse('2026-12-19T00:00:00Z')],
+  [Date.parse('2026-12-11T21:47:00Z'), Date.parse('2026-12-22T00:00:00Z')],
 ];
 export const active = (now) => windows.some(([start, end]) => start <= now && now < end);
 
@@ -57,6 +56,7 @@ export default {
     const url = new URL(request.url);
     if (request.method === 'GET' && url.pathname === '/') return Response.json({
       service: 'imara-attester-trigger', configured: Boolean(env.GITHUB_TOKEN), active: active(Date.now()),
+      cutoff_exclusive: new Date(windows[windows.length - 1][1]).toISOString(),
     }, { headers: { 'Cache-Control': 'no-store' } });
     if (url.pathname !== '/trigger' || request.method !== 'POST') return new Response('Not found', { status: 404 });
     if (!authorized(request, env.MANUAL_TRIGGER_TOKEN)) return new Response('Unauthorized', { status: 401 });

@@ -1,0 +1,142 @@
+{
+  "data": {
+    "a": {
+      "inputFields": [
+        {
+          "name": "_and",
+          "type": {
+            "kind": "LIST",
+            "name": null,
+            "ofType": {
+              "kind": "INPUT_OBJECT",
+              "name": "FilterTransactionMessage"
+            }
+          }
+        },
+        {
+          "name": "_or",
+          "type": {
+            "kind": "LIST",
+            "name": null,
+            "ofType": {
+              "kind": "INPUT_OBJECT",
+              "name": "FilterTransactionMessage"
+            }
+          }
+        },
+        {
+          "name": "_not",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "FilterTransactionMessage",
+            "ofType": null
+          }
+        },
+        {
+          "name": "typeUrl",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "FilterString",
+            "ofType": null
+          }
+        },
+        {
+          "name": "route",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "FilterString",
+            "ofType": null
+          }
+        },
+        {
+          "name": "value",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "NestedFilterMessageValue",
+            "ofType": null
+          }
+        }
+      ]
+    },
+    "b": {
+      "inputFields": [
+        {
+          "name": "_and",
+          "type": {
+            "kind": "LIST",
+            "name": null,
+            "ofType": {
+              "kind": "INPUT_OBJECT",
+              "name": "NestedFilterTransactionMessage"
+            }
+          }
+        },
+        {
+          "name": "_or",
+          "type": {
+            "kind": "LIST",
+            "name": null,
+            "ofType": {
+              "kind": "INPUT_OBJECT",
+              "name": "NestedFilterTransactionMessage"
+            }
+          }
+        },
+        {
+          "name": "_not",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "NestedFilterTransactionMessage",
+            "ofType": null
+          }
+        },
+        {
+          "name": "typeUrl",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "FilterString",
+            "ofType": null
+          }
+        },
+        {
+          "name": "route",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "FilterString",
+            "ofType": null
+          }
+        },
+        {
+          "name": "value",
+          "type": {
+            "kind": "INPUT_OBJECT",
+            "name": "NestedFilterMessageValue",
+            "ofType": null
+          }
+        }
+      ]
+    },
+    "c": {
+      "possibleTypes": [
+        {
+          "name": "GnoEvent"
+        },
+        {
+          "name": "StorageDepositEvent"
+        },
+        {
+          "name": "StorageUnlockEvent"
+        },
+        {
+          "name": "TransferEvent"
+        },
+        {
+          "name": "UnknownEvent"
+        }
+      ]
+    },
+    "d": {
+      "possibleTypes": []
+    }
+  }
+}

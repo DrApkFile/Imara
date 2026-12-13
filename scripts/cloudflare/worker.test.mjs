@@ -48,3 +48,38 @@ test('public requests cannot invoke the manual trigger', async () => {
     assert.ok([401, 404].includes(response.status));
   }
 });
+
+
+test('Onyx has no December 16–19 gap and stops exactly December 22', () => {
+  for (const time of ['2026-12-16T14:00:00Z', '2026-12-17T10:00:00Z', '2026-12-19T12:00:00Z', '2026-12-21T23:59:59Z']) assert.equal(active(Date.parse(time)), true);
+  assert.equal(active(Date.parse('2026-12-22T00:00:00Z')), false);
+});
+
+import { scheduled as mainnetScheduled, workflowURL as mainnetURL } from './mainnet-worker.mjs';
+test('mainnet trigger is disabled by default and cannot call GitHub or a chain', async () => {
+  let calls = 0;
+  await mainnetScheduled({scheduledTime: now}, { GITHUB_TOKEN: env.GITHUB_TOKEN }, async () => { calls++; }, () => {}, now);
+  assert.equal(calls, 0);
+});
+test('enabled mainnet trigger dispatches only the separate public planning workflow', async () => {
+  let calls = 0;
+  await mainnetScheduled({scheduledTime: now}, {IMARA_MAINNET_ENABLED:'true', GITHUB_TOKEN:env.GITHUB_TOKEN}, async (url, init) => {
+    calls++; assert.equal(url,mainnetURL); assert.ok(url.endsWith('/mainnet-attester.yml/dispatches'));
+    assert.deepEqual(JSON.parse(init.body), {ref:'main'});
+    return new Response(null,{status:204});
+  }, () => {}, now);
+  assert.equal(calls,1);
+});
+test('mainnet trigger refuses the judging cutoff even if enabled', async () => {
+  let calls = 0;
+  const end=Date.parse('2026-12-22T00:00:00Z');
+  await mainnetScheduled({scheduledTime:end}, {IMARA_MAINNET_ENABLED:'true'}, async()=>{calls++;},()=>{},end);
+  assert.equal(calls,0);
+});
+
+test('public readiness reports the deployed cutoff without exposing any secret', async () => {
+  const response=await worker.fetch(new Request('https://fixture/'),env);
+  const text=await response.text();
+  assert.equal(JSON.parse(text).cutoff_exclusive,'2026-12-22T00:00:00.000Z');
+  assert.ok(!text.includes(env.GITHUB_TOKEN));
+});

@@ -4,6 +4,8 @@
 
 **Judges: [JUDGING.md](JUDGING.md)** maps each judging criterion to a file, a page or an on-chain transaction.
 
+[Design choices and roadmap](docs/DESIGN.md) · [Report a security bug privately](SECURITY.md) · [Usage](https://imara-omega.vercel.app/usage?instance=live)
+
 **Demo video (2:20):** https://youtu.be/FTuc0CZdr5w
 
 ### 60-second judge path (no wallet needed for 1 to 4)
@@ -95,8 +97,12 @@ Every parameter is a constant in [`params.gno`](gno/r/imara/v2/params.gno). Gno 
 - Not on mainnet. The mainnet build and oracle are ready and rehearsed locally, and the [runbook](briefing/MAINNET_RUNBOOK.md) is written, but nothing is deployed there.
 - Not audited. Testnet only.
 - Not a decentralised oracle on testnet: the Imara team runs all three Clarion attesters.
-- No IMD market yet: there is no GnoSwap pool, so the peg rests on redemption alone.
-- The web app reads the public Onyx RPC. When it is slow, the app says so and shows "—" rather than a guess.
+- A small Live IMD/wugnot pool exists on Onyx ([verified evidence](evidence/gnoswap/README.md)); this is not proof of deep liquidity or a stable market price.
+- Public RPC/indexer reads can lag or fail. The app labels the last verified values during refresh; unavailable fields show "—". Usage reports its indexed block coverage.
+
+## Usage
+
+[Usage in the app](https://imara-omega.vercel.app/usage?instance=live) shows lifetime trove opens, gross IMD minted, cumulative SP deposits, actual redemptions and distinct participating addresses. Live and Demo totals stay separate. It reads successful indexed transaction events, shows coverage blocks and indexer lag, and keeps labelled verified totals during a refresh failure. Mainnet uses its own indexer only after the existing mainnet availability gate passes. These are activity metrics, not a count of unique people or a liquidity promise.
 
 ## Evidence
 
@@ -122,16 +128,16 @@ Failed runs and timeouts are kept beside the successful ones on purpose.
 | **Safety** | Checks-effects-interactions on every GNOT send; caller identity only from the realm context; a closed set of error codes; every loop bounded (20 troves per redemption, 10 liquidations per call) |
 | **Oracle** | Clarion v3 with a Python attester bot (median plus outlier guard), run by a Cloudflare Worker cron with a GitHub Actions fallback |
 | **Frontend** | React, TypeScript and Vite on Vercel, Adena wallet API, read-only Onyx RPC proxy, receipts and recent activity |
-| **Tests** | **379 Gno tests**, 193 web tests and 83 attester bot tests in the final local validation ([MN1](evidence/mn1/README.md)), plus browser checks in Chromium, Firefox and WebKit |
+| **Tests** | **405 Gno tests**, 238 web tests and 112 attester/operations tests in the judging update, plus 27 other Python tests and 12 Worker tests ([validation](evidence/judging-readiness/README.md)); browser checks in Chromium, Firefox and WebKit |
 
 ## What's next
 
 1. **Mainnet launch** on `gnoland-1`, following the runbook.
-2. **IMD/GNOT pool on GnoSwap**, so IMD trades from day one.
+2. **Mainnet IMD/GNOT liquidity:** a small Onyx pool is verified; mainnet still needs approval and funding.
 3. **IMD lending market:** lend and borrow IMD and GNOT.
-4. **Pay with IMD:** a payments kit other realms import to accept IMD, with payment requests and checkout links.
+4. **Pay with IMD:** the separate payments kit and example are built and tested; their new Onyx paths await GPAS activation ([evidence](evidence/payments/README.md)).
 
-All of these are already in the works, and will be pushed properly once the mainnet funds from the initial screening arrive.
+The design roadmap separates shipped Onyx behavior from future work. Mainnet funds, package activation and independent review remain separate prerequisites.
 
 ## Run it
 
@@ -171,7 +177,7 @@ A single 300 GNOT faucet claim can fund a small Live trove at the current market
 
 ## Oracle operations (testnet)
 
-The [Cloudflare trigger](scripts/cloudflare/README.md) checks every 20 minutes at :07, :27 and :47 UTC, with a local backup at :12, :32 and :52 and a GitHub cron at :17, :37 and :57. Chain signing stays in GitHub. A signer skips only when its own sample is under 450 blocks old and the market median moved less than 0.5%; otherwise it posts the guarded median. Skipped runs spend nothing. Each post is capped at 0.625 GNOT (0.025 gas and 0.6 storage). Posting ends **2026-12-16 13:00 UTC**, then pauses until the Onyx fallback window, **2026-12-17 12:00 UTC to 2026-12-19 00:00 UTC**. Every layer enforces these windows, and the feed expires without new posts. Demo's DemoFeed has its own local 20-minute timer ([Demo freshness](briefing/DEMO_FRESHNESS.md)). Budget and keys: [funding plan](evidence/R0-funding-final.md), [attester setup and Secret names](scripts/attester/README.md). These keys and automations are Onyx-only and are never reused on mainnet.
+The [Cloudflare trigger](scripts/cloudflare/README.md) checks every 20 minutes at :07, :27 and :47 UTC, with a local backup at :12, :32 and :52 and a GitHub cron at :17, :37 and :57. Chain signing stays in GitHub. A signer skips only when its own sample is under 450 blocks old and the market median moved less than 0.5%; otherwise it posts the guarded median. Skipped runs spend nothing. Each post is capped at 0.625 GNOT (0.025 gas and 0.6 storage). Posting continues without a gap until **2026-12-22 00:00 UTC** (exclusive). Cloudflare and GitHub operate without a laptop. Every attester layer enforces this window, and the feed expires without new posts. Demo's DemoFeed has its own local 20-minute timer ([Demo freshness](briefing/DEMO_FRESHNESS.md)). Budget and keys: [current funding coverage](evidence/judging-readiness/README.md), [attester setup and Secret names](scripts/attester/README.md). These keys and automations are Onyx-only and are never reused on mainnet.
 
 ## License
 

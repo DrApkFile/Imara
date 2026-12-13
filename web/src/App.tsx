@@ -20,7 +20,7 @@ import {
 } from "./chain";
 import { fmt } from "./math";
 import { Message, Outside } from "./components";
-import { Borrow, Earn, Redeem, System, type PageProps } from "./pages";
+import { Borrow, Earn, Redeem, System, Usage, type PageProps } from "./pages";
 import {
   connect,
   forgetConnection,
@@ -37,13 +37,14 @@ import { ChainNotice, chainStatus } from "./ChainNotice";
 import { StartHere } from "./StartHere";
 import { actionAmount, recentActivity, rememberActivity, type Activity } from "./activity";
 import { RecentActivity, TransactionReceipt } from "./TransactionReceipt";
-const pages = ["borrow", "earn", "redeem", "system"] as const;
+const pages = ["borrow", "earn", "redeem", "system", "usage"] as const;
 type Page = (typeof pages)[number];
 const details = {
   borrow: { name: "Borrow", icon: Wallet },
   earn: { name: "Earn", icon: Leaf },
   redeem: { name: "Redeem", icon: ArrowDownUp },
   system: { name: "System", icon: ChartNoAxesCombined },
+  usage: { name: "Usage", icon: ChartNoAxesCombined },
 };
 function initialPage(): Page {
   const name = location.pathname.slice(1);
@@ -349,14 +350,16 @@ export default function App() {
             <Earn key={formKey} {...props} />
           ) : page === "redeem" ? (
             <Redeem key={formKey} {...props} />
-          ) : (
+          ) : page === "system" ? (
             <System key={instance} {...props} />
+          ) : (
+            <Usage key={"usage:" + config.chainId + ":" + instance} {...props} />
           )}
           {address && <RecentActivity entries={recentActivity(address)} />}
           <footer>
-            <span>
-              <span className="footer-mark">i.</span> A little more certainty. A
-              little more possibility.
+            <span className="footer-about">
+              <span className="footer-tagline"><span className="footer-mark">i.</span><span>A little more certainty. A little more possibility.</span></span>
+              <Outside href="https://github.com/DrApkFile/Imara/blob/main/docs/DESIGN.md">Design choices and roadmap</Outside>
             </span>
             <span>
               {s?.height

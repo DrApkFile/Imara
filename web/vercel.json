@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/mainnet-indexer",
+      "destination": "https://indexer.gno.land/graphql/query"
+    },
+    {
       "source": "/rpc-backup/tx",
       "destination": "https://gnoland-testnet-rpc.itrocket.net/tx"
     },
@@ -55,6 +59,10 @@
     {
       "source": "/system",
       "destination": "/index.html"
+    },
+    {
+      "source": "/usage",
+      "destination": "/index.html"
     }
   ],
   "headers": [
@@ -87,6 +95,15 @@
     },
     {
       "source": "/rpc-backup/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/mainnet-indexer",
       "headers": [
         {
           "key": "Cache-Control",

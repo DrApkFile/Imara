@@ -1,0 +1,16 @@
+test_mainnet_and_rehearsal_protocol_changes_are_limited_to_reviewed_substitutions (test_preparation.PreparationTests.test_mainnet_and_rehearsal_protocol_changes_are_limited_to_reviewed_substitutions) ... ok
+test_mainnet_planner_refuses_every_broadcast_switch_before_accessing_keys (test_preparation.PreparationTests.test_mainnet_planner_refuses_every_broadcast_switch_before_accessing_keys) ... usage: oracle-plan.py [-h] [--submit-rehearsal] [--force-rehearsal-overwrite]
+                      {mainnet,rehearsal}
+oracle-plan.py: error: mainnet is read-only; request explicit approval for every command
+usage: oracle-plan.py [-h] [--submit-rehearsal] [--force-rehearsal-overwrite]
+                      {mainnet,rehearsal}
+oracle-plan.py: error: mainnet is read-only; request explicit approval for every command
+ok
+test_onyx_deployment_caps_reject_invalid_or_increased_limits_before_testing_or_signing (test_preparation.PreparationTests.test_onyx_deployment_caps_reject_invalid_or_increased_limits_before_testing_or_signing) ... ok
+test_staged_protocol_has_no_replace_and_other_files_are_identical (test_stage_deploy.StageDeployTest.test_staged_protocol_has_no_replace_and_other_files_are_identical) ... ok
+test_unknown_replace_form_is_refused (test_stage_deploy.StageDeployTest.test_unknown_replace_form_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.230s
+
+OK

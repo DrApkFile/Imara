@@ -147,8 +147,7 @@ export function System({ state, instance, address, busy, submit, canSubmit }: Pa
             {config.network === "mainnet" ? "Live prices: Imara oracle, quorum two of three fixed team-operated attesters; samples expire after 900 blocks. Mainnet funds have real value. Oracle availability is checked at query time." : <>Live prices: Clarion, with at least three fresh attesters. The Imara
             team operates three testnet attesters. Automated checks run every
             20 minutes; posts depend on market moves and a block-height heartbeat.
-            Posting pauses December 16, 13:00 UTC. Onyx fallback: December 17, 12:00
-            UTC–December 19, 00:00 UTC. DemoFeed expires after 900 blocks.
+            Posting continues through December 22, 00:00 UTC (exclusive). DemoFeed expires after 900 blocks.
             Oracle reads enforce freshness at query time.</>}
           </p>
         </Panel>

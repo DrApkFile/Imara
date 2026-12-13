@@ -15,6 +15,7 @@ const proxy = Object.fromEntries(
 );
 for (const method of ["status", "abci_query", "tx"]) proxy["/mainnet-rpc/" + method] = { ...onyxProxy, target: "https://rpc.gno.land", rewrite: path => path.replace(/^\/mainnet-rpc/, "") };
 for (const method of ["status", "abci_query", "tx"]) proxy["/rpc-backup/" + method] = { ...onyxProxy, target: "https://gnoland-testnet-rpc.itrocket.net", rewrite: path => path.replace(/^\/rpc-backup/, "") };
+proxy["/mainnet-indexer"] = { target: "https://indexer.gno.land", changeOrigin: true, rewrite: () => "/graphql/query" };
 proxy["/indexer"] = {
   target: "https://indexer.onyx.testnets.gno.land", changeOrigin: true,
   rewrite: () => "/graphql/query",

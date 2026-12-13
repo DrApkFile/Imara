@@ -396,3 +396,16 @@ request IDs and one-time/cancellation state; no ledger, teller, mutable tree or
 callbacks are exposed. The tip jar records one-time checkout and transfers
 straight to its fixed payee. New package/example error codes are isolated from
 Imara's protocol error set. See gno/p/imara/payments/README.md.
+
+2026-12-13: User-authorized judging transparency and operations update. Add design
+tradeoffs, private GitHub vulnerability reporting and chain-derived cumulative
+Usage metrics without editing protocol code. Onyx market attesters run without
+a gap through the exclusive cutoff 2026-12-22 00:00 UTC. Preserve Demo's separately
+approved local refresh windows. Cloudflare and GitHub remain laptop-independent;
+funding sufficiency and PAT lifetime must be checked, not assumed. Prepare a
+separate disabled mainnet trigger/workflow with three mainnet-only Secrets and
+quorum two; no mainnet signing/broadcast is authorized by this task. Future
+mainnet execution still needs reviewed exact commands, gas/max deposit and typed
+yes. The immutable fixed-attester oracle has no membership setter. Independent
+Clarion staking is distinct from a future oracle migration. Dynamic fees and
+recovery mode refer to a future product revision, not changes to deployed v2.

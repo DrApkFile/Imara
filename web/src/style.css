@@ -1634,3 +1634,19 @@ footer small {
 .market-strip strong { font-size: 22px; }
 .market-strip small, .market-strip span { color: #6b7667; }
 .market-strip p, .market-strip details { width: 100%; margin: 0; overflow-wrap: anywhere; }
+
+footer > .footer-about {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+.footer-tagline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 560px) {
+  footer { flex-direction: column; }
+  footer > span:first-child { max-width: 100%; }
+  footer > span:last-child { text-align: left; }
+}

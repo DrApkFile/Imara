@@ -16,7 +16,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from bot import Refused, clean_environment, fetch_json
-import schedule
+import demo_schedule as schedule
 
 RPC = 'https://rpc.onyx.testnets.gno.land:443'
 ADDRESS = 'g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh'

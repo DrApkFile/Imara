@@ -1,0 +1,15 @@
+name = "imara-mainnet-attester-trigger"
+main = "mainnet-worker.mjs"
+compatibility_date = "2026-12-12"
+account_id = "ac34ec784dce8f5936ea5faa2160fb86"
+workers_dev = true
+preview_urls = false
+
+[vars]
+IMARA_MAINNET_ENABLED = "false"
+
+[triggers]
+crons = ["7,27,47 * * * *"]
+
+[observability]
+enabled = true

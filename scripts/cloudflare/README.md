@@ -6,9 +6,9 @@ later at12,32,52; GitHub cron at17,37,57 is the third fallback. Signing and all
 three Onyx attester mnemonic Secrets remain in GitHub. imara-dev is never in CI
 or Cloudflare. The Worker contains no chain client or price input.
 
-All trigger layers gate the approved windows: until December16 13:00 UTC,
-then pause; fallback December17 12:00–December19 00:00 UTC only. Actual signing
-also checks those windows before every call. A sleeping local host catches up
+All market-attester trigger layers run continuously until **2026-12-22 00:00 UTC**
+(exclusive), with no December 16–17 gap. Actual signing checks this window before
+every call. Demo retains its separate original local refresh windows. A sleeping local host catches up
 with Persistent=true, but cannot trigger GitHub while asleep/offline.
 
 ## Existing Cloudflare account
@@ -29,7 +29,7 @@ npx wrangler deploy --config wrangler.toml
 
 GitHub profile → Settings → Developer settings → Personal access tokens →
 Fine-grained tokens → Generate new token. Name `imara-attester-trigger`, expiry
-December20 2026, resource owner `DrApkFile`. Select **Only select repositories**
+after December 22, 2026, resource owner `DrApkFile`. Select **Only select repositories**
 → **Imara**. Under Repository permissions choose **Actions: Read and write**;
 Metadata read is automatic. No other write permission is required. Generate it.
 
@@ -116,3 +116,26 @@ Sources: [GitHub PAT setup](https://docs.github.com/en/authentication/keeping-yo
 [workflow dispatch permission/API](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event),
 [Cloudflare cron](https://developers.cloudflare.com/workers/configuration/cron-triggers/),
 [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
+
+
+## Mainnet preparation remains disabled
+
+`wrangler-mainnet.toml` and `mainnet-worker.mjs` reserve a **separate** Worker,
+`imara-mainnet-attester-trigger`, at the same :07/:27/:47 cadence. It has not been
+deployed. `IMARA_MAINNET_ENABLED` is false; it holds no chain keys. The matching
+`mainnet-attester.yml` GitHub cron is :17/:37/:57 and is gated by repository
+variable `IMARA_MAINNET_ATTESTERS_ENABLED=false`.
+
+The three separate `IMARA_MAINNET_ATTESTER_{1,2,3}_MNEMONIC` repository Secrets
+are installed using encrypted GitHub submission from local private backups.
+They are not Onyx keys and are not imara-dev. No workflow reads/restores them yet.
+The prepared workflow only prints public plans after verifying the three exact
+mainnet package paths are live. It **cannot sign or broadcast**, even if someone
+enables either flag. This deliberately preserves the requirement to show every
+mainnet command, gas and max deposit and obtain the user's typed yes first;
+a scheduled dispatch or flag toggle is not that approval.
+
+See [mainnet automation preparation](../../briefing/MAINNET_AUTOMATION.md).
+The user confirmed the existing Onyx Worker's PAT expires next year; the old
+December 20 expiry suggestion was documentation, not the installed token's
+observed expiry. No token replacement was necessary and its value was not read.

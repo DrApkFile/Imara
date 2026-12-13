@@ -1,0 +1,9 @@
+
+> imara-web@0.1.0 build
+> tsc -b && vite build
+
+src/pages/Usage.tsx(33,33): error TS2339: Property 'updatedAt' does not exist on type 'Snapshot & { loading: boolean; }'.
+tests/usage.test.tsx(17,88): error TS2345: Argument of type '"gno.land/p/nt/grc20/v0"' is not assignable to parameter of type '"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2"'.
+tests/usage.test.tsx(34,61): error TS2345: Argument of type '"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3"' is not assignable to parameter of type '"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2"'.
+tests/usage.test.tsx(35,95): error TS2345: Argument of type '"gno.land/p/nt/grc20/v0"' is not assignable to parameter of type '"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2"'.
+tests/usage.test.tsx(36,84): error TS2345: Argument of type '"gno.land/p/nt/grc20/v0"' is not assignable to parameter of type '"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2"'.

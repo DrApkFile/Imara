@@ -1,0 +1,19 @@
+
+> test
+> node --test worker.test.mjs
+
+✔ only the approved UTC windows are active, with exclusive cutoffs (2.390762ms)
+✔ dispatch pins repository, workflow, branch and required headers; logs 204 without secrets (62.461243ms)
+✔ a delayed event after cutoff does not call GitHub (0.683542ms)
+✔ missing secret cannot dispatch and is reported without credentials (1.319269ms)
+✔ GitHub rejection logs status only and is never retried (3.706982ms)
+✔ transport timeout is never retried and never prints the error or token (1.192418ms)
+✔ public requests cannot invoke the manual trigger (4.049486ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 237.347632
