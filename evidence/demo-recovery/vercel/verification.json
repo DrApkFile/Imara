@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-12T23:51:15.043Z",
+  "origin": "https://imara-omega.vercel.app",
+  "errors": [],
+  "failure": "Error: expect(locator).toContainText(expected) failed\n\nLocator: locator('.workspace-meta')\nExpected substring: \"DemoFeed · price available\"\nReceived string:    \"DemoFeed · connection unavailableRefresh\"\nTimeout: 90000ms\n\nCall log:\n  - Expect \"toContainText\" locator('.workspace-meta') with timeout 90000ms\n  - waiting for locator('.workspace-meta')\n    94 × locator resolved to <div class=\"workspace-meta\">…</div>\n       - unexpected value \"DemoFeed · reading chain…Refresh\"\n    87 × locator resolved to <div class=\"workspace-meta\">…</div>\n       - unexpected value \"DemoFeed · connection unavailableRefresh\"\n",
+  "observations": [],
+  "realRPC": true,
+  "realBroadcasts": 0
+}

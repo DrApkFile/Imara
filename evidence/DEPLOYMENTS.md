@@ -439,3 +439,26 @@ Exact RPC/HTML evidence, timing bounds and remaining unknowns are in
 [runbook](../briefing/MAINNET_RUNBOOK.md) overlaps independent dependency approval
 waits while retaining explicit approval per mainnet transaction. A
 [Discord question](../briefing/GPAS_DISCORD_DRAFT.md) is drafted, not posted.
+
+
+## 2026-12-12 23:45 UTC — requested Demo recovery (December13 WAT)
+
+Both systemd timers remained enabled. Host sleep and repeated Onyx RPC/account
+read failures interrupted useful refreshes; a23:20 broadcast timeout was
+reconciled read-only by the23:40 timer run. A separate23:44 reconciliation found
+no pending intent before the explicitly shown/capped new Demo3 refresh.
+
+- Network: onyx-1; own Demo3 only; SetDemoPrice100000000 ($1 demonstration).
+- Success height1817553; gas wanted20M, gas used4,053,687.
+- Hash: `MoFyBrEXiFb2ju0HUye81R2L9MUxw85aCi7XtAdy33E=`.
+- Offered gas fee0.025 GNOT, max storage0.01, maximum0.035; no attached funds.
+- Successful demo_price event and fresh readback; actual storage/bank debit
+  was not independently measured for this call. No manual Clarion/mainnet call.
+
+The health script confirmed both feeds available at1817726 (23:55:44 UTC):
+Live3/3 attesters, ages719–721; Demo1/1 post, age173; freshness900 blocks.
+Actual Vercel checks subsequently hit public RPC timeouts and displayed
+connection unavailable; no passing price-available screenshot is claimed.
+The00:00 scheduled run exercised the installed backoff, failed3 proven account
+reads before broadcast, sent no transaction and left no pending intent.
+Full receipts, diagnostics, screenshots and tests: [demo-recovery](demo-recovery/README.md).

@@ -179,3 +179,22 @@ in hosted run 48929591121 after successful preflight/market checks. Gas remains
 20M (observed up to 15.13M in the December 12 hosted rounds), fee0.025 GNOT, max storage0.6 GNOT. Each exact command
 and cap is logged first. This does not enable retries of unknown broadcasts,
 relax market validation or change mainnet signing policy.
+## Check before judging (read-only)
+
+```sh
+python3 scripts/attester/health.py
+python3 scripts/attester/health.py --json
+```
+
+These commands use public Onyx reads only: no key files, wallet, password,
+signing or transaction submission. They report Live and Demo independently,
+the observed block, sample ages in blocks, freshness window and fresh count.
+Live requires at least3 fresh Clarion attesters; Demo has one DemoFeed post,
+not an independent market-attester quorum. Stored Demo height remains readable
+when its price has expired, so a stale price still has a real age.
+
+Exit0 means both are available; exit1 means a verified oracle is frozen/unset;
+exit2 means at least one required read is unavailable/unverifiable. An RPC
+timeout is **UNREACHABLE**, never evidence of an oracle freeze. Failed reads
+include their exact field/query. Transport reads retry3 times with2/4-second
+backoff. One failed instance does not hide the other one's result.

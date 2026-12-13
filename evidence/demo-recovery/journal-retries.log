@@ -1,0 +1,12 @@
+Dec 13 00:40:06 archlinux python3[140354]: Prior $1 Demo refresh verified on-chain; pending intent cleared.
+Dec 13 00:40:06 archlinux python3[140354]: Run log: /home/kingghidorah/.local/state/imara/demo-feed/runs/20261212T234000.841473Z-140354.json
+Dec 13 00:40:06 archlinux systemd[1760]: Finished Refresh Imara Demo3 fixed $1 price on Onyx (local key only).
+Dec 13 01:00:00 archlinux systemd[1760]: Starting Refresh Imara Demo3 fixed $1 price on Onyx (local key only)...
+Dec 13 01:00:16 archlinux python3[142611]: {"event": "demo_read_failed", "request": "local Demo chain status", "attempt": 1, "reason": "The read operation timed out"}
+Dec 13 01:00:33 archlinux python3[142611]: {"event": "demo_read_failed", "request": "local Demo chain status", "attempt": 2, "reason": "The read operation timed out"}
+Dec 13 01:00:53 archlinux python3[142611]: {"event": "demo_read_failed", "request": "local Demo chain status", "attempt": 3, "reason": "The read operation timed out"}
+Dec 13 01:00:59 archlinux python3[142611]: RPC status unavailable; verified current onyx-1 header through the official Onyx indexer.
+Dec 13 01:01:00 archlinux python3[142611]: Demo3 $1 refresh command: /home/kingghidorah/.gno/bin/gnokey maketx call -home /home/kingghidorah/.config/gno -insecure-password-stdin -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3 -func SetDemoPrice -args 100000000 -gas-fee 25000ugnot -gas-wanted 20000000 -max-deposit 10000ugnot -simulate skip -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 -broadcast imara-dev
+Dec 13 01:01:00 archlinux python3[142611]: Maximum cost: 0.035 GNOT (0.025 gas + 0.01 storage).
+Dec 13 01:02:01 archlinux python3[142611]: Account read failed BEFORE signing/broadcast; retrying only this proven prebroadcast failure.
+Dec 13 01:03:03 archlinux python3[142611]: Account read failed BEFORE signing/broadcast; retrying only this proven prebroadcast failure.

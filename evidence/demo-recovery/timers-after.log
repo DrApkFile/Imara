@@ -1,0 +1,17 @@
+● imara-demo-refresh.timer - Refresh Imara Demo3 every 20 minutes during approved Onyx windows
+     Loaded: loaded (/home/kingghidorah/.config/systemd/user/imara-demo-refresh.timer; enabled; preset: enabled)
+     Active: active (waiting) since Sat 2026-12-12 06:13:06 WAT; 18h ago
+ Invocation: 04f54740055c4fb6bdc6ed42509b559c
+    Trigger: Sun 2026-12-13 01:00:00 WAT; 5min left
+   Triggers: ● imara-demo-refresh.service
+
+Dec 12 06:13:06 archlinux systemd[1760]: Started Refresh Imara Demo3 every 20 minutes during approved Onyx windows.
+
+● imara-attester-trigger.timer - Back up Imara Cloudflare dispatches five minutes later
+     Loaded: loaded (/home/kingghidorah/.config/systemd/user/imara-attester-trigger.timer; enabled; preset: enabled)
+     Active: active (waiting) since Sat 2026-12-12 12:09:53 WAT; 12h ago
+ Invocation: e32e6cd6236143bb8ee00d4e12217121
+    Trigger: Sun 2026-12-13 01:12:00 WAT; 17min left
+   Triggers: ● imara-attester-trigger.service
+
+Dec 12 12:09:53 archlinux systemd[1760]: Started Back up Imara Cloudflare dispatches five minutes later.

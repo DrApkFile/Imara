@@ -157,3 +157,148 @@ class DemoLocalTests(unittest.TestCase):
         self.assertIn('2026-12-17 12..23:', timer)
         self.assertIn('2026-12-18 ', timer)
         self.assertNotIn('2026-12-19 ', timer)
+
+    def test_read_retries_transport_failures_with_backoff_before_success(self):
+        with patch.object(demo, 'fetch_json', side_effect=[TimeoutError('slow'), OSError('DNS'), STATUS]) as read, \
+             patch.object(demo.time, 'sleep') as sleep, patch('sys.stderr', new=io.StringIO()):
+            self.assertEqual(demo.rpc_read('/status', 'fixture'), STATUS)
+            self.assertEqual(read.call_count, 3)
+            self.assertEqual([call.args[0] for call in sleep.call_args_list], [2, 4])
+
+    def test_exhausted_read_preserves_the_reason_and_never_accesses_keys(self):
+        with patch.object(demo, 'fetch_json', side_effect=TimeoutError('RPC unavailable')) as read, \
+             patch.object(demo.time, 'sleep'), patch('sys.stderr', new=io.StringIO()), \
+             patch.object(demo.subprocess, 'run') as signing:
+            with self.assertRaisesRegex(demo.ReadUnavailable, 'after 3 attempts: RPC unavailable'):
+                demo.rpc_read('/status', 'fixture')
+            self.assertEqual(read.call_count, 3)
+            signing.assert_not_called()
+
+    def test_json_rpc_error_is_a_retryable_read_failure_with_a_clear_reason(self):
+        with patch.object(demo, 'fetch_json', side_effect=[{'error': {'message': 'upstream unavailable'}}, STATUS]), \
+             patch.object(demo.time, 'sleep'), patch('sys.stderr', new=io.StringIO()) as errors:
+            self.assertEqual(demo.rpc_read('/status', 'fixture'), STATUS)
+            self.assertIn('upstream unavailable', errors.getvalue())
+
+    def test_string_false_is_synced_and_true_status_is_retried_read_only(self):
+        catching = {'result': {'node_info': {'network': 'onyx-1'}, 'sync_info': {
+            'catching_up': 'true', 'latest_block_height': '100'}}}
+        good = {'result': {'node_info': {'network': 'onyx-1'}, 'sync_info': {
+            'catching_up': 'false', 'latest_block_height': '101'}}}
+        with patch.object(demo, 'rpc_read', side_effect=[catching, good]) as read, \
+             patch.object(demo.time, 'sleep'), patch('sys.stdout', new=io.StringIO()):
+            self.assertEqual(demo.chain_status({})['sync_info']['latest_block_height'], '101')
+            self.assertEqual(read.call_count, 2)
+
+    def test_wrong_chain_does_not_use_indexer_to_override_the_answer(self):
+        wrong = {'result': {'node_info': {'network': 'gnoland-1'}}}
+        with patch.object(demo, 'rpc_read', return_value=wrong), patch.object(demo, 'indexed_status') as indexer:
+            with self.assertRaisesRegex(bot.Refused, 'wrong chain'):
+                demo.chain_status({})
+            indexer.assert_not_called()
+
+    def test_failed_read_preflight_never_reaches_local_key_or_signing(self):
+        with tempfile.TemporaryDirectory() as root, patch.object(schedule, 'utcnow', return_value=ACTIVE), \
+             patch.object(demo, 'rpc_read', side_effect=demo.ReadUnavailable('RPC timed out')), \
+             patch.object(demo, 'indexed_status', side_effect=demo.ReadUnavailable('indexer timed out')):
+            run = unittest.mock.Mock()
+            with self.assertRaisesRegex(demo.ReadUnavailable, 'indexer timed out'):
+                demo.refresh(self.arguments(Path(root)), {'at': 'fixture'}, run)
+            run.assert_not_called()
+            self.assertFalse((Path(root) / 'pending.json').exists())
+
+    def retry_case(self, root, outputs, prices=None):
+        calls = []
+        def run(args, **kwargs):
+            if args[1] == 'list':
+                return subprocess.CompletedProcess(args, 0, f'imara-dev (local) - addr: {demo.ADDRESS} pub: fixture')
+            calls.append(args)
+            code, output = outputs.pop(0)
+            return subprocess.CompletedProcess(args, code, output)
+        patches = [patch.object(schedule, 'utcnow', return_value=ACTIVE),
+                   patch.object(demo, 'rpc_read', return_value=STATUS),
+                   patch.object(demo, 'query', return_value=ACCOUNT),
+                   patch.object(demo, 'price', side_effect=prices or [PRICE]),
+                   patch.object(demo.time, 'sleep'), patch('sys.stdout', new=io.StringIO())]
+        for item in patches:
+            item.start();self.addCleanup(item.stop)
+        return calls, run
+
+    def test_only_proven_account_reads_before_broadcast_may_retry(self):
+        failure = (1, 'context deadline exceeded\n0 /client/maketx.go:216 - query account\n')
+        success = (0, 'OK!\nTX HASH: fixture\nHEIGHT: 101\n')
+        with tempfile.TemporaryDirectory() as root:
+            calls, run = self.retry_case(root, [failure, failure, success])
+            record = {'at': 'fixture'}
+            demo.refresh(self.arguments(Path(root)), record, run)
+            self.assertEqual(len(calls), 3)
+            self.assertEqual(len(record['prebroadcast_account_failures']), 2)
+            self.assertEqual(record['state'], 'success')
+            self.assertFalse((Path(root) / 'pending.json').exists())
+
+    def test_three_proven_prebroadcast_failures_leave_no_uncertain_intent(self):
+        failure = (1, 'context deadline exceeded\n0 /client/maketx.go:216 - query account\n')
+        with tempfile.TemporaryDirectory() as root:
+            calls, run = self.retry_case(root, [failure] * 3)
+            with self.assertRaisesRegex(bot.Refused, 'no transaction sent'):
+                demo.refresh(self.arguments(Path(root)), {'at': 'fixture'}, run)
+            self.assertEqual(len(calls), 3)
+            self.assertFalse((Path(root) / 'pending.json').exists())
+
+    def test_broadcast_trace_is_never_retried_even_if_it_mentions_query_account(self):
+        with tempfile.TemporaryDirectory() as root:
+            calls, run = self.retry_case(root, [(1, ' - query account\n - broadcasting bytes\ncontext deadline exceeded')])
+            with self.assertRaisesRegex(bot.Refused, 'pending intent retained'):
+                demo.refresh(self.arguments(Path(root)), {'at': 'fixture'}, run)
+            self.assertEqual(len(calls), 1)
+            self.assertTrue((Path(root) / 'pending.json').exists())
+
+    def test_window_closing_after_proven_read_failure_leaves_no_pending_broadcast(self):
+        with tempfile.TemporaryDirectory() as root:
+            calls, run = self.retry_case(root, [(1, '0 /client/maketx.go:216 - query account\n')])
+            with patch.object(schedule, 'require_window', side_effect=[None, None, bot.Refused('window closed')]):
+                with self.assertRaisesRegex(bot.Refused, 'window closed'):
+                    demo.refresh(self.arguments(Path(root)), {'at': 'fixture'}, run)
+            self.assertEqual(len(calls), 1)
+            self.assertFalse((Path(root) / 'pending.json').exists())
+
+    def test_delayed_confirmed_readback_retries_reads_without_resubmitting(self):
+        with tempfile.TemporaryDirectory() as root:
+            calls, run = self.retry_case(root, [(0, 'OK!\nTX HASH: fixture\nHEIGHT: 101\n')],
+                                        [{**PRICE, 'height': 100}, {**PRICE, 'height': 100}, PRICE])
+            record = {'at': 'fixture'}
+            demo.refresh(self.arguments(Path(root)), record, run)
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(record['state'], 'success')
+
+    def test_confirmed_transaction_keeps_hash_if_all_readback_reads_are_unavailable(self):
+        with tempfile.TemporaryDirectory() as root:
+            calls, run = self.retry_case(root, [(0, 'OK!\nTX HASH: fixture\nHEIGHT: 101\n')],
+                                        [demo.ReadUnavailable('render unavailable after 3 reads')])
+            with self.assertRaisesRegex(demo.ReadUnavailable, 'render unavailable'):
+                demo.refresh(self.arguments(Path(root)), {'at': 'fixture'}, run)
+            self.assertEqual(len(calls), 1)
+            intent = json.loads((Path(root) / 'pending.json').read_text())
+            self.assertEqual(intent['tx_hash'], 'fixture')
+            self.assertEqual(intent['tx_height'], 101)
+
+    def test_stale_prior_refresh_can_be_reconciled_without_resubmission(self):
+        with tempfile.TemporaryDirectory() as root:
+            args = self.arguments(Path(root));pending = Path(root) / 'pending.json'
+            demo.write_json(pending, {'before_height': 100})
+            with patch.object(demo, 'price', return_value={**PRICE, 'height': None, 'available': False, 'dollar': False}), \
+                 patch.object(demo, 'query', side_effect=['(101 int64)', '(100000000 uint64)']), \
+                 patch.object(demo.subprocess, 'run') as run:
+                demo.refresh(args, {'at': 'fixture'})
+                run.assert_not_called()
+                self.assertFalse(pending.exists())
+
+    def test_different_stored_price_does_not_clear_an_uncertain_intent(self):
+        with tempfile.TemporaryDirectory() as root:
+            args = self.arguments(Path(root));pending = Path(root) / 'pending.json'
+            demo.write_json(pending, {'before_height': 100})
+            with patch.object(demo, 'price', return_value={**PRICE, 'height': None, 'available': False, 'dollar': False}), \
+                 patch.object(demo, 'query', side_effect=['(101 int64)', '(200000000 uint64)']):
+                with self.assertRaisesRegex(bot.Refused, 'unresolved'):
+                    demo.refresh(args, {'at': 'fixture'})
+                self.assertTrue(pending.exists())

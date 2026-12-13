@@ -133,3 +133,56 @@ refresh landed at1803095. Fresh Demo on Vercel was verified again in
 The timer remains enabled; failure logs and pending holds are deliberate. Its
 20-minute cadence handles one late slot at observed block times, but cannot
 provide continuous freshness through prolonged RPC outage or host downtime.
+
+## December13 local recovery
+
+Both timers remained enabled. The laptop suspended December12 16:35:53–20:19:35
+UTC, and Persistent=true ran the missed Demo refresh on wake. That attempt hit
+DNS/RPC failures. Later attempts repeatedly failed gnokey's account read before
+broadcast. A23:20 UTC request timed out after reaching broadcast; the23:40
+timer run verified a newer fixed-$1 height on-chain and cleared the pending
+intent without resubmission. A separate read-only check found no pending intent
+before the requested23:45 UTC refresh. Exact logs and the confirmed receipt are
+in [demo-recovery](../evidence/demo-recovery/README.md).
+
+The local runner now retries transient canonical RPC, official-indexer and
+render reads three times with2/4-second backoff, retaining the last failure
+reason in **DEMO REFRESH FAILED**. JSON-RPC errors are read failures too.
+Syncing status is checked again with backoff; both boolean false and string
+`false` are recognized. A wrong chain cannot be overridden by an indexer answer.
+
+gnokey's own account read can still fail after a successful status preflight.
+Only an explicit `query account` failure frame before signing/broadcast may
+retry, at most3 attempts. Any broadcasting-bytes trace, receipt/hash, positive
+height, timeout or unclassified outcome retains the pending intent and blocks
+resubmission. All retry attempts recheck the approved posting window. A known
+prebroadcast failure removes only its proven-unused intent before waiting.
+The maximum charge remains one refresh per invocation, capped0.035 GNOT.
+
+Confirmed transactions keep their hash while readback is retried without
+resubmitting. Reconciliation can also read the stored Demo height and fixed-$1
+value after expiry, so a stale prior write is not confused with an unresolved
+broadcast. A different stored value does not clear the hold. Reconciliation
+returns without signing a new transaction.
+
+The installed service timeout is10 minutes, allowing the bounded read/account
+attempts to finish within the20-minute cadence; there is no systemd restart
+loop. The lock prevents overlapping signing. Persistent=true and the approved
+cutoff/fallback dates are unchanged. Keeping the laptop asleep still prevents
+local execution until wake.
+
+An `inactive (dead)` oneshot service between runs is normal. Check that its
+timer is `active (waiting)` and enabled; a failed run does not disable that
+timer. The journal/per-run log distinguishes a failed read from an unresolved
+broadcast, rather than treating every failed invocation as a stopped timer.
+
+Before judging, run:
+
+```sh
+python3 scripts/attester/health.py
+```
+
+It prints real Live/Demo age and fresh counts, distinguishing FROZEN from
+UNREACHABLE. It never opens a key file or sends a transaction. The script and
+public evidence may be committed; imara-dev and all private material remain
+local. No new GitHub Secret or Demo signing workflow was created.

@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-12T23:55:44.817341+00:00",
+  "network": "onyx-1",
+  "read_only": true,
+  "instances": [
+    {
+      "price_8_decimals": 3945079,
+      "available": true,
+      "source": "Clarion GNOT/USD; freshness enforced by Clarion (900 blocks)",
+      "instance": "Live",
+      "state": "AVAILABLE",
+      "height": 1817726,
+      "youngest_age_blocks": 719,
+      "oldest_age_blocks": 721,
+      "fresh": 3,
+      "required": 3,
+      "sample_kind": "attesters",
+      "window_blocks": 900
+    },
+    {
+      "price_8_decimals": 100000000,
+      "available": true,
+      "source": "DEMO DemoFeed; set at height 1817553",
+      "instance": "Demo",
+      "state": "AVAILABLE",
+      "height": 1817726,
+      "youngest_age_blocks": 173,
+      "oldest_age_blocks": 173,
+      "fresh": 1,
+      "required": 1,
+      "sample_kind": "DemoFeed post",
+      "window_blocks": 900
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-12T23:52:38.131393+00:00",
+  "network": "onyx-1",
+  "read_only": true,
+  "instances": [
+    {
+      "price_8_decimals": 3945079,
+      "available": true,
+      "source": "Clarion GNOT/USD; freshness enforced by Clarion (900 blocks)",
+      "instance": "Live",
+      "state": "AVAILABLE",
+      "height": 1817673,
+      "youngest_age_blocks": 666,
+      "oldest_age_blocks": 668,
+      "fresh": 3,
+      "required": 3,
+      "sample_kind": "attesters",
+      "window_blocks": 900
+    },
+    {
+      "instance": "Demo",
+      "state": "UNREACHABLE",
+      "height": 1817673,
+      "details": "demo_price: vm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.OraclePrice(): read failed after3 attempts: The read operation timed out; demo_window: vm/qeval gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3.DemoPriceMaxAgeBlocks: read failed after3 attempts: The read operation timed out"
+    }
+  ]
+}

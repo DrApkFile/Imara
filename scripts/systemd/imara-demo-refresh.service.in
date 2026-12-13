@@ -8,7 +8,7 @@ Environment=GNOROOT=%h/.gno/src
 ExecStart=/usr/bin/python3 "@REPO_ROOT@/scripts/attester/demo_local.py" --submit --gnokey "%h/.gno/bin/gnokey"
 UMask=0077
 NoNewPrivileges=true
-TimeoutStartSec=5min
+TimeoutStartSec=10min
 Restart=no
 StandardOutput=journal
 StandardError=journal

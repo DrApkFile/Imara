@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-12T23:55:41.539Z",
+  "origin": "https://imara-omega.vercel.app",
+  "errors": [],
+  "failure": "Error: expect(locator).toContainText(expected) failed\n\nLocator: locator('.detail-row').filter({ hasText: 'Freshness window' })\nExpected substring: \"900 blocks\"\nReceived string:    \"Freshness window—\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toContainText\" locator('.detail-row').filter({ hasText: 'Freshness window' }) with timeout 5000ms\n  - waiting for locator('.detail-row').filter({ hasText: 'Freshness window' })\n    13 × locator resolved to <div class=\"detail-row\">…</div>\n       - unexpected value \"Freshness window—\"\n",
+  "observations": [],
+  "realRPC": true,
+  "realBroadcasts": 0
+}

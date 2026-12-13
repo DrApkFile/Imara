@@ -1,0 +1,121 @@
+[
+  {
+    "at": "2026-12-12T20:19:36.351777+00:00",
+    "finished_at": "2026-12-12T20:19:42.107389+00:00",
+    "state": "failed",
+    "message": "DEMO REFRESH FAILED: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "rpc_status_error": "local Demo chain status: Onyx RPC read failed after three attempts"
+  },
+  {
+    "at": "2026-12-12T20:20:00.949740+00:00",
+    "finished_at": "2026-12-12T20:21:09.369135+00:00",
+    "state": "failed",
+    "message": "DEMO REFRESH FAILED: account read failed before broadcast; no transaction sent",
+    "status_source": "https://rpc.onyx.testnets.gno.land:443",
+    "before_height": 1814074,
+    "exit_code": 1,
+    "output": "Enter password.\n--= Error =--\nData: unable to call RPC method abci_query, unable to send request, Post \"https://rpc.onyx.testnets.gno.land:443\": context deadline exceeded\nMsg Traces:\n    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/query.go:110 - querying\n    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:216 - query account\n    2  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:362 - broadcast tx\n--= /Error =--\n\n"
+  },
+  {
+    "at": "2026-12-12T20:40:07.465117+00:00",
+    "finished_at": "2026-12-12T20:40:28.522379+00:00",
+    "state": "success",
+    "message": "Demo3 refreshed to $1 at height 1814417; tx ZAo+rjaNDL0PwxU9d9qUN3UVSs1FLPtWkORK1z3JQQs=",
+    "status_source": "https://rpc.onyx.testnets.gno.land:443",
+    "before_height": 1814413,
+    "tx_hash": "ZAo+rjaNDL0PwxU9d9qUN3UVSs1FLPtWkORK1z3JQQs=",
+    "tx_height": 1814417,
+    "exit_code": 0,
+    "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   4053687\nHEIGHT:     1814417\nEVENTS:     [{\"type\":\"demo_price\",\"attrs\":[{\"key\":\"price\",\"value\":\"100000000\"},{\"key\":\"height\",\"value\":\"1814417\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3\"}]\nINFO:       \nTX HASH:    ZAo+rjaNDL0PwxU9d9qUN3UVSs1FLPtWkORK1z3JQQs=\n"
+  },
+  {
+    "at": "2026-12-12T21:00:00.881002+00:00",
+    "finished_at": "2026-12-12T21:02:02.877998+00:00",
+    "state": "failed",
+    "message": "DEMO REFRESH FAILED: account read failed before broadcast; no transaction sent",
+    "rpc_status_error": "local Demo chain status: Onyx RPC read failed after three attempts",
+    "status_source": "https://indexer.onyx.testnets.gno.land/graphql/query",
+    "before_height": 1814767,
+    "exit_code": 1,
+    "output": "Enter password.\n--= Error =--\nData: unable to call RPC method abci_query, unable to send request, Post \"https://rpc.onyx.testnets.gno.land:443\": context deadline exceeded\nMsg Traces:\n    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/query.go:110 - querying\n    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:216 - query account\n    2  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:362 - broadcast tx\n--= /Error =--\n\n"
+  },
+  {
+    "at": "2026-12-12T21:20:02.004811+00:00",
+    "finished_at": "2026-12-12T21:20:18.818071+00:00",
+    "state": "success",
+    "message": "Demo3 refreshed to $1 at height 1815092; tx jXW2Ac7TG7uibwuF/vmud7TbxWZqKdxoN2CB35011x0=",
+    "status_source": "https://rpc.onyx.testnets.gno.land:443",
+    "before_height": 1815090,
+    "tx_hash": "jXW2Ac7TG7uibwuF/vmud7TbxWZqKdxoN2CB35011x0=",
+    "tx_height": 1815092,
+    "exit_code": 0,
+    "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   4053687\nHEIGHT:     1815092\nEVENTS:     [{\"type\":\"demo_price\",\"attrs\":[{\"key\":\"price\",\"value\":\"100000000\"},{\"key\":\"height\",\"value\":\"1815092\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3\"}]\nINFO:       \nTX HASH:    jXW2Ac7TG7uibwuF/vmud7TbxWZqKdxoN2CB35011x0=\n"
+  },
+  {
+    "at": "2026-12-12T21:40:00.727373+00:00",
+    "finished_at": "2026-12-12T21:41:02.559795+00:00",
+    "state": "failed",
+    "message": "DEMO REFRESH FAILED: account read failed before broadcast; no transaction sent",
+    "status_source": "https://rpc.onyx.testnets.gno.land:443",
+    "before_height": 1815426,
+    "exit_code": 1,
+    "output": "Enter password.\n--= Error =--\nData: unable to call RPC method abci_query, unable to send request, Post \"https://rpc.onyx.testnets.gno.land:443\": context deadline exceeded\nMsg Traces:\n    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/query.go:110 - querying\n    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:216 - query account\n    2  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:362 - broadcast tx\n--= /Error =--\n\n"
+  },
+  {
+    "at": "2026-12-12T22:00:01.006534+00:00",
+    "finished_at": "2026-12-12T22:00:18.865163+00:00",
+    "state": "success",
+    "message": "Demo3 refreshed to $1 at height 1815768; tx 8x5dLMijV40w4wHZ4kcbFcLOb+EmH43u9K7OAJBeoq0=",
+    "status_source": "https://rpc.onyx.testnets.gno.land:443",
+    "before_height": 1815766,
+    "tx_hash": "8x5dLMijV40w4wHZ4kcbFcLOb+EmH43u9K7OAJBeoq0=",
+    "tx_height": 1815768,
+    "exit_code": 0,
+    "output": "Enter password.\n\n\n\nOK!\nGAS WANTED: 20000000\nGAS USED:   4053687\nHEIGHT:     1815768\nEVENTS:     [{\"type\":\"demo_price\",\"attrs\":[{\"key\":\"price\",\"value\":\"100000000\"},{\"key\":\"height\",\"value\":\"1815768\"}],\"pkg_path\":\"gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3\"}]\nINFO:       \nTX HASH:    8x5dLMijV40w4wHZ4kcbFcLOb+EmH43u9K7OAJBeoq0=\n"
+  },
+  {
+    "at": "2026-12-12T22:20:00.865808+00:00",
+    "finished_at": "2026-12-12T22:22:02.607025+00:00",
+    "state": "failed",
+    "message": "DEMO REFRESH FAILED: account read failed before broadcast; no transaction sent",
+    "rpc_status_error": "local Demo chain status: Onyx RPC read failed after three attempts",
+    "status_source": "https://indexer.onyx.testnets.gno.land/graphql/query",
+    "before_height": 1816120,
+    "exit_code": 1,
+    "output": "Enter password.\n--= Error =--\nData: unable to call RPC method abci_query, unable to send request, Post \"https://rpc.onyx.testnets.gno.land:443\": context deadline exceeded\nMsg Traces:\n    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/query.go:110 - querying\n    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:216 - query account\n    2  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:362 - broadcast tx\n--= /Error =--\n\n"
+  },
+  {
+    "at": "2026-12-12T22:40:00.792032+00:00",
+    "finished_at": "2026-12-12T22:42:03.383336+00:00",
+    "state": "failed",
+    "message": "DEMO REFRESH FAILED: account read failed before broadcast; no transaction sent",
+    "rpc_status_error": "local Demo chain status: Onyx RPC read failed after three attempts",
+    "status_source": "https://indexer.onyx.testnets.gno.land/graphql/query",
+    "before_height": 1816460,
+    "exit_code": 1,
+    "output": "Enter password.\n--= Error =--\nData: unable to call RPC method abci_query, unable to send request, Post \"https://rpc.onyx.testnets.gno.land:443\": context deadline exceeded\nMsg Traces:\n    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/query.go:110 - querying\n    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:216 - query account\n    2  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:362 - broadcast tx\n--= /Error =--\n\n"
+  },
+  {
+    "at": "2026-12-12T23:00:01.211222+00:00",
+    "finished_at": "2026-12-12T23:00:40.850732+00:00",
+    "state": "failed",
+    "message": "DEMO REFRESH FAILED: Demo RPC is on the wrong chain or catching up",
+    "status_source": "https://rpc.onyx.testnets.gno.land:443"
+  },
+  {
+    "at": "2026-12-12T23:20:01.188344+00:00",
+    "finished_at": "2026-12-12T23:21:09.229540+00:00",
+    "state": "failed",
+    "message": "DEMO REFRESH FAILED: transaction not confirmed; pending intent retained; reconcile before retry",
+    "status_source": "https://rpc.onyx.testnets.gno.land:443",
+    "before_height": 1817121,
+    "exit_code": 1,
+    "output": "Enter password.\n--= Error =--\nData: unable to call RPC method broadcast_tx_commit, unable to send request, Post \"https://rpc.onyx.testnets.gno.land:443\": context deadline exceeded\nMsg Traces:\n    0  /__w/gno/gno/tm2/pkg/crypto/keys/client/broadcast.go:174 - broadcasting bytes\n    1  /__w/gno/gno/tm2/pkg/crypto/keys/client/maketx.go:362 - broadcast tx\n--= /Error =--\n\n"
+  },
+  {
+    "at": "2026-12-12T23:40:00.841473+00:00",
+    "finished_at": "2026-12-12T23:40:06.572239+00:00",
+    "state": "prior refresh observed; no new transaction",
+    "message": "Prior $1 Demo refresh verified on-chain; pending intent cleared."
+  }
+]
