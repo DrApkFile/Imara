@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-13T14:36:03.742239+00:00",
+  "cutoff_exclusive": "2026-12-22T00:00:00+00:00",
+  "remote_slots_per_key": 1209,
+  "all_slots_per_key": 1813,
+  "max_daily_gas_and_storage_per_key_ugnot": 135000000,
+  "note": "Ceilings assume every scheduled opportunity posts. Skips cost zero; source outages and delayed jobs are not uptime guarantees. No transfers made.",
+  "attesters": [
+    {
+      "name": "imara-attester-1",
+      "address": "g1ad2t233d3gqs063zq0l8ktuvz5yu3ccuz7kjdk",
+      "balance_ugnot": 126239400,
+      "gas_only_remaining_ugnot": 45325000,
+      "remote_only_max_remaining_ugnot": 755625000,
+      "all_triggers_max_remaining_ugnot": 1133125000,
+      "shortfall_ugnot": 1006885600,
+      "covers_gas_only": true,
+      "covers_gas_and_storage_ceiling": false
+    },
+    {
+      "name": "imara-attester-2",
+      "address": "g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun",
+      "balance_ugnot": 126238000,
+      "gas_only_remaining_ugnot": 45325000,
+      "remote_only_max_remaining_ugnot": 755625000,
+      "all_triggers_max_remaining_ugnot": 1133125000,
+      "shortfall_ugnot": 1006887000,
+      "covers_gas_only": true,
+      "covers_gas_and_storage_ceiling": false
+    },
+    {
+      "name": "imara-attester-3",
+      "address": "g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p",
+      "balance_ugnot": 122588000,
+      "gas_only_remaining_ugnot": 45325000,
+      "remote_only_max_remaining_ugnot": 755625000,
+      "all_triggers_max_remaining_ugnot": 1133125000,
+      "shortfall_ugnot": 1010537000,
+      "covers_gas_only": true,
+      "covers_gas_and_storage_ceiling": false
+    }
+  ],
+  "chain": "onyx-1",
+  "rpc": "https://gnoland-testnet-rpc.itrocket.net",
+  "height": "1832584"
+}

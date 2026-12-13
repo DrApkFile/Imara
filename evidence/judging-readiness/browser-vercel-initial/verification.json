@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-13T14:34:23.141Z",
+  "results": [
+    {
+      "browser": "chromium",
+      "checks": [
+        {
+          "name": "Live lifetime metrics and footer",
+          "text": "Troves opened\n1\n\nLifetime opens, including positions since closed\n\nIMD minted\n2.51 IMD\n\nGross minting, including fees and reserves; not current supply\n\nStability Pool deposits\n0 IMD\n\n0 successful deposits; cumulative, not current TVL\n\nRedemptions\n0 IMD\n\n0 successful calls; actual IMD redeemed\n\nUnique users\n1\n\nDistinct participating addresses, including operators; not unique people"
+        },
+        {
+          "name": "Separate Demo totals on mobile",
+          "text": "Troves opened\n4\n\nLifetime opens, including positions since closed\n\nIMD minted\n87.425 IMD\n\nGross minting, including fees and reserves; not current supply\n\nStability Pool deposits\n26 IMD\n\n2 successful deposits; cumulative, not current TVL\n\nRedemptions\n10 IMD\n\n1 successful calls; actual IMD redeemed\n\nUnique users\n3\n\nDistinct participating addresses, including operators; not unique people"
+        },
+        {
+          "name": "Indexer outage and reload retain verified totals and instance"
+        }
+      ],
+      "errors": [],
+      "base": "https://imara-omega.vercel.app",
+      "transactions": 0,
+      "success": true
+    },
+    {
+      "browser": "firefox",
+      "checks": [
+        {
+          "name": "Live lifetime metrics and footer",
+          "text": "Troves opened\n1\n\nLifetime opens, including positions since closed\n\nIMD minted\n2.51 IMD\n\nGross minting, including fees and reserves; not current supply\n\nStability Pool deposits\n0 IMD\n\n0 successful deposits; cumulative, not current TVL\n\nRedemptions\n0 IMD\n\n0 successful calls; actual IMD redeemed\n\nUnique users\n1\n\nDistinct participating addresses, including operators; not unique people"
+        },
+        {
+          "name": "Separate Demo totals on mobile",
+          "text": "Troves opened\n4\n\nLifetime opens, including positions since closed\n\nIMD minted\n87.425 IMD\n\nGross minting, including fees and reserves; not current supply\n\nStability Pool deposits\n26 IMD\n\n2 successful deposits; cumulative, not current TVL\n\nRedemptions\n10 IMD\n\n1 successful calls; actual IMD redeemed\n\nUnique users\n3\n\nDistinct participating addresses, including operators; not unique people"
+        },
+        {
+          "name": "Indexer outage and reload retain verified totals and instance"
+        }
+      ],
+      "errors": [],
+      "base": "https://imara-omega.vercel.app",
+      "transactions": 0,
+      "success": true
+    },
+    {
+      "browser": "webkit",
+      "checks": [
+        {
+          "name": "Live lifetime metrics and footer",
+          "text": "Troves opened\n1\n\nLifetime opens, including positions since closed\n\nIMD minted\n2.51 IMD\n\nGross minting, including fees and reserves; not current supply\n\nStability Pool deposits\n0 IMD\n\n0 successful deposits; cumulative, not current TVL\n\nRedemptions\n0 IMD\n\n0 successful calls; actual IMD redeemed\n\nUnique users\n1\n\nDistinct participating addresses, including operators; not unique people"
+        },
+        {
+          "name": "Separate Demo totals on mobile",
+          "text": "Troves opened\n4\n\nLifetime opens, including positions since closed\n\nIMD minted\n87.425 IMD\n\nGross minting, including fees and reserves; not current supply\n\nStability Pool deposits\n26 IMD\n\n2 successful deposits; cumulative, not current TVL\n\nRedemptions\n10 IMD\n\n1 successful calls; actual IMD redeemed\n\nUnique users\n3\n\nDistinct participating addresses, including operators; not unique people"
+        },
+        {
+          "name": "Indexer outage and reload retain verified totals and instance"
+        }
+      ],
+      "errors": [
+        "Fetch API cannot load https: /imara-omega.vercel.app/rpc/status due to access control checks."
+      ],
+      "base": "https://imara-omega.vercel.app",
+      "transactions": 0,
+      "success": false,
+      "failure": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"Fetch API cannot load https: /imara-omega.vercel.app/rpc/status due to access control checks.\",\n+ ]"
+    }
+  ]
+}

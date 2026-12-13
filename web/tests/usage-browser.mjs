@@ -6,14 +6,29 @@ fs.mkdirSync(output, {recursive:true});
 const results=[];
 for (const [name,type] of Object.entries({chromium,firefox,webkit})) {
   let browser, page;
-  const errors=[],record={browser:name,checks:[],errors,base,transactions:0};
-  let outage=false;
+  const errors=[],navigationWarnings=[],record={browser:name,checks:[],errors,navigationWarnings,base,transactions:0};
+  let outage=false,reloading=false;
   try {
     const executablePath=name==='chromium'?(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE??'/usr/bin/chromium'):name==='webkit'?process.env.PLAYWRIGHT_WEBKIT_EXECUTABLE:undefined;
     browser=await type.launch(executablePath?{executablePath}:{});
     page=await browser.newPage({viewport:{width:1440,height:1100}});
-    page.on('pageerror',error=>errors.push(String(error)));
-    page.on('console',message=>{if(message.type()==='error'&&/same key|Each child in a list/.test(message.text()))errors.push(message.text());});
+    page.on('pageerror',error=>{
+      const text=error.stack??String(error);
+      // WPE reports cancelled same-origin fetches as page errors during reload,
+      // even when their Promise rejection is caught. Keep these visible in the
+      // evidence; runtime errors and unhandled rejections still fail the test.
+      const line=text.split('\n')[0], prefix='Fetch API cannot load ';
+      let cancelledRead=false;
+      try {
+        const url=new URL(line.slice(prefix.length).replace(/ due to access control checks\.$/,''));
+        cancelledRead=line.startsWith(prefix)&&url.origin===new URL(base).origin&&
+          /^\/(?:rpc(?:-backup)?\/(?:status|abci_query)|usage\/onyx-(?:live|demo)\.json)$/.test(url.pathname);
+      } catch { /* A runtime exception is never classified as a cancelled read. */ }
+      if(reloading&&cancelledRead&&line.endsWith('due to access control checks.'))navigationWarnings.push(text);
+      else errors.push(String(error));
+    });
+    page.on('console',message=>{if((message.type()==='error'&&/same key|Each child in a list/.test(message.text()))||message.text().startsWith('IMARA_UNHANDLED_REJECTION'))errors.push(message.text());});
+    await page.addInitScript(()=>window.addEventListener('unhandledrejection',event=>console.log('IMARA_UNHANDLED_REJECTION',String(event.reason))));
     await page.route('**/indexer',route=>outage?route.abort('failed'):route.continue());
     await page.goto(base+'/usage?instance=live',{waitUntil:'domcontentloaded',timeout:60000});
     const metrics=page.locator('.usage-metrics');
@@ -36,7 +51,9 @@ for (const [name,type] of Object.entries({chromium,firefox,webkit})) {
     await page.getByRole('button',{name:'Refresh usage',exact:true}).click();
     await expect(page.getByText('Refreshing indexed activity. Showing the last verified totals.')).toBeVisible();
     await expect(metrics).toContainText('87.425');
+    reloading=true;
     await page.reload({waitUntil:'domcontentloaded'});
+    reloading=false;
     await expect(metrics).toContainText('87.425',{timeout:90000});
     await expect(page).toHaveURL(/\/usage\?instance=demo/);
     await expect(page.locator('.market-strip')).toHaveCount(0);

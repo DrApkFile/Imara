@@ -141,3 +141,35 @@ Screenshots in `browser-local/`:
 
 The browser checks have no connected wallet or signing capability. No mainnet
 transaction, manual Clarion price, fund transfer or protocol deployment occurred.
+
+
+## Deployed Vercel verification
+
+The app commit `30aadadeac8d4ec0e865947f47f931e2e0258c49` deployed successfully
+and served the new Usage JSON and route at https://imara-omega.vercel.app.
+Chromium, Firefox and WebKit each passed all three real hosted scenarios:
+Live metrics/footer, separate Demo mobile metrics, and indexer outage/reload
+retaining totals and instance. Exact-one Live market card / zero Demo card
+assertions also passed. The hosted checks used no wallet or transactions.
+See `browser-vercel/verification.json` and its six desktop/mobile screenshots.
+
+The initial hosted WebKit run failed the strict page-error check despite passing
+all metric assertions. Diagnostics recorded no unhandled promise rejection;
+WPE emitted same-origin fetch access-control messages while cancelling old reads
+during reload. The check now records only these known read-path messages during
+navigation as `navigationWarnings`; runtime errors, foreign origins, asset
+failures and unhandled promise rejections still fail. The successful hosted
+record preserves four WebKit navigation warnings rather than hiding them.
+Original failure/diagnostic: `browser-vercel-initial/`. Current stricter URL
+classification was replayed against those real warnings and negative cases in
+`navigation-warning-classification.json`. This required no production app change.
+
+The required full Gno suite was rerun before this evidence commit: **405 passed**
+(`gno-final-evidence-exit.json`); web lint passed again after the browser-check
+change. The 238 web unit tests / build, 139 Python and 12 Worker results above
+remain unchanged. The temporary local preview server was stopped.
+
+`funding-final.json` and `health-final.json` retain the later read-only checks.
+Live remained available with three fresh attesters; Demo remained stale. Bank
+balances still did not cover the remaining scheduled gas-plus-storage ceiling.
+The earlier funding table is time-stamped; recompute before any transfer.
