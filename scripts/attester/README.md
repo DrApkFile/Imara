@@ -216,6 +216,12 @@ is enabled and no mainnet transaction was made.
 
 ## Hosted Demo handover
 
+[December14 capacity/buffer audit](../../evidence/demo-capacity-20261214/README.md):
+the active batch covers all hosted trigger opportunities plus20% signature
+reserve, separately from the normal paid-post estimate. health.py prints the
+dev buffer, protected funds and review-only Live top-up priorities. Incoming
+GNOT is reflected on the next public balance read; no transfer runs automatically.
+
 Demo3 now has a hosted submission job alongside Live, using the existing
 Cloudflare dispatch and GitHub cron fallback. The imara-dev key remains local:
 GitHub receives only a finite batch of fixed Onyx Demo-call signatures, never

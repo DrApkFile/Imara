@@ -37,5 +37,17 @@ def scheduled_rounds(start, end):
     return sum(max(0, -(-(stop - minute * 60) // 3600) - -(-(first - minute * 60) // 3600))
                for minute in TRIGGER_MINUTES)
 
+def hosted_rounds(start, end=PRIMARY_END):
+    """Configured hosted opportunities only; local timers and manual runs excluded."""
+    if start.tzinfo is None or end.tzinfo is None:
+        raise ValueError('hosted schedule counts require timezone-aware timestamps')
+    start, end = max(start, PRIMARY_START), min(end, PRIMARY_END)
+    if start >= end: return 0
+    first = int(start.timestamp()) + bool(start.microsecond)
+    stop = int(end.timestamp()) + bool(end.microsecond)
+    minutes = tuple(sorted(CLOUDFLARE_MINUTES + GITHUB_MINUTES))
+    return sum(max(0, -(-(stop-minute*60)//3600) - -(-(first-minute*60)//3600))
+               for minute in minutes)
+
 if __name__ == '__main__':
     print('enabled=' + ('true' if active_window() else 'false'))

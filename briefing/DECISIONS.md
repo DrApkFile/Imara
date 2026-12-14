@@ -463,3 +463,23 @@ Cloudflare cron and GitHub workflow remain active. health.py exits0 with all
 four accounts covering the cutoff forecast plus20% reserve. imara-dev stayed
 local; only the bounded Demo signatures entered GitHub Secrets. No protocol
 changes or mainnet transactions. See evidence/hosted-feeds-20261213/README.md.
+
+2026-12-14: user authorizes a Demo signature-capacity audit and local-only
+replenishment if needed, plus read-only dev-buffer/top-up advice in health.py.
+Cover every remaining Cloudflare and GitHub trigger slot plus20% signature
+reserve, separately from the normal72/day paid-post funding forecast. Receiving
+GNOT does not consume the recipient's nonce; outgoing Onyx calls do consume
+signature slots. Keep the exclusive December22 cutoff and fixed Demo payload.
+The user will add the buffer later; do not count that credit before it lands.
+Health advice protects Demo's buffered budget plus the existing20 GNOT operating
+reserve, names at-risk Live accounts and shows review-only commands. No transfer,
+protocol change or mainnet transaction is authorized by this follow-up.
+
+2026-12-14 00:51 UTC audit: renewed1536 fixed Onyx Demo signatures locally,
+verified every document, and uploaded them to unused slots3–6 without changing
+old slots1–2. Current nonce154 leaves1535 active signatures, against1147 hosted
+slots or1377 including20% reserve. Expected paid posts574 are reported separately.
+Dev balance60.425254 GNOT; no Live top-up needed. Health protects37.22 GNOT for
+Demo/operations and identifies Live2 as the smallest reserve margin to watch.
+The planned later credit was not counted. No manual fund transfer or protocol/
+mainnet change. Evidence: evidence/demo-capacity-20261214/README.md.

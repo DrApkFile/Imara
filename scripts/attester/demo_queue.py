@@ -13,6 +13,7 @@ import demo_schedule as schedule
 
 CHUNKS = tuple('IMARA_DEMO_QUEUE_'+str(n) for n in range(1, 9))
 MANIFEST = Path(__file__).with_name('demo_queue_manifest.json')
+MAX_CALLS = 2048
 EXPECTED = {'@type': '/vm.m_call', 'caller': demo.ADDRESS, 'send': '',
             'max_deposit': '10000ugnot', 'pkg_path': demo.REALM,
             'func': 'SetDemoPrice', 'args': ['100000000']}
@@ -28,13 +29,16 @@ def validate_manifest(manifest):
     if (manifest.get('version') != 1 or manifest.get('chain') != 'onyx-1' or
             manifest.get('address') != demo.ADDRESS or manifest.get('cutoff') != schedule.PRIMARY_END.isoformat() or
             not 1 <= manifest.get('chunks', 0) <= len(CHUNKS) or
-            not 1 <= manifest.get('count', 0) <= 1000 or
+            not 1 <= manifest.get('chunk_start', 1) <= len(CHUNKS) or
+            manifest.get('chunk_start', 1)+manifest.get('chunks', 0)-1 > len(CHUNKS) or
+            not 1 <= manifest.get('count', 0) <= MAX_CALLS or
             manifest.get('start_sequence', -1) < 0 or manifest.get('account_number', -1) < 0):
         raise demo.Refused('Invalid Onyx Demo queue manifest')
 
 def decode(manifest, environment):
     validate_manifest(manifest)
-    blob = ''.join(environment.get(name, '') for name in CHUNKS[:manifest['chunks']])
+    start = manifest.get('chunk_start', 1)-1
+    blob = ''.join(environment.get(name, '') for name in CHUNKS[start:start+manifest['chunks']])
     if len(blob) > 320000 or hashlib.sha256(blob.encode()).hexdigest() != manifest['sha256']:
         raise demo.Refused('Demo queue secrets are missing, incomplete or do not match the manifest')
     inflater = zlib.decompressobj()
@@ -67,7 +71,7 @@ def build(args):
     """Local signing only. Upload signed calls, never the key or passphrase."""
     if os.environ.get('GITHUB_ACTIONS') == 'true': raise demo.Refused('Queue signing is local only')
     schedule.require_window()
-    if not 1 <= args.count <= 1000: raise demo.Refused('Queue count must be between 1 and 1000')
+    if not 1 <= args.count <= MAX_CALLS: raise demo.Refused('Queue count must be between 1 and '+str(MAX_CALLS))
     if args.workdir.resolve().is_relative_to(Path(__file__).resolve().parents[2]):
         raise demo.Refused('Signed queue backups must be outside the repository')
     args.workdir.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -98,11 +102,12 @@ def build(args):
     chunks = [blob[n:n+40000] for n in range(0,len(blob),40000)]
     manifest = {'version':1, 'chain':'onyx-1', 'address':demo.ADDRESS,
                 'account_number':number, 'start_sequence':start, 'count':len(rows),
-                'chunks':len(chunks), 'sha256':hashlib.sha256(blob.encode()).hexdigest(),
+                'chunks':len(chunks), 'chunk_start':args.chunk_start,
+                'sha256':hashlib.sha256(blob.encode()).hexdigest(),
                 'cutoff':schedule.PRIMARY_END.isoformat(), 'created_at':datetime.now(timezone.utc).isoformat()}
     validate_manifest(manifest)
     demo.write_json(args.workdir/'manifest.json', manifest)
-    for name, chunk in zip(CHUNKS, chunks):
+    for name, chunk in zip(CHUNKS[args.chunk_start-1:], chunks):
         path=args.workdir/(name+'.txt');demo.write_json(path, chunk)
         if args.upload:
             result=subprocess.run(['gh','secret','set',name,'--repo','DrApkFile/Imara'],
@@ -116,6 +121,8 @@ if __name__ == '__main__':
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--count',type=int,default=768)
+    parser.add_argument('--chunk-start',type=int,choices=range(1,9),default=1,
+                        help='first Secret slot; use unused slots for an uninterrupted rotation')
     parser.add_argument('--workdir',type=Path,required=True)
     parser.add_argument('--verifier',type=Path,required=True)
     parser.add_argument('--gnokey',default=str(Path.home()/'.gno/bin/gnokey'))

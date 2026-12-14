@@ -128,7 +128,7 @@ Failed runs and timeouts are kept beside the successful ones on purpose.
 | **Safety** | Checks-effects-interactions on every GNOT send; caller identity only from the realm context; a closed set of error codes; every loop bounded (20 troves per redemption, 10 liquidations per call) |
 | **Oracle** | Clarion v3 with a Python attester bot (median plus outlier guard), run by a Cloudflare Worker cron with a GitHub Actions fallback |
 | **Frontend** | React, TypeScript and Vite on Vercel, Adena wallet API, read-only Onyx RPC proxy, receipts and recent activity |
-| **Tests** | **405 Gno tests**, 238 web tests and 155 attester/operations tests, plus 27 other Python tests and 12 Worker tests ([validation](evidence/hosted-feeds-20261213/README.md)); browser checks in Chromium, Firefox and WebKit |
+| **Tests** | **405 Gno tests**, 238 web tests and 168 attester/operations tests, plus 27 other Python tests and 12 Worker tests ([operations validation](evidence/demo-capacity-20261214/README.md), [web and Worker validation](evidence/hosted-feeds-20261213/README.md)); browser checks in Chromium, Firefox and WebKit |
 
 ## What's next
 

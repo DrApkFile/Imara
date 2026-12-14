@@ -28,7 +28,7 @@ func main() {
 		panic("invalid sequence")
 	}
 	count, err := strconv.ParseUint(os.Args[5], 10, 64)
-	if err != nil || count < 1 || count > 1000 || start > ^uint64(0)-count {
+	if err != nil || count < 1 || count > 2048 || start > ^uint64(0)-count {
 		panic("invalid count")
 	}
 	kb, err := keys.NewKeyBaseFromDir(os.Args[1])

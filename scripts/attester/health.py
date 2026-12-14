@@ -11,8 +11,10 @@ from monitor_live import oracle_value
 from posting import parse_submissions
 from cutoff_budget import probe as funding_probe
 import demo_queue
+from buffer_advice import advise as buffer_advice
+from schedule import hosted_rounds, PRIMARY_END
 
-def queue_runway(funding):
+def queue_runway(funding, now=None):
     demo = next((row for row in funding.get('accounts', []) if row.get('address') == demo_queue.demo.ADDRESS), None)
     if not demo_queue.MANIFEST.exists() or demo is None:
         return None
@@ -23,9 +25,20 @@ def queue_runway(funding):
         if number != manifest['account_number'] or sequence < manifest['start_sequence']:
             raise ValueError('Onyx account/sequence does not match the Demo queue')
         remaining = max(0, manifest['start_sequence']+manifest['count']-sequence)
-        required = (demo['remaining_posts']*120+99)//100
+        if now is None:
+            now = datetime.fromisoformat(funding['at']) if funding.get('at') else datetime.now(timezone.utc)
+        opportunities = hosted_rounds(now)
+        required = (opportunities*120+99)//100
         return {'state':'AVAILABLE' if remaining >= required else 'LOW_CAPACITY',
                 'remaining_signed_calls':remaining,'required_with_20_percent_reserve':required,
+                'hosted_trigger_opportunities':opportunities,
+                'expected_paid_posts':demo.get('remaining_posts'),
+                'forecast_with_20_percent_reserve':(demo['remaining_posts']*120+99)//100 if 'remaining_posts' in demo else None,
+                'account_number':number,'current_sequence':sequence,
+                'first_covered_sequence':manifest['start_sequence'],
+                'last_covered_sequence':manifest['start_sequence']+manifest['count']-1,
+                'signature_expires_at':None,'hosted_cutoff_exclusive':PRIMARY_END.isoformat(),
+                'incoming_gnot_consumes_sequence':False,'outgoing_onyx_consumes_sequence':True,
                 'wallet_key_in_ci':False}
     except Exception as error:
         return {'state':'UNVERIFIABLE','details':str(error)}
@@ -108,7 +121,8 @@ def probe():
             rows.append({'instance': name, 'state': 'UNREACHABLE', 'height': height, 'details': str(error)})
     funding = funding_probe() if not status_error else {'state': 'UNVERIFIABLE', 'details': 'Funding RPC chain could not be verified', 'accounts': []}
     return {'at': datetime.now(timezone.utc).isoformat(), 'network': 'onyx-1', 'read_only': True, 'instances': rows,
-            'funding': funding, 'demo_hosted_queue':queue_runway(funding)}
+            'funding': funding, 'demo_hosted_queue':queue_runway(funding),
+            'dev_buffer':buffer_advice(funding)}
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -140,10 +154,27 @@ def main(argv=None):
                   f"shortfall {gnot(row['shortfall_ugnot'])} GNOT | "
                   f"projected exhaustion {row['projected_exhaustion_at']}")
     states = [row['state'] for row in report['instances']]
+    buffer = report.get('dev_buffer') or {}
+    if not args.json and buffer:
+        balance = buffer.get('balance_ugnot')
+        print('Dev buffer '+buffer['address']+': '+('—' if balance is None else gnot(balance))+' GNOT | '+buffer['state'])
+        if buffer['state'] == 'UNVERIFIABLE':
+            print('BUFFER ADVICE UNVERIFIABLE: '+buffer['details'])
+        else:
+            print('Protected Demo budget + operating reserve: '+gnot(buffer['protected_ugnot'])+
+                  ' GNOT | available before transfer fees: '+gnot(buffer['available_ugnot'])+' GNOT')
+            if not buffer['recommendations']:
+                print('No Live top-up needed. Least reserve headroom: '+buffer['watch_next']['name']+
+                      ' ('+gnot(buffer['watch_next']['headroom_ugnot'])+' GNOT).')
+            for row in buffer['recommendations']:
+                print('TOP UP '+row['name']+' '+row['address']+': '+gnot(row['amount_ugnot'])+
+                      ' GNOT + '+gnot(row['fee_ugnot'])+' GNOT gas | '+row['buffer_coverage'])
+                print('Review only: '+row['review_command'])
     queue = report.get('demo_hosted_queue') or {}
     if not args.json and queue:
         print('Hosted Demo signed-call capacity: '+json.dumps(queue))
-    unknown = funding.get('state') == 'UNVERIFIABLE' or funding.get('cost_data_stale') or queue.get('state') == 'UNVERIFIABLE'
+    unknown = (funding.get('state') == 'UNVERIFIABLE' or funding.get('cost_data_stale') or
+               queue.get('state') == 'UNVERIFIABLE' or buffer.get('state') == 'UNVERIFIABLE')
     short = any(row['state'] != 'FUNDED' for row in funding.get('accounts', [])) or queue.get('state') == 'LOW_CAPACITY'
     return 2 if 'UNREACHABLE' in states or unknown else 1 if 'FROZEN' in states or short else 0
 

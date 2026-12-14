@@ -12,12 +12,15 @@ every signature, and writes only signed transactions to a private directory
 outside the repo. A separate verifier checks every document's signature against
 its exact chain/account/sequence. No transaction is broadcast during preparation.
 
-The compressed signed calls are split into GitHub Secrets IMARA_DEMO_QUEUE_1
-through at most8. The committed manifest contains only count, account number,
+The compressed signed calls use GitHub Secrets IMARA_DEMO_QUEUE_1 through at
+most8. The manifest's chunk_start selects the first slot (default1 for older
+batches). December14's replacement uses slots3–6; slots1–2 remain unchanged for
+old in-flight jobs. The committed manifest contains only count, account number,
 sequence range, cutoff and a SHA256 integrity digest. **These are bounded
 transaction authorizations, not wallet keys**: hosted runners cannot change the
-amount, send coins, call another function, or sign on mainnet. The prepared768
-signatures have an aggregate maximum fee/storage authorization of26.88 test
+amount, send coins, call another function, or sign on mainnet. December14's
+replacement1536 signatures have aggregate maximum fee/storage authorization
+of53.76 test
 GNOT if every one were used; this is not claimed spending. Only actual included
 receipts establish spending. The deployed feed has measured0.025 GNOT/post.
 
@@ -46,8 +49,10 @@ copying Live's450-block threshold. Demo remains budgeted at72 posts/day. It:
 5. Deletes the private signed document from the ephemeral runner.
 
 An unrelated dev Onyx transaction consumes one nonce slot, rather than
-invalidating the rest of the batch. The capacity check in health.py warns when
-the remaining signatures cannot cover projected Demo calls plus20%. Large
+invalidating the rest of the batch. Receiving GNOT does not consume a nonce.
+The capacity check in health.py reports the normal paid-post forecast separately
+and warns when signatures cannot cover every remaining hosted trigger slot plus
+20%, including fallback slots that normally skip. Local timers are excluded. Large
 unexpected Onyx activity can require replenishing the batch locally. Mainnet
 nonces and signatures are separate. Hosted jobs never sign anything.
 
@@ -77,5 +82,15 @@ python3 scripts/attester/health.py --json
 Replenishing a batch requires local imara-dev signing, printed fixed-call caps,
 current account/intent reconciliation, verified tooling, private backups,
 uploading the replacement signed-call Secrets and publishing its manifest.
+Choose unused contiguous Secret slots via --chunk-start so old jobs keep their
+own manifest and Secrets until the replacement code/manifest is published.
+Overlapping nonce ranges are counted once, using only the active manifest.
 The builder refuses CI and repository-contained backup directories. All
 mainnet transaction approvals remain separate; none is authorized by this setup.
+
+health.py also prints the actual dev-wallet balance, protects the Demo funding
+forecast plus20% and a20 GNOT operating reserve, and names which Live attester
+needs funding first. At-risk accounts rank ahead of accounts missing only their
+reserve. With no shortfall it names the smallest reserve margin to watch. Review
+commands do not submit transactions. Announced future GNOT is never counted.
+Current audit and exact counts: [December14 report](../evidence/demo-capacity-20261214/README.md).

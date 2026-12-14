@@ -1,4 +1,5 @@
 import base64
+from datetime import timedelta
 from argparse import Namespace
 import hashlib
 import io
@@ -48,7 +49,7 @@ class QueueTests(unittest.TestCase):
 
     def test_mainnet_wrong_cutoff_or_unbounded_manifest_is_refused(self):
         manifest,environment=fixture()
-        for changed in [dict(chain='gnoland-1'),dict(count=1001),dict(cutoff='2027-01-01'),dict(start_sequence=-1)]:
+        for changed in [dict(chain='gnoland-1'),dict(count=2049),dict(cutoff='2027-01-01'),dict(start_sequence=-1)]:
             with self.assertRaisesRegex(queue.demo.Refused,'manifest'):
                 queue.decode({**manifest,**changed},environment)
 
@@ -63,11 +64,11 @@ class QueueTests(unittest.TestCase):
             path=Path(root)/'manifest.json';path.write_text(json.dumps(manifest))
             funding={'accounts':[{'address':queue.demo.ADDRESS,'remaining_posts':2}]}
             with patch.object(queue,'MANIFEST',path),patch.object(queue,'account',return_value=(6699,100)):
-                result=health.queue_runway(funding)
+                result=health.queue_runway(funding,now=schedule.PRIMARY_END-timedelta(minutes=20))
                 self.assertEqual(result['state'],'AVAILABLE')
                 self.assertEqual(result['required_with_20_percent_reserve'],3)
             with patch.object(queue,'MANIFEST',path),patch.object(queue,'account',return_value=(6699,101)):
-                self.assertEqual(health.queue_runway(funding)['state'],'LOW_CAPACITY')
+                self.assertEqual(health.queue_runway(funding,now=schedule.PRIMARY_END-timedelta(minutes=20))['state'],'LOW_CAPACITY')
 
     def test_failed_queue_capacity_read_is_unverifiable_and_does_not_sign(self):
         manifest,_=fixture()
