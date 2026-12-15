@@ -19,7 +19,13 @@ python3 scripts/attester/bot.py --submit --review
 The pause accepts `SUBMIT` within 60 seconds. It is a review of the in-memory quotes;
 there is no input flag for an arbitrary price, saved quote or price file. Without `--submit`,
 no signing or broadcasting occurs. A batch expires after 120 seconds; every transaction
-rechecks quote age and consensus. A failed or uncertain transaction stops without retrying.
+rechecks quote age and consensus. A rejected transaction stops without retrying. When Onyx
+drops the broadcast reply (for example `request timeout`), the bot reads Clarion for that key's
+new sample at this exact price; if it landed the round goes on, and only if nothing landed is
+it sent once more, after rechecking quote age and consensus. A second unknown outcome stops the round.
+A rate-limited or briefly unavailable price source (HTTP 429, 5xx, timeout) is asked up to three
+times, waiting at most 8 seconds; every answer still passes the identity, freshness, two-source
+and 3% rules. A low gas runway after a verified fresh quorum is a warning, not a failed run.
 
 ## Sources and refusal rules
 
@@ -99,8 +105,8 @@ the child's environment; restoration output is never printed. Passphrases stay i
 files under a mode-0700 temporary directory. Cleanup runs in `finally` and an Actions
 `if: always()` step removes the temporary directory on failure/cancellation as well.
 
-Runs serialize (`cancel-in-progress: false`) to avoid account-sequence races. No automatic
-broadcast retry. Read-only RPC requests retry three times with 1s/2s backoff;
+Runs serialize (`cancel-in-progress: false`) to avoid account-sequence races. At most one
+broadcast retry, only after an unknown outcome and a chain read. Read-only RPC requests retry three times with 1s/2s backoff;
 status, params and all three attester records are fetched concurrently and fully
 validated before signing. Schedules require the workflow on the default branch and can be delayed;
 the December11 measurement put900 blocks at54m06s. A20-minute external trigger

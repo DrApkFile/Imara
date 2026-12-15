@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 import bot
+from posting import Sample
 import run_ci
 import schedule
 from datetime import datetime, timezone
@@ -212,7 +213,7 @@ class R0RunwayTests(unittest.TestCase):
                     bot.check_runways('gnokey', Path('/tmp/keys'))
 
 class R0AvailabilityTests(unittest.TestCase):
-    def test_R0_low_runway_submits_and_verifies_then_fails_loudly(self):
+    def test_R0_low_runway_submits_and_verifies_then_warns_without_failing_the_run(self):
         output = io.StringIO()
         with patch.object(bot, 'preflight', return_value={'imara-attester-2': 1000000}), \
              patch.object(bot, 'collect', return_value=([], None, 3770000)), \
@@ -220,10 +221,20 @@ class R0AvailabilityTests(unittest.TestCase):
              patch.object(bot, 'load_passwords', return_value={}), \
              patch.object(bot, 'submit') as submit, patch.object(bot, 'verify') as verify, \
              patch('sys.stdout', output):
-            self.assertEqual(bot.main(['--submit']), 1)
+            self.assertEqual(bot.main(['--submit']), 0)
             submit.assert_called_once()
             self.assertEqual(verify.call_args.args, (3770000,))
         self.assertIn('fresh quorum submitted', output.getvalue())
+        self.assertIn('::warning title=Low attester gas::', output.getvalue())
+
+    def test_R0_low_runway_still_fails_when_verification_fails(self):
+        with patch.object(bot, 'preflight', return_value={'imara-attester-2': 1000000}), \
+             patch.object(bot, 'collect', return_value=([], None, 3770000)), \
+             patch.object(bot, 'read_posting_state', return_value=(100, {})), \
+             patch.object(bot, 'load_passwords', return_value={}), patch.object(bot, 'submit'), \
+             patch.object(bot, 'verify', side_effect=bot.Refused('missing attestation')), \
+             patch('sys.stdout', new=io.StringIO()):
+            self.assertEqual(bot.main(['--submit']), 1)
 
     def test_R0_allow_low_never_blocks_another_attester(self):
         with patch.object(bot, 'read_bank_balance', return_value=1), patch('sys.stdout', new=io.StringIO()):
@@ -260,6 +271,146 @@ class R0AvailabilityTests(unittest.TestCase):
         with patch.object(bot.subprocess, 'run', side_effect=[short, good, good]) as run, patch('sys.stdout', new=io.StringIO()):
             bot.submit('gnokey', Path('/tmp/keys'), passwords, quotes, 100000000, time.monotonic())
             self.assertEqual([c.args[0][-1] for c in run.call_args_list], [name for name, _ in bot.KEYS])
+
+class SourceRetryTests(unittest.TestCase):
+    def http_error(self, code, retry_after=None):
+        from email.message import Message
+        headers = Message()
+        if retry_after is not None:
+            headers['Retry-After'] = retry_after
+        return bot.HTTPError('https://public.example', code, 'fixture', headers, None)
+
+    def test_rate_limited_source_is_asked_again_and_the_fresh_answer_is_used(self):
+        answers = [self.http_error(429, '3'), {'ok': True}]
+        def fetch(url):
+            answer = answers.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+        waits = []
+        with patch('sys.stdout', new=io.StringIO()) as output:
+            self.assertEqual(bot.fetch_source_json('https://public.example', fetch, waits.append), {'ok': True})
+        self.assertEqual(waits, [3])
+        self.assertIn('source_retry', output.getvalue())
+
+    def test_retry_wait_is_capped_and_gives_up_after_three_attempts(self):
+        calls, waits = [], []
+        def fetch(url):
+            calls.append(url)
+            raise self.http_error(429, '600')
+        with patch('sys.stdout', new=io.StringIO()):
+            with self.assertRaises(bot.HTTPError):
+                bot.fetch_source_json('https://public.example', fetch, waits.append)
+        self.assertEqual(len(calls), bot.SOURCE_ATTEMPTS)
+        self.assertEqual(waits, [bot.SOURCE_MAX_WAIT] * (bot.SOURCE_ATTEMPTS - 1))
+
+    def test_server_errors_and_timeouts_retry_but_client_errors_and_bad_data_do_not(self):
+        self.assertTrue(bot.transient_source_error(self.http_error(503)))
+        self.assertTrue(bot.transient_source_error(bot.URLError('timed out')))
+        self.assertTrue(bot.transient_source_error(TimeoutError()))
+        self.assertFalse(bot.transient_source_error(self.http_error(404)))
+        self.assertFalse(bot.transient_source_error(bot.Refused('identity mismatch')))
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            raise self.http_error(404)
+        with self.assertRaises(bot.HTTPError):
+            bot.fetch_source_json('https://public.example', fetch, lambda _: None)
+        self.assertEqual(len(calls), 1)
+
+    def test_retry_never_relaxes_the_two_source_rule(self):
+        good = lambda: bot.Quote('a', Decimal('1'), Decimal(str(time.time())), 'https://public.example')
+        def rate_limited():
+            raise self.http_error(429)
+        with patch('sys.stdout', new=io.StringIO()):
+            with self.assertRaisesRegex(bot.Refused, 'two distinct'):
+                bot.collect({'a': good, 'b': rate_limited})
+
+    def test_all_three_sources_use_the_retrying_fetch_by_default(self):
+        for source in (bot.coingecko, bot.coinmarketcap, bot.kraken):
+            self.assertIs(source.__defaults__[0], bot.fetch_source_json)
+
+
+class UncertainBroadcastTests(unittest.TestCase):
+    TIMEOUT = ('Enter password.\n--= Error =--\nData: RPC error -32603 - Internal error: request timeout\n'
+               'Msg Traces:\n    0  broadcast.go:174 - broadcasting bytes\n--= /Error =--\n')
+
+    def setUp(self):
+        self.quotes = [bot.Quote(s, Decimal('1'), Decimal(str(time.time())), 'https://public.example') for s in ('a', 'b')]
+        self.passwords = {name: 'fixture-private-' + name for name, _ in bot.KEYS}
+        self.plan = bot.posting_plan(bot.KEYS, 100000000, 1000, {})
+        self.timeout = subprocess.CompletedProcess([], 1, self.TIMEOUT)
+        self.good = subprocess.CompletedProcess([], 0, 'OK!\nTX HASH: fixture-hash')
+        self.patches = [patch.object(bot.time, 'sleep'), patch('sys.stdout', new=io.StringIO())]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in reversed(self.patches):
+            p.stop()
+
+    def submit(self):
+        bot.submit('gnokey', Path('/tmp/keys'), self.passwords, self.quotes, 100000000,
+                   time.monotonic(), decisions=self.plan)
+
+    def landed(self, name, price=100000000, height=1001):
+        address = dict(bot.KEYS)[name]
+        return (height, {address: Sample(price, height, 10000000)})
+
+    def test_lost_reply_whose_attestation_landed_is_not_resent_and_later_keys_still_post(self):
+        first = bot.KEYS[0][0]
+        with patch.object(bot.subprocess, 'run', side_effect=[self.timeout, self.good, self.good]) as run, \
+             patch.object(bot, 'read_posting_state', return_value=self.landed(first)):
+            self.submit()
+        self.assertEqual([c.args[0][-1] for c in run.call_args_list], [name for name, _ in bot.KEYS])
+
+    def test_unknown_outcome_with_nothing_on_chain_is_sent_once_more(self):
+        first = bot.KEYS[0][0]
+        with patch.object(bot.subprocess, 'run', side_effect=[self.timeout, self.good, self.good, self.good]) as run, \
+             patch.object(bot, 'read_posting_state', return_value=(1002, {})):
+            self.submit()
+        self.assertEqual([c.args[0][-1] for c in run.call_args_list], [first, first, bot.KEYS[1][0], bot.KEYS[2][0]])
+
+    def test_two_unknown_outcomes_with_nothing_on_chain_stop_the_round(self):
+        with patch.object(bot.subprocess, 'run', side_effect=[self.timeout, self.timeout]) as run, \
+             patch.object(bot, 'read_posting_state', return_value=(1002, {})):
+            with self.assertRaisesRegex(bot.Refused, 'outcome unknown twice'):
+                self.submit()
+        self.assertEqual(run.call_count, 2)
+
+    def test_old_sample_or_other_price_does_not_count_as_landed(self):
+        first = bot.KEYS[0][0]
+        for state in (self.landed(first, height=1000), self.landed(first, price=99999999)):
+            with patch.object(bot.subprocess, 'run', side_effect=[self.timeout, self.timeout]) as run, \
+                 patch.object(bot, 'read_posting_state', return_value=state):
+                with self.assertRaisesRegex(bot.Refused, 'outcome unknown twice'):
+                    self.submit()
+            self.assertEqual(run.call_count, 2)
+
+    def test_unreadable_chain_during_reconcile_does_not_count_as_landed(self):
+        with patch.object(bot.subprocess, 'run', side_effect=[self.timeout, self.timeout]), \
+             patch.object(bot, 'read_posting_state', side_effect=bot.Refused('rpc down')) as reads:
+            with self.assertRaisesRegex(bot.Refused, 'outcome unknown twice'):
+                self.submit()
+        self.assertEqual(reads.call_count, 2 * bot.RECONCILE_READS)
+
+    def test_retry_rechecks_the_quote_batch_age_before_signing_again(self):
+        with patch.object(bot.subprocess, 'run', side_effect=[self.timeout]) as run, \
+             patch.object(bot, 'read_posting_state', return_value=(1002, {})), \
+             patch.object(bot.time, 'monotonic', side_effect=[0, 1000]):
+            with self.assertRaisesRegex(bot.Refused, 'expired'):
+                bot.submit('gnokey', Path('/tmp/keys'), self.passwords, self.quotes, 100000000, 0, decisions=self.plan)
+        self.assertEqual(run.call_count, 1)
+
+    def test_definite_rejection_is_still_never_retried(self):
+        rejected = subprocess.CompletedProcess([], 1, '--= Error =--\nData: unauthorized error\n')
+        with patch.object(bot.subprocess, 'run', return_value=rejected) as run, \
+             patch.object(bot, 'read_posting_state') as reads:
+            with self.assertRaisesRegex(bot.Refused, 'no automatic retry'):
+                self.submit()
+        self.assertEqual(run.call_count, 1)
+        reads.assert_not_called()
+
 
 class R0EmptyBalanceTests(unittest.TestCase):
     def test_R0_empty_bank_balance_is_zero_and_does_not_block_other_keys(self):

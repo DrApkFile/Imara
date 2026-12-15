@@ -15,7 +15,7 @@ import subprocess
 import sys
 import time
 from urllib.parse import urlencode
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 import schedule
@@ -39,6 +39,12 @@ MAX_BATCH_AGE = 120
 MAX_DIVERGENCE = Decimal('0.03')
 CG = 'https://api.coingecko.com/api/v3'
 KRAKEN = 'https://api.kraken.com/0/public'
+SOURCE_ATTEMPTS = 3  # a rate-limited or briefly down source is asked again, never replaced by an old quote
+SOURCE_MAX_WAIT = 8
+RECONCILE_READS = 4  # an Onyx broadcast timeout often still lands: look before retrying
+RECONCILE_WAIT = 4
+UNCERTAIN_BROADCAST = ('timeout', 'timed out', 'deadline exceeded', 'connection reset',
+                       'eof', 'bad gateway', 'service unavailable')
 
 class Refused(RuntimeError):
     pass
@@ -54,6 +60,34 @@ def fetch_json(url):
     if len(raw) > 2_000_000:
         raise Refused('oversized API response')
     return json.loads(raw, parse_float=Decimal)
+
+def transient_source_error(error):
+    if isinstance(error, HTTPError):
+        return error.code == 429 or error.code >= 500
+    return isinstance(error, (URLError, TimeoutError, ConnectionError))
+
+def source_retry_wait(error, attempt):
+    wait = 2 ** attempt
+    if isinstance(error, HTTPError) and error.headers is not None:
+        try:
+            wait = int(error.headers.get('Retry-After', wait))
+        except (TypeError, ValueError):
+            pass
+    return max(1, min(wait, SOURCE_MAX_WAIT))
+
+def fetch_source_json(url, fetch=None, sleep=None):
+    """Fetch a price source, asking again after a rate limit or brief outage.
+    Every answer still passes the same identity and freshness checks."""
+    fetch, sleep = fetch or fetch_json, sleep or time.sleep
+    for attempt in range(1, SOURCE_ATTEMPTS + 1):
+        try:
+            return fetch(url)
+        except Exception as error:
+            if attempt == SOURCE_ATTEMPTS or not transient_source_error(error):
+                raise
+            wait = source_retry_wait(error, attempt)
+            emit('source_retry', endpoint=url, attempt=attempt, reason=str(error), wait_seconds=wait)
+            sleep(wait)
 
 def number(value):
     if isinstance(value, bool) or not isinstance(value, (str, int, Decimal)):
@@ -80,7 +114,7 @@ class Quote:
         number(self.usd)
         number(self.updated_at)
 
-def coingecko(fetch=fetch_json):
+def coingecko(fetch=fetch_source_json):
     meta = fetch(CG + '/coins/gno-land?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false')
     if (meta.get('id'), meta.get('symbol'), meta.get('name')) != ('gno-land', 'gnot', 'Gno.land'):
         raise Refused('CoinGecko asset identity mismatch')
@@ -90,7 +124,7 @@ def coingecko(fetch=fetch_json):
     data = fetch(url)['gno-land']
     return Quote('CoinGecko', number(data['usd']), number(data['last_updated_at']), url)
 
-def kraken(fetch=fetch_json):
+def kraken(fetch=fetch_source_json):
     listing = fetch(KRAKEN + '/AssetPairs?pair=GNOTUSD')
     if listing.get('error') or len(listing.get('result', {})) != 1:
         raise Refused('Kraken GNOT/USD listing unavailable')
@@ -107,7 +141,7 @@ def kraken(fetch=fetch_json):
     trade = data['result'][pair][-1]
     return Quote('Kraken', number(trade[0]), number(trade[2]), url)
 
-def coinmarketcap(fetch=fetch_json):
+def coinmarketcap(fetch=fetch_source_json):
     # CMC currency ID 2781 is USD. This public website endpoint requires no key.
     url = 'https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug=gno-land&convertId=2781'
     raw = fetch(url)
@@ -303,8 +337,39 @@ def load_passwords(directory):
         passwords[name] = value
     return passwords
 
+def broadcast_uncertain(output):
+    lowered = output.lower()
+    return any(marker in lowered for marker in UNCERTAIN_BROADCAST)
+
+def find_landed_attestation(address, fixed, after_height, sleep=None):
+    """After an uncertain broadcast, read Clarion for this key's new sample at this price."""
+    sleep = sleep or time.sleep
+    for attempt in range(1, RECONCILE_READS + 1):
+        sleep(RECONCILE_WAIT)
+        try:
+            _, samples = read_posting_state()
+        except (Refused, ValueError, KeyError) as error:
+            emit('reconcile_read_failed', address=address, attempt=attempt, reason=str(error))
+            continue
+        sample = samples.get(address)
+        if sample and sample.price == fixed and sample.height > after_height:
+            return sample
+    return None
+
+def check_batch(quotes, fixed, started, window=True):
+    if window:
+        try:
+            schedule.require_window()
+        except schedule.Paused as error:
+            raise Refused(str(error)) from None
+    if time.monotonic() - started > MAX_BATCH_AGE:
+        raise Refused('in-memory quote batch expired; fetch again')
+    _, current = consensus(quotes, time.time())
+    if fixed != current:
+        raise Refused('quote batch changed')
+
 def submit(gnokey, keybase, passwords, quotes, fixed, started, balances=None, decisions=None):
-    for name, _ in KEYS:
+    for name, address in KEYS:
         try:
             schedule.require_window()
         except schedule.Paused as error:
@@ -316,11 +381,6 @@ def submit(gnokey, keybase, passwords, quotes, fixed, started, balances=None, de
         if balance is not None and balance < SUBMISSION_FEE:
             emit('submission_skipped', key=name, reason='balance cannot pay this submission gas fee')
             continue
-        if time.monotonic() - started > MAX_BATCH_AGE:
-            raise Refused('in-memory quote batch expired; fetch again')
-        _, current = consensus(quotes, time.time())
-        if fixed != current:
-            raise Refused('quote batch changed')
         command = [gnokey, 'maketx', 'call', '-home', str(keybase), '-insecure-password-stdin',
                    '-pkgpath', REALM, '-func', 'Submit', '-args', SYMBOL, '-args', str(fixed),
                    '-gas-fee', str(SUBMISSION_FEE) + 'ugnot', '-gas-wanted', '20000000',
@@ -329,28 +389,42 @@ def submit(gnokey, keybase, passwords, quotes, fixed, started, balances=None, de
         if balance is not None:
             deposit_limit = min(STORAGE_ALLOWANCE, balance - SUBMISSION_FEE)
             command[command.index('-max-deposit') + 1] = str(deposit_limit) + 'ugnot' if deposit_limit else ''
-        emit('submission_intent', key=name, command=command,
-             gas_fee_ugnot=SUBMISSION_FEE, gas_wanted=20000000,
-             max_deposit_ugnot=STORAGE_ALLOWANCE if balance is None else min(STORAGE_ALLOWANCE, balance - SUBMISSION_FEE))
-        try:
-            result = subprocess.run(command, input=passwords[name] + '\n', text=True,
-                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                    timeout=90, env=clean_environment())
-        except subprocess.TimeoutExpired:
-            raise Refused(name + ': transaction timed out; reconcile on-chain before retrying') from None
-        output = result.stdout
-        for secret in passwords.values():
-            output = output.replace(secret, '[REDACTED]')
-        match = re.search(r'TX HASH:\s*(\S+)', output)
-        emit('submit', key=name, price_8_decimals=fixed, output=output,
-             tx_hash=match.group(1) if match else None, exit_code=result.returncode)
-        if result.returncode and any(message in output.lower() for message in (
-            'not enough deposit to cover the storage usage', 'insufficient coins', 'insufficient funds',
-            'insufficient account funds', 'insufficientcoinserror')):
-            emit('submission_skipped', key=name, reason='balance cannot pay actual submission storage/gas')
-            continue
-        if result.returncode or 'OK!' not in output or match is None:
-            raise Refused(name + ': transaction not confirmed; no automatic retry')
+        # Only a broadcast whose outcome is unknown is retried, once, and only after reading the
+        # chain shows the first one did not land. Each attempt re-checks window, age and quorum.
+        for attempt in (1, 2):
+            check_batch(quotes, fixed, started, window=attempt > 1)
+            emit('submission_intent', key=name, attempt=attempt, command=command,
+                 gas_fee_ugnot=SUBMISSION_FEE, gas_wanted=20000000,
+                 max_deposit_ugnot=STORAGE_ALLOWANCE if balance is None else min(STORAGE_ALLOWANCE, balance - SUBMISSION_FEE))
+            try:
+                result = subprocess.run(command, input=passwords[name] + '\n', text=True,
+                                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                        timeout=90, env=clean_environment())
+            except subprocess.TimeoutExpired:
+                raise Refused(name + ': transaction timed out; reconcile on-chain before retrying') from None
+            output, returncode = result.stdout, result.returncode
+            for secret in passwords.values():
+                output = output.replace(secret, '[REDACTED]')
+            match = re.search(r'TX HASH:\s*(\S+)', output)
+            emit('submit', key=name, attempt=attempt, price_8_decimals=fixed, output=output,
+                 tx_hash=match.group(1) if match else None, exit_code=returncode)
+            if returncode and any(message in output.lower() for message in (
+                'not enough deposit to cover the storage usage', 'insufficient coins', 'insufficient funds',
+                'insufficient account funds', 'insufficientcoinserror')):
+                emit('submission_skipped', key=name, reason='balance cannot pay actual submission storage/gas')
+                break
+            if returncode == 0 and 'OK!' in output and match is not None:
+                break
+            if decisions is None or not broadcast_uncertain(output):
+                raise Refused(name + ': transaction not confirmed; no automatic retry')
+            landed = find_landed_attestation(address, fixed, decisions[name]['observed_height'])
+            if landed:
+                emit('submission_confirmed_on_chain', key=name, price_8_decimals=landed.price,
+                     height=landed.height, reason='broadcast reply was lost but the attestation landed')
+                break
+            if attempt == 2:
+                raise Refused(name + ': broadcast outcome unknown twice and no new attestation on chain')
+            emit('submission_retry', key=name, reason='broadcast outcome unknown and no new attestation on chain')
 
 def read_posting_state():
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -437,7 +511,10 @@ def main(argv=None):
                  skips=sum(d['decision'] == 'skip' for d in decisions.values()),
                  all_skip_cost_ugnot=0 if not posting else None)
             if low_runway and posting:
-                raise Refused('LOW GAS RUNWAY: fresh quorum submitted; fund ' + ', '.join(low_runway))
+                # The fresh quorum is on chain, so the run succeeds; the shortfall is a warning.
+                message = 'LOW GAS RUNWAY: fresh quorum submitted; fund ' + ', '.join(low_runway)
+                emit('low_gas_runway_warning', keys=low_runway, reason=message)
+                print('::warning title=Low attester gas::' + message, flush=True)
         else:
             emit('dry_run', submitted=False)
         return 0
