@@ -97,7 +97,7 @@ Every parameter is a constant in [`params.gno`](gno/r/imara/v2/params.gno). Gno 
 - Not on mainnet yet. The mainnet build and oracle are rehearsed on a local v1.9.0 node ([evidence](evidence/local-rehearsal-v1.9.0/README.md)) and the [launch sheet](briefing/MAINNET_LAUNCH.md) is written; each mainnet transaction waits for the team's approval.
 - Not audited. Testnet only.
 - Not a decentralised oracle on testnet: the Imara team runs all three Clarion attesters.
-- A small Live IMD/wugnot pool exists on Onyx ([verified evidence](evidence/gnoswap/README.md)); this is not proof of deep liquidity or a stable market price.
+- A small Live IMD/wugnot pool exists on Onyx only ([verified evidence](evidence/gnoswap/README.md); position #31 still active on 2026-12-16); this is not proof of deep liquidity or a stable market price. There is no mainnet pool.
 - Public RPC/indexer reads can lag or fail. The app labels the last verified values during refresh; unavailable fields show "—". Usage reports its indexed block coverage.
 
 ## Usage

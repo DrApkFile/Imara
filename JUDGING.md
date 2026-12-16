@@ -84,6 +84,6 @@ The user is any GNOT holder who wants dollars without selling, and any Gno.land 
 - **Not on mainnet yet.** Final judging is on mainnet. The 100 GNOT grant arrived on 2026-12-16; the mainnet build and its oracle are rehearsed on a local v1.9.0 node ([evidence](evidence/local-rehearsal-v1.9.0/README.md)) and the [launch sheet](briefing/MAINNET_LAUNCH.md) lists each step, but nothing is deployed on `gnoland-1` yet.
 - **Not audited.** Testnet only.
 - **Not a decentralised oracle on testnet.** The Imara team runs all three Clarion attesters. Posting is automated until 2026-12-16 13:00 UTC, then resumes from 2026-12-17 12:00 UTC to 2026-12-19 00:00 UTC; outside those windows the live price goes stale and risky actions freeze, as designed.
-- **No IMD market.** There is no GnoSwap pool yet, so the peg rests on redemption alone.
+- **A small IMD market on Onyx only.** A Live IMD/wugnot pool on GnoSwap Onyx (1 IMD plus about 25.9 GNOT, [position #31](https://onyx.testnets.gno.land/r/gnoswap/position:id/31), still active when read on 2026-12-16) is verified in [evidence](evidence/gnoswap/README.md). It is not deep liquidity. There is no mainnet pool, so on mainnet the peg rests on redemption alone.
 - **No interest-rate or recovery-mode logic.** Borrowing has a one-time 0.5% fee; recovery mode is on the [roadmap](briefing/ROADMAP.md).
 - **The web app depends on the public Onyx RPC.** When it is slow the app shows which read failed; the gnoweb pages are a second way to read the same state.

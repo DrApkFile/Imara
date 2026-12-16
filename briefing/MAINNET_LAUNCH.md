@@ -228,6 +228,12 @@ variables `IMARA_MAINNET_ATTESTERS_ENABLED` and `IMARA_MAINNET_SIGNING` to
 
 ## Step 9 (optional): IMD / GNOT pool on GnoSwap. Does not fit 100 GNOT
 
+The pool stays on Onyx for judging: the Live IMD/wugnot pool created there on
+2026-12-13 (`evidence/gnoswap/README.md`, 1 IMD plus about 25.9 GNOT) was read
+again on 2026-12-16 about 11:20 UTC and position #31 is still active with
+liquidity 5093681. Nothing below has been done on mainnet, and nothing in the
+README or JUDGING.md claims a mainnet pool.
+
 Read 2026-12-16 about 11:45 UTC: GnoSwap's mainnet pool creation fee is still
 **100 GNS** (`gno.land/r/gnoswap/pool.GetPoolCreationFee()` = 100000000), and
 GNOT was $0.0428 on CoinGecko. The pool needs IMD, and the only way to get IMD
