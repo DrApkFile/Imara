@@ -98,6 +98,16 @@ gnokey query vm/qpkgmeta_json -data <package path> -remote https://rpc.gno.land:
 waiting for GPAS, `"live"` means enabled. The checker's view of a path is at
 `https://gpas.gno.land/?path=<package path>`.
 
+## Progress on `gnoland-1`
+
+Recorded in [`evidence/mainnet-deploy/`](../evidence/mainnet-deploy/README.md).
+
+| Step | Done | Result |
+|---|---|---|
+| 1 mathx | 2026-12-16 ~11:48 UTC, height 2325117, tx `eiasWLx/IFdYEZuheKhaVnP+PRpHjx+2W1s36GuxPU8=` | inert; GPAS passed, enabling at 12:48:13 UTC; imara-dev 99.9825 GNOT as expected |
+| 2 oracle | waiting | |
+| 3 protocol | waiting for mathx and oracle to read `live` | |
+
 ## Step 1: submit mathx
 
 Dry run (free, signs nothing that is broadcast). Expect `GAS USED:` about
