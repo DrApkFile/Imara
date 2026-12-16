@@ -55,7 +55,7 @@ test('Onyx has no December 16–19 gap and stops exactly December 22', () => {
   assert.equal(active(Date.parse('2026-12-22T00:00:00Z')), false);
 });
 
-import { scheduled as mainnetScheduled, workflowURL as mainnetURL } from './mainnet-worker.mjs';
+import { scheduled as mainnetScheduled, workflowURL as mainnetURL, readiness as mainnetReadiness } from './mainnet-worker.mjs';
 test('mainnet trigger is disabled by default and cannot call GitHub or a chain', async () => {
   let calls = 0;
   await mainnetScheduled({scheduledTime: now}, { GITHUB_TOKEN: env.GITHUB_TOKEN }, async () => { calls++; }, () => {}, now);
@@ -82,4 +82,14 @@ test('public readiness reports the deployed cutoff without exposing any secret',
   const text=await response.text();
   assert.equal(JSON.parse(text).cutoff_exclusive,'2026-12-22T00:00:00.000Z');
   assert.ok(!text.includes(env.GITHUB_TOKEN));
+});
+
+test('mainnet readiness shows only booleans and never the token', () => {
+  const before = Date.parse('2026-12-17T00:00:00Z');
+  const r = mainnetReadiness({IMARA_MAINNET_ENABLED:'true', GITHUB_TOKEN:'secret-value'}, before);
+  assert.equal(r.dispatch_enabled, true); assert.equal(r.token_configured, true);
+  assert.ok(!JSON.stringify(r).includes('secret-value'));
+  const off = mainnetReadiness({}, before);
+  assert.equal(off.dispatch_enabled, false); assert.equal(off.token_configured, false);
+  assert.equal(mainnetReadiness({IMARA_MAINNET_ENABLED:'true'}, Date.parse('2026-12-22T00:00:00Z')).dispatch_enabled, false);
 });

@@ -119,13 +119,22 @@ Sources: [GitHub PAT setup](https://docs.github.com/en/authentication/keeping-yo
 [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
 
 
-## Mainnet preparation remains disabled
+## Mainnet trigger
 
-`wrangler-mainnet.toml` and `mainnet-worker.mjs` reserve a **separate** Worker,
-`imara-mainnet-attester-trigger`, at the same :07/:27/:47 cadence. It has not been
-deployed. `IMARA_MAINNET_ENABLED` is false; it holds no chain keys. The matching
-`mainnet-attester.yml` GitHub cron is :17/:37/:57 and is gated by repository
-variable `IMARA_MAINNET_ATTESTERS_ENABLED=false`.
+`wrangler-mainnet.toml` and `mainnet-worker.mjs` run a **separate** Worker,
+`imara-mainnet-attester-trigger`, at the same :07/:27/:47 cadence. It dispatches
+only `mainnet-attester.yml` on `main`, holds no chain keys, and stops at
+2026-12-22 00:00 UTC. `IMARA_MAINNET_ENABLED` is `"true"` in the toml since the
+mainnet launch on 2026-12-16. Deploy and give it its own copy of the
+Actions-write PAT:
+
+```sh
+npx wrangler deploy --config wrangler-mainnet.toml
+npx wrangler secret put GITHUB_TOKEN --config wrangler-mainnet.toml
+```
+
+Its public URL reports only `dispatch_enabled` and `token_configured`, never
+the token. Both must read `true`. The GitHub cron at :17/:37/:57 is the fallback.
 
 The three separate `IMARA_MAINNET_ATTESTER_{1,2,3}_MNEMONIC` repository Secrets
 are installed using encrypted GitHub submission from local private backups.

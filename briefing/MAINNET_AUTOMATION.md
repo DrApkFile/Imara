@@ -8,7 +8,7 @@ own yes; until then posts are made by hand (launch sheet step 7).
 | Layer | What it is | State |
 |---|---|---|
 | GitHub workflow | `.github/workflows/mainnet-attester.yml`, cron `17,37,57 * * * *` UTC | `plan` job runs only when `IMARA_MAINNET_ATTESTERS_ENABLED` is `true`; `sign` job also needs `IMARA_MAINNET_SIGNING` = `true`. Both variables are unset/false |
-| Cloudflare | `imara-mainnet-attester-trigger` (`scripts/cloudflare/wrangler-mainnet.toml`), cron `7,27,47 * * * *` UTC, dispatches the same workflow | Not deployed; `IMARA_MAINNET_ENABLED = "false"` |
+| Cloudflare | `imara-mainnet-attester-trigger` (`scripts/cloudflare/wrangler-mainnet.toml`), cron `7,27,47 * * * *` UTC, dispatches the same workflow | Deployed 2026-12-16; `IMARA_MAINNET_ENABLED = "true"` in the toml. Its public URL shows `dispatch_enabled` and `token_configured` |
 | Public planner | `scripts/attester/mainnet_plan.py` | Read-only; no secrets; prints the exact commands and caps |
 | Signer | `scripts/attester/mainnet_post.py`, used only by the `sign` job | Written and rehearsed on a local v1.9.0 node (`evidence/local-rehearsal-v1.9.0/signer/`) |
 | Keys | Repository secrets `IMARA_MAINNET_ATTESTER_{1,2,3}_MNEMONIC` | Stored; read only by the `sign` job's one posting step |

@@ -1,4 +1,4 @@
-// Separate, disabled mainnet trigger preparation. No chain client or keys.
+// Mainnet trigger: dispatches the mainnet attester workflow. No chain client or keys.
 export const workflowURL = 'https://api.github.com/repos/DrApkFile/Imara/actions/workflows/mainnet-attester.yml/dispatches';
 export const cutoff = Date.parse('2026-12-22T00:00:00Z');
 export async function scheduled(controller, env, send = fetch, log = console.log, now = Date.now()) {
@@ -14,4 +14,10 @@ export async function scheduled(controller, env, send = fetch, log = console.log
   log(JSON.stringify({ ...base, status: response.status, decision: response.status === 204 ? 'planned' : 'rejected' }));
   if (response.status !== 204) throw Error('Mainnet plan dispatch rejected: HTTP ' + response.status);
 }
-export default { scheduled, fetch() { return Response.json({ service: 'imara-mainnet-attester-trigger', broadcast_enabled: false }); } };
+// Public readiness check: reports only booleans, never the token.
+export function readiness(env, now = Date.now()) {
+  return { service: 'imara-mainnet-attester-trigger', broadcast_enabled: false,
+    dispatch_enabled: env.IMARA_MAINNET_ENABLED === 'true' && now < cutoff,
+    token_configured: Boolean(env.GITHUB_TOKEN), cutoff: new Date(cutoff).toISOString() };
+}
+export default { scheduled, fetch(request, env) { return Response.json(readiness(env || {})); } };

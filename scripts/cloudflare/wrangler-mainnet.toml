@@ -6,7 +6,9 @@ workers_dev = true
 preview_urls = false
 
 [vars]
-IMARA_MAINNET_ENABLED = "false"
+# Mainnet went live on 2026-12-16 and the team approved the signer, so a plain
+# `wrangler deploy --config wrangler-mainnet.toml` now enables dispatch.
+IMARA_MAINNET_ENABLED = "true"
 
 [triggers]
 crons = ["7,27,47 * * * *"]
