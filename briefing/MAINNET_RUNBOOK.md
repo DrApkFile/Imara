@@ -5,7 +5,26 @@ future broadcast must be shown with its exact command, fee, gas wanted and
 maximum storage deposit; wait for the user's explicit yes for that transaction.
 imara-dev stays local and never enters GitHub or Cloudflare. Mainnet GNOT is real.
 
-## Current checkpoint
+## Update 2026-12-16: use `MAINNET_LAUNCH.md` for the commands
+
+- Mainnet GNOT arrived: imara-dev holds 100 GNOT (Gnome Tavern gas grant,
+  block 2,323,574). Nothing is deployed yet; all three paths read `absent`.
+- Mainnet now runs gno.land **v1.9.0**, not v1.8.1. The deploy and posts were
+  rehearsed again on a local v1.9.0 node (`evidence/local-rehearsal-v1.9.0/`):
+  costs are unchanged, and the commands now use caps sized from it.
+- **`briefing/MAINNET_LAUNCH.md` is the command list to run.** Its fees, gas
+  limits and storage caps replace the ones in "Proposed mainnet broadcasts"
+  and "Attester funding" below, which are kept as the earlier record.
+- The Onyx rehearsal oracle never activated; the local v1.9.0 rehearsal
+  takes its place, so "Complete the Onyx rehearsal first" no longer blocks.
+- Order: mathx and oracle back-to-back, then the protocol **only after both
+  are live** (submitting it earlier is accepted, but enabling it fails until
+  its imports are live).
+- The three mainnet attester mnemonics are stored as repository secrets (see
+  `MAINNET_AUTOMATION.md`); the line below saying nothing is added to GitHub
+  Secrets is out of date. imara-dev still never leaves Kenephil's machine.
+
+## Current checkpoint (2026-12-12)
 
 The minimal oracle and mainnet protocol variant are built locally. The full
 Gno run passed 379 tests (including generated rehearsal copies), web lint/build
@@ -199,6 +218,8 @@ Raw RPC responses, GPAS HTML, timestamps and retained read failures are in
 
 ## Proposed mainnet broadcasts — SHOW AND WAIT FOR YES, ONE AT A TIME
 
+**Superseded on 2026-12-16 by `MAINNET_LAUNCH.md`** (tighter rehearsed caps).
+
 These are exact proposed commands, **not executed**. Fees/gas limits come from
 Onyx evidence; the first reviewed mainnet simulation/admission may require a
 revised proposal. Storage limits are ceilings rather than expected charges.
@@ -248,6 +269,8 @@ Record both submission and activation heights/charges, with network-qualified
 hashes. No mainnet OpenTrove or other funded protocol action is authorized here.
 
 ## Attester funding and bot setup (future approval)
+
+**Superseded on 2026-12-16 by `MAINNET_LAUNCH.md` steps 4 to 8** (1.5 GNOT each, 1,500,000-gas sends, 3,000,000-gas posts).
 
 Propose **1 GNOT per new signer**,3 GNOT total, from imara-dev only after it is
 funded for the full deployment budget. Each future MsgSend requests2M gas with

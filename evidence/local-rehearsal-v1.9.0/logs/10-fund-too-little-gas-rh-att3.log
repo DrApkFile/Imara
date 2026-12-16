@@ -1,0 +1,14 @@
+$ /home/user/bin19/gnokey maketx send -to g1cgdzapszd0dp0ucdghe5eufmrccca4jpmq4axd -send 1500000ugnot -gas-fee 1250ugnot -gas-wanted 1000000 -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-dev
+GAS WANTED: 1000000
+GAS USED:   1237876
+HEIGHT:     0
+EVENTS:     [{"from":"g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm","to":"g1cgdzapszd0dp0ucdghe5eufmrccca4jpmq4axd","coins":[{"denom":"ugnot","amount":1500000}]}]
+INFO:       suggested gas-wanted (gas used + 5%): 1299770
+TX HASH:    
+Enter password.
+--= Error =--
+Data: out of gas error
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:gas used (1237876) exceeds tx's gas wanted (1000000) during operation: simulation
+--= /Error =--
+

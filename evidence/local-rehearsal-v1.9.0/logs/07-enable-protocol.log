@@ -1,0 +1,13 @@
+$ /home/user/bin19/gnokey maketx enablepkg -pkgpath gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2 -pkgdir pkgs/r/imara/mainnet-staged -pkg-height 41 -gas-fee 250000ugnot -gas-wanted 200000000 -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-approver
+
+OK!
+GAS WANTED: 200000000
+GAS USED:   35155254
+HEIGHT:     46
+STORAGE DELTA:  127180 bytes
+STORAGE FEE:    12718000ugnot
+TOTAL TX COST:  12968000ugnot
+EVENTS:     [{"type":"NewToken","attrs":[{"key":"token","value":"gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2.IMD.0000000"},{"key":"name","value":"Imara Dollar"},{"key":"symbol","value":"IMD"},{"key":"decimals","value":"6"}],"pkg_path":"gno.land/p/nt/grc20/v0"},{"type":"register","attrs":[{"key":"token_path","value":"gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2.IMD"},{"key":"pkgpath","value":"gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2"},{"key":"slug","value":""},{"key":"symbol","value":"IMD"}],"pkg_path":"gno.land/r/nt/grc20reg/v0"},{"type":"imara_init","attrs":[{"key":"instance","value":"live"},{"key":"registry_key","value":"gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2.IMD"}],"pkg_path":"gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2"},{"bytes_delta":124918,"fee_delta":{"denom":"ugnot","amount":12491800},"pkg_path":"gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2"},{"bytes_delta":2262,"fee_delta":{"denom":"ugnot","amount":226200},"pkg_path":"gno.land/r/nt/grc20reg/v0"}]
+INFO:       
+TX HASH:    TgAvAc7NwF3yZ5QhU/qBli9eOYSVm8FpJHBOv3tm9I4=
+Enter password.

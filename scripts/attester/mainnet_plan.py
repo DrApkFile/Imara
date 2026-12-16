@@ -25,11 +25,16 @@ KEYS = (
     ('imara-mainnet-attester-3', 'g16zdeexk6qhtc5vp9vuwh5sjyx6nlw8l7ckgal5'),
 )
 SECRET_NAMES = tuple(f'IMARA_MAINNET_ATTESTER_{i}_MNEMONIC' for i in range(1, 4))
+# Rehearsed on a local v1.9.0 node (evidence/local-rehearsal-v1.9.0): posts used
+# at most 2,457,121 gas and stored at most 17 bytes.
+GAS_WANTED = 3_000_000
+GAS_FEE_UGNOT = 3_750  # 1.25 ugnot per 1,000 gas; mainnet charged 1 per 1,000 on 2026-12-16
+MAX_DEPOSIT_UGNOT = 10_000
 
 def command(name, price):
     return ['gnokey', 'maketx', 'call', '-pkgpath', ORACLE, '-func', 'Submit',
-            '-args', 'GNOT/USD', '-args', str(price), '-gas-wanted', '20000000',
-            '-gas-fee', '25000ugnot', '-max-deposit', '100000ugnot',
+            '-args', 'GNOT/USD', '-args', str(price), '-gas-wanted', str(GAS_WANTED),
+            '-gas-fee', f'{GAS_FEE_UGNOT}ugnot', '-max-deposit', f'{MAX_DEPOSIT_UGNOT}ugnot',
             '-chainid', CHAIN, '-remote', RPC, '-broadcast', name]
 
 def prepare():
@@ -57,8 +62,9 @@ def prepare():
     commands = [shlex.join(command(name, price)) for name, _ in KEYS if decisions[name]['decision'] == 'post']
     digest = hashlib.sha256('\n'.join(commands).encode()).hexdigest()
     return {**report, 'state': 'awaiting_exact_command_review_and_typed_yes',
-            'decisions': list(decisions.values()), 'commands': commands,
-            'gas_fee_ugnot_per_post': 25000, 'max_deposit_ugnot_per_post': 100000,
+            'decisions': list(decisions.values()), 'commands': commands, 'price': price,
+            'height': int(node['sync_info']['latest_block_height']),
+            'gas_fee_ugnot_per_post': GAS_FEE_UGNOT, 'max_deposit_ugnot_per_post': MAX_DEPOSIT_UGNOT,
             'commands_sha256': digest}
 
 if __name__ == '__main__':

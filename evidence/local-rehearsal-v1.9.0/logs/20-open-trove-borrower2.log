@@ -1,0 +1,15 @@
+$ /home/user/bin19/gnokey maketx call -pkgpath gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2 -func OpenTrove -args 2000000 -send 100000000ugnot -gas-fee 37500ugnot -gas-wanted 30000000 -max-deposit 2000000ugnot -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-borrower2
+
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   14770671
+HEIGHT:     70
+STORAGE DELTA:  10165 bytes
+STORAGE FEE:    1016500ugnot
+TOTAL TX COST:  1054000ugnot
+EVENTS:     [{"from":"g13aymgfcqppzfupy8y3t2q505gr94cfd3pdmgwc","to":"g1usw405l59a6fndpea0ahk7gn734ukt6l6rl28h","coins":[{"denom":"ugnot","amount":100000000}]},{"type":"Transfer","attrs":[{"key":"token","value":"gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2.IMD.0000000"},{"key":"from","value":""},{"key":"to","value":"g13aymgfcqppzfupy8y3t2q505gr94cfd3pdmgwc"},{"key":"value","value":"2000000"}],"pkg_path":"gno.land/p/nt/grc20/v0"},{"type":"Transfer","attrs":[{"key":"token","value":"gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2.IMD.0000000"},{"key":"from","value":""},{"key":"to","value":"g13gk6wc5wfm9xpx230c3nfw76ksy82dfw0l2gjd"},{"key":"value","value":"10000"}],"pkg_path":"gno.land/p/nt/grc20/v0"},{"type":"savings_fee","attrs":[{"key":"amount","value":"10000"},{"key":"total_fees","value":"10000"}],"pkg_path":"gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2"},{"type":"Transfer","attrs":[{"key":"token","value":"gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2.IMD.0000000"},{"key":"from","value":""},{"key":"to","value":"g1w5g8k7kcqxxyam7tjczyzutvr7h4raarsy977r"},{"key":"value","value":"500000"}],"pkg_path":"gno.land/p/nt/grc20/v0"},{"type":"trove_open","attrs":[{"key":"owner","value":"g13aymgfcqppzfupy8y3t2q505gr94cfd3pdmgwc"},{"key":"collateral","value":"100000000"},{"key":"debt","value":"2510000"}],"pkg_path":"gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2"},{"bytes_delta":10165,"fee_delta":{"denom":"ugnot","amount":1016500},"pkg_path":"gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2"}]
+INFO:       
+TX HASH:    E3mnbH5iMPjOjrDA7LOI8sFqDMNV/E2AWs7Dn6FDK3o=
+Enter password.

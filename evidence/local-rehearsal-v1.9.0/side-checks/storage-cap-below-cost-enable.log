@@ -1,0 +1,14 @@
+$ /home/user/bin19/gnokey maketx enablepkg -pkgpath gno.land/p/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/mathx/v7 -pkgdir cap/mathx -pkg-height 80 -gas-fee 25000ugnot -gas-wanted 20000000 -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-approver
+GAS WANTED: 20000000
+GAS USED:   4258084
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=develop, suggested gas-wanted (gas used + 5%): 4470989
+TX HASH:    
+Enter password.
+--= Error =--
+Data: storage deposit processing encountered one or more errors: not enough deposit to cover the storage usage: requires 1283100ugnot for 12831 bytes
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:&fmt.wrapError{msg:"storage deposit processing encountered one or more errors: not enough deposit to cover the storage usage: requires 1283100ugnot for 12831 bytes", err:(*errors.joinError)(0x531b01d1bc0)},events:[]
+--= /Error =--
+

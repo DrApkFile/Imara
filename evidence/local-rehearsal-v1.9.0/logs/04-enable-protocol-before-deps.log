@@ -1,0 +1,30 @@
+$ /home/user/bin19/gnokey maketx enablepkg -pkgpath gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2 -pkgdir pkgs/r/imara/mainnet-staged -pkg-height 41 -gas-fee 250000ugnot -gas-wanted 200000000 -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-approver
+GAS WANTED: 200000000
+GAS USED:   9440851
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=develop, suggested gas-wanted (gas used + 5%): 9912894
+TX HASH:    
+Enter password.
+--= Error =--
+Data: invalid gno package; type check failed
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: vm.TypeCheckError{abciError:vm.abciError{}}
+Msg Traces:
+    0  gno/gno.land/pkg/sdk/vm/errors.go:137 - gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2/index.gno:7:2: could not import gno.land/p/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/mathx/v1 (unknown import path "gno.land/p/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/mathx/v1")
+gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2/oracle.gno:8:2: could not import gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/oracle/v1 (unknown import path "gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/oracle/v1")
+gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2/index.gno:22:11: undefined: mathx
+gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2/math.gno:8:11: undefined: mathx
+gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2/math.gno:16:11: undefined: mathx
+gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2/math.gno:24:11: undefined: mathx
+gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2/math.gno:49:11: undefined: mathx
+gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2/oracle.gno:29:25: undefined: oracle
+gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2/render.gno:15:15: undefined: mathx
+gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/v2/savings.gno:30:9: undefined: mathx
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:93
+    1  gno/gno.land/pkg/sdk/vm/errors.go:137
+... 28 more lines elided,events:[]
+--= /Error =--
+

@@ -41,7 +41,7 @@ class JudgingTests(unittest.TestCase):
         for name, _ in mainnet_plan.KEYS:
             command = mainnet_plan.command(name, 1234567)
             for flag, value in [('-chainid', 'gnoland-1'), ('-remote', 'https://rpc.gno.land:443'),
-                                ('-gas-wanted', '20000000'), ('-gas-fee', '25000ugnot'), ('-max-deposit', '100000ugnot')]:
+                                ('-gas-wanted', '3000000'), ('-gas-fee', '3750ugnot'), ('-max-deposit', '10000ugnot')]:
                 self.assertEqual(command[command.index(flag)+1], value)
             self.assertEqual(command[-1], name)
             self.assertNotEqual(name, 'imara-dev')

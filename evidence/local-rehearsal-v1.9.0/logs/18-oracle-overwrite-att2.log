@@ -1,0 +1,12 @@
+$ /home/user/bin19/gnokey maketx call -pkgpath gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/oracle/v1 -func Submit -args GNOT/USD -args 4350800 -gas-fee 3750ugnot -gas-wanted 3000000 -max-deposit 10000ugnot -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh/keys -broadcast rh-att2
+
+
+
+OK!
+GAS WANTED: 3000000
+GAS USED:   2148550
+HEIGHT:     67
+EVENTS:     [{"type":"oracle_submit","attrs":[{"key":"attester","value":"g15k9p8qmtma0e2lpw7f9puwd8tcwrj36s4f2qaa"},{"key":"symbol","value":"GNOT/USD"},{"key":"price","value":"4350800"},{"key":"height","value":"67"}],"pkg_path":"gno.land/r/g1h7qezr7f5arxw27sg2g0vpzs3kv4av004nxumm/imara/oracle/v1"}]
+INFO:       
+TX HASH:    r3tdnB2BmAq0xgjcbkHQPFsCDuK1ocdDJegpUZoBoNo=
+Enter password.
