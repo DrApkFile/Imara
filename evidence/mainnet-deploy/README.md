@@ -9,7 +9,7 @@ gnokey output they shared and the chain reads made afterwards.
 |---|---|---:|---|---:|---|---|
 | 1 | Submit `gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1` | 2325117 | 11,391,727 / 14,000,000 | 0.0175 GNOT | live (read 12:49 UTC); GPAS passed 11:48:13 UTC | `eiasWLx/IFdYEZuheKhaVnP+PRpHjx+2W1s36GuxPU8=` |
 | 2 | Submit `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1` | 2325314 | 15,655,698 / 19,000,000 | 0.02375 GNOT | live (read 13:03 UTC); GPAS passed 12:01:07 UTC | `AGzh/OBivP/rThM0V7VR+N83nGw63GwJBk3QFsmEogU=` |
-| 3 | Submit `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2` | 2326545 | 128,969,677 / 155,000,000 | 0.19375 GNOT | inert; GPAS passed 13:21:37 UTC, enabling at 14:21:37 UTC | `Qxtmw9qq0p7a+3vZLIKXZAuEIYD1doWriejBzPEd9Vg=` |
+| 3 | Submit `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2` | 2326545 | 128,969,677 / 155,000,000 | 0.19375 GNOT | live (read 14:22 UTC); GPAS passed 13:21:37 UTC | `Qxtmw9qq0p7a+3vZLIKXZAuEIYD1doWriejBzPEd9Vg=` |
 | 4 | Send 1.5 GNOT to attester 1 `g1nvjgkpzak2kuc732zehp9zs9jczc288q9lprur` | 2326616 | 1,238,235 / 1,500,000 | 0.001875 GNOT | attester holds 1.5 GNOT | `kG/XM87G68kxPy8dYAiuaHQzMZSp99m9Ix9NrIYFC8w=` |
 | 5 | Send 1.5 GNOT to attester 2 `g1wtew5qxgqzt99qspldctzlk4y8mkmzv9dla677` | 2326620 | 1,238,235 / 1,500,000 | 0.001875 GNOT | attester holds 1.5 GNOT | `jSSey6Lm9Qa3k7MEZozNyZpjdnUxcgkl9vhLSKtEEKM=` |
 | 6 | Send 1.5 GNOT to attester 3 `g16zdeexk6qhtc5vp9vuwh5sjyx6nlw8l7ckgal5` | 2326658 | 1,238,235 / 1,500,000 | 0.001875 GNOT | attester holds 1.5 GNOT | `kCT90PBaWbDM46XfLAK6TD4uerIFd09qdemtQA843Iw=` |
@@ -39,3 +39,12 @@ Steps 4 to 6 funded the three mainnet attesters with 1.5 GNOT each (heights
 wrong keyring password before signing, so nothing was sent or charged. Each
 attester then held 1500000 ugnot and imara-dev **92.825875 GNOT**
 (92825875 ugnot, read 13:31 UTC), as expected.
+
+The protocol read `live` at 14:22 UTC. Its storage deposit was 12.7197 GNOT
+(cap 16; 17 bytes more than the local rehearsal's 12.718), leaving imara-dev
+**80.106175 GNOT** (80106175 ugnot). [The realm page](https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2)
+showed "Mainnet. Unaudited.", zero troves and "Frozen: price unavailable"
+until the attesters' first prices, as planned.
+
+Mainnet launch spend so far: 19.893825 GNOT of the 100 GNOT grant, of which
+4.5 GNOT sits in the three attester accounts for oracle posts.

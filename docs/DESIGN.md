@@ -1,7 +1,7 @@
 # Design choices and roadmap
 
 Imara's first product version uses the immutable `imara/v2` protocol path on
-Onyx. The mainnet variant is being launched ([launch sheet](../briefing/MAINNET_LAUNCH.md)); nothing is deployed on `gnoland-1` yet. “Next version” below means
+Onyx. The mainnet variant is live on `gnoland-1` at [`imara/v2`](https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2) since 2026-12-16 ([deploy record](../evidence/mainnet-deploy/README.md)). “Next version” below means
 a new, separately reviewed deployment; it cannot change an existing realm.
 
 | Choice | Why | What's next |
