@@ -63,6 +63,13 @@ class JudgingTests(unittest.TestCase):
         self.assertNotIn('run_ci.py', workflow)
         self.assertNotIn('-simulate', Path(mainnet_plan.__file__).with_name('mainnet_post.py').read_text().replace("'-simulate' in public", ''))
         self.assertNotIn('subprocess', Path(mainnet_plan.__file__).read_text())
-        self.assertIn('IMARA_MAINNET_ENABLED = "false"', (root/'scripts/cloudflare/wrangler-mainnet.toml').read_text())
+        # The trigger only dispatches this workflow; signing stays behind the two repo variables above.
+        toml = (root/'scripts/cloudflare/wrangler-mainnet.toml').read_text()
+        self.assertIn('IMARA_MAINNET_ENABLED = ', toml)
+        self.assertNotIn('MNEMONIC', toml)
+        worker = (root/'scripts/cloudflare/mainnet-worker.mjs').read_text()
+        self.assertIn('/mainnet-attester.yml/dispatches', worker)
+        for absent in ('MNEMONIC', 'gnokey', 'rpc.gno.land'):
+            self.assertNotIn(absent, worker)
 
 if __name__ == '__main__': unittest.main()
