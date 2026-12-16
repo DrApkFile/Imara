@@ -19,6 +19,7 @@ import { Amount, Message, Outside, Panel, RatioBar, Row } from "../components";
 import type { Action } from "../wallet";
 import type { PageProps } from "./types";
 import { AccountStatus } from "./shared";
+import { fundingHint } from "../fundingHint";
 
 export function Borrow(props: PageProps) {
   const { state, address, busy, submit, connect, instance, changeInstance } =
@@ -104,6 +105,7 @@ export function Borrow(props: PageProps) {
       : null;
   const needed =
     a?.neededToClose ?? (a?.debt != null && p ? (a.debt ? a.debt - p.reserve : 0n) : null);
+  const funding = fundingHint(config.network);
   const min =
     s?.available && p
       ? attempt(() =>
@@ -417,11 +419,11 @@ export function Borrow(props: PageProps) {
             <Leaf size={22} />
             <h3>Start small. Stay in control.</h3>
             <p>
-              Get test GNOT from the faucet. The smallest permitted trove
+              {funding.lead} The smallest permitted trove
               currently needs {fmt(min, 6, 6)} GNOT collateral, plus transaction
               costs.
             </p>
-            <Outside href={config.faucet}>Get test GNOT</Outside>
+            {funding.faucet && <Outside href={config.faucet}>Get test GNOT</Outside>}
             {expensiveLive && (
               <div className="demo-suggestion">
                 <p>
