@@ -10,6 +10,9 @@ gnokey output they shared and the chain reads made afterwards.
 | 1 | Submit `gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1` | 2325117 | 11,391,727 / 14,000,000 | 0.0175 GNOT | live (read 12:49 UTC); GPAS passed 11:48:13 UTC | `eiasWLx/IFdYEZuheKhaVnP+PRpHjx+2W1s36GuxPU8=` |
 | 2 | Submit `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1` | 2325314 | 15,655,698 / 19,000,000 | 0.02375 GNOT | live (read 13:03 UTC); GPAS passed 12:01:07 UTC | `AGzh/OBivP/rThM0V7VR+N83nGw63GwJBk3QFsmEogU=` |
 | 3 | Submit `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2` | 2326545 | 128,969,677 / 155,000,000 | 0.19375 GNOT | inert; GPAS passed 13:21:37 UTC, enabling at 14:21:37 UTC | `Qxtmw9qq0p7a+3vZLIKXZAuEIYD1doWriejBzPEd9Vg=` |
+| 4 | Send 1.5 GNOT to attester 1 `g1nvjgkpzak2kuc732zehp9zs9jczc288q9lprur` | 2326616 | 1,238,235 / 1,500,000 | 0.001875 GNOT | attester holds 1.5 GNOT | `kG/XM87G68kxPy8dYAiuaHQzMZSp99m9Ix9NrIYFC8w=` |
+| 5 | Send 1.5 GNOT to attester 2 `g1wtew5qxgqzt99qspldctzlk4y8mkmzv9dla677` | 2326620 | 1,238,235 / 1,500,000 | 0.001875 GNOT | attester holds 1.5 GNOT | `jSSey6Lm9Qa3k7MEZozNyZpjdnUxcgkl9vhLSKtEEKM=` |
+| 6 | Send 1.5 GNOT to attester 3 `g16zdeexk6qhtc5vp9vuwh5sjyx6nlw8l7ckgal5` | 2326658 | 1,238,235 / 1,500,000 | 0.001875 GNOT | attester holds 1.5 GNOT | `kCT90PBaWbDM46XfLAK6TD4uerIFd09qdemtQA843Iw=` |
 
 imara-dev balance after step 1: **99.9825 GNOT** (99982500 ugnot), and after
 step 2: **99.95875 GNOT** (99958750 ugnot), both exactly the launch sheet's
@@ -30,3 +33,9 @@ The protocol was submitted at height 2326545 (staged digest `63cff4fb…560ef`
 matched; gas 128,969,677 against 128,958,8xx in the local rehearsal). imara-dev
 then held **97.3315 GNOT** (97331500 ugnot), as expected. Its storage deposit
 (about 12.718 GNOT, cap 16) is taken at enabling, 14:21:37 UTC.
+
+Steps 4 to 6 funded the three mainnet attesters with 1.5 GNOT each (heights
+2326616, 2326620 and 2326658). One earlier try for attester 3 stopped at a
+wrong keyring password before signing, so nothing was sent or charged. Each
+attester then held 1500000 ugnot and imara-dev **92.825875 GNOT**
+(92825875 ugnot, read 13:31 UTC), as expected.

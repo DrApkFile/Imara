@@ -107,6 +107,7 @@ Recorded in [`evidence/mainnet-deploy/`](../evidence/mainnet-deploy/README.md).
 | 1 mathx | 2026-12-16 ~11:48 UTC, height 2325117, tx `eiasWLx/IFdYEZuheKhaVnP+PRpHjx+2W1s36GuxPU8=` | live at 12:49 UTC; imara-dev 99.9825 GNOT after submit, as expected |
 | 2 oracle | 2026-12-16 ~12:01 UTC, height 2325314, tx `AGzh/OBivP/rThM0V7VR+N83nGw63GwJBk3QFsmEogU=` | live at 13:03 UTC; imara-dev 97.52525 GNOT with both deposits taken, as expected |
 | 3 protocol | 2026-12-16 ~13:21 UTC, height 2326545, tx `Qxtmw9qq0p7a+3vZLIKXZAuEIYD1doWriejBzPEd9Vg=` | inert; GPAS passed, enabling at 14:21:37 UTC; imara-dev 97.3315 GNOT as expected |
+| 4 to 6 attesters | 2026-12-16 ~13:27-13:29 UTC, heights 2326616, 2326620, 2326658 | each attester holds 1.5 GNOT; imara-dev 92.825875 GNOT as expected |
 
 ## Step 1: submit mathx
 
