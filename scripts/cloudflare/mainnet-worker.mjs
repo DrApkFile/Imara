@@ -20,4 +20,8 @@ export function readiness(env, now = Date.now()) {
     dispatch_enabled: env.IMARA_MAINNET_ENABLED === 'true' && now < cutoff,
     token_configured: Boolean(env.GITHUB_TOKEN), cutoff: new Date(cutoff).toISOString() };
 }
-export default { scheduled, fetch(request, env) { return Response.json(readiness(env || {})); } };
+// Cloudflare calls scheduled(controller, env, ctx): pass only the first two so ctx never lands in send.
+export default {
+  async scheduled(controller, env) { await scheduled(controller, env); },
+  fetch(request, env) { return Response.json(readiness(env || {})); },
+};

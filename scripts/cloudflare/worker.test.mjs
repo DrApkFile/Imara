@@ -55,7 +55,7 @@ test('Onyx has no December 16–19 gap and stops exactly December 22', () => {
   assert.equal(active(Date.parse('2026-12-22T00:00:00Z')), false);
 });
 
-import { scheduled as mainnetScheduled, workflowURL as mainnetURL, readiness as mainnetReadiness } from './mainnet-worker.mjs';
+import mainnetWorker, { scheduled as mainnetScheduled, workflowURL as mainnetURL, readiness as mainnetReadiness } from './mainnet-worker.mjs';
 test('mainnet trigger is disabled by default and cannot call GitHub or a chain', async () => {
   let calls = 0;
   await mainnetScheduled({scheduledTime: now}, { GITHUB_TOKEN: env.GITHUB_TOKEN }, async () => { calls++; }, () => {}, now);
@@ -92,4 +92,15 @@ test('mainnet readiness shows only booleans and never the token', () => {
   const off = mainnetReadiness({}, before);
   assert.equal(off.dispatch_enabled, false); assert.equal(off.token_configured, false);
   assert.equal(mainnetReadiness({IMARA_MAINNET_ENABLED:'true'}, Date.parse('2026-12-22T00:00:00Z')).dispatch_enabled, false);
+});
+
+test('mainnet default export ignores the Cloudflare ctx argument and dispatches with fetch', async () => {
+  const realFetch = globalThis.fetch; let calls = 0;
+  globalThis.fetch = async (url, init) => { calls++; assert.equal(url, mainnetURL); assert.equal(init.method, 'POST'); return new Response(null, { status: 204 }); };
+  const realLog = console.log; console.log = () => {};
+  try {
+    const ctx = { waitUntil() {}, passThroughOnException() {} };
+    await mainnetWorker.scheduled({ scheduledTime: Date.parse('2026-12-17T00:07:00Z') }, { IMARA_MAINNET_ENABLED: 'true', GITHUB_TOKEN: 'x' }, ctx);
+  } finally { globalThis.fetch = realFetch; console.log = realLog; }
+  assert.equal(calls, 1);
 });
