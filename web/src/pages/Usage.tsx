@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { config, realmLink } from "../config";
+import { instanceLabel } from "../instanceLabel";
 import { fmt } from "../math";
 import { Message, Outside, Panel, Row, Stat } from "../components";
 import { cachedUsage, refreshUsage } from "../usage";
@@ -38,7 +39,7 @@ export function Usage({ instance, state }: PageProps) {
     <div className="page-heading compact"><div>
       <span className="eyebrow">ACTIVITY YOU CAN VERIFY</span>
       <h1>Usage,<br /><em>on the record.</em></h1>
-      <p>Successful chain activity on {config.label} · {instance === "demo" ? "Demo3" : "Live"}. Each instance has separate totals.</p>
+      <p>Successful chain activity on {config.label} · {instanceLabel(config.network, instance)}. Each instance has separate totals.</p>
     </div><button className="secondary" onClick={() => { setStatus({ loading: true, error: "", progress: "" }); setRevision(v => v + 1); }}>Refresh usage</button></div>
     {(status.loading || status.error) && <Message>{snapshot
       ? "Refreshing indexed activity. Showing the last verified totals."

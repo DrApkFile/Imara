@@ -149,7 +149,7 @@ try {
     for (const instance of ["live", "demo"]) {
       await page
         .getByRole("button", {
-          name: instance === "live" ? "Live" : "Demo",
+          name: instance === "live" ? "Testnet" : "Demo",
           exact: true,
         })
         .click();

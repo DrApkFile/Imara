@@ -224,7 +224,7 @@ try {
     waitUntil: "domcontentloaded",
   });
   await expect(
-    page.getByRole("button", { name: "Live", exact: true }),
+    page.getByRole("button", { name: "Testnet", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#open-collateral")).toHaveValue("");
   await expect(refresh()).toBeEnabled();

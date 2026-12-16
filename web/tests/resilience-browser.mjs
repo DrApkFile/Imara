@@ -79,7 +79,7 @@ try {
   await expect(collateral()).toHaveText("100 GNOT", { timeout: 15000 });
   await expect(page.locator(".refreshing-note")).toContainText("block 1000");
   checks.push("Reload restores scoped saved values with their historical block");
-  await page.getByRole("button", { name: "Live", exact: true }).click();
+  await page.getByRole("button", { name: "Testnet", exact: true }).click();
   await expect(page.locator(".workspace-meta")).toContainText("Clarion");
   await expect(collateral()).not.toHaveText("100 GNOT");
   checks.push("Live never inherits Demo's stored values");

@@ -17,7 +17,7 @@ try {
   await page.setViewportSize({width:390,height:844});
   await page.screenshot({path:path.join(output,"mainnet-pending-mobile.png"),fullPage:true});
   await page.getByRole("link",{name:"Open Onyx"}).click();
-  await expect(page.getByRole("button",{name:"Live",exact:true})).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByRole("button",{name:"Testnet",exact:true})).toHaveAttribute("aria-pressed","true");
   await expect(page.getByRole("button",{name:"Mainnet",exact:true})).toHaveCount(0);
   checks.push("Open Onyx returns to Live; absent mainnet paths keep the Mainnet option hidden");
   expect(errors).toEqual([]);

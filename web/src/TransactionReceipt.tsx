@@ -4,6 +4,8 @@ import { actionNames, type Activity } from "./activity";
 import { transactionLink } from "./chain";
 import { Outside } from "./components";
 import { attempt } from "./math";
+import { config } from "./config";
+import { instanceLabel } from "./instanceLabel";
 
 export function TransactionReceipt({ entry, compact = false }: { entry: Activity; compact?: boolean }) {
   const [copied, setCopied] = useState(false);
@@ -12,7 +14,7 @@ export function TransactionReceipt({ entry, compact = false }: { entry: Activity
   return <article className={"transaction-receipt " + (entry.state === "failed" ? "error" : "")}
     role={compact ? undefined : "status"}>
     <div className="receipt-heading"><strong>{actionNames[entry.action] ?? entry.action}</strong>
-      <span className="receipt-state">{entry.instance === "demo" ? "Demo" : "Live"} · {entry.state === "review" ? "Review in Adena" : entry.state === "unconfirmed" ? "Awaiting confirmation" : entry.state}</span></div>
+      <span className="receipt-state">{instanceLabel(config.network, entry.instance)} · {entry.state === "review" ? "Review in Adena" : entry.state === "unconfirmed" ? "Awaiting confirmation" : entry.state}</span></div>
     <p className="receipt-amount">{entry.amount}</p>
     <p>{entry.message}</p>
     {entry.hash && <div className="receipt-hash"><code>{entry.hash}</code>

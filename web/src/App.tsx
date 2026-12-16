@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { config, realmLink, type Instance } from "./config";
+import { instanceHelp } from "./instanceLabel";
 import {
   confirmTransaction,
   errorText,
@@ -261,22 +262,24 @@ export default function App() {
             <strong>{details[page].name}</strong>
           </div>
           <div className="topbar-actions">
-            <div className="segmented instance-switch" aria-label="Instance">
-              <button
-                aria-pressed={config.network === "onyx" && instance === "live"}
-                disabled={busy}
-                onClick={() => { if (config.network === "mainnet") location.href = "/" + page + "?instance=live&network=onyx"; else setInstance("live"); }}
-              >
-                Live
-              </button>
+            <div className="segmented instance-switch" aria-label="Network">
               {config.network === "onyx" && <button
                 aria-pressed={instance === "demo"}
                 disabled={busy}
+                title={instanceHelp.Demo}
                 onClick={() => setInstance("demo")}
               >
                 Demo
               </button>}
-              {mainnetAvailable && <button disabled={busy} aria-pressed={config.network === "mainnet"} onClick={() => { location.href = "/" + page + "?instance=live&network=" + "mainnet"; }}>Mainnet</button>}
+              <button
+                aria-pressed={config.network === "onyx" && instance === "live"}
+                disabled={busy}
+                title={instanceHelp.Testnet}
+                onClick={() => { if (config.network === "mainnet") location.href = "/" + page + "?instance=live&network=onyx"; else setInstance("live"); }}
+              >
+                Testnet
+              </button>
+              {mainnetAvailable && <button disabled={busy} aria-pressed={config.network === "mainnet"} title={instanceHelp.Mainnet} onClick={() => { location.href = "/" + page + "?instance=live&network=" + "mainnet"; }}>Mainnet</button>}
             </div>
             <span className="network-label">
               <i />

@@ -54,7 +54,7 @@ await expect(
 for (const mode of ["live", "demo"]) {
   await page
     .getByRole("button", {
-      name: mode === "live" ? "Live" : "Demo",
+      name: mode === "live" ? "Testnet" : "Demo",
       exact: true,
     })
     .click();
@@ -105,7 +105,7 @@ await page.screenshot({
 expect(
   await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
 ).toBe(true);
-await page.getByRole("button", { name: "Live", exact: true }).click();
+await page.getByRole("button", { name: "Testnet", exact: true }).click();
 await expect(page.getByText("reading chain…", { exact: false })).toHaveCount(
   0,
   { timeout: 60000 },

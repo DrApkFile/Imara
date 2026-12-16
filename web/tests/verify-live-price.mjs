@@ -35,7 +35,7 @@ try {
     timeout: 60000,
   });
   await expect(
-    page.getByRole("button", { name: "Live", exact: true }),
+    page.getByRole("button", { name: "Testnet", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".workspace-meta")).toContainText(
     "Clarion · price available",
