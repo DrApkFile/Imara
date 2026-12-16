@@ -8,10 +8,14 @@ gnokey output they shared and the chain reads made afterwards.
 | Step | What | Height | Gas used / wanted | Fee | Status after | Tx hash |
 |---|---|---:|---|---:|---|---|
 | 1 | Submit `gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1` | 2325117 | 11,391,727 / 14,000,000 | 0.0175 GNOT | inert; GPAS passed 11:48:13 UTC, enabling at 12:48:13 UTC | `eiasWLx/IFdYEZuheKhaVnP+PRpHjx+2W1s36GuxPU8=` |
+| 2 | Submit `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1` | 2325314 | 15,655,698 / 19,000,000 | 0.02375 GNOT | inert, waiting for GPAS's next pass | `AGzh/OBivP/rThM0V7VR+N83nGw63GwJBk3QFsmEogU=` |
 
-imara-dev balance after step 1: **99.9825 GNOT** (99982500 ugnot), exactly the
-launch sheet's expected figure. The 1.2831 GNOT storage deposit for mathx is
+imara-dev balance after step 1: **99.9825 GNOT** (99982500 ugnot), and after
+step 2: **99.95875 GNOT** (99958750 ugnot), both exactly the launch sheet's
+expected figures. The 1.2831 GNOT storage deposit for mathx is
 taken when it is enabled.
 
-Gas used on mainnet (11,391,727) is within 0.1% of the local v1.9.0
-rehearsal (11,380,808), so the 14M gas cap holds as planned.
+Gas used on mainnet is within 0.1% of the local v1.9.0 rehearsal (mathx
+11,391,727 against 11,380,808; oracle 15,655,698 against 15,644,813), so the
+caps hold as planned. The oracle's 1.1504 GNOT deposit is also taken at
+enabling.
