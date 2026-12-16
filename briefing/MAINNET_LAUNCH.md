@@ -213,12 +213,18 @@ minutes; run the planner again for a fresh one. Either:
 
 ## Step 8: automatic attester posts (separate yes, off by default)
 
-Being prepared in a later commit; see `briefing/MAINNET_AUTOMATION.md`. It
-will sign mainnet posts from GitHub Actions with the three attester keys
-already stored as repository secrets, only `Submit` on the Imara oracle, at
-3,000,000 gas and 0.00375 GNOT per post, stopping at 2026-12-22 00:00 UTC,
-and never with imara-dev or the Onyx keys. Until it is switched on with its
-own yes, posts are made by hand as in step 7.
+Ready and off; see `briefing/MAINNET_AUTOMATION.md`. The workflow's `sign`
+job posts from GitHub Actions with the three attester keys already stored as
+repository secrets: only `Submit` on the Imara oracle, at 3,000,000 gas and
+0.00375 GNOT per post, simulated first, only when a sample is 450 blocks old or
+the market moved 0.5%, stopping at 2026-12-22 00:00 UTC, and never with
+imara-dev or the Onyx keys. Rehearsed on the local v1.9.0 node
+(`evidence/local-rehearsal-v1.9.0/signer/`): 3,750 ugnot per post, about
+0.9 GNOT per signer to 22 December, never more than the 1.5 GNOT each holds.
+
+To switch it on, after step 7 and with your own yes: set the repository
+variables `IMARA_MAINNET_ATTESTERS_ENABLED` and `IMARA_MAINNET_SIGNING` to
+`true`. Until then, posts are made by hand as in step 7.
 
 ## Step 9 (optional): IMD / GNOT pool on GnoSwap. Does not fit 100 GNOT
 

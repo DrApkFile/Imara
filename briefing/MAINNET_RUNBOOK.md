@@ -20,9 +20,9 @@ imara-dev stays local and never enters GitHub or Cloudflare. Mainnet GNOT is rea
 - Order: mathx and oracle back-to-back, then the protocol **only after both
   are live** (submitting it earlier is accepted, but enabling it fails until
   its imports are live).
-- The three mainnet attester mnemonics are stored as repository secrets (see
-  `MAINNET_AUTOMATION.md`); the line below saying nothing is added to GitHub
-  Secrets is out of date. imara-dev still never leaves Kenephil's machine.
+- The three mainnet attester mnemonics are stored as repository secrets and
+  read only by the off-by-default `sign` job (see `MAINNET_AUTOMATION.md`); the
+  line below saying nothing is added to GitHub Secrets is out of date. imara-dev still never leaves Kenephil's machine.
 
 ## Current checkpoint (2026-12-12)
 

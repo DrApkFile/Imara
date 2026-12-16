@@ -1,4 +1,4 @@
-name: Mainnet attesters (disabled preparation)
+name: Mainnet attesters (off until enabled)
 on:
   schedule:
     - cron: '17,37,57 * * * *'
@@ -10,8 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   plan:
-    # Repository variable is explicitly false. No key restoration or signing step.
-    # Even after deployment/enabling, this workflow produces public plans ONLY.
+    # Public plan only: no secrets, no keys, no signing in this job.
     if: vars.IMARA_MAINNET_ATTESTERS_ENABLED == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -26,9 +25,56 @@ jobs:
         run: test "$(python3 scripts/attester/schedule.py)" = 'enabled=true'
       - name: Print exact public mainnet commands and spending caps
         run: python3 scripts/attester/mainnet_plan.py
-      # Reserved repository Secrets, installed separately via encrypted stdin:
-      # IMARA_MAINNET_ATTESTER_1_MNEMONIC
-      # IMARA_MAINNET_ATTESTER_2_MNEMONIC
-      # IMARA_MAINNET_ATTESTER_3_MNEMONIC
-      # Do not add a signing step until the user has reviewed each exact command,
-      # gas and max deposit and typed yes. A dispatch/variable toggle is not consent.
+  sign:
+    # Off unless BOTH repository variables are 'true'. IMARA_MAINNET_SIGNING is set
+    # only after the owner's typed yes to automatic mainnet posts; a dispatch or the
+    # cron alone is not that yes. See briefing/MAINNET_AUTOMATION.md.
+    if: >-
+      vars.IMARA_MAINNET_ATTESTERS_ENABLED == 'true' &&
+      vars.IMARA_MAINNET_SIGNING == 'true' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Verify judging window
+        run: test "$(python3 scripts/attester/schedule.py)" = 'enabled=true'
+      - name: Select temporary key directory
+        shell: bash
+        run: |
+          printf 'IMARA_MAINNET_TEMP=%s/imara-mainnet-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.25.9'
+          cache: false
+      - name: Build verified Gno v1.9.0 gnokey (the version gnoland-1 runs)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch v1.9.0 https://github.com/gnolang/gno.git "$RUNNER_TEMP/imara-gno-v190"
+          test "$(git -C "$RUNNER_TEMP/imara-gno-v190" rev-parse HEAD)" = 'fc88fda087bf7cc548bf725bde006feff7643ce9'
+          mkdir -p "$RUNNER_TEMP/imara-mainnet-bin"
+          go -C "$RUNNER_TEMP/imara-gno-v190" build -trimpath -o "$RUNNER_TEMP/imara-mainnet-bin/gnokey" ./gno.land/cmd/gnokey
+      - name: Test attester safeguards
+        run: python3 -m unittest discover -s scripts/attester -p 'test_*.py'
+      - name: Restore due keys, post simulated-first Submit calls, remove keys
+        env:
+          IMARA_MAINNET_ATTESTER_1_MNEMONIC: ${{ secrets.IMARA_MAINNET_ATTESTER_1_MNEMONIC }}
+          IMARA_MAINNET_ATTESTER_2_MNEMONIC: ${{ secrets.IMARA_MAINNET_ATTESTER_2_MNEMONIC }}
+          IMARA_MAINNET_ATTESTER_3_MNEMONIC: ${{ secrets.IMARA_MAINNET_ATTESTER_3_MNEMONIC }}
+        run: >-
+          python3 scripts/attester/mainnet_post.py
+          --gnokey "$RUNNER_TEMP/imara-mainnet-bin/gnokey"
+          --workdir "$IMARA_MAINNET_TEMP"
+      - name: Remove temporary keybase on every exit
+        if: always()
+        shell: bash
+        run: |
+          if [[ -n "${IMARA_MAINNET_TEMP:-}" ]]; then
+            rm -rf -- "$IMARA_MAINNET_TEMP"
+          fi

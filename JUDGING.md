@@ -2,7 +2,7 @@
 
 Imara is Gno.land's own dollar: lock GNOT, mint IMD and keep your upside, under rules written once in code that nobody can ever change.
 
-This page maps each Gnome Tavern judging criterion to where Imara meets it, with a file, a page or a transaction you can check. Everything runs on **Onyx testnet (`onyx-1`)**. Imara is unaudited, and its mainnet build is prepared but not deployed (see [Not claimed](#not-claimed)).
+This page maps each Gnome Tavern judging criterion to where Imara meets it, with a file, a page or a transaction you can check. Everything runs on **Onyx testnet (`onyx-1`)**. Imara is unaudited. Its mainnet launch is in progress and nothing is deployed on `gnoland-1` yet (see [Not claimed](#not-claimed)).
 
 ## 60-second judge path
 
@@ -76,11 +76,12 @@ The user is any GNOT holder who wants dollars without selling, and any Gno.land 
 | [`briefing/PRD.md`](briefing/PRD.md) | The full spec, with invariants INV-1 to INV-8 and acceptance IDs T01 to T06 |
 | [`briefing/DECISIONS.md`](briefing/DECISIONS.md), [`briefing/REALITY_SPIKES.md`](briefing/REALITY_SPIKES.md) | Why each choice was made, and what was checked on chain before building |
 | [`web/README.md`](web/README.md), [`scripts/attester/README.md`](scripts/attester/README.md) | How the app reads and signs, and how the price feed works |
+| [`briefing/MAINNET_LAUNCH.md`](briefing/MAINNET_LAUNCH.md) | The exact mainnet launch steps, fees and storage caps |
 | [`briefing/MAINNET_RUNBOOK.md`](briefing/MAINNET_RUNBOOK.md) | The mainnet deployment plan and its approval gates |
 
 ## Not claimed
 
-- **Not on mainnet.** Final judging is on mainnet; Imara's mainnet build and its oracle are built and tested locally and the runbook is written, but nothing is deployed on `gnoland-1` yet.
+- **Not on mainnet yet.** Final judging is on mainnet. The 100 GNOT grant arrived on 2026-12-16; the mainnet build and its oracle are rehearsed on a local v1.9.0 node ([evidence](evidence/local-rehearsal-v1.9.0/README.md)) and the [launch sheet](briefing/MAINNET_LAUNCH.md) lists each step, but nothing is deployed on `gnoland-1` yet.
 - **Not audited.** Testnet only.
 - **Not a decentralised oracle on testnet.** The Imara team runs all three Clarion attesters. Posting is automated until 2026-12-16 13:00 UTC, then resumes from 2026-12-17 12:00 UTC to 2026-12-19 00:00 UTC; outside those windows the live price goes stale and risky actions freeze, as designed.
 - **No IMD market.** There is no GnoSwap pool yet, so the peg rests on redemption alone.

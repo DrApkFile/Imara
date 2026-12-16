@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 from pathlib import Path
+import re
 import unittest
 from unittest.mock import patch
 import demo_schedule
@@ -46,12 +47,21 @@ class JudgingTests(unittest.TestCase):
             self.assertEqual(command[-1], name)
             self.assertNotEqual(name, 'imara-dev')
 
-    def test_mainnet_workflow_remains_public_plan_only_and_disabled(self):
+    def test_mainnet_workflow_signs_only_behind_two_variables(self):
         root = Path(__file__).resolve().parents[2]
         workflow = (root/'.github/workflows/mainnet-attester.yml').read_text()
-        self.assertIn("vars.IMARA_MAINNET_ATTESTERS_ENABLED == 'true'", workflow)
-        self.assertNotIn('${{ secrets.', workflow)
+        plan, sign = workflow.split('\n  sign:\n')
+        self.assertIn("vars.IMARA_MAINNET_ATTESTERS_ENABLED == 'true'", plan)
+        self.assertNotIn('${{ secrets.', plan)
+        for gate in ("vars.IMARA_MAINNET_ATTESTERS_ENABLED == 'true' &&",
+                     "vars.IMARA_MAINNET_SIGNING == 'true' &&", "github.ref == 'refs/heads/main'"):
+            self.assertIn(gate, sign.split('runs-on:')[0])
+        self.assertEqual(sorted(set(re.findall(r'secrets\.(\w+)', sign))),
+                         list(mainnet_plan.SECRET_NAMES))
+        self.assertIn("'fc88fda087bf7cc548bf725bde006feff7643ce9'", sign)
+        self.assertIn('scripts/attester/mainnet_post.py', sign)
         self.assertNotIn('run_ci.py', workflow)
+        self.assertNotIn('-simulate', Path(mainnet_plan.__file__).with_name('mainnet_post.py').read_text().replace("'-simulate' in public", ''))
         self.assertNotIn('subprocess', Path(mainnet_plan.__file__).read_text())
         self.assertIn('IMARA_MAINNET_ENABLED = "false"', (root/'scripts/cloudflare/wrangler-mainnet.toml').read_text())
 

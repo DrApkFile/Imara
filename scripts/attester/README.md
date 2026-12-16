@@ -213,9 +213,10 @@ all-trigger gas-plus-storage ceiling. See
 [judging readiness](../../evidence/judging-readiness/README.md) for balances and
 shortfalls. No top-up transfer was made by this update.
 
-Mainnet has three separate encrypted repository Secrets and an explicitly
-disabled, public-plan-only workflow. The prepared fixed oracle requires two
-fresh samples out of three, but membership cannot be changed through params.
+Mainnet has three separate encrypted repository Secrets and a workflow whose
+`sign` job (`mainnet_post.py`) runs only when both `IMARA_MAINNET_ATTESTERS_ENABLED`
+and `IMARA_MAINNET_SIGNING` are `true`; neither is set. The fixed oracle requires
+two fresh samples out of three, and membership cannot be changed through params.
 See [mainnet automation](../../briefing/MAINNET_AUTOMATION.md). No mainnet signing
 is enabled and no mainnet transaction was made.
 

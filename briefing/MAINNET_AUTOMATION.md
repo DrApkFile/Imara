@@ -1,45 +1,66 @@
-# Mainnet price-feed preparation — disabled
+# Mainnet attester automation (off until switched on)
 
-No mainnet transaction is authorized or broadcast by this preparation.
-The existing deployment runbook and all protocol/oracle source remain unchanged.
+Updated 2026-12-16. Nothing here has signed or broadcast anything on
+`gnoland-1`. Turning on automatic mainnet posts is a separate decision from the
+launch steps in [MAINNET_LAUNCH.md](MAINNET_LAUNCH.md) and needs the owner's
+own yes; until then posts are made by hand (launch sheet step 7).
 
-| Layer | Prepared configuration | Current status |
+| Layer | What it is | State |
 |---|---|---|
-| Cloudflare | Separate `imara-mainnet-attester-trigger`, `scripts/cloudflare/wrangler-mainnet.toml`; cron `7,27,47 * * * *` UTC | Not deployed; `IMARA_MAINNET_ENABLED=false` |
-| GitHub fallback | `.github/workflows/mainnet-attester.yml`; cron `17,37,57 * * * *` UTC | Repository variable `IMARA_MAINNET_ATTESTERS_ENABLED=false`; jobs skipped |
-| Public planner | `python3 scripts/attester/mainnet_plan.py` | Read-only; rejects CLI signing/submit arguments; cannot broadcast |
-| Signing material | Three `IMARA_MAINNET_ATTESTER_1_MNEMONIC`, `_2_`, `_3_` repository Secrets | Stored encrypted; not loaded by this workflow; backups stay local |
-| Price source | Existing bot's fresh CoinGecko/CMC/Kraken median/outlier checks | No saved, invented or manually entered market price |
-| Chain | `gnoland-1`, `https://rpc.gno.land:443` | Checked before every planning read |
-| Oracle | `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1` | No deployment claimed; planner refuses absent/inert dependencies |
+| GitHub workflow | `.github/workflows/mainnet-attester.yml`, cron `17,37,57 * * * *` UTC | `plan` job runs only when `IMARA_MAINNET_ATTESTERS_ENABLED` is `true`; `sign` job also needs `IMARA_MAINNET_SIGNING` = `true`. Both variables are unset/false |
+| Cloudflare | `imara-mainnet-attester-trigger` (`scripts/cloudflare/wrangler-mainnet.toml`), cron `7,27,47 * * * *` UTC, dispatches the same workflow | Not deployed; `IMARA_MAINNET_ENABLED = "false"` |
+| Public planner | `scripts/attester/mainnet_plan.py` | Read-only; no secrets; prints the exact commands and caps |
+| Signer | `scripts/attester/mainnet_post.py`, used only by the `sign` job | Written and rehearsed on a local v1.9.0 node (`evidence/local-rehearsal-v1.9.0/signer/`) |
+| Keys | Repository secrets `IMARA_MAINNET_ATTESTER_{1,2,3}_MNEMONIC` | Stored; read only by the `sign` job's one posting step |
 
-The configured signer addresses are:
+Signer addresses (not Onyx keys, not imara-dev):
 
 1. `imara-mainnet-attester-1`: `g1nvjgkpzak2kuc732zehp9zs9jczc288q9lprur`
 2. `imara-mainnet-attester-2`: `g1wtew5qxgqzt99qspldctzlk4y8mkmzv9dla677`
 3. `imara-mainnet-attester-3`: `g16zdeexk6qhtc5vp9vuwh5sjyx6nlw8l7ckgal5`
 
-These are not Onyx attesters and do not include imara-dev. No private key belongs
-in Cloudflare. A future separate Worker may use a repository-scoped Actions PAT;
-the currently deployed Onyx Worker is unchanged except its authorized cutoff.
+## What one `sign` run does
 
-The prepared oracle counts the median of three fresh posts, or the integer
-midpoint of two; quorum is **2 of 3**, with a 900-block freshness bound. Addresses
-and quorum are constants, with no membership setter. The planner checks all
-three exact math/oracle/protocol paths are live, verifies the configured
-membership, reads each signer's own sample, and applies the existing
-450-block/0.5% posting decision against fresh market consensus. It prints exact
-proposed commands and their digest, with 20M gas, 0.025 GNOT gas fee and 0.1 GNOT
-maximum storage deposit per proposed post. These are proposed caps, not a claim
-about mainnet fees actually paid.
+1. Refuses outside 2026-12-11 21:47 to 2026-12-22 00:00 UTC, or if any of the
+   three secrets is missing or not 24 words.
+2. Runs the public planner: all three Imara paths must read `live`, the
+   deployed oracle must hold exactly these three addresses, and a fresh
+   CoinGecko/CMC/Kraken median is fetched (no saved price).
+3. A signer posts only if its own sample is 450 blocks old (about 29 minutes)
+   or the market moved 0.5% from it; otherwise nothing is restored or sent.
+4. For each due signer: checks its balance covers 3,750 ugnot fee plus
+   10,000 ugnot storage cap, restores only that key into a new 0700 folder
+   with a random passphrase, checks the address, and sends `Submit` on the
+   Imara oracle with the planner's exact command (3,000,000 gas, 3,750 ugnot
+   fee, 10,000 ugnot cap). gnokey simulates first, so a post the chain would
+   refuse is not sent and costs nothing.
+5. Never retries; an unknown outcome is settled by the next run's chain read.
+   Mnemonics and passphrases are redacted from all output, the key folder is
+   deleted on every exit, and child processes get no `IMARA_*` variables.
 
-**Strict approval boundary:** enabling flags or a cron dispatch must not sign.
-The user must first see the exact current commands, gas and maximum deposit and
-type yes before each mainnet transaction. No signing step is wired into the
-prepared workflow. Autonomous mainnet spending would require a separately
-approved change to that per-transaction rule; it is not implied here. The three
-Secrets are reserved for that later reviewed integration, not consumed now.
+gnokey is built in the job from gno v1.9.0, commit
+`fc88fda087bf7cc548bf725bde006feff7643ce9`, the version `gnoland-1` runs.
 
-Both prepared trigger layers retain the exclusive December 22 00:00 UTC cutoff.
-Onyx's existing workflow is the one that continues posting without a laptop.
-See [the design](../docs/DESIGN.md) and [judging evidence](../evidence/judging-readiness/README.md).
+## Cost
+
+Rehearsed: each post costs exactly 3,750 ugnot and stores nothing after the
+first. At one heartbeat post per signer every ~29 minutes that is about
+0.18 GNOT a day per signer, about 0.9 GNOT each to 22 December. The signer
+stops when a balance falls below 13,750 ugnot, so the attesters can never spend
+more than the 1.5 GNOT each that launch steps 4 to 6 send them (4.5 GNOT in
+total, already inside the launch sheet's 19.9 GNOT).
+
+## Switching it on (owner's yes required)
+
+After the three packages are live and each signer holds its 1.5 GNOT:
+
+```
+Settings > Secrets and variables > Actions > Variables:
+  IMARA_MAINNET_ATTESTERS_ENABLED = true
+  IMARA_MAINNET_SIGNING = true
+```
+
+Setting `IMARA_MAINNET_SIGNING` back to anything else stops all signing at the
+next run; the `plan` job keeps printing public plans. The Cloudflare trigger is
+optional (the GitHub cron alone runs three times an hour) and also needs its
+own deploy.

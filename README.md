@@ -24,7 +24,7 @@ To sign a transaction yourself: connect Adena on Onyx (`onyx-1`), get test GNOT 
 - **Web app (Onyx testnet):** https://imara-omega.vercel.app (Live and Demo instances, desktop and mobile)
 - **Live realm:** `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2`
 - **Demo realm:** `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3`
-- Built for the Gnome Tavern hackathon. **Testnet only and unaudited.** The mainnet build is prepared but not deployed.
+- Built for the Gnome Tavern hackathon. **Unaudited.** Mainnet launch in progress: the 100 GNOT grant arrived on 2026-12-16 and the [launch sheet](briefing/MAINNET_LAUNCH.md) lists every step; nothing is deployed on `gnoland-1` yet. The web app adds a Mainnet option by itself once all three mainnet packages read `live`.
 
 ![Borrow on the Live instance: 200 GNOT against 2 IMD previews a 314% ratio, the 0.01 IMD fee and the liquidation price before you sign](docs/img/borrow.png)
 
@@ -94,7 +94,7 @@ Every parameter is a constant in [`params.gno`](gno/r/imara/v2/params.gno). Gno 
 - Liquidation through the Stability Pool, redemption and savings all pass on Demo3 (T01 to T04).
 
 **Not claimed:**
-- Not on mainnet. The mainnet build and oracle are ready and rehearsed locally, and the [runbook](briefing/MAINNET_RUNBOOK.md) is written, but nothing is deployed there.
+- Not on mainnet yet. The mainnet build and oracle are rehearsed on a local v1.9.0 node ([evidence](evidence/local-rehearsal-v1.9.0/README.md)) and the [launch sheet](briefing/MAINNET_LAUNCH.md) is written; each mainnet transaction waits for the team's approval.
 - Not audited. Testnet only.
 - Not a decentralised oracle on testnet: the Imara team runs all three Clarion attesters.
 - A small Live IMD/wugnot pool exists on Onyx ([verified evidence](evidence/gnoswap/README.md)); this is not proof of deep liquidity or a stable market price.
@@ -115,7 +115,7 @@ Every parameter is a constant in [`params.gno`](gno/r/imara/v2/params.gno). Gno 
 | Realm deploy transactions (v2, demo3, mathx) | [DEPLOYMENTS.md](evidence/DEPLOYMENTS.md) |
 | Browser checks in Chromium, Firefox and WebKit | [evidence/web](evidence/web), [evidence/mn1](evidence/mn1) |
 | Code review findings and their tests | [evidence/review](evidence/review), [M4.1 validation](evidence/contracts/M4.1.md) |
-| Mainnet preparation | [MAINNET.md](briefing/MAINNET.md), [MAINNET_RUNBOOK.md](briefing/MAINNET_RUNBOOK.md), [evidence/mn1](evidence/mn1/README.md) |
+| Mainnet preparation | [MAINNET_LAUNCH.md](briefing/MAINNET_LAUNCH.md), [MAINNET.md](briefing/MAINNET.md), [MAINNET_RUNBOOK.md](briefing/MAINNET_RUNBOOK.md), [v1.9.0 rehearsal](evidence/local-rehearsal-v1.9.0/README.md) |
 
 Failed runs and timeouts are kept beside the successful ones on purpose.
 
@@ -132,8 +132,8 @@ Failed runs and timeouts are kept beside the successful ones on purpose.
 
 ## What's next
 
-1. **Mainnet launch** on `gnoland-1`, following the runbook.
-2. **Mainnet IMD/GNOT liquidity:** a small Onyx pool is verified; mainnet still needs approval and funding.
+1. **Mainnet launch** on `gnoland-1`, following the [launch sheet](briefing/MAINNET_LAUNCH.md).
+2. **Mainnet IMD/GNOT liquidity:** a small Onyx pool is verified; on mainnet it needs about 60 to 85 GNOT more than the 100 GNOT grant (a 2 IMD trove plus the 100 GNS creation fee).
 3. **IMD lending market:** lend and borrow IMD and GNOT.
 4. **Pay with IMD:** the separate payments kit and example are built and tested; their new Onyx paths await GPAS activation ([evidence](evidence/payments/README.md)).
 

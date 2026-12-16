@@ -129,12 +129,11 @@ variable `IMARA_MAINNET_ATTESTERS_ENABLED=false`.
 
 The three separate `IMARA_MAINNET_ATTESTER_{1,2,3}_MNEMONIC` repository Secrets
 are installed using encrypted GitHub submission from local private backups.
-They are not Onyx keys and are not imara-dev. No workflow reads/restores them yet.
-The prepared workflow only prints public plans after verifying the three exact
-mainnet package paths are live. It **cannot sign or broadcast**, even if someone
-enables either flag. This deliberately preserves the requirement to show every
-mainnet command, gas and max deposit and obtain the user's typed yes first;
-a scheduled dispatch or flag toggle is not that approval.
+They are not Onyx keys and are not imara-dev. Only the workflow's `sign` job
+reads them, and it runs only when the repository variable `IMARA_MAINNET_SIGNING`
+is `true` as well as `IMARA_MAINNET_ATTESTERS_ENABLED`. That variable is set only
+after the owner's yes to automatic mainnet posts; deploying this Worker or
+dispatching the workflow is not that yes.
 
 See [mainnet automation preparation](../../briefing/MAINNET_AUTOMATION.md).
 The user confirmed the existing Onyx Worker's PAT expires next year; the old
