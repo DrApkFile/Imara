@@ -105,7 +105,7 @@ Recorded in [`evidence/mainnet-deploy/`](../evidence/mainnet-deploy/README.md).
 | Step | Done | Result |
 |---|---|---|
 | 1 mathx | 2026-12-16 ~11:48 UTC, height 2325117, tx `eiasWLx/IFdYEZuheKhaVnP+PRpHjx+2W1s36GuxPU8=` | inert; GPAS passed, enabling at 12:48:13 UTC; imara-dev 99.9825 GNOT as expected |
-| 2 oracle | 2026-12-16 ~12:01 UTC, height 2325314, tx `AGzh/OBivP/rThM0V7VR+N83nGw63GwJBk3QFsmEogU=` | inert, waiting for GPAS; imara-dev 99.95875 GNOT as expected |
+| 2 oracle | 2026-12-16 ~12:01 UTC, height 2325314, tx `AGzh/OBivP/rThM0V7VR+N83nGw63GwJBk3QFsmEogU=` | inert; GPAS passed, enabling at 13:01:07 UTC; imara-dev 99.95875 GNOT as expected |
 | 3 protocol | waiting for mathx and oracle to read `live` | |
 
 ## Step 1: submit mathx
