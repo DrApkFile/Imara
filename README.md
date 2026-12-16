@@ -134,7 +134,7 @@ Failed runs and timeouts are kept beside the successful ones on purpose.
 
 1. **Mainnet IMD/GNOT liquidity:** a small Onyx pool is verified; on mainnet it needs about 60 to 85 GNOT more than the 100 GNOT grant (a 2 IMD trove plus the 100 GNS creation fee).
 2. **IMD lending market:** lend and borrow IMD and GNOT.
-3. **Pay with IMD:** the separate payments kit and example are built and tested; their new Onyx paths await GPAS activation ([evidence](evidence/payments/README.md)).
+3. **Pay with IMD:** the separate payments kit and example are built and tested; both are live on Onyx ([evidence](evidence/payments/README.md)).
 
 The design roadmap separates shipped behavior from future work. Independent review remains a separate prerequisite for larger mainnet amounts.
 

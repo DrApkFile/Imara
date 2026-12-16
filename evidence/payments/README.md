@@ -1,8 +1,9 @@
 # IMD payments kit — Onyx submission evidence
 
 Built and tested independently of Imara's protocol. **Both new packages are
-submitted on Onyx and are currently inert, awaiting approval. They are not yet
-importable/callable on the live chain.** No mainnet deployment or runbook change.
+live on Onyx** (read with `vm/qpkgmeta_json` on 2026-12-16 at 23:08 UTC: status
+`live` for each, same creator, heights 1824971 and 1825114). The tip jar page
+renders and records 0 IMD of payments so far. No mainnet deployment or runbook change.
 
 ## New paths
 
@@ -30,7 +31,7 @@ Both commands used gas limit 60,000,000, no native send, chain `onyx-1`, local
 `imara-dev`, and unused paths. **Total fees paid: 0.15 GNOT.** Under the inert
 policy, storage charging/init is deferred until approval; the combined declared
 storage ceiling is 10 GNOT, not a claim that 10 GNOT has been spent. Storage
-actually charged at future activation is **—**. The protected 100 native test
+charged at activation is not recorded here. The protected 100 native test
 GNOT reserve remained covered, including these caps.
 
 `verified-submissions.json` independently checks each hash from actual block
@@ -57,7 +58,10 @@ zero retries/recovery broadcasts, and no duplicate fee**. No unresolved signing
 intent remains. The submit wrapper refuses repeats, unresolved intents, wrong
 paths, insufficient reserve and CI key access.
 
-## Activation blocker
+## Activation history
+
+Both packages were later enabled and read `live` on 2026-12-16 (see the top of
+this page). The record below is how they stood before that.
 
 At the final recorded check (`status-final.json`, height 1825188), both packages
 were `inert`, `pending:true`, reason **waiting for a package approver to enable
@@ -76,7 +80,7 @@ Check status without keys or transactions:
 python3 scripts/payments/status.py
 ```
 
-After both packages report live, the prepared follow-up can be reviewed:
+Now that both packages report live, the prepared follow-up can be reviewed:
 
 ```sh
 python3 scripts/payments/status.py --prepare-proof
@@ -88,10 +92,10 @@ python3 scripts/payments/onyx.py checkout
 These commands only prepare/print a proposed 0.1 IMD payment plan. Actual writes
 require explicit `--submit`; each command and amount must be shown first. The
 future proof sends 0.1 existing Live IMD from imara-dev to a separate locally
-controlled Onyx rehearsal account. It is **not run**, and no payment hash or
+controlled Onyx rehearsal account. It has **not been run**, and no payment hash or
 balance change is claimed. Every proof write requires both dependencies active;
 approval/checkout also verify stored request amount, payee, expiry, memo and
-merchant against the reviewed plan. Do not try these through inert packages.
+merchant against the reviewed plan.
 
 ## Validation
 
