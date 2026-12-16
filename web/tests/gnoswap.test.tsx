@@ -55,3 +55,13 @@ it("links mainnet to the mainnet GnoSwap host without leaking Onyx", () => {
   vi.spyOn(config, "network", "get").mockReturnValue("mainnet");
   expect(new URL(tradeLink()).origin).toBe("https://gnoswap.io");
 });
+
+it("shows mainnet as having no pool yet, with no pool read, error or trade link", () => {
+  vi.spyOn(config, "gnoswapPool", "get").mockReturnValue(false);
+  vi.spyOn(config, "label", "get").mockReturnValue("Mainnet");
+  const fetcher = vi.fn(); vi.stubGlobal("fetch", fetcher);
+  const html = renderToStaticMarkup(<MarketStrip instance="live" revision={0} oracle={{ data: { price: 4034216n, available: true, height: "1", source: "fixture" }, error: null }} />);
+  expect(html).toContain("No pool yet"); expect(html).toContain("no IMD pool on Mainnet GnoSwap yet");
+  expect(html).not.toContain("Trade on GnoSwap"); expect(html).not.toContain("Pool quote unavailable"); expect(html).not.toContain("invalid value");
+  expect(fetcher).not.toHaveBeenCalled();
+});

@@ -3,6 +3,7 @@ export const config = {
   get chainId() { return networkConfig().chainId; },
   get network() { return currentNetwork(); },
   get label() { return networkConfig().label; },
+  get gnoswapPool(): boolean { return networkConfig().gnoswapPool; },
   get rpc() { return networkConfig().rpc; },
   get web() { return networkConfig().web; },
   scan: "https://gnoscan.io/transactions/details",

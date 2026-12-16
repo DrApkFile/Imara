@@ -12,8 +12,9 @@ export function MarketStrip({ instance, revision, oracle }: { instance: Instance
     const saved = stored(key); return validQuote(saved) ? saved : null;
   });
   const [state, setState] = useState<{ revision: number; error: string | null }>({ revision: -1, error: null });
+  const hasPool = config.gnoswapPool;
   useEffect(() => {
-    if (instance !== "live") return;
+    if (instance !== "live" || !hasPool) return;
     const controller = new AbortController();
     const timer = setTimeout(() => { void readPoolQuote(controller.signal).then(value => {
       if (controller.signal.aborted) return;
@@ -22,8 +23,14 @@ export function MarketStrip({ instance, revision, oracle }: { instance: Instance
       if (!controller.signal.aborted) setState({ revision, error: errorText(error) });
     }); }, 0);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [key, instance, revision]);
+  }, [key, instance, revision, hasPool]);
   if (instance !== "live") return null;
+  if (!hasPool) return <section className="market-strip" aria-label="IMD market price">
+    <div><span>IMD on GnoSwap</span><strong>No pool yet</strong>
+      <small>There is no IMD pool on {config.label} GnoSwap yet.</small></div>
+    <div><span>Target peg</span><strong>$1</strong><small>Imara's target for 1 IMD</small></div>
+    <p className="fine-print">IMD trades on GnoSwap on Onyx testnet only for now. The protocol price comes from the Imara oracle, not from a pool.</p>
+  </section>;
   const refreshing = state.revision !== revision || !!state.error;
   const freshUsd = !refreshing && oracle.data?.available && !oracle.fromCache && !oracle.error;
   const sqrt = quote ? BigInt(quote.sqrtPriceX96) : null;

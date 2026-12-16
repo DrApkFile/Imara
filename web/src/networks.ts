@@ -3,11 +3,14 @@ export const networks = {
   onyx: {
     chainId: "onyx-1", rpc: "https://rpc.onyx.testnets.gno.land:443",
     web: "https://onyx.testnets.gno.land", label: "Onyx testnet", rpcPrefix: "/rpc/",
+    gnoswapPool: true,
     oracle: "gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3",
   },
   mainnet: {
     chainId: "gnoland-1", rpc: "https://rpc.gno.land:443", web: "https://gno.land",
     label: "Mainnet", rpcPrefix: "/mainnet-rpc/",
+    // No IMD pool on mainnet GnoSwap yet: the app reads no pool and shows no trade link.
+    gnoswapPool: false,
     oracle: "gno.land/r/" + owner + "/imara/oracle/v1",
   },
 } as const;
