@@ -38,6 +38,24 @@ To sign a transaction yourself: connect Adena on Onyx (`onyx-1`), get test GNOT 
 |---|---|---|---|
 | ![Custody covers balances, supply matches debt, every trove listed](docs/img/ledger.png) | ![With no fresh price the app says Frozen and why, and shows no made-up numbers](docs/img/frozen.png) | ![System page on a phone](docs/img/mobile-system.png) | ![The live realm rendered on gnoweb](docs/img/gnoweb.png) |
 
+### Mainnet proof (gnoland-1, 16 Dec 2026)
+
+The mainnet realm is live and its own oracle posts a real GNOT/USD price, signed by three team-run attesters (two of three needed). No mainnet trove has been opened yet and there is no mainnet GnoSwap pool, so these screens show the price, the empty ledger and an unsigned Borrow preview.
+
+| Mainnet System | Mainnet Borrow preview (unsigned) |
+|---|---|
+| ![Mainnet System page: GNOT/USD $0.04034633 from the Imara oracle with three fresh samples (two required), zero collateral and debt](docs/img/mainnet-system.png) | ![Mainnet Borrow preview: 150 GNOT against 2 IMD previews a 241.11% ratio, a 0.01 IMD fee and a liquidation price of 0.0251 USD per GNOT, before any wallet is connected](docs/img/mainnet-borrow.png) |
+
+| Realm on gno.land | Attester price post on gnoscan |
+|---|---|
+| ![The imara/v2 realm rendered on gno.land mainnet: Mainnet, Unaudited, price 4034633 from the Imara oracle, zero troves](docs/img/mainnet-realm.png) | ![An attester's Submit call to imara/oracle/v1 on gnoland-1 at block 2335829, posting GNOT/USD 4034633](docs/img/mainnet-attester-post.png) |
+
+<sub>Captured 16 Dec 2026 around 23:30 UTC. Attester post: [E1121EB8…24EFFFB2](https://gnoscan.io/transactions/details?txhash=E1121EB8F93AF61337E87227ABAFD8B51C1F092652DD6A7BA85D645124EFFFB2&chainId=gnoland1).</sub>
+
+![The IMD payments example realm (tip jar) on Onyx testnet, built on the payments kit](docs/img/payments-tipjar.png)
+
+<sub>IMD payments kit on Onyx testnet: any realm can import [`imara/payments/v1`](gno/p/imara/payments/README.md) to accept IMD with payment requests and checkout links. The tip jar above is the example realm. Testnet only, unaudited.</sub>
+
 ## Why Imara exists
 
 Gno.land has no native dollar.
