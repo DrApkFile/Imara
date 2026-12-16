@@ -109,6 +109,7 @@ Recorded in [`evidence/mainnet-deploy/`](../evidence/mainnet-deploy/README.md).
 | 3 protocol | 2026-12-16 ~13:21 UTC, height 2326545, tx `Qxtmw9qq0p7a+3vZLIKXZAuEIYD1doWriejBzPEd9Vg=` | live at 14:22 UTC; deposit 12.7197 GNOT; imara-dev 80.106175 GNOT |
 | 4 to 6 attesters | 2026-12-16 ~13:27-13:29 UTC, heights 2326616, 2326620, 2326658 | each attester holds 1.5 GNOT; imara-dev 92.825875 GNOT as expected |
 | 7 first prices | 2026-12-16 18:29 UTC, Actions run 49872237381 | all 3 attesters fresh, GNOT/USD 4217209 (8 decimals); protocol unfrozen |
+| 8 scheduled prices | 2026-12-16 22:48 UTC, Actions run 49924547409 started by the Cloudflare trigger | all 3 attesters fresh, GNOT/USD 4034216 (8 decimals); trigger runs at :07, :27, :47 until 2026-12-22 00:00 UTC |
 
 ## Step 1: submit mathx
 

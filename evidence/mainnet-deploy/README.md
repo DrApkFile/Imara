@@ -56,3 +56,5 @@ then read "Price (8 decimals): 4217209; fresh attesters: 3; available: true."
 "Frozen" line. Attester 1 held 1494550 ugnot after its first post, so that
 post cost 5,450 ugnot: the 3,750 ugnot fee plus a one-time storage deposit for
 its first sample.
+
+From 22:47 UTC on 2026-12-16 the mainnet Cloudflare trigger starts the attester workflow at :07, :27 and :47. Its first run (Actions run 49924547409) left all three attesters fresh at GNOT/USD 4034216 (8 decimals), read from the oracle render at 22:49 UTC.
