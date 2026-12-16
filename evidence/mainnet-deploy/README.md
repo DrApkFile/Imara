@@ -48,3 +48,11 @@ until the attesters' first prices, as planned.
 
 Mainnet launch spend so far: 19.893825 GNOT of the 100 GNOT grant, of which
 4.5 GNOT sits in the three attester accounts for oracle posts.
+
+The first oracle prices landed at 18:29 UTC from [Actions run 49872237381](https://github.com/DrApkFile/Imara/actions/runs/49872237381).
+[The oracle page](https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1)
+then read "Price (8 decimals): 4217209; fresh attesters: 3; available: true."
+(GNOT at $0.0422), and the protocol page showed the same price with no
+"Frozen" line. Attester 1 held 1494550 ugnot after its first post, so that
+post cost 5,450 ugnot: the 3,750 ugnot fee plus a one-time storage deposit for
+its first sample.

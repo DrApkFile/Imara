@@ -108,6 +108,7 @@ Recorded in [`evidence/mainnet-deploy/`](../evidence/mainnet-deploy/README.md).
 | 2 oracle | 2026-12-16 ~12:01 UTC, height 2325314, tx `AGzh/OBivP/rThM0V7VR+N83nGw63GwJBk3QFsmEogU=` | live at 13:03 UTC; imara-dev 97.52525 GNOT with both deposits taken, as expected |
 | 3 protocol | 2026-12-16 ~13:21 UTC, height 2326545, tx `Qxtmw9qq0p7a+3vZLIKXZAuEIYD1doWriejBzPEd9Vg=` | live at 14:22 UTC; deposit 12.7197 GNOT; imara-dev 80.106175 GNOT |
 | 4 to 6 attesters | 2026-12-16 ~13:27-13:29 UTC, heights 2326616, 2326620, 2326658 | each attester holds 1.5 GNOT; imara-dev 92.825875 GNOT as expected |
+| 7 first prices | 2026-12-16 18:29 UTC, Actions run 49872237381 | all 3 attesters fresh, GNOT/USD 4217209 (8 decimals); protocol unfrozen |
 
 ## Step 1: submit mathx
 
