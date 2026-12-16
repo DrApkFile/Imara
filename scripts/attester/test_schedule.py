@@ -70,8 +70,8 @@ class WindowTests(unittest.TestCase):
         rounds = schedule.scheduled_rounds(start, schedule.PRIMARY_END)
         self.assertEqual((rounds, schedule.RUNS_PER_DAY), (1944, 216))
         cap = bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE
-        self.assertEqual(cap * schedule.RUNS_PER_DAY, 135_000_000)
-        self.assertEqual(cap * rounds, 1_215_000_000)
+        self.assertEqual(cap * schedule.RUNS_PER_DAY, 140_400_000)
+        self.assertEqual(cap * rounds, 1_263_600_000)
 
     def test_manual_submit_after_cutoff_cannot_reach_preflight_or_sources(self):
         with patch.object(schedule, 'utcnow', return_value=schedule.PRIMARY_END), \
@@ -121,9 +121,9 @@ class SubmissionTests(unittest.TestCase):
             for call in run.call_args_list:
                 command = call.args[0]
                 self.assertEqual(command[command.index('-simulate') + 1], 'skip')
-                self.assertEqual(command[command.index('-gas-wanted') + 1], '20000000')
+                self.assertEqual(command[command.index('-gas-wanted') + 1], '40000000')
                 self.assertEqual(command[command.index('-max-deposit') + 1], '600000ugnot')
-                self.assertEqual(command[command.index('-gas-fee') + 1], '25000ugnot')
+                self.assertEqual(command[command.index('-gas-fee') + 1], '50000ugnot')
                 self.assertEqual(command[command.index('-chainid') + 1], 'onyx-1')
 
     def test_cutoff_between_keys_prevents_next_broadcast_without_retry(self):

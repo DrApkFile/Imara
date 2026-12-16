@@ -21,7 +21,7 @@ class JudgingTests(unittest.TestCase):
         for row in report['attesters']:
             self.assertTrue(row['covers_gas_only'])
             self.assertFalse(row['covers_gas_and_storage_ceiling'])
-            self.assertEqual(row['shortfall_ugnot'], 35_000_000)
+            self.assertEqual(row['shortfall_ugnot'], 40_400_000)
 
     def test_expired_window_needs_no_future_funding(self):
         balances = {address: 0 for _, address in funding.bot.KEYS}

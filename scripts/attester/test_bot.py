@@ -251,7 +251,7 @@ class R0AvailabilityTests(unittest.TestCase):
             self.assertEqual(run.call_count, 2)
             for call in run.call_args_list:
                 command = call.args[0]
-                self.assertEqual(command[command.index('-max-deposit')+1], '375000ugnot')
+                self.assertEqual(command[command.index('-max-deposit')+1], '350000ugnot')
             self.assertEqual([c.args[0][-1] for c in run.call_args_list], [bot.KEYS[0][0], bot.KEYS[2][0]])
 
     def test_R0_actual_storage_shortfall_continues_without_retrying_key(self):
@@ -411,6 +411,23 @@ class UncertainBroadcastTests(unittest.TestCase):
         self.assertEqual(run.call_count, 1)
         reads.assert_not_called()
 
+
+class GasLimitTests(unittest.TestCase):
+    def test_gas_limit_covers_the_measured_20m_submit_with_room_and_fee_meets_min_price(self):
+        self.assertGreaterEqual(bot.GAS_WANTED, 20_029_332 * 3 // 2)
+        self.assertGreaterEqual(bot.SUBMISSION_FEE * 1000, bot.GAS_WANTED)  # 0.001 ugnot per gas
+
+    def test_out_of_gas_is_a_definite_failure_and_is_not_resent(self):
+        quotes = [bot.Quote(s, Decimal('1'), Decimal(str(time.time())), 'https://public.example') for s in ('a', 'b')]
+        passwords = {name: 'fixture-private-' + name for name, _ in bot.KEYS}
+        plan = bot.posting_plan(bot.KEYS, 100000000, 1000, {})
+        out = subprocess.CompletedProcess([], 1, 'GAS USED: 40000001\nTX HASH: x\n--= Error =--\nData: out of gas error\n')
+        with patch.object(bot.subprocess, 'run', return_value=out) as run, \
+             patch.object(bot, 'read_posting_state') as reads, patch('sys.stdout', new=io.StringIO()):
+            with self.assertRaisesRegex(bot.Refused, 'no automatic retry'):
+                bot.submit('gnokey', Path('/tmp/keys'), passwords, quotes, 100000000, time.monotonic(), decisions=plan)
+        self.assertEqual(run.call_count, 1)
+        reads.assert_not_called()
 
 class R0EmptyBalanceTests(unittest.TestCase):
     def test_R0_empty_bank_balance_is_zero_and_does_not_block_other_keys(self):

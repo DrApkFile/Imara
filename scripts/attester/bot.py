@@ -30,7 +30,10 @@ KEYS = (
     ('imara-attester-2', 'g10z3eszwh5f6plc36fs4qqadv9e98vxlyx7zgun'),
     ('imara-attester-3', 'g1ykut7qhdk6v5jf8ze9rn6hp3v8qmdpll8xfz2p'),
 )
-SUBMISSION_FEE = 25000  # observed minimum 20000 at 20M gas, plus 25% margin
+# Onyx Clarion v3 Submit used 17.0M-18.9M gas until Dec 16, then 20.0M+ (out of gas at the
+# old 20M limit). 40M leaves room to grow; unused gas is not charged beyond the fee below.
+GAS_WANTED = 40_000_000
+SUBMISSION_FEE = 50000  # minimum gas price 0.001 ugnot/gas: 40000 at 40M gas, plus 25% margin
 STORAGE_ALLOWANCE = 600000  # measured 512200–512800; budget includes storage
 RUNS_PER_DAY = schedule.RUNS_PER_DAY
 MIN_RUNWAY_DAYS = 1
@@ -383,7 +386,7 @@ def submit(gnokey, keybase, passwords, quotes, fixed, started, balances=None, de
             continue
         command = [gnokey, 'maketx', 'call', '-home', str(keybase), '-insecure-password-stdin',
                    '-pkgpath', REALM, '-func', 'Submit', '-args', SYMBOL, '-args', str(fixed),
-                   '-gas-fee', str(SUBMISSION_FEE) + 'ugnot', '-gas-wanted', '20000000',
+                   '-gas-fee', str(SUBMISSION_FEE) + 'ugnot', '-gas-wanted', str(GAS_WANTED),
                    '-max-deposit', str(STORAGE_ALLOWANCE) + 'ugnot', '-simulate', 'skip',
                    '-chainid', CHAIN, '-remote', RPC, '-broadcast', name]
         if balance is not None:
@@ -394,7 +397,7 @@ def submit(gnokey, keybase, passwords, quotes, fixed, started, balances=None, de
         for attempt in (1, 2):
             check_batch(quotes, fixed, started, window=attempt > 1)
             emit('submission_intent', key=name, attempt=attempt, command=command,
-                 gas_fee_ugnot=SUBMISSION_FEE, gas_wanted=20000000,
+                 gas_fee_ugnot=SUBMISSION_FEE, gas_wanted=GAS_WANTED,
                  max_deposit_ugnot=STORAGE_ALLOWANCE if balance is None else min(STORAGE_ALLOWANCE, balance - SUBMISSION_FEE))
             try:
                 result = subprocess.run(command, input=passwords[name] + '\n', text=True,

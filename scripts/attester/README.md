@@ -114,11 +114,11 @@ has delay headroom, while the450-block per-signer heartbeat and0.5% deviation
 check avoid unnecessary posts. This is an observation, not an uptime guarantee.
 An outage can freeze Imara.
 Check the bot logs and on-chain `GetPrice` after enabling the workflow, and monitor gas balances.
-Each Submit uses 25,000ugnot gas fee plus storage (512,200–512,800ugnot measured
-initially). Enforce at most 600,000ugnot storage: 625,000ugnot per submission,
-up to135 GNOT/day/key,405 total if every independent trigger requires a post.
+Each Submit uses 50,000ugnot gas fee plus storage (512,200–512,800ugnot measured
+initially). Enforce at most 600,000ugnot storage: 650,000ugnot per submission,
+up to140.4 GNOT/day/key,421.2 total if every independent trigger requires a post.
 There are216 daily dispatch opportunities; stable-market skips cost zero. Below
-one conservative maximum day of budget(135 GNOT),
+one conservative maximum day of budget(140.4 GNOT),
 submit fresh prices and verify, then fail the workflow loudly. Only an individual
 key unable to pay for its actual submission is skipped; funded keys continue.
 Storage is also capped to each balance after gas. If actual storage exceeds the
@@ -179,8 +179,9 @@ or feeder key was created. The market-only workflow uses its three existing
 Onyx attester Secrets.
 
 Onyx Submit explicitly skips the CLI's additional vm simulation, which timed out
-in hosted run 48929591121 after successful preflight/market checks. Gas remains
-20M (observed up to 15.13M in the December 12 hosted rounds), fee0.025 GNOT, max storage0.6 GNOT. Each exact command
+in hosted run 48929591121 after successful preflight/market checks. Gas is 40M:
+Clarion Submit grew from 15.13M (December 12) to over 20M on December 16, when the old
+20M limit ran posts out of gas and froze Live. Fee0.05 GNOT, max storage0.6 GNOT. Each exact command
 and cap is logged first. This does not enable retries of unknown broadcasts,
 relax market validation or change mainnet signing policy.
 ## Check before judging (read-only)
