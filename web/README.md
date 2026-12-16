@@ -6,7 +6,7 @@ Live uses immutable **imara/v2** with Clarion; Demo uses **imara/demo3** with a
 clearly labelled deployer-set DemoFeed. Balances and oracle availability are real
 chain reads. The Imara team controls the three testnet Clarion attesters.
 
-Hosted app: [imara-omega.vercel.app](https://imara-omega.vercel.app/).
+Hosted app: [useimara.xyz](https://useimara.xyz/) (the earlier [imara-omega.vercel.app](https://imara-omega.vercel.app/) address serves the same build).
 
 The dismissible Start here strip links to the faucet, trove, Stability Pool and
 Savings sections. Dismissal is remembered locally when browser storage is

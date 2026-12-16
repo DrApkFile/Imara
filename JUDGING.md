@@ -8,9 +8,9 @@ This page maps each Gnome Tavern judging criterion to where Imara meets it, with
 
 No wallet needed for steps 1 to 4.
 
-1. **Borrow** · open https://imara-omega.vercel.app/borrow?instance=live and type 200 GNOT and 2 IMD. While the price is fresh, the collateral ratio, liquidation price, fee and refundable reserve update as you type, at the real GNOT price ([screenshot](docs/img/borrow.png)). The Demo instance does the same at a labelled $1 price.
-2. **Earn** · open https://imara-omega.vercel.app/earn?instance=live: the Stability Pool and the sIMD Savings vault, with the realised savings rate labelled "realised, not a promise".
-3. **System** · open https://imara-omega.vercel.app/system?instance=live: the real GNOT/USD market price from Clarion, fresh attester count, custody, IMD supply and the trove ledger.
+1. **Borrow** · open https://useimara.xyz/borrow?instance=live and type 200 GNOT and 2 IMD. While the price is fresh, the collateral ratio, liquidation price, fee and refundable reserve update as you type, at the real GNOT price ([screenshot](docs/img/borrow.png)). The Demo instance does the same at a labelled $1 price.
+2. **Earn** · open https://useimara.xyz/earn?instance=live: the Stability Pool and the sIMD Savings vault, with the realised savings rate labelled "realised, not a promise".
+3. **System** · open https://useimara.xyz/system?instance=live: the real GNOT/USD market price from Clarion, fresh attester count, custody, IMD supply and the trove ledger.
 4. **On chain** · open https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2: the realm renders the same totals itself, with transaction links for each action.
 5. **Proof of real use** · five Adena-signed calls on Demo3, listed in [`evidence/DEPLOYMENTS.md`](evidence/DEPLOYMENTS.md) under "real Adena signing — verified".
 
@@ -51,7 +51,7 @@ No wallet needed for steps 1 to 4.
 
 | Where to check | What it shows |
 |---|---|
-| [Borrow](https://imara-omega.vercel.app/borrow?instance=live) | Plain words ("Keep your GNOT. Find your balance."), a live collateral-ratio meter, liquidation price and amount needed to close before you sign |
+| [Borrow](https://useimara.xyz/borrow?instance=live) | Plain words ("Keep your GNOT. Find your balance."), a live collateral-ratio meter, liquidation price and amount needed to close before you sign |
 | Start here strip | Four steps for a new user: get test GNOT, open a trove, deposit to the pool, earn in Savings |
 | Live and Demo switch | Try every action safely on Demo with a $1 price, then see the real market on Live |
 | Receipts | Every transaction shows its amount, status, hash and a GnoScan link |

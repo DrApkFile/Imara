@@ -4,15 +4,15 @@
 
 **Judges: [JUDGING.md](JUDGING.md)** maps each judging criterion to a file, a page or an on-chain transaction.
 
-[Design choices and roadmap](docs/DESIGN.md) · [Report a security bug privately](SECURITY.md) · [Usage](https://imara-omega.vercel.app/usage?instance=live)
+[Design choices and roadmap](docs/DESIGN.md) · [Report a security bug privately](SECURITY.md) · [Usage](https://useimara.xyz/usage?instance=live)
 
 **Demo video (2:20):** https://youtu.be/FTuc0CZdr5w
 
 ### 60-second judge path (no wallet needed for 1 to 4)
 
-1. **Borrow:** open [Live Borrow](https://imara-omega.vercel.app/borrow?instance=live) and type 200 GNOT and 2 IMD. While the price is fresh, the collateral ratio, liquidation price, fee and refundable reserve update as you type, at the real GNOT price. [Demo Borrow](https://imara-omega.vercel.app/borrow?instance=demo) does the same at a clearly labelled $1 demo price, so small test amounts work.
-2. **Earn:** open [Earn](https://imara-omega.vercel.app/earn?instance=live) to see the Stability Pool and the sIMD Savings vault.
-3. **System:** switch to [Live System](https://imara-omega.vercel.app/system?instance=live) for the real GNOT/USD market price, attester freshness, custody, supply and every trove.
+1. **Borrow:** open [Live Borrow](https://useimara.xyz/borrow?instance=live) and type 200 GNOT and 2 IMD. While the price is fresh, the collateral ratio, liquidation price, fee and refundable reserve update as you type, at the real GNOT price. [Demo Borrow](https://useimara.xyz/borrow?instance=demo) does the same at a clearly labelled $1 demo price, so small test amounts work.
+2. **Earn:** open [Earn](https://useimara.xyz/earn?instance=live) to see the Stability Pool and the sIMD Savings vault.
+3. **System:** switch to [Live System](https://useimara.xyz/system?instance=live) for the real GNOT/USD market price, attester freshness, custody, supply and every trove.
 4. **On chain:** the same numbers render straight from the realm on gnoweb: [imara/v2](https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2) (live) and [imara/demo3](https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3) (demo).
 5. **Proof of real use:** five Adena-signed calls on Demo3 (OpenTrove, AddColl, DepositSP, DepositSavings, WithdrawSavings), each checked against the official Onyx indexer. See [Evidence](#evidence).
 
@@ -21,7 +21,7 @@ To sign a transaction yourself: connect Adena on Onyx (`onyx-1`), get test GNOT 
 > Lock GNOT. Mint IMD. Keep your upside, spend your dollars.
 > No admin keys. No upgrades. No pause switch.
 
-- **Web app (Onyx testnet):** https://imara-omega.vercel.app (Live and Demo instances, desktop and mobile)
+- **Web app:** https://useimara.xyz (Onyx Live and Demo instances, desktop and mobile; the earlier imara-omega.vercel.app address still works)
 - **Live realm:** `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2`
 - **Demo realm:** `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3`
 - Built for the Gnome Tavern hackathon. **Unaudited.** **Live on gno.land mainnet (`gnoland-1`)** since 2026-12-16: [`imara/v2`](https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2), its [oracle](https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1) and `mathx`, deployed from the 100 GNOT grant ([deploy record](evidence/mainnet-deploy/README.md)). The web app shows a Mainnet option because all three packages read `live`. Use only small amounts you can afford to lose.
@@ -102,7 +102,7 @@ Every parameter is a constant in [`params.gno`](gno/r/imara/v2/params.gno). Gno 
 
 ## Usage
 
-[Usage in the app](https://imara-omega.vercel.app/usage?instance=live) shows lifetime trove opens, gross IMD minted, cumulative SP deposits, actual redemptions and distinct participating addresses. Live and Demo totals stay separate. It reads successful indexed transaction events, shows coverage blocks and indexer lag, and keeps labelled verified totals during a refresh failure. Mainnet uses its own indexer only after the existing mainnet availability gate passes. These are activity metrics, not a count of unique people or a liquidity promise.
+[Usage in the app](https://useimara.xyz/usage?instance=live) shows lifetime trove opens, gross IMD minted, cumulative SP deposits, actual redemptions and distinct participating addresses. Live and Demo totals stay separate. It reads successful indexed transaction events, shows coverage blocks and indexer lag, and keeps labelled verified totals during a refresh failure. Mainnet uses its own indexer only after the existing mainnet availability gate passes. These are activity metrics, not a count of unique people or a liquidity promise.
 
 ## Evidence
 
