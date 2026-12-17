@@ -362,6 +362,13 @@ export function Borrow(props: PageProps) {
             Collateral stays in the realm. Adena shows gas and storage costs
             before you sign. Leave GNOT for transaction costs.
           </p>
+          {!open && config.network === "mainnet" && (
+            <p className="fine-print">
+              To close later you'll need about 0.5% more IMD than you receive,
+              and mainnet has no IMD market yet. Withdrawing collateral needs a
+              live price, which is scheduled to stop on 22 December.
+            </p>
+          )}
         </Panel>
         <div className="stack">
           <Panel

@@ -75,6 +75,9 @@ export function Earn({
             <em>Shared by everyone.</em>
           </h1>
           <p>Two ways to participate. Every balance comes from the chain.</p>
+          <p className="fine-print">
+            No lockup. You can withdraw any time, even while the price is frozen.
+          </p>
         </div>
       </div>
       <AccountStatus state={state} address={address} />
