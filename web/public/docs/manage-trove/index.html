@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>Manage or close a trove · Imara Docs</title>
+<meta name="description" content="Add or withdraw collateral, borrow more, repay, and close your trove, including how much IMD closing needs and how to claim surplus GNOT.">
+<meta property="og:title" content="Manage or close a trove · Imara Docs">
+<meta property="og:description" content="Add or withdraw collateral, borrow more, repay, and close your trove, including how much IMD closing needs and how to claim surplus GNOT.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/manage-trove/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/" aria-current="page">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Use Imara</p>
+      <h1>Manage or close a trove</h1>
+      <p class="lede">Add or withdraw collateral, borrow more, repay, and close your trove, including how much IMD closing needs and how to claim surplus GNOT.</p>
+<p>Once your trove is open, the Borrow page turns into <strong>Adjust your trove</strong>. Pick an action from <em>What would you like to do?</em>, enter an amount, and check the preview before you sign.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Action</th><th>Function</th><th>Needs a fresh price</th><th>Rules checked</th></tr></thead>
+<tbody>
+<tr><td>Add collateral</td><td><code>AddColl()</code>, sends GNOT</td><td>No</td><td>None. Adding collateral always makes a trove safer.</td></tr>
+<tr><td>Withdraw collateral</td><td><code>WithdrawColl(amount)</code></td><td>Yes</td><td>ICR stays at or above 150%</td></tr>
+<tr><td>Borrow more IMD</td><td><code>Borrow(amount)</code></td><td>Yes</td><td>ICR stays at or above 150%. A new 0.5% fee is added.</td></tr>
+<tr><td>Repay IMD</td><td><code>Repay(amount)</code></td><td>No</td><td>Net debt stays at or above 2 IMD</td></tr>
+<tr><td>Close trove</td><td><code>CloseTrove()</code></td><td>No</td><td>You hold enough IMD</td></tr>
+</tbody></table></div>
+
+<h2 id="repay">Repay<a class="anchor" href="#repay" aria-label="Link to this section">#</a></h2>
+<p>Repaying burns IMD from your wallet and lowers your debt by the same amount. A partial repayment must leave at least 2 IMD of net debt, otherwise it fails with <code>ERR_BELOW_MIN_DEBT</code>. To go below that, close the trove instead.</p>
+
+<h2 id="close">Close<a class="anchor" href="#close" aria-label="Link to this section">#</a></h2>
+<p>Closing burns your whole net debt from your wallet, burns the 0.5 IMD reserve, and sends all your GNOT back to you in the same transaction.</p>
+<pre><code>IMD needed to close = debt − 0.5 IMD reserve</code></pre>
+<p>The app shows <em>IMD needed to close</em>, <em>Your IMD balance</em> and any <em>Shortfall to close</em>. If you are short, the call fails with <code>ERR_INSUFFICIENT_IMD</code>.</p>
+
+<h3 id="closing-needs-a-little-more-imd-than-you-minted">Closing needs a little more IMD than you minted<a class="anchor" href="#closing-needs-a-little-more-imd-than-you-minted" aria-label="Link to this section">#</a></h3>
+<p>You received the amount you minted, but your net debt also includes the borrowing fee. If you mint 3 IMD, you owe 3.015 IMD to close. You need that extra 0.015 IMD from somewhere else: another IMD holder can transfer it to you, or you can buy it in a pool where one exists. On mainnet there is no IMD pool yet, so plan for this before you open.</p>
+<div class="callout tip"><span class="label">Tip</span><p>Closing does not need a fresh price. Even if the oracle stops, you can always repay and close.</p></div>
+
+<h2 id="surplus-after-a-full-redemption">Surplus after a full redemption<a class="anchor" href="#surplus-after-a-full-redemption" aria-label="Link to this section">#</a></h2>
+<p>If redeemers pay off your whole net debt, your trove is closed for you and the reserve is burned. Any GNOT left over after the redeemed amount stays yours as <strong>surplus</strong>. You claim it with <code>ClaimSurplus()</code>. The app shows a claim button when you have surplus, and the trove page on gnoweb shows <em>Surplus (ugnot)</em>.</p>
+
+<h2 id="pending-rewards-are-applied-automatically">Pending rewards are applied automatically<a class="anchor" href="#pending-rewards-are-applied-automatically" aria-label="Link to this section">#</a></h2>
+<p>When debt and collateral are redistributed after a liquidation, your share is tracked and added the next time your trove is touched. Everything that reads your trove, including the app and <code>GetTrove</code>, already includes it.</p>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/borrow/"><small>Previous</small>Open a trove</a>
+          <a class="next" href="/docs/redeem/"><small>Next</small>Redeem IMD</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/manage-trove.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#repay">Repay</a></li><li class="l2"><a href="#close">Close</a></li><li class="l3"><a href="#closing-needs-a-little-more-imd-than-you-minted">Closing needs a little more IMD than you minted</a></li><li class="l2"><a href="#surplus-after-a-full-redemption">Surplus after a full redemption</a></li><li class="l2"><a href="#pending-rewards-are-applied-automatically">Pending rewards are applied automatically</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

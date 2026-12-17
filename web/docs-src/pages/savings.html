@@ -1,0 +1,24 @@
+<!-- {"description": "Deposit IMD into the sIMD vault and earn a share of every borrowing fee. Share maths, the realised rate, rounding, and how to withdraw."} -->
+<p>Savings is a simple vault. You deposit IMD and receive <strong>sIMD shares</strong>. Every time anyone opens a trove or borrows more, the 0.5% borrowing fee is minted straight into the vault. The vault's IMD grows while the number of shares stays the same, so each share is worth more IMD.</p>
+
+<h2>Share maths</h2>
+<pre><code>shares received = IMD deposited × (total shares + 10^6) ÷ (vault IMD + 10^6)
+IMD returned    = shares redeemed × (vault IMD + 10^6) ÷ (total shares + 10^6)</code></pre>
+<p>The extra 10<sup>6</sup> on both sides is a <em>virtual offset</em>. It makes the very first deposits behave like later ones and stops anyone from manipulating the share price with a tiny first deposit. Both conversions round down in the vault's favour, so a deposit too small to earn one share unit is refused with <code>ERR_AMOUNT_ZERO</code>.</p>
+
+<h2>Actions</h2>
+<table>
+<thead><tr><th>Action</th><th>Function</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Deposit</td><td><code>DepositSavings(amount)</code></td><td>Amount in micro-IMD. Returns the shares minted.</td></tr>
+<tr><td>Withdraw</td><td><code>WithdrawSavings(shares)</code></td><td>Takes <strong>shares</strong>, not IMD. Returns the IMD paid out. Asking for more shares than you own fails with <code>ERR_INSUFFICIENT_IMD</code>.</td></tr>
+</tbody></table>
+<p>There is no lockup and no price is needed. sIMD shares are a balance kept inside the realm. They are not a separate token and can't be transferred.</p>
+
+<h2>The realised rate</h2>
+<p>The app and the <code>:savings</code> page show a <em>realised annualised rate</em>. It looks backwards only:</p>
+<pre><code>rate = (share price − 1) × 8,249,000 ÷ blocks since launch</code></pre>
+<p>It assumes about 22,600 blocks a day, which makes 8,249,000 blocks a year. Until the vault has 22,600 blocks of history, it shows <em>not enough history</em>. The rate is labelled <strong>realised, not a promise</strong>: it depends on how much people borrow, and block times vary.</p>
+
+<h2>Where the yield comes from</h2>
+<p>Savers earn only borrowing fees. The vault never lends its IMD or takes other risk. Its IMD is still IMD, so its value depends on the protocol staying solvent. See <a href="/docs/risks/">Risks and limits</a>. IMD sent directly to the vault's address also raises the share price, which is shown as a donation in the rate note.</p>

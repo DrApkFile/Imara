@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>Open a trove · Imara Docs</title>
+<meta name="description" content="Lock GNOT in a trove and mint IMD: what you pay, what you owe, the minimums, and how to read your collateral ratio and liquidation price.">
+<meta property="og:title" content="Open a trove · Imara Docs">
+<meta property="og:description" content="Lock GNOT in a trove and mint IMD: what you pay, what you owe, the minimums, and how to read your collateral ratio and liquidation price.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/borrow/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/" aria-current="page">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Use Imara</p>
+      <h1>Open a trove</h1>
+      <p class="lede">Lock GNOT in a trove and mint IMD: what you pay, what you owe, the minimums, and how to read your collateral ratio and liquidation price.</p>
+<p>A <strong>trove</strong> is your personal loan position. It holds the GNOT you lock and records the IMD you owe. Each address can have one trove per Imara instance. There is no interest: you pay a one-time 0.5% fee when you borrow and nothing over time.</p>
+
+<h2 id="what-you-owe-when-you-open">What you owe when you open<a class="anchor" href="#what-you-owe-when-you-open" aria-label="Link to this section">#</a></h2>
+<p>When you open a trove and mint an amount <em>A</em> of IMD, your recorded debt is:</p>
+<pre><code>debt = A + borrowing fee + liquidation reserve
+     = A + ceil(0.5% × A) + 0.5 IMD</code></pre>
+<ul>
+<li>You receive <strong>A</strong> IMD in your wallet.</li>
+<li>The <strong>borrowing fee</strong> is minted to the Savings vault, where it raises the value of every sIMD share. It is rounded up to the next micro-IMD.</li>
+<li>The <strong>liquidation reserve</strong> of 0.5 IMD is minted to a reserve address the realm controls. It pays whoever liquidates the trove if that ever happens. If you close the trove yourself, the reserve is burned and you don't need to repay it.</li>
+</ul>
+<p><strong>Net debt</strong> is your debt minus the 0.5 IMD reserve. It is the part you actually repay.</p>
+
+<h2 id="the-two-rules-every-trove-must-meet">The two rules every trove must meet<a class="anchor" href="#the-two-rules-every-trove-must-meet" aria-label="Link to this section">#</a></h2>
+<p>Opening, borrowing more or withdrawing collateral only succeeds if the trove afterwards meets both rules at the current oracle price:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Rule</th><th>Value</th><th>Error if broken</th></tr></thead>
+<tbody>
+<tr><td>Minimum net debt</td><td>2 IMD</td><td><code>ERR_BELOW_MIN_DEBT</code></td></tr>
+<tr><td>Minimum collateral ratio (MCR)</td><td>150%</td><td><code>ERR_BELOW_MCR</code></td></tr>
+</tbody></table></div>
+<p>Because the fee counts toward net debt, the smallest amount you can mint is <strong>1.990049 IMD</strong>: that plus its 0.009951 IMD fee is exactly 2 IMD of net debt.</p>
+<p>The collateral ratio, or ICR, compares the dollar value of your GNOT with your <em>whole</em> debt, reserve included:</p>
+<pre><code>ICR = (GNOT locked × GNOT price) ÷ debt</code></pre>
+
+<h2 id="how-much-gnot-you-need">How much GNOT you need<a class="anchor" href="#how-much-gnot-you-need" aria-label="Link to this section">#</a></h2>
+<p>At the minimum, your GNOT must be worth 1.5 times your debt:</p>
+<pre><code>minimum GNOT = debt × 1.5 ÷ GNOT price</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>You mint</th><th>Debt</th><th>GNOT at $1.00 (Demo)</th><th>GNOT at $0.04</th></tr></thead>
+<tbody>
+<tr><td>2 IMD</td><td>2.51 IMD</td><td>3.77 GNOT</td><td>about 94.1 GNOT</td></tr>
+<tr><td>10 IMD</td><td>10.55 IMD</td><td>15.83 GNOT</td><td>about 395.6 GNOT</td></tr>
+<tr><td>100 IMD</td><td>101 IMD</td><td>151.5 GNOT</td><td>about 3,787.5 GNOT</td></tr>
+</tbody></table></div>
+<div class="callout warn"><span class="label">Don't open at the minimum</span><p>A trove at exactly 150% can be liquidated by the smallest price drop. Most borrowers keep 200% or more. The Borrow page colours your ratio and shows the liquidation price before you sign.</p></div>
+
+<h2 id="your-liquidation-price">Your liquidation price<a class="anchor" href="#your-liquidation-price" aria-label="Link to this section">#</a></h2>
+<p>The liquidation price is the GNOT price at which your ICR falls to 150%:</p>
+<pre><code>liquidation price = debt × 1.5 ÷ GNOT locked</code></pre>
+<p>Example: 150 GNOT locked against 2 IMD minted has 2.51 IMD of debt, so it can be liquidated if GNOT falls to $0.0251. At $0.0403 that trove sits at about 241%.</p>
+
+<h2 id="open-a-trove-in-the-app">Open a trove in the app<a class="anchor" href="#open-a-trove-in-the-app" aria-label="Link to this section">#</a></h2>
+<ol class="steps">
+<li><strong>Pick a mode and connect.</strong> Choose Demo, Testnet or Mainnet at the top and connect Adena. See <a href="/docs/wallet/">Set up Adena</a>.</li>
+<li><strong>Enter your collateral and the IMD you want.</strong> The form fills a suggested amount, and you can type over it. The preview shows the fee, the refundable reserve, your total debt, your ratio and your liquidation price.</li>
+<li><strong>Check the price is live.</strong> Opening needs a fresh oracle price. If the feed is stale, the app explains that and the button stays off.</li>
+<li><strong>Sign.</strong> Adena shows one <code>OpenTrove</code> call that sends your GNOT. Approve it and wait for the receipt.</li>
+</ol>
+
+<h2 id="things-to-know">Things to know<a class="anchor" href="#things-to-know" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>One trove per address.</strong> A second <code>OpenTrove</code> from the same address fails with <code>ERR_TROVE_EXISTS</code>. Use <em>Borrow more IMD</em> or <em>Add collateral</em> instead.</li>
+<li><strong>No system-wide check on borrowing.</strong> Imara only checks your own trove when you open or borrow, as Liquity v1 does in normal mode. There is no recovery mode.</li>
+<li><strong>Redemptions can touch your trove.</strong> If yours is among the lowest-ratio healthy troves, IMD holders can redeem against it. You lose no value, but your debt and collateral shrink. See <a href="/docs/redeem/">Redeem IMD</a>.</li>
+<li><strong>You may receive redistributed debt.</strong> If a liquidation is larger than the Stability Pool, the remainder is shared among all troves. See <a href="/docs/liquidations/">Liquidation and redistribution</a>.</li>
+</ul>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/wallet/"><small>Previous</small>Set up Adena</a>
+          <a class="next" href="/docs/manage-trove/"><small>Next</small>Manage or close a trove</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/borrow.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#what-you-owe-when-you-open">What you owe when you open</a></li><li class="l2"><a href="#the-two-rules-every-trove-must-meet">The two rules every trove must meet</a></li><li class="l2"><a href="#how-much-gnot-you-need">How much GNOT you need</a></li><li class="l2"><a href="#your-liquidation-price">Your liquidation price</a></li><li class="l2"><a href="#open-a-trove-in-the-app">Open a trove in the app</a></li><li class="l2"><a href="#things-to-know">Things to know</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

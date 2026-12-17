@@ -1,0 +1,53 @@
+<!-- {"description": "A complete IMD merchant realm on Onyx: how the tip jar creates requests, takes payments and shows receipts, and how to pay one step by step."} -->
+<p>The tip jar is a full example merchant built on the <a href="/docs/payments/">payments kit</a>. It is live on Onyx testnet at <code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1</code>. Copy its pattern for your own shop, donation page or paywall.</p>
+
+<h2>What it does</h2>
+<ul>
+<li>The owner, the address that deployed it, creates payment requests. Each one names its own payee, so payments can go to a treasury rather than the owner.</li>
+<li>Requests must expire within 22,600 blocks, about a day.</li>
+<li>Anyone can pay an open request once. Payments go straight to the payee; the tip jar never holds customer funds.</li>
+<li>Its gnoweb page lists requests 20 at a time, with ready-made links to approve the exact amount and to check out.</li>
+</ul>
+
+<h2>Functions</h2>
+<table>
+<thead><tr><th>Function</th><th>Who</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>CreateRequest(amount, memo, expiresAt, payee) uint64</code></td><td>Owner</td><td>Stores a new request and returns its ID.</td></tr>
+<tr><td><code>Cancel(id)</code></td><td>Owner</td><td>Cancels an unpaid request.</td></tr>
+<tr><td><code>Checkout(id)</code></td><td>Anyone</td><td>Pays a request through the kit and stores the receipt.</td></tr>
+<tr><td><code>Status(id) string</code></td><td>Read</td><td><code>open</code>, <code>paid</code>, <code>cancelled</code>, <code>expired</code> or <code>missing</code>.</td></tr>
+<tr><td><code>GetRequest(id)</code>, <code>GetReceipt(id)</code></td><td>Read</td><td>Copies of the request and, if paid, the receipt.</td></tr>
+<tr><td><code>Merchant()</code>, <code>Owner()</code>, <code>NextID()</code>, <code>TotalReceived()</code></td><td>Read</td><td>The realm's address to approve, its owner, the next ID, and all IMD received.</td></tr>
+</tbody></table>
+
+<h2>Pay a request</h2>
+<ol class="steps">
+<li><strong>Open the request page</strong> at <code>…/imara/tipjar/v1:request/&lt;id&gt;</code> on Onyx gnoweb and check the amount, payee and expiry.</li>
+<li><strong>Approve exactly the amount</strong> using the page's first link. It calls <code>Approve</code> on the IMD realm with the tip jar's address as spender.</li>
+<li><strong>Check out</strong> using the page's second link, which calls <code>Checkout(id)</code>.</li>
+<li><strong>Confirm</strong> that <code>Status(id)</code> now reads <code>paid</code> and your receipt appears.</li>
+</ol>
+
+<h2>From the command line</h2>
+<pre><code>export REMOTE=https://rpc.onyx.testnets.gno.land:443
+export IMD=gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2
+export JAR=gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1
+
+# 1. Find the address to approve
+gnokey query vm/qeval -remote $REMOTE -data "$JAR.Merchant()"
+
+# 2. Approve 0.1 IMD to it
+gnokey maketx call -pkgpath $IMD -func Approve -args &lt;merchant address&gt; -args 100000 \
+  -gas-wanted 20000000 -gas-fee 20000ugnot -chainid onyx-1 -remote $REMOTE -broadcast yourkey
+
+# 3. Pay request 1
+gnokey maketx call -pkgpath $JAR -func Checkout -args 1 \
+  -gas-wanted 40000000 -gas-fee 40000ugnot -chainid onyx-1 -remote $REMOTE -broadcast yourkey</code></pre>
+
+<h2>How it stays safe</h2>
+<ul>
+<li>Checkout takes only an ID, so the payer can't change the amount, payee or expiry.</li>
+<li>Paid and cancelled flags live in a private tree that nothing outside the realm can write.</li>
+<li>Every check runs before the transfer. Only bookkeeping follows it.</li>
+</ul>

@@ -1,0 +1,30 @@
+<!-- {"description": "Add or withdraw collateral, borrow more, repay, and close your trove, including how much IMD closing needs and how to claim surplus GNOT."} -->
+<p>Once your trove is open, the Borrow page turns into <strong>Adjust your trove</strong>. Pick an action from <em>What would you like to do?</em>, enter an amount, and check the preview before you sign.</p>
+
+<table>
+<thead><tr><th>Action</th><th>Function</th><th>Needs a fresh price</th><th>Rules checked</th></tr></thead>
+<tbody>
+<tr><td>Add collateral</td><td><code>AddColl()</code>, sends GNOT</td><td>No</td><td>None. Adding collateral always makes a trove safer.</td></tr>
+<tr><td>Withdraw collateral</td><td><code>WithdrawColl(amount)</code></td><td>Yes</td><td>ICR stays at or above 150%</td></tr>
+<tr><td>Borrow more IMD</td><td><code>Borrow(amount)</code></td><td>Yes</td><td>ICR stays at or above 150%. A new 0.5% fee is added.</td></tr>
+<tr><td>Repay IMD</td><td><code>Repay(amount)</code></td><td>No</td><td>Net debt stays at or above 2 IMD</td></tr>
+<tr><td>Close trove</td><td><code>CloseTrove()</code></td><td>No</td><td>You hold enough IMD</td></tr>
+</tbody></table>
+
+<h2>Repay</h2>
+<p>Repaying burns IMD from your wallet and lowers your debt by the same amount. A partial repayment must leave at least 2 IMD of net debt, otherwise it fails with <code>ERR_BELOW_MIN_DEBT</code>. To go below that, close the trove instead.</p>
+
+<h2>Close</h2>
+<p>Closing burns your whole net debt from your wallet, burns the 0.5 IMD reserve, and sends all your GNOT back to you in the same transaction.</p>
+<pre><code>IMD needed to close = debt − 0.5 IMD reserve</code></pre>
+<p>The app shows <em>IMD needed to close</em>, <em>Your IMD balance</em> and any <em>Shortfall to close</em>. If you are short, the call fails with <code>ERR_INSUFFICIENT_IMD</code>.</p>
+
+<h3>Closing needs a little more IMD than you minted</h3>
+<p>You received the amount you minted, but your net debt also includes the borrowing fee. If you mint 3 IMD, you owe 3.015 IMD to close. You need that extra 0.015 IMD from somewhere else: another IMD holder can transfer it to you, or you can buy it in a pool where one exists. On mainnet there is no IMD pool yet, so plan for this before you open.</p>
+<div class="callout tip"><span class="label">Tip</span><p>Closing does not need a fresh price. Even if the oracle stops, you can always repay and close.</p></div>
+
+<h2>Surplus after a full redemption</h2>
+<p>If redeemers pay off your whole net debt, your trove is closed for you and the reserve is burned. Any GNOT left over after the redeemed amount stays yours as <strong>surplus</strong>. You claim it with <code>ClaimSurplus()</code>. The app shows a claim button when you have surplus, and the trove page on gnoweb shows <em>Surplus (ugnot)</em>.</p>
+
+<h2>Pending rewards are applied automatically</h2>
+<p>When debt and collateral are redistributed after a liquidation, your share is tracked and added the next time your trove is touched. Everything that reads your trove, including the app and <code>GetTrove</code>, already includes it.</p>

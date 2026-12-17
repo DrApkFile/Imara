@@ -1,0 +1,62 @@
+<!-- {"description": "Every event the Imara realms emit, with its keys, so indexers, bots and dashboards can follow the protocol without polling state."} -->
+<p>Gno events are a type name plus string key-value pairs, recorded in each transaction's result. All numbers are decimal strings in base units: ugnot, micro-IMD, or 8-decimal prices.</p>
+
+<h2>Troves</h2>
+<table>
+<thead><tr><th>Event</th><th>Keys</th><th>Emitted by</th></tr></thead>
+<tbody>
+<tr><td><code>trove_open</code></td><td>owner, collateral, debt</td><td><code>OpenTrove</code></td></tr>
+<tr><td><code>trove_add_coll</code></td><td>owner, collateral, debt</td><td><code>AddColl</code></td></tr>
+<tr><td><code>trove_withdraw_coll</code></td><td>owner, collateral, debt</td><td><code>WithdrawColl</code></td></tr>
+<tr><td><code>trove_borrow</code></td><td>owner, collateral, debt</td><td><code>Borrow</code></td></tr>
+<tr><td><code>trove_repay</code></td><td>owner, collateral, debt</td><td><code>Repay</code></td></tr>
+<tr><td><code>trove_close</code></td><td>owner, collateral, debt (values before closing)</td><td><code>CloseTrove</code></td></tr>
+</tbody></table>
+<p>For trove events, <code>collateral</code> and <code>debt</code> are the trove's values after the action, except <code>trove_close</code>.</p>
+
+<h2>Redemption</h2>
+<table>
+<thead><tr><th>Event</th><th>Keys</th></tr></thead>
+<tbody>
+<tr><td><code>trove_redeem</code></td><td>owner, redeemer, amount, gross_ugnot, full</td></tr>
+<tr><td><code>redeem</code></td><td>redeemer, requested, redeemed, gross_ugnot, fee_ugnot, troves</td></tr>
+<tr><td><code>surplus_claim</code></td><td>owner, amount_ugnot</td></tr>
+</tbody></table>
+<p>One <code>trove_redeem</code> is emitted per trove touched, then one <code>redeem</code> summary.</p>
+
+<h2>Liquidation</h2>
+<table>
+<thead><tr><th>Event</th><th>Keys</th></tr></thead>
+<tbody>
+<tr><td><code>trove_liquidate</code></td><td>owner, liquidator, debt_offset, sp_collateral, debt_redistributed, bonus_ugnot, reserve_paid</td></tr>
+<tr><td><code>trove_redistribute</code></td><td>collateral, debt, total_stakes</td></tr>
+</tbody></table>
+
+<h2>Stability Pool and Savings</h2>
+<table>
+<thead><tr><th>Event</th><th>Keys</th></tr></thead>
+<tbody>
+<tr><td><code>sp_deposit</code>, <code>sp_withdraw</code>, <code>sp_claim</code></td><td>owner, amount, gain_ugnot, total, epoch, scale, P</td></tr>
+<tr><td><code>savings_deposit</code>, <code>savings_withdraw</code></td><td>owner, assets, shares, total_assets, total_shares</td></tr>
+<tr><td><code>savings_fee</code></td><td>amount, total_fees</td></tr>
+</tbody></table>
+
+<h2>Setup and price</h2>
+<table>
+<thead><tr><th>Event</th><th>Keys</th><th>Realm</th></tr></thead>
+<tbody>
+<tr><td><code>imara_init</code></td><td>instance, registry_key</td><td>Protocol, once at deployment</td></tr>
+<tr><td><code>demo_price</code></td><td>price, height</td><td>Demo only</td></tr>
+<tr><td><code>oracle_submit</code></td><td>attester, symbol, price, height</td><td>Mainnet oracle</td></tr>
+</tbody></table>
+
+<h2>Payments</h2>
+<table>
+<thead><tr><th>Event</th><th>Keys</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td><code>imd_payment</code></td><td>token, merchant, payer, payee, amount, memo, height, expires_at</td><td>Payments kit, emitted from the merchant realm</td></tr>
+<tr><td><code>tipjar_request</code></td><td>id, payee, amount, memo, expires_at</td><td>Tip jar</td></tr>
+<tr><td><code>tipjar_checkout</code></td><td>id, payer, payee, amount, height</td><td>Tip jar</td></tr>
+<tr><td><code>tipjar_cancel</code></td><td>id</td><td>Tip jar</td></tr>
+</tbody></table>
+<p>Token transfers and approvals go through gno.land's shared <code>grc20</code> package. Any events it emits come from that package, not from Imara's code.</p>

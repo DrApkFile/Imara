@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>Read and call from the CLI · Imara Docs</title>
+<meta name="description" content="Read Imara state and send transactions from the command line with gnokey, with copy-ready examples for both networks.">
+<meta property="og:title" content="Read and call from the CLI · Imara Docs">
+<meta property="og:description" content="Read Imara state and send transactions from the command line with gnokey, with copy-ready examples for both networks.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/reading-data/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/" aria-current="page">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Developers</p>
+      <h1>Read and call from the CLI</h1>
+      <p class="lede">Read Imara state and send transactions from the command line with gnokey, with copy-ready examples for both networks.</p>
+<p>Everything the app does, you can do with <code>gnokey</code>, the gno.land command-line client. Reads are free and need no key. Writes are signed by a key in your local keybase.</p>
+
+<h2 id="set-up">Set up<a class="anchor" href="#set-up" aria-label="Link to this section">#</a></h2>
+<pre><code># Mainnet
+export REMOTE=https://rpc.gno.land:443
+export CHAIN=gnoland-1
+# or Onyx testnet
+export REMOTE=https://rpc.onyx.testnets.gno.land:443
+export CHAIN=onyx-1
+
+export IMARA=gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2</code></pre>
+<p>Use <code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3</code> for the Demo instance on Onyx.</p>
+
+<h2 id="read">Read<a class="anchor" href="#read" aria-label="Link to this section">#</a></h2>
+<p><code>vm/qeval</code> evaluates a read function. Pass addresses as <code>address("g1…")</code>.</p>
+<pre><code># Current price, whether it is usable, and its source
+gnokey query vm/qeval -remote $REMOTE -data "$IMARA.OraclePrice()"
+
+# One trove: collateral (ugnot) and debt (micro-IMD)
+gnokey query vm/qeval -remote $REMOTE -data "$IMARA.GetTrove(address(\"g1youraddress\"))"
+
+# System totals and IMD balance
+gnokey query vm/qeval -remote $REMOTE -data "$IMARA.Totals()"
+gnokey query vm/qeval -remote $REMOTE -data "$IMARA.BalanceOf(address(\"g1youraddress\"))"</code></pre>
+<p><code>vm/qrender</code> returns the same Markdown page gnoweb shows:</p>
+<pre><code>gnokey query vm/qrender -remote $REMOTE -data "$IMARA:params"
+gnokey query vm/qrender -remote $REMOTE -data "$IMARA:trove/g1youraddress"</code></pre>
+
+<h2 id="write">Write<a class="anchor" href="#write" aria-label="Link to this section">#</a></h2>
+<p>Every write is a <code>maketx call</code>. Arguments are integers in base units. Set the fee to cover the gas you allow: on gno.land, 1 ugnot pays for 1,000 gas. <code>-max-deposit</code> caps the storage deposit the call may lock.</p>
+<pre><code># Open a trove: lock 150 GNOT, mint 2 IMD
+gnokey maketx call -pkgpath $IMARA -func OpenTrove -args 2000000 \
+  -send 150000000ugnot -max-deposit 3000000ugnot \
+  -gas-wanted 50000000 -gas-fee 50000ugnot \
+  -chainid $CHAIN -remote $REMOTE -broadcast yourkey
+
+# Repay 1 IMD
+gnokey maketx call -pkgpath $IMARA -func Repay -args 1000000 \
+  -gas-wanted 50000000 -gas-fee 50000ugnot \
+  -chainid $CHAIN -remote $REMOTE -broadcast yourkey
+
+# Redeem 1 IMD with a 0.5% fee limit
+gnokey maketx call -pkgpath $IMARA -func Redeem -args 1000000 -args 50 \
+  -gas-wanted 80000000 -gas-fee 80000ugnot \
+  -chainid $CHAIN -remote $REMOTE -broadcast yourkey</code></pre>
+<div class="callout warn"><span class="label">Check before you broadcast</span><p>The gas figures above are generous examples, not measured values. Use <code>-simulate only</code> first to see what a call really uses, and check every path and amount. On Mainnet these commands move real GNOT.</p></div>
+
+<h2 id="watch-events">Watch events<a class="anchor" href="#watch-events" aria-label="Link to this section">#</a></h2>
+<p>Each transaction result lists the events it emitted, with their keys. See <a href="/docs/events/">Events</a> for the full list. GnoScan shows them on each transaction page.</p>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/api/"><small>Previous</small>Protocol API reference</a>
+          <a class="next" href="/docs/events/"><small>Next</small>Events</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/reading-data.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#set-up">Set up</a></li><li class="l2"><a href="#read">Read</a></li><li class="l2"><a href="#write">Write</a></li><li class="l2"><a href="#watch-events">Watch events</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

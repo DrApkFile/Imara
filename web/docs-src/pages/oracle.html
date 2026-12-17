@@ -1,0 +1,53 @@
+<!-- {"description": "Where Imara's GNOT/USD price comes from on each network, the quorum and freshness rules, how the attester bots pick a price, and who runs them."} -->
+<p>Imara reads exactly one number from outside: the GNOT/USD price, with 8 decimals. It never trusts a price that is too old, too far out of range, or backed by too few attesters. When that happens it reports the price as unavailable, and the actions that need a price stop. See <a href="/docs/frozen/">When the price is stale</a>.</p>
+
+<h2>Sources by network</h2>
+<table>
+<thead><tr><th>Mode</th><th>Oracle</th><th>Fresh samples needed</th><th>Freshness</th></tr></thead>
+<tbody>
+<tr><td>Mainnet</td><td>Imara oracle v1, <code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1</code></td><td>2 of 3</td><td>900 blocks</td></tr>
+<tr><td>Testnet</td><td>Clarion v3, <code>gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3</code></td><td>3</td><td>900 blocks, enforced by Clarion</td></tr>
+<tr><td>Demo</td><td>DemoFeed inside the realm, set by the deployer</td><td>None</td><td>900 blocks</td></tr>
+</tbody></table>
+<p>On every network Imara also rejects any price below $0.0001 or above $10,000.</p>
+
+<h2>Mainnet: Imara oracle v1</h2>
+<p>The mainnet oracle is a small realm with three attester addresses fixed in its code. It has no admin, no setter and no way to add or remove attesters.</p>
+<table>
+<thead><tr><th>Attester</th><th>Address</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>g1nvjgkpzak2kuc732zehp9zs9jczc288q9lprur</code></td></tr>
+<tr><td>2</td><td><code>g1wtew5qxgqzt99qspldctzlk4y8mkmzv9dla677</code></td></tr>
+<tr><td>3</td><td><code>g16zdeexk6qhtc5vp9vuwh5sjyx6nlw8l7ckgal5</code></td></tr>
+</tbody></table>
+<h3>Submitting</h3>
+<p><code>Submit("GNOT/USD", price)</code> accepts a price only from one of the three attesters, only as a direct call from their own key with no GNOT attached, and only within the $0.0001 to $10,000 range. Each attester has one slot, and a new submission overwrites the old one with the current block height.</p>
+<h3>Reading</h3>
+<p><code>GetPrice("GNOT/USD")</code> counts the samples no more than 900 blocks old, then:</p>
+<ul>
+<li>with fewer than 2 fresh samples, it returns <em>unavailable</em>;</li>
+<li>with 2, it returns their midpoint, rounded down;</li>
+<li>with 3, it returns the median.</li>
+</ul>
+<p>So one attester that is wrong or offline can't move the price on its own. <code>GetAttestation(address)</code> returns one attester's last price and height.</p>
+
+<h2>Testnet: Clarion v3</h2>
+<p>On Onyx, Imara reads <strong>Clarion v3</strong>, an oracle built by another Gnome Tavern team. Clarion had no GNOT/USD feed on Onyx, so the Imara team runs Clarion's three attesters for it. Imara requires all three to be fresh.</p>
+
+<h2>How the attester bots choose a price</h2>
+<p>The same open-source bot, in <code>scripts/attester</code>, feeds both networks. Each run:</p>
+<ol class="steps">
+<li><strong>Fetches three sources:</strong> CoinGecko, CoinMarketCap and Kraken, each checked to be the right asset.</li>
+<li><strong>Drops outliers:</strong> any quote more than 3% from the median of all quotes.</li>
+<li><strong>Requires agreement:</strong> at least 2 distinct fresh sources must remain.</li>
+<li><strong>Rounds down</strong> the median to 8 decimals and posts it.</li>
+</ol>
+<p>On mainnet a bot only posts when its sample is due: when it is 450 blocks old, or when the market has moved 0.5% from it. Each mainnet post is capped at 3,000,000 gas, a 3,750 ugnot fee and a 10,000 ugnot storage deposit. Runs are triggered by two independent schedulers, Cloudflare at :07, :27 and :47 past each hour and GitHub Actions at :17, :37 and :57.</p>
+
+<h2>Trust assumptions, plainly</h2>
+<ul>
+<li>The Imara team runs all three attesters on both networks. This is not a decentralised oracle.</li>
+<li>Outlier filtering happens off-chain in the bot. On-chain, the oracle only checks the range and freshness and takes the median or midpoint.</li>
+<li>If two of the three mainnet attester keys were compromised, they could post a false price. That could make healthy troves liquidatable or let redeemers take too much GNOT.</li>
+<li>Posting is scheduled to stop on 22 December 2026, 00:00 UTC. After that the mainnet price goes stale within about 900 blocks unless someone keeps the attesters running.</li>
+</ul>

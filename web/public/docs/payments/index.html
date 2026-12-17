@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>Accept IMD payments · Imara Docs</title>
+<meta name="description" content="Accept IMD in your own Gno realm with the payments kit: requests, the approve-then-checkout flow, receipts, and the rules your realm must follow.">
+<meta property="og:title" content="Accept IMD payments · Imara Docs">
+<meta property="og:description" content="Accept IMD in your own Gno realm with the payments kit: requests, the approve-then-checkout flow, receipts, and the rules your realm must follow.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/payments/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/" aria-current="page">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Developers</p>
+      <h1>Accept IMD payments</h1>
+      <p class="lede">Accept IMD in your own Gno realm with the payments kit: requests, the approve-then-checkout flow, receipts, and the rules your realm must follow.</p>
+<p>IMD is a standard GRC20 token, so any realm can accept it. The <strong>payments kit</strong> is a small library that does the checks for you: it validates the request, confirms the token is real IMD, and moves the exact amount from the payer to the payee in one step. It holds no funds, charges no fee and never reads a price.</p>
+<div class="callout warn"><span class="label">Onyx only today</span><p>The kit and its example are deployed on Onyx testnet and pay in Testnet IMD. They are not deployed on mainnet yet. Like the rest of Imara, they are unaudited.</p></div>
+
+<h2 id="import">Import<a class="anchor" href="#import" aria-label="Link to this section">#</a></h2>
+<pre><code>import (
+    "gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1"
+    "gno.land/r/nt/grc20reg/v0"
+)</code></pre>
+
+<h2 id="the-model">The model<a class="anchor" href="#the-model" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>A <strong>request</strong> is an immutable value: an amount in micro-IMD, a memo of up to 160 bytes, an expiry block height and a fixed payee.</li>
+<li>Your realm is the <strong>merchant</strong>. It stores requests under its own IDs and records which are paid or cancelled. The kit is stateless and can't stop a request being paid twice on its own.</li>
+<li>The <strong>payer</strong> first approves your realm's address to spend the amount on the IMD token, then calls your realm's checkout with only the request ID.</li>
+</ul>
+
+<h2 id="create-a-request">Create a request<a class="anchor" href="#create-a-request" aria-label="Link to this section">#</a></h2>
+<pre><code>request, code := payments.NewRequest(100000, "Coffee", expiryHeight, shopPayee)
+if code != "" {
+    panic(code)
+}
+// Store request privately under a new ID.</code></pre>
+<p>The expiry is <strong>exclusive</strong>: at block <code>expiryHeight</code> the request is already expired.</p>
+
+<h2 id="check-out">Check out<a class="anchor" href="#check-out" aria-label="Link to this section">#</a></h2>
+<pre><code>func Checkout(cur realm, id uint64) {
+    entry := mustLoad(id)            // reject missing, paid or cancelled IDs
+    receipt, code := payments.Checkout(0, cur, entry.request,
+        grc20reg.MustGet(payments.IMDTokenKey))
+    if code != "" {
+        panic(code)
+    }
+    // Only now: mark id paid, store receipt, deliver the goods.
+}</code></pre>
+<p><code>payments.Checkout</code> is not a crossing function. You forward your own <code>cur</code>, and it checks that it really is your realm. It then:</p>
+<ol class="steps">
+<li>rejects any attached GNOT and any expired or invalid request, using the real chain height;</li>
+<li>checks that the token is the exact IMD token ID with 6 decimals;</li>
+<li>takes the payer from your realm's immediate caller, and refuses a payer who is also the payee;</li>
+<li>checks the payer's balance and their allowance to <em>your realm's address</em>;</li>
+<li>moves the amount straight to the payee and emits <code>imd_payment</code>;</li>
+<li>returns a <code>Receipt</code> with payer, payee, merchant, amount, memo and height.</li>
+</ol>
+<p>All checks happen before the transfer. On any failure it returns a code from <a href="/docs/errors/#payments-kit">Error codes</a> and moves nothing.</p>
+
+<h2 id="rules-for-your-realm">Rules for your realm<a class="anchor" href="#rules-for-your-realm" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Checkout takes only an ID.</strong> Never rebuild a request from values the payer sends, or they could change the amount or payee.</li>
+<li><strong>Own the one-time status.</strong> Mark a request paid after a successful checkout and refuse it next time.</li>
+<li><strong>Deliver only after success.</strong> Propagate the error code and grant access only when a receipt came back.</li>
+<li><strong>Don't treat a timeout as failure.</strong> Look up the transaction hash before you let anyone retry.</li>
+</ul>
+
+<h2 id="the-payer-s-side">The payer's side<a class="anchor" href="#the-payer-s-side" aria-label="Link to this section">#</a></h2>
+<ol class="steps">
+<li>Read the request and check the amount, payee, expiry and merchant.</li>
+<li>Call <code>Approve(merchantRealmAddress, amount)</code> on the IMD realm, with no GNOT attached. Approve the merchant realm, not the kit or the IMD realm.</li>
+<li>Call the merchant's <code>Checkout(id)</code>, with no GNOT attached.</li>
+<li>Revoke any allowance you no longer need by approving 0.</li>
+</ol>
+
+<h2 id="constants">Constants<a class="anchor" href="#constants" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Name</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>IMDRealm</code></td><td><code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2</code></td></tr>
+<tr><td><code>IMDTokenKey</code></td><td><code>IMDRealm + ".IMD"</code></td></tr>
+<tr><td><code>IMDTokenID</code></td><td><code>IMDTokenKey + ".0000000"</code></td></tr>
+<tr><td><code>MaxMemoBytes</code></td><td>160</td></tr>
+</tbody></table></div>
+<p>The kit accepts only that exact token ID, so Demo IMD or another token named IMD is refused. See the <a href="/docs/tip-jar/">tip jar walkthrough</a> for a complete merchant realm.</p>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/errors/"><small>Previous</small>Error codes</a>
+          <a class="next" href="/docs/tip-jar/"><small>Next</small>Tip jar walkthrough</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/payments.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#import">Import</a></li><li class="l2"><a href="#the-model">The model</a></li><li class="l2"><a href="#create-a-request">Create a request</a></li><li class="l2"><a href="#check-out">Check out</a></li><li class="l2"><a href="#rules-for-your-realm">Rules for your realm</a></li><li class="l2"><a href="#the-payer-s-side">The payer's side</a></li><li class="l2"><a href="#constants">Constants</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

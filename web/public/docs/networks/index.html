@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>Networks and modes · Imara Docs</title>
+<meta name="description" content="The three ways to use Imara, which chain each one runs on, where its price comes from, and the addresses you need to reach it.">
+<meta property="og:title" content="Networks and modes · Imara Docs">
+<meta property="og:description" content="The three ways to use Imara, which chain each one runs on, where its price comes from, and the addresses you need to reach it.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/networks/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/" aria-current="page">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Get started</p>
+      <h1>Networks and modes</h1>
+      <p class="lede">The three ways to use Imara, which chain each one runs on, where its price comes from, and the addresses you need to reach it.</p>
+<p>Imara runs the same protocol code in three places. They differ only in the chain, the price source and, on Testnet versus Mainnet, how many oracle attesters must agree. Pick the mode at the top of <a href="https://useimara.xyz">the app</a>, or with the <code>instance</code> and <code>network</code> URL parameters shown below.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th><span class="badge">Demo</span></th><th><span class="badge">Testnet</span></th><th><span class="badge clay">Mainnet</span></th></tr></thead>
+<tbody>
+<tr><td>Chain</td><td>Onyx testnet, <code>onyx-1</code></td><td>Onyx testnet, <code>onyx-1</code></td><td>gno.land, <code>gnoland-1</code></td></tr>
+<tr><td>Realm</td><td><code>…/imara/demo3</code></td><td><code>…/imara/v2</code></td><td><code>…/imara/v2</code></td></tr>
+<tr><td>Price source</td><td>DemoFeed: a fixed $1.00 set by the deployer</td><td>Clarion v3 oracle, GNOT/USD</td><td>Imara oracle v1, GNOT/USD</td></tr>
+<tr><td>Fresh attesters needed</td><td>None</td><td>3</td><td>2 of 3</td></tr>
+<tr><td>GNOT</td><td>Test GNOT, free from the faucet</td><td>Test GNOT, free from the faucet</td><td>Real GNOT</td></tr>
+<tr><td>App link</td><td><code>/borrow?instance=demo</code></td><td><code>/borrow?instance=live</code></td><td><code>/borrow?instance=live&amp;network=mainnet</code></td></tr>
+</tbody></table></div>
+<p>In this table <code>…</code> stands for <code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh</code>, the deployer's namespace. Full paths are on <a href="/docs/contracts/">Packages and addresses</a>.</p>
+
+<h2 id="demo">Demo<a class="anchor" href="#demo" aria-label="Link to this section">#</a></h2>
+<p>Demo exists so you can learn every action with small numbers. Its price is a fixed $1.00 per GNOT that only the deployer can set, with <code>SetDemoPrice</code>. A price older than 900 blocks counts as stale, so a scheduled job re-posts the same $1.00 with pre-signed calls until 22 December 2026, 00:00 UTC. The app shows a DEMO banner and every gnoweb page of the realm says that the price is deployer-set and not a market oracle.</p>
+<div class="callout"><span class="label">Note</span><p>Because the price never moves, nothing on Demo gets liquidated by the market. Use Testnet to see real price behaviour.</p></div>
+
+<h2 id="testnet">Testnet<a class="anchor" href="#testnet" aria-label="Link to this section">#</a></h2>
+<p>Testnet is the full protocol on Onyx with a real market price. The price comes from <a href="/docs/oracle/#testnet-clarion-v3">Clarion v3</a>, an oracle built by another team in the Gnome Tavern. Imara accepts a Clarion price only when at least 3 attesters have posted fresh samples. Onyx also has a small GnoSwap pool between IMD and wrapped GNOT, so you can see IMD trade.</p>
+
+<h2 id="mainnet">Mainnet<a class="anchor" href="#mainnet" aria-label="Link to this section">#</a></h2>
+<p>Mainnet went live on gno.land on 16 December 2026. The protocol code is the same as Testnet. The only differences are the price source, <a href="/docs/oracle/">Imara's own oracle</a>, and the quorum: 2 of its 3 fixed attesters must have a fresh sample. There is no GnoSwap pool for IMD on mainnet yet.</p>
+<div class="callout warn"><span class="label">Price feed end date</span><p>The attesters that post mainnet prices are scheduled to stop on 22 December 2026, 00:00 UTC. After that, unless someone keeps posting, the mainnet price goes stale about 900 blocks later and Imara freezes the actions that need a price. Your GNOT stays safe and you can still repay and close. See <a href="/docs/frozen/">When the price is stale</a>.</p></div>
+
+<h2 id="endpoints">Endpoints<a class="anchor" href="#endpoints" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Onyx testnet</th><th>gno.land mainnet</th></tr></thead>
+<tbody>
+<tr><td>Chain ID</td><td><code>onyx-1</code></td><td><code>gnoland-1</code></td></tr>
+<tr><td>RPC</td><td><code>https://rpc.onyx.testnets.gno.land:443</code></td><td><code>https://rpc.gno.land:443</code></td></tr>
+<tr><td>gnoweb</td><td><a href="https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2" rel="noreferrer">onyx.testnets.gno.land</a></td><td><a href="https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2" rel="noreferrer">gno.land</a></td></tr>
+<tr><td>Explorer</td><td><a href="https://gnoscan.io" rel="noreferrer">gnoscan.io</a> (Onyx)</td><td><a href="https://gnoscan.io" rel="noreferrer">gnoscan.io</a> (Mainnet)</td></tr>
+<tr><td>Test GNOT</td><td><a href="https://faucet.gno.land" rel="noreferrer">faucet.gno.land</a></td><td>None. Mainnet GNOT is real.</td></tr>
+</tbody></table></div>
+<p>The web app reads the chain through its own proxy paths on useimara.xyz and checks that each RPC reports the expected chain ID before it trusts any data.</p>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/quick-start/"><small>Previous</small>Quick start</a>
+          <a class="next" href="/docs/wallet/"><small>Next</small>Set up Adena</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/networks.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#demo">Demo</a></li><li class="l2"><a href="#testnet">Testnet</a></li><li class="l2"><a href="#mainnet">Mainnet</a></li><li class="l2"><a href="#endpoints">Endpoints</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!-- {"description": "Swap IMD for one dollar's worth of GNOT per IMD, minus a 0.5% fee. How redemption picks troves, when it stops, and why it keeps IMD near $1."} -->
+<p>Redemption is the floor under IMD's price. Any holder can hand in IMD and receive GNOT worth $1 per IMD at the oracle price, minus a 0.5% fee. If IMD ever trades below $1 somewhere, buying it there and redeeming it is profitable, and that buying pushes the price back up.</p>
+
+<h2>What you receive</h2>
+<pre><code>gross GNOT = IMD redeemed × 1e8 ÷ price        (price has 8 decimals)
+fee        = ceil(0.5% × gross GNOT)
+you get    = gross GNOT − fee</code></pre>
+<p>Example at $0.04 per GNOT: redeeming 1 IMD gives 25 GNOT gross, a 0.125 GNOT fee, and 24.875 GNOT to you. The fee goes to <a href="/docs/stability-pool/">Stability Pool</a> depositors as GNOT gains.</p>
+
+<h2>Which troves pay</h2>
+<p>Imara keeps troves sorted by their nominal collateral ratio, collateral divided by debt, lowest first. A redemption walks that list from the bottom:</p>
+<ol class="steps">
+<li><strong>Skip unsafe troves.</strong> Troves below 150% are skipped. They are for liquidation, not redemption.</li>
+<li><strong>Take what is needed.</strong> From each healthy trove it takes up to that trove's whole net debt, and the matching GNOT at the oracle price.</li>
+<li><strong>Stop before leaving dust.</strong> If a partial take would leave a trove with less than 2 IMD of net debt, the redemption stops there rather than force that trove closed.</li>
+<li><strong>Look at no more than 20 troves.</strong> Skipped troves count toward the 20.</li>
+</ol>
+<p>So a redemption can fill only part of what you asked for. The function returns, and the app shows, <em>IMD actually redeemed</em>. Only that amount is burned from your wallet.</p>
+
+<h2>What happens to the trove owner</h2>
+<p>A redeemed trove loses debt and GNOT of equal dollar value, so its owner loses nothing at the oracle price. If the whole net debt is redeemed, the trove closes, its 0.5 IMD reserve is burned, and the leftover GNOT becomes <strong>surplus</strong> the owner can claim with <code>ClaimSurplus()</code>. Owners who don't want to be redeemed against keep a higher ratio than other troves.</p>
+
+<h2>When redemption is refused</h2>
+<table>
+<thead><tr><th>Situation</th><th>Error</th></tr></thead>
+<tbody>
+<tr><td>The price feed is stale</td><td><code>ERR_ORACLE_UNAVAILABLE</code></td></tr>
+<tr><td>The whole system is below 150% (total collateral value ÷ total debt)</td><td><code>ERR_TCR_BELOW_MCR</code></td></tr>
+<tr><td><code>maxFeeBps</code> is below the 50 bps fee</td><td><code>ERR_FEE_TOO_HIGH</code></td></tr>
+<tr><td>No healthy trove could be redeemed</td><td><code>ERR_NOTHING_TO_REDEEM</code></td></tr>
+<tr><td>You hold less IMD than would be redeemed</td><td><code>ERR_INSUFFICIENT_IMD</code></td></tr>
+</tbody></table>
+<p>The fee is a fixed 0.5%. The <code>maxFeeBps</code> argument is a guard you set; the app passes 50.</p>
+
+<h2>Redeem in the app</h2>
+<ol class="steps">
+<li><strong>Open Redeem</strong> and enter the IMD you want to redeem.</li>
+<li><strong>Read the path.</strong> <em>The path of your redemption</em> lists each trove that would pay, how much, and whether it closes. The panel shows the fee, the oracle price and the IMD actually redeemed.</li>
+<li><strong>Sign</strong> one <code>Redeem</code> call. The GNOT arrives in the same transaction.</li>
+</ol>
+<div class="callout"><span class="label">Note</span><p>The preview is computed from the last block the app read. If another transaction changes the troves first, the chain's result wins, and the receipt shows what really happened.</p></div>

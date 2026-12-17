@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>FAQ · Imara Docs</title>
+<meta name="description" content="Quick answers about costs, safety, the peg, the oracle, networks and building on IMD.">
+<meta property="og:title" content="FAQ · Imara Docs">
+<meta property="og:description" content="Quick answers about costs, safety, the peg, the oracle, networks and building on IMD.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/faq/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/" aria-current="page">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Reference</p>
+      <h1>FAQ</h1>
+      <p class="lede">Quick answers about costs, safety, the peg, the oracle, networks and building on IMD.</p>
+<h2 id="using-imara">Using Imara<a class="anchor" href="#using-imara" aria-label="Link to this section">#</a></h2>
+<h3 id="is-there-interest-on-my-loan">Is there interest on my loan?<a class="anchor" href="#is-there-interest-on-my-loan" aria-label="Link to this section">#</a></h3>
+<p>No. You pay a one-time 0.5% fee when you borrow. Your debt only grows if you borrow more or receive debt from a redistribution.</p>
+<h3 id="what-is-the-smallest-loan">What is the smallest loan?<a class="anchor" href="#what-is-the-smallest-loan" aria-label="Link to this section">#</a></h3>
+<p>2 IMD of net debt, which means minting at least 1.990049 IMD. At a GNOT price of $0.04 that needs about 94 GNOT at the 150% minimum, and more for a safe buffer.</p>
+<h3 id="why-do-i-need-more-imd-to-close-than-i-borrowed">Why do I need more IMD to close than I borrowed?<a class="anchor" href="#why-do-i-need-more-imd-to-close-than-i-borrowed" aria-label="Link to this section">#</a></h3>
+<p>Because your debt includes the 0.5% fee, which went to savers rather than to you. The 0.5 IMD reserve is not needed: it is burned when you close. See <a href="/docs/manage-trove/#close">Close</a>.</p>
+<h3 id="can-someone-take-my-gnot-without-liquidating-me">Can someone take my GNOT without liquidating me?<a class="anchor" href="#can-someone-take-my-gnot-without-liquidating-me" aria-label="Link to this section">#</a></h3>
+<p>Redeemers can, if your trove has one of the lowest ratios, but they cancel debt of equal dollar value at the oracle price, and any leftover GNOT from a full redemption stays yours to claim. Keep your ratio above other troves to avoid it.</p>
+<h3 id="can-i-lose-more-than-my-collateral">Can I lose more than my collateral?<a class="anchor" href="#can-i-lose-more-than-my-collateral" aria-label="Link to this section">#</a></h3>
+<p>No. The worst case for a borrower is liquidation: you lose the GNOT in the trove and keep the IMD you borrowed.</p>
+<h3 id="what-does-the-app-charge">What does the app charge?<a class="anchor" href="#what-does-the-app-charge" aria-label="Link to this section">#</a></h3>
+<p>Nothing beyond the protocol fees and network gas and storage. There is no front-end fee.</p>
+
+<h2 id="the-peg-and-the-price">The peg and the price<a class="anchor" href="#the-peg-and-the-price" aria-label="Link to this section">#</a></h2>
+<h3 id="what-keeps-imd-at-1">What keeps IMD at $1?<a class="anchor" href="#what-keeps-imd-at-1" aria-label="Link to this section">#</a></h3>
+<p>Redemption, which always gives $1 of GNOT per IMD minus 0.5% while redemptions are open. If IMD trades above $1, borrowers can mint and sell it. Every IMD is backed by at least 150% in GNOT when it is created.</p>
+<h3 id="where-does-the-price-come-from">Where does the price come from?<a class="anchor" href="#where-does-the-price-come-from" aria-label="Link to this section">#</a></h3>
+<p>On Mainnet, from Imara's own oracle with three team-run attesters, 2 of which must be fresh. On Testnet, from Clarion v3 with 3 fresh attesters. On Demo, a fixed $1. See <a href="/docs/oracle/">Price oracle</a>.</p>
+<h3 id="what-happens-after-22-december-2026">What happens after 22 December 2026?<a class="anchor" href="#what-happens-after-22-december-2026" aria-label="Link to this section">#</a></h3>
+<p>The attesters are scheduled to stop posting. Unless posting continues, the mainnet price goes stale and Imara freezes opening, borrowing, withdrawing collateral, redemption and liquidation. Repaying, closing, the Stability Pool and Savings keep working.</p>
+
+<h2 id="trust">Trust<a class="anchor" href="#trust" aria-label="Link to this section">#</a></h2>
+<h3 id="can-the-team-change-the-rules-or-take-funds">Can the team change the rules or take funds?<a class="anchor" href="#can-the-team-change-the-rules-or-take-funds" aria-label="Link to this section">#</a></h3>
+<p>No. Parameters are constants, there is no admin function on the live protocol or oracle, and Gno package paths can't be replaced. The team does run the oracle attesters, which is a real trust assumption. See <a href="/docs/risks/#oracle-risk">Oracle risk</a>.</p>
+<h3 id="is-imara-audited">Is Imara audited?<a class="anchor" href="#is-imara-audited" aria-label="Link to this section">#</a></h3>
+<p>No. See <a href="/docs/security/">Security and audits</a>.</p>
+<h3 id="is-this-the-same-as-liquity">Is this the same as Liquity?<a class="anchor" href="#is-this-the-same-as-liquity" aria-label="Link to this section">#</a></h3>
+<p>The design follows Liquity v1, but the code is new Gno code with different parameters: a 150% minimum, fixed 0.5% fees, savings for borrowers' fees, and no recovery mode.</p>
+
+<h2 id="networks">Networks<a class="anchor" href="#networks" aria-label="Link to this section">#</a></h2>
+<h3 id="which-network-should-i-use">Which network should I use?<a class="anchor" href="#which-network-should-i-use" aria-label="Link to this section">#</a></h3>
+<p>Start on Demo to learn, try Testnet to see a real price, and use Mainnet only with amounts you can afford to lose. See <a href="/docs/networks/">Networks and modes</a>.</p>
+<h3 id="is-testnet-imd-the-same-as-mainnet-imd">Is Testnet IMD the same as Mainnet IMD?<a class="anchor" href="#is-testnet-imd-the-same-as-mainnet-imd" aria-label="Link to this section">#</a></h3>
+<p>No. They live on different chains and have no value link. Demo IMD is separate again.</p>
+<h3 id="where-can-i-trade-imd">Where can I trade IMD?<a class="anchor" href="#where-can-i-trade-imd" aria-label="Link to this section">#</a></h3>
+<p>On Onyx there is a small IMD/wrapped GNOT pool on GnoSwap. There is no mainnet market yet.</p>
+
+<h2 id="building">Building<a class="anchor" href="#building" aria-label="Link to this section">#</a></h2>
+<h3 id="can-my-realm-use-imd">Can my realm use IMD?<a class="anchor" href="#can-my-realm-use-imd" aria-label="Link to this section">#</a></h3>
+<p>Yes. IMD is a GRC20 token in <code>grc20reg</code>. To take payments, use the <a href="/docs/payments/">payments kit</a> on Onyx, or call <code>TransferFrom</code> after the payer approves your realm.</p>
+<h3 id="can-a-realm-open-a-trove">Can a realm open a trove?<a class="anchor" href="#can-a-realm-open-a-trove" aria-label="Link to this section">#</a></h3>
+<p>No. <code>OpenTrove</code> and <code>AddColl</code> must be direct wallet calls because they carry GNOT. Other functions, including Stability Pool and Savings deposits, can be called by a realm with its own IMD.</p>
+<h3 id="how-do-i-follow-what-happens-on-chain">How do I follow what happens on-chain?<a class="anchor" href="#how-do-i-follow-what-happens-on-chain" aria-label="Link to this section">#</a></h3>
+<p>Read the <a href="/docs/events/">events</a> in each transaction, or poll the read functions in the <a href="/docs/api/">API reference</a>.</p>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/glossary/"><small>Previous</small>Glossary</a>
+          <span></span>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/faq.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#using-imara">Using Imara</a></li><li class="l3"><a href="#is-there-interest-on-my-loan">Is there interest on my loan?</a></li><li class="l3"><a href="#what-is-the-smallest-loan">What is the smallest loan?</a></li><li class="l3"><a href="#why-do-i-need-more-imd-to-close-than-i-borrowed">Why do I need more IMD to close than I borrowed?</a></li><li class="l3"><a href="#can-someone-take-my-gnot-without-liquidating-me">Can someone take my GNOT without liquidating me?</a></li><li class="l3"><a href="#can-i-lose-more-than-my-collateral">Can I lose more than my collateral?</a></li><li class="l3"><a href="#what-does-the-app-charge">What does the app charge?</a></li><li class="l2"><a href="#the-peg-and-the-price">The peg and the price</a></li><li class="l3"><a href="#what-keeps-imd-at-1">What keeps IMD at $1?</a></li><li class="l3"><a href="#where-does-the-price-come-from">Where does the price come from?</a></li><li class="l3"><a href="#what-happens-after-22-december-2026">What happens after 22 December 2026?</a></li><li class="l2"><a href="#trust">Trust</a></li><li class="l3"><a href="#can-the-team-change-the-rules-or-take-funds">Can the team change the rules or take funds?</a></li><li class="l3"><a href="#is-imara-audited">Is Imara audited?</a></li><li class="l3"><a href="#is-this-the-same-as-liquity">Is this the same as Liquity?</a></li><li class="l2"><a href="#networks">Networks</a></li><li class="l3"><a href="#which-network-should-i-use">Which network should I use?</a></li><li class="l3"><a href="#is-testnet-imd-the-same-as-mainnet-imd">Is Testnet IMD the same as Mainnet IMD?</a></li><li class="l3"><a href="#where-can-i-trade-imd">Where can I trade IMD?</a></li><li class="l2"><a href="#building">Building</a></li><li class="l3"><a href="#can-my-realm-use-imd">Can my realm use IMD?</a></li><li class="l3"><a href="#can-a-realm-open-a-trove">Can a realm open a trove?</a></li><li class="l3"><a href="#how-do-i-follow-what-happens-on-chain">How do I follow what happens on-chain?</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

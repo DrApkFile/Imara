@@ -1,0 +1,53 @@
+<!-- {"description": "Every Imara package path, the deployer and attester addresses, deployment heights, and where to read the source on-chain and on GitHub."} -->
+<p>All Imara packages are published under one deployer namespace, <code>g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh</code>. On gno.land a published path can never be changed or deleted, so the source you read at a path is exactly the code that runs there.</p>
+
+<h2>Mainnet (<code>gnoland-1</code>)</h2>
+<table>
+<thead><tr><th>Package</th><th>Path</th><th>Height</th></tr></thead>
+<tbody>
+<tr><td>Imara protocol, IMD token</td><td><code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2</code></td><td>2326545</td></tr>
+<tr><td>Imara oracle</td><td><code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1</code></td><td>2325314</td></tr>
+<tr><td>Maths library</td><td><code>gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1</code></td><td>2325117</td></tr>
+</tbody></table>
+<p>The protocol went live at 14:22 UTC on 16 December 2026. The three oracle attesters were each funded with 1.5 GNOT at heights 2326616, 2326620 and 2326658. Read the realm at <a href="https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2" rel="noreferrer">gno.land/r/…/imara/v2</a>.</p>
+<div class="callout"><span class="label">Note</span><p>The payments kit and the tip jar are not deployed on mainnet yet.</p></div>
+
+<h2>Onyx testnet (<code>onyx-1</code>)</h2>
+<table>
+<thead><tr><th>Package</th><th>Path</th><th>Used by</th></tr></thead>
+<tbody>
+<tr><td>Imara protocol, IMD token</td><td><code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2</code></td><td>Testnet</td></tr>
+<tr><td>Imara demo instance</td><td><code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3</code></td><td>Demo</td></tr>
+<tr><td>Maths library</td><td><code>gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1</code></td><td>Both</td></tr>
+<tr><td>Clarion oracle v3 (external)</td><td><code>gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3</code></td><td>Testnet</td></tr>
+<tr><td>Payments kit</td><td><code>gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1</code></td><td>Height 1824971</td></tr>
+<tr><td>Tip jar example</td><td><code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1</code></td><td>Height 1825114</td></tr>
+</tbody></table>
+<p>The Testnet and Mainnet realms share the path <code>imara/v2</code> but live on different chains. Their code differs in two places only: the oracle they import and the quorum, 3 on Testnet and 2 on Mainnet. An older <code>imara/v1</code> on Onyx is superseded.</p>
+
+<h2>Addresses</h2>
+<table>
+<thead><tr><th>Role</th><th>Address</th></tr></thead>
+<tbody>
+<tr><td>Deployer</td><td><code>g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh</code></td></tr>
+<tr><td>Mainnet attester 1</td><td><code>g1nvjgkpzak2kuc732zehp9zs9jczc288q9lprur</code></td></tr>
+<tr><td>Mainnet attester 2</td><td><code>g1wtew5qxgqzt99qspldctzlk4y8mkmzv9dla677</code></td></tr>
+<tr><td>Mainnet attester 3</td><td><code>g16zdeexk6qhtc5vp9vuwh5sjyx6nlw8l7ckgal5</code></td></tr>
+</tbody></table>
+<p>The deployer has no special power over the live protocol. Its only privileged function, <code>SetDemoPrice</code>, works only on the demo instance and fails with <code>ERR_DEMO_ONLY</code> anywhere else.</p>
+
+<h2>Source layout</h2>
+<p>The code is on GitHub at <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">DrApkFile/Imara</a>.</p>
+<table>
+<thead><tr><th>Folder</th><th>Contains</th></tr></thead>
+<tbody>
+<tr><td><code>gno/r/imara/mainnet</code></td><td>The mainnet protocol realm, published as <code>imara/v2</code></td></tr>
+<tr><td><code>gno/r/imara/v2</code></td><td>The Onyx Testnet realm</td></tr>
+<tr><td><code>gno/r/imara/demo3</code></td><td>The Onyx Demo realm</td></tr>
+<tr><td><code>gno/r/imara/oracle</code></td><td>The mainnet oracle</td></tr>
+<tr><td><code>gno/p/imara/mathx</code></td><td>Checked 128-bit maths</td></tr>
+<tr><td><code>gno/p/imara/payments</code>, <code>gno/r/imara/tipjar</code></td><td>Payments kit and example</td></tr>
+<tr><td><code>scripts/attester</code></td><td>The attester bots</td></tr>
+<tr><td><code>web</code></td><td>This website and the app</td></tr>
+</tbody></table>
+<p>Each realm file has a clear job: <code>trove.gno</code> for borrower actions, <code>redeem.gno</code>, <code>liquidate.gno</code>, <code>redistribute.gno</code>, <code>sp.gno</code> with <code>sp_math.gno</code>, <code>savings.gno</code>, <code>token.gno</code>, <code>oracle.gno</code>, <code>params.gno</code>, <code>errors.gno</code> and <code>render.gno</code>.</p>

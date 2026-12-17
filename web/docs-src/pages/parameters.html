@@ -1,0 +1,57 @@
+<!-- {"description": "Every fixed parameter in the Imara realm, its exact value in code, and what it controls. None of them can be changed after deployment."} -->
+<p>These are constants in <code>params.gno</code>. The live instances have no admin and no setter, so these values hold for the life of each deployed path. You can read them on-chain from the realm's <code>:params</code> page.</p>
+
+<h2>Protocol parameters</h2>
+<table>
+<thead><tr><th>Name</th><th>Raw value</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>MCRBps</code></td><td>15000</td><td>Minimum collateral ratio, 150%. Below it a trove can be liquidated, and no action may leave a trove below it.</td></tr>
+<tr><td><code>BorrowFeeBps</code></td><td>50</td><td>0.5% one-time borrowing fee, rounded up, paid to Savings.</td></tr>
+<tr><td><code>RedemptionFeeBps</code></td><td>50</td><td>0.5% of the GNOT redeemed, rounded up, paid to the Stability Pool.</td></tr>
+<tr><td><code>LiquidatorBonusBps</code></td><td>50</td><td>0.5% of a liquidated trove's GNOT, rounded down, paid to the liquidator.</td></tr>
+<tr><td><code>LiquidationReserve</code></td><td>500000</td><td>0.5 IMD added to every trove's debt and paid to its liquidator.</td></tr>
+<tr><td><code>MinNetDebt</code></td><td>2000000</td><td>2 IMD. Smallest net debt a trove may have.</td></tr>
+<tr><td><code>MaxRedeemTroves</code></td><td>20</td><td>Most troves one redemption looks at, skipped ones included.</td></tr>
+<tr><td><code>MaxLiquidationsPerCall</code></td><td>10</td><td>Most troves one <code>LiquidateBatch</code> call liquidates.</td></tr>
+<tr><td><code>IMDDecimals</code></td><td>6</td><td>1 IMD = 1,000,000 micro-IMD.</td></tr>
+</tbody></table>
+
+<h2>Oracle parameters</h2>
+<table>
+<thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>OracleMinAttesters</code></td><td>2 on Mainnet, 3 on Testnet</td><td>Fresh samples the price needs before Imara uses it.</td></tr>
+<tr><td><code>OracleMinPrice</code></td><td>10000</td><td>$0.0001. Lower prices are treated as unavailable.</td></tr>
+<tr><td><code>OracleMaxPrice</code></td><td>1000000000000</td><td>$10,000. Higher prices are treated as unavailable.</td></tr>
+<tr><td><code>DemoPriceMaxAgeBlocks</code></td><td>900</td><td>Demo only: age after which the demo price is stale.</td></tr>
+</tbody></table>
+<p>Prices use 8 decimals, so 4,030,000 means $0.0403.</p>
+
+<h2>Savings parameters</h2>
+<table>
+<thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>SavingsVirtualOffset</code></td><td>1000000</td><td>Virtual assets and shares added to both sides of the share maths.</td></tr>
+<tr><td><code>SavingsMinHistoryBlocks</code></td><td>22600</td><td>History needed before a realised rate is shown, about a day.</td></tr>
+<tr><td><code>SavingsBlocksPerYear</code></td><td>8249000</td><td>Assumes 22,600 blocks a day for the annualised rate.</td></tr>
+</tbody></table>
+
+<h2>Stability Pool internals</h2>
+<table>
+<thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>spPrecision</code></td><td>10<sup>18</sup></td><td>Starting value of the product <code>P</code> and precision of the sums.</td></tr>
+<tr><td><code>spScaleFactor</code></td><td>10<sup>9</sup></td><td>Factor applied when <code>P</code> gets small and the scale rises.</td></tr>
+</tbody></table>
+
+<h2>Comparison with Liquity v1</h2>
+<p>Imara follows Liquity v1's design with simpler, fixed numbers:</p>
+<table>
+<thead><tr><th></th><th>Imara</th><th>Liquity v1</th></tr></thead>
+<tbody>
+<tr><td>Minimum ratio</td><td>150%</td><td>110%</td></tr>
+<tr><td>Borrow fee</td><td>Fixed 0.5%</td><td>0.5% to 5%, rising with redemptions</td></tr>
+<tr><td>Redemption fee</td><td>Fixed 0.5%</td><td>0.5% and up, rising with redemptions</td></tr>
+<tr><td>Recovery mode</td><td>None</td><td>Below 150% system ratio</td></tr>
+<tr><td>Fee destination</td><td>Savers and pool depositors</td><td>LQTY stakers</td></tr>
+</tbody></table>

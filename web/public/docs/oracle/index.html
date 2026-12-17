@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>Price oracle · Imara Docs</title>
+<meta name="description" content="Where Imara's GNOT/USD price comes from on each network, the quorum and freshness rules, how the attester bots pick a price, and who runs them.">
+<meta property="og:title" content="Price oracle · Imara Docs">
+<meta property="og:description" content="Where Imara's GNOT/USD price comes from on each network, the quorum and freshness rules, how the attester bots pick a price, and who runs them.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/oracle/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/" aria-current="page">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Protocol</p>
+      <h1>Price oracle</h1>
+      <p class="lede">Where Imara's GNOT/USD price comes from on each network, the quorum and freshness rules, how the attester bots pick a price, and who runs them.</p>
+<p>Imara reads exactly one number from outside: the GNOT/USD price, with 8 decimals. It never trusts a price that is too old, too far out of range, or backed by too few attesters. When that happens it reports the price as unavailable, and the actions that need a price stop. See <a href="/docs/frozen/">When the price is stale</a>.</p>
+
+<h2 id="sources-by-network">Sources by network<a class="anchor" href="#sources-by-network" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Mode</th><th>Oracle</th><th>Fresh samples needed</th><th>Freshness</th></tr></thead>
+<tbody>
+<tr><td>Mainnet</td><td>Imara oracle v1, <code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1</code></td><td>2 of 3</td><td>900 blocks</td></tr>
+<tr><td>Testnet</td><td>Clarion v3, <code>gno.land/r/g1sp8hfpueqz79vydmjya3kzk5rx7pen2pu5nwt0/clarion/oracle/v3</code></td><td>3</td><td>900 blocks, enforced by Clarion</td></tr>
+<tr><td>Demo</td><td>DemoFeed inside the realm, set by the deployer</td><td>None</td><td>900 blocks</td></tr>
+</tbody></table></div>
+<p>On every network Imara also rejects any price below $0.0001 or above $10,000.</p>
+
+<h2 id="mainnet-imara-oracle-v1">Mainnet: Imara oracle v1<a class="anchor" href="#mainnet-imara-oracle-v1" aria-label="Link to this section">#</a></h2>
+<p>The mainnet oracle is a small realm with three attester addresses fixed in its code. It has no admin, no setter and no way to add or remove attesters.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Attester</th><th>Address</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>g1nvjgkpzak2kuc732zehp9zs9jczc288q9lprur</code></td></tr>
+<tr><td>2</td><td><code>g1wtew5qxgqzt99qspldctzlk4y8mkmzv9dla677</code></td></tr>
+<tr><td>3</td><td><code>g16zdeexk6qhtc5vp9vuwh5sjyx6nlw8l7ckgal5</code></td></tr>
+</tbody></table></div>
+<h3 id="submitting">Submitting<a class="anchor" href="#submitting" aria-label="Link to this section">#</a></h3>
+<p><code>Submit("GNOT/USD", price)</code> accepts a price only from one of the three attesters, only as a direct call from their own key with no GNOT attached, and only within the $0.0001 to $10,000 range. Each attester has one slot, and a new submission overwrites the old one with the current block height.</p>
+<h3 id="reading">Reading<a class="anchor" href="#reading" aria-label="Link to this section">#</a></h3>
+<p><code>GetPrice("GNOT/USD")</code> counts the samples no more than 900 blocks old, then:</p>
+<ul>
+<li>with fewer than 2 fresh samples, it returns <em>unavailable</em>;</li>
+<li>with 2, it returns their midpoint, rounded down;</li>
+<li>with 3, it returns the median.</li>
+</ul>
+<p>So one attester that is wrong or offline can't move the price on its own. <code>GetAttestation(address)</code> returns one attester's last price and height.</p>
+
+<h2 id="testnet-clarion-v3">Testnet: Clarion v3<a class="anchor" href="#testnet-clarion-v3" aria-label="Link to this section">#</a></h2>
+<p>On Onyx, Imara reads <strong>Clarion v3</strong>, an oracle built by another Gnome Tavern team. Clarion had no GNOT/USD feed on Onyx, so the Imara team runs Clarion's three attesters for it. Imara requires all three to be fresh.</p>
+
+<h2 id="how-the-attester-bots-choose-a-price">How the attester bots choose a price<a class="anchor" href="#how-the-attester-bots-choose-a-price" aria-label="Link to this section">#</a></h2>
+<p>The same open-source bot, in <code>scripts/attester</code>, feeds both networks. Each run:</p>
+<ol class="steps">
+<li><strong>Fetches three sources:</strong> CoinGecko, CoinMarketCap and Kraken, each checked to be the right asset.</li>
+<li><strong>Drops outliers:</strong> any quote more than 3% from the median of all quotes.</li>
+<li><strong>Requires agreement:</strong> at least 2 distinct fresh sources must remain.</li>
+<li><strong>Rounds down</strong> the median to 8 decimals and posts it.</li>
+</ol>
+<p>On mainnet a bot only posts when its sample is due: when it is 450 blocks old, or when the market has moved 0.5% from it. Each mainnet post is capped at 3,000,000 gas, a 3,750 ugnot fee and a 10,000 ugnot storage deposit. Runs are triggered by two independent schedulers, Cloudflare at :07, :27 and :47 past each hour and GitHub Actions at :17, :37 and :57.</p>
+
+<h2 id="trust-assumptions-plainly">Trust assumptions, plainly<a class="anchor" href="#trust-assumptions-plainly" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The Imara team runs all three attesters on both networks. This is not a decentralised oracle.</li>
+<li>Outlier filtering happens off-chain in the bot. On-chain, the oracle only checks the range and freshness and takes the median or midpoint.</li>
+<li>If two of the three mainnet attester keys were compromised, they could post a false price. That could make healthy troves liquidatable or let redeemers take too much GNOT.</li>
+<li>Posting is scheduled to stop on 22 December 2026, 00:00 UTC. After that the mainnet price goes stale within about 900 blocks unless someone keeps the attesters running.</li>
+</ul>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/liquidations/"><small>Previous</small>Liquidation and redistribution</a>
+          <a class="next" href="/docs/frozen/"><small>Next</small>When the price is stale</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/oracle.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#sources-by-network">Sources by network</a></li><li class="l2"><a href="#mainnet-imara-oracle-v1">Mainnet: Imara oracle v1</a></li><li class="l3"><a href="#submitting">Submitting</a></li><li class="l3"><a href="#reading">Reading</a></li><li class="l2"><a href="#testnet-clarion-v3">Testnet: Clarion v3</a></li><li class="l2"><a href="#how-the-attester-bots-choose-a-price">How the attester bots choose a price</a></li><li class="l2"><a href="#trust-assumptions-plainly">Trust assumptions, plainly</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

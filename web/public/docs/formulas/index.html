@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>Units and formulas · Imara Docs</title>
+<meta name="description" content="Units, decimals and the exact integer formulas Imara uses for value, ratios, fees, redemption, liquidation and savings, with rounding directions.">
+<meta property="og:title" content="Units and formulas · Imara Docs">
+<meta property="og:description" content="Units, decimals and the exact integer formulas Imara uses for value, ratios, fees, redemption, liquidation and savings, with rounding directions.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/formulas/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/" aria-current="page">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Protocol</p>
+      <h1>Units and formulas</h1>
+      <p class="lede">Units, decimals and the exact integer formulas Imara uses for value, ratios, fees, redemption, liquidation and savings, with rounding directions.</p>
+<p>Imara does all its maths with unsigned 64-bit integers. Every multiply-then-divide goes through the <code>mathx</code> package, which computes the product in 128 bits and fails with <code>ERR_MATH</code> instead of overflowing. Rounding always goes against the person taking value out.</p>
+
+<h2 id="units">Units<a class="anchor" href="#units" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Quantity</th><th>Unit on-chain</th><th>One whole unit</th></tr></thead>
+<tbody>
+<tr><td>GNOT</td><td>ugnot</td><td>1 GNOT = 1,000,000 ugnot</td></tr>
+<tr><td>IMD and debt</td><td>micro-IMD</td><td>1 IMD = 1,000,000 micro-IMD</td></tr>
+<tr><td>Price</td><td>USD per GNOT with 8 decimals</td><td>$1 = 100,000,000</td></tr>
+<tr><td>Ratios and fees</td><td>basis points</td><td>100% = 10,000 bps</td></tr>
+<tr><td>sIMD shares</td><td>share units</td><td>Share price is quoted per 1,000,000 units</td></tr>
+</tbody></table></div>
+<p>Because ugnot and micro-IMD both have 6 decimals, a GNOT value in micro-dollars is directly comparable with a debt in micro-IMD.</p>
+
+<h2 id="value-and-ratios">Value and ratios<a class="anchor" href="#value-and-ratios" aria-label="Link to this section">#</a></h2>
+<pre><code>CollValue(coll, price) = coll × price ÷ 10^8                  // micro-USD, rounded down
+ICR(coll, debt, price) = CollValue × 10,000 ÷ debt            // bps, rounded down
+NICR(coll, debt)       = coll × 10^9 ÷ debt                   // price-free, rounded down
+TCR                    = ICR(total collateral, total debt, price)</code></pre>
+<p>A trove with no debt has an infinite ratio. NICR does not depend on the price, so the sorted order of troves stays valid when the price moves. Troves are stored in an ordered tree keyed by the 20-digit zero-padded NICR followed by <code>:</code> and the owner's address.</p>
+
+<h2 id="borrowing">Borrowing<a class="anchor" href="#borrowing" aria-label="Link to this section">#</a></h2>
+<pre><code>fee        = ceil(amount × 50 ÷ 10,000)
+debt added = amount + fee                       (+ 500,000 reserve on open)
+safe if    debt − 500,000 ≥ 2,000,000  and  ICR ≥ 15,000</code></pre>
+
+<h2 id="redemption">Redemption<a class="anchor" href="#redemption" aria-label="Link to this section">#</a></h2>
+<pre><code>gross = take × 10^8 ÷ price                    // rounded down
+fee   = ceil(gross × 50 ÷ 10,000)              // rounded up
+paid  = gross − fee</code></pre>
+<p>Rounding down <code>gross</code> means a redeemer never receives more than $1 of GNOT per IMD.</p>
+
+<h2 id="liquidation">Liquidation<a class="anchor" href="#liquidation" aria-label="Link to this section">#</a></h2>
+<pre><code>bonus        = coll × 50 ÷ 10,000                   // to liquidator, rounded down
+offset       = min(debt, Stability Pool total)
+pool GNOT    = (coll − bonus) × offset ÷ debt        // to the pool, rounded down
+redistribute = (coll − bonus − pool GNOT, debt − offset)</code></pre>
+
+<h2 id="savings">Savings<a class="anchor" href="#savings" aria-label="Link to this section">#</a></h2>
+<pre><code>shares = amount × (totalShares + 10^6) ÷ (assets + 10^6)     // rounded down
+assets = shares × (assets + 10^6) ÷ (totalShares + 10^6)     // rounded down
+share price = assets for 10^6 shares
+rate (bps/year) = (share price − 10^6) × 82,490 ÷ blocks elapsed</code></pre>
+
+<h2 id="helpers-you-can-reproduce-in-the-browser">Helpers you can reproduce in the browser<a class="anchor" href="#helpers-you-can-reproduce-in-the-browser" aria-label="Link to this section">#</a></h2>
+<p>The web app uses the same formulas in TypeScript with <code>BigInt</code>, checked against vectors generated from the Gno code. Two that the app shows:</p>
+<pre><code>liquidation price = debt × 15,000 ÷ 10,000 × 10^8 ÷ coll
+minimum collateral = debt × 15,000 ÷ 10,000 × 10^8 ÷ price</code></pre>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/parameters/"><small>Previous</small>Parameters</a>
+          <a class="next" href="/docs/liquidations/"><small>Next</small>Liquidation and redistribution</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/formulas.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#units">Units</a></li><li class="l2"><a href="#value-and-ratios">Value and ratios</a></li><li class="l2"><a href="#borrowing">Borrowing</a></li><li class="l2"><a href="#redemption">Redemption</a></li><li class="l2"><a href="#liquidation">Liquidation</a></li><li class="l2"><a href="#savings">Savings</a></li><li class="l2"><a href="#helpers-you-can-reproduce-in-the-browser">Helpers you can reproduce in the browser</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

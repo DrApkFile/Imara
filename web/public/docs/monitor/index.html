@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>Read the System page · Imara Docs</title>
+<meta name="description" content="How to read the System page: the oracle panel, collateral and debt, custody checks, and the trove ledger with its liquidate buttons.">
+<meta property="og:title" content="Read the System page · Imara Docs">
+<meta property="og:description" content="How to read the System page: the oracle panel, collateral and debt, custody checks, and the trove ledger with its liquidate buttons.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/monitor/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/" aria-current="page">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Use Imara</p>
+      <h1>Read the System page</h1>
+      <p class="lede">How to read the System page: the oracle panel, collateral and debt, custody checks, and the trove ledger with its liquidate buttons.</p>
+<p>The <strong>System</strong> page is Imara's public dashboard. Everything on it is read from the chain, and the page links to the realm on gnoweb so you can check it yourself. Use it to check the price feed before you act, to see where your trove sits, and to liquidate unsafe troves.</p>
+
+<h2 id="top-line">Top line<a class="anchor" href="#top-line" aria-label="Link to this section">#</a></h2>
+<dl class="terms">
+<dt>GNOT / USD</dt><dd>The price Imara uses right now, or a frozen notice if the feed is stale.</dd>
+<dt>System collateral ratio</dt><dd>Total GNOT value divided by total debt. Redemptions are refused while this is under 150%.</dd>
+<dt>Collateral locked</dt><dd>GNOT held across all troves.</dd>
+<dt>Outstanding debt</dt><dd>All trove debt, reserves included.</dd>
+</dl>
+
+<h2 id="oracle-and-parameters">Oracle and parameters<a class="anchor" href="#oracle-and-parameters" aria-label="Link to this section">#</a></h2>
+<p><em>The source of truth</em> panel shows the price source path, the block the app observed, how many attesters have fresh samples, the 900-block freshness window and the youngest and oldest sample ages. Under it are the fixed parameters: minimum ratio, minimum net debt, the reserve and the fees. On Mainnet a note explains the quorum of two of three fixed attesters; on Testnet it explains Clarion's three-attester rule.</p>
+
+<h2 id="custody-and-supply">Custody and supply<a class="anchor" href="#custody-and-supply" aria-label="Link to this section">#</a></h2>
+<p><em>Every unit accounted for</em> compares the realm's real GNOT balance with the GNOT it owes to people: trove collateral, pool gains, surplus and unallocated fees. Anything above that is <em>dust</em>, such as GNOT someone sent to the realm directly, which never becomes anyone's credit. If the bank balance ever fell below what is owed, the realm's own page would print a <strong>custody mismatch</strong> warning. The panel also shows IMD total supply and Stability Pool deposits.</p>
+
+<h2 id="the-trove-ledger">The trove ledger<a class="anchor" href="#the-trove-ledger" aria-label="Link to this section">#</a></h2>
+<p>The ledger lists troves in ascending nominal collateral ratio, the same order redemption and batch liquidation use, 20 per page. Troves under 150% at the current price show a <strong>Liquidate</strong> button. Anyone can press it. See <a href="/docs/liquidations/#how-to-liquidate">How to liquidate</a>.</p>
+
+<h2 id="the-usage-page">The Usage page<a class="anchor" href="#the-usage-page" aria-label="Link to this section">#</a></h2>
+<p><strong>Usage</strong> counts troves opened, IMD minted, Stability Pool deposits, redemptions and unique users, from events in a verified block range. It states the network, the range it covers and how far behind the chain head it is.</p>
+
+<h2 id="read-the-same-data-on-gnoweb">Read the same data on gnoweb<a class="anchor" href="#read-the-same-data-on-gnoweb" aria-label="Link to this section">#</a></h2>
+<p>Every realm renders its own state as Markdown. Add these paths to the realm URL, for example <code>gno.land/r/…/imara/v2:sp</code>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Path</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td>(none)</td><td>System totals, price, custody</td></tr>
+<tr><td><code>:trove/&lt;address&gt;</code></td><td>One trove, the IMD needed to close, ICR and surplus</td></tr>
+<tr><td><code>:troves</code> or <code>:troves/&lt;offset&gt;</code></td><td>The sorted ledger, 20 at a time</td></tr>
+<tr><td><code>:sp</code></td><td>Stability Pool totals, <code>P</code>, epoch and scale</td></tr>
+<tr><td><code>:savings</code></td><td>Vault assets, shares, share price and realised rate</td></tr>
+<tr><td><code>:params</code></td><td>Every parameter and unallocated fees</td></tr>
+</tbody></table></div>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/savings/"><small>Previous</small>Savings (sIMD)</a>
+          <a class="next" href="/docs/how-it-works/"><small>Next</small>How Imara works</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/monitor.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#top-line">Top line</a></li><li class="l2"><a href="#oracle-and-parameters">Oracle and parameters</a></li><li class="l2"><a href="#custody-and-supply">Custody and supply</a></li><li class="l2"><a href="#the-trove-ledger">The trove ledger</a></li><li class="l2"><a href="#the-usage-page">The Usage page</a></li><li class="l2"><a href="#read-the-same-data-on-gnoweb">Read the same data on gnoweb</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

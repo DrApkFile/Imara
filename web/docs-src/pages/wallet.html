@@ -1,0 +1,33 @@
+<!-- {"description": "Install Adena, pick the right network, get GNOT, and understand what each signing request in Imara asks for."} -->
+<p>Imara signs every transaction through <a href="https://www.adena.app" rel="noreferrer">Adena</a>, the browser wallet for gno.land. The app never sees your keys. It builds one contract call, Adena shows it to you, and nothing happens until you approve it.</p>
+
+<h2>Install Adena</h2>
+<ol class="steps">
+<li><strong>Install the extension</strong> from <a href="https://www.adena.app" rel="noreferrer">adena.app</a> in a desktop Chromium browser or Firefox.</li>
+<li><strong>Create or import a wallet</strong> and write your recovery phrase down offline. Nobody from Imara will ever ask for it.</li>
+<li><strong>Choose the network.</strong> Open Adena's network menu. Use gno.land mainnet (<code>gnoland-1</code>) for Mainnet and Onyx testnet (<code>onyx-1</code>) for Demo and Testnet. If Onyx is missing, add a custom network with the chain ID and RPC from <a href="/docs/networks/#endpoints">Endpoints</a>.</li>
+</ol>
+
+<h2>Get GNOT</h2>
+<ul>
+<li><strong>Onyx:</strong> request free test GNOT at <a href="https://faucet.gno.land" rel="noreferrer">faucet.gno.land</a>. It has no value.</li>
+<li><strong>Mainnet:</strong> you need real GNOT in your Adena address. Keep some aside for fees and storage, as below.</li>
+</ul>
+
+<h2>Connect</h2>
+<p>Press <strong>Connect</strong> in the app's top bar and approve Imara in Adena. The app checks that Adena is on the chain the selected mode uses. If not, it says <em>Switch Adena to … then connect again</em>, and it won't send anything to the wrong chain. If you change accounts in Adena, the app asks you to reconnect before it submits.</p>
+
+<h2>What a signing request contains</h2>
+<p>Each Imara action is a single <code>vm.m_call</code> message. Check these fields in Adena before you approve:</p>
+<dl class="terms">
+<dt>Package path</dt><dd>The realm you're calling. Compare it with <a href="/docs/contracts/">Packages and addresses</a>.</dd>
+<dt>Function and arguments</dt><dd>For example <code>OpenTrove</code> with <code>3000000</code>, which is 3 IMD in micro-units.</dd>
+<dt>Send</dt><dd>GNOT attached to the call. Only <code>OpenTrove</code> and <code>AddColl</code> ever send GNOT. Any other call that asks to send GNOT is not from the Imara app.</dd>
+<dt>Max storage deposit</dt><dd>The most GNOT the chain may lock to pay for the new storage your call writes. The app sets it to what you can afford, capped at 10 GNOT. You get the deposit back when the storage is later freed.</dd>
+<dt>Gas</dt><dd>The network fee. Adena shows its estimate before you sign.</dd>
+<dt>Memo</dt><dd>The app labels each call, for example <code>Imara · OpenTrove</code>, or <code>Imara · DEMO · OpenTrove</code> on Demo.</dd>
+</dl>
+
+<h2>Storage deposits</h2>
+<p>gno.land charges for the bytes a transaction leaves in a realm's state. Opening a trove writes the trove, its place in the sorted index and token balances. In a local rehearsal with gno v1.9.0 that came to about 10,165 bytes. At the mainnet storage price of 100 ugnot per byte, that is about 1 GNOT, locked as a deposit. Calls that write little, like repaying, cost almost nothing in storage.</p>
+<div class="callout tip"><span class="label">Tip</span><p>On mainnet, keep 2 to 3 GNOT in your wallet on top of the collateral you plan to lock, so storage and gas never block an action.</p></div>

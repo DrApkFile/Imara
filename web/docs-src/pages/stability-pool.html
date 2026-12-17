@@ -1,0 +1,32 @@
+<!-- {"description": "Deposit IMD to absorb liquidated debt and earn GNOT from liquidations and redemption fees. How deposits shrink, how gains accrue, and how to withdraw."} -->
+<p>The Stability Pool is the first line of defence when a trove falls below 150%. Depositors' IMD pays off the bad trove's debt, and in exchange they receive its GNOT, which is worth more than the debt it cleared. Depositors also receive the 0.5% fee from every redemption.</p>
+
+<h2>How you earn</h2>
+<ul>
+<li><strong>Liquidations.</strong> When a trove is liquidated, the pool burns IMD equal to the debt it covers and receives the trove's GNOT in proportion, after the liquidator's 0.5% bonus. A trove just under 150% gives depositors about $1.49 of GNOT for each $1 of IMD burned, so liquidations are normally a gain.</li>
+<li><strong>Redemption fees.</strong> Every redemption's fee, paid in GNOT, is shared among depositors at that moment.</li>
+</ul>
+<p>Both are shared in proportion to each depositor's current deposit.</p>
+
+<h2>Your deposit can go down</h2>
+<p>Liquidations burn pool IMD, so your <em>compounded deposit</em> falls while your GNOT gains rise. You receive gains in GNOT, not IMD. If GNOT then falls in price, the gain can be worth less than the IMD you gave up. The app shows <em>Your compounded deposit</em> and <em>Pending GNOT gains</em> separately.</p>
+
+<h2>Actions</h2>
+<table>
+<thead><tr><th>Action</th><th>Function</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Deposit</td><td><code>DepositSP(amount)</code></td><td>Moves IMD from your wallet into the pool and pays out your pending GNOT gains.</td></tr>
+<tr><td>Withdraw</td><td><code>WithdrawSP(amount)</code></td><td>Returns up to your compounded deposit and pays your gains. Asking for more than you have withdraws everything. Returns the IMD withdrawn.</td></tr>
+<tr><td>Claim gains</td><td><code>ClaimSPGains()</code></td><td>Pays your GNOT gains and leaves your deposit in place.</td></tr>
+</tbody></table>
+<p>None of these needs a fresh price, so you can always leave the pool, even while the oracle is stale. There is no lockup.</p>
+
+<h2>When the pool is empty</h2>
+<ul>
+<li>A redemption fee that arrives while the pool holds no IMD is kept as <em>Unallocated redemption fees</em>. Later depositors can't claim it.</li>
+<li>A liquidation larger than the pool uses what the pool has, then redistributes the rest to other troves. See <a href="/docs/liquidations/">Liquidation and redistribution</a>.</li>
+<li>When a liquidation uses up the whole pool, a new <em>epoch</em> begins. Old deposits are worth zero IMD in the new epoch but keep the GNOT they earned.</li>
+</ul>
+
+<h2>How the accounting works</h2>
+<p>Imara uses the product–sum method from Liquity v1, so every deposit is updated in constant time no matter how many depositors there are. A running product <code>P</code> tracks how much one unit of deposit has shrunk, and a running sum <code>S</code> tracks the GNOT earned per unit. Each deposit stores a snapshot of both. When <code>P</code> becomes very small, it is scaled up by 10<sup>9</sup> and a <em>scale</em> counter rises, which keeps precision. Sums use 128-bit integers with 10<sup>18</sup> precision. All divisions round down, so the pool never owes more than it holds. Current values are on the realm's <code>:sp</code> page and from <code>SPTotals()</code>.</p>

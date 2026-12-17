@@ -1,0 +1,35 @@
+<!-- {"description": "How to read the System page: the oracle panel, collateral and debt, custody checks, and the trove ledger with its liquidate buttons."} -->
+<p>The <strong>System</strong> page is Imara's public dashboard. Everything on it is read from the chain, and the page links to the realm on gnoweb so you can check it yourself. Use it to check the price feed before you act, to see where your trove sits, and to liquidate unsafe troves.</p>
+
+<h2>Top line</h2>
+<dl class="terms">
+<dt>GNOT / USD</dt><dd>The price Imara uses right now, or a frozen notice if the feed is stale.</dd>
+<dt>System collateral ratio</dt><dd>Total GNOT value divided by total debt. Redemptions are refused while this is under 150%.</dd>
+<dt>Collateral locked</dt><dd>GNOT held across all troves.</dd>
+<dt>Outstanding debt</dt><dd>All trove debt, reserves included.</dd>
+</dl>
+
+<h2>Oracle and parameters</h2>
+<p><em>The source of truth</em> panel shows the price source path, the block the app observed, how many attesters have fresh samples, the 900-block freshness window and the youngest and oldest sample ages. Under it are the fixed parameters: minimum ratio, minimum net debt, the reserve and the fees. On Mainnet a note explains the quorum of two of three fixed attesters; on Testnet it explains Clarion's three-attester rule.</p>
+
+<h2>Custody and supply</h2>
+<p><em>Every unit accounted for</em> compares the realm's real GNOT balance with the GNOT it owes to people: trove collateral, pool gains, surplus and unallocated fees. Anything above that is <em>dust</em>, such as GNOT someone sent to the realm directly, which never becomes anyone's credit. If the bank balance ever fell below what is owed, the realm's own page would print a <strong>custody mismatch</strong> warning. The panel also shows IMD total supply and Stability Pool deposits.</p>
+
+<h2>The trove ledger</h2>
+<p>The ledger lists troves in ascending nominal collateral ratio, the same order redemption and batch liquidation use, 20 per page. Troves under 150% at the current price show a <strong>Liquidate</strong> button. Anyone can press it. See <a href="/docs/liquidations/#how-to-liquidate">How to liquidate</a>.</p>
+
+<h2>The Usage page</h2>
+<p><strong>Usage</strong> counts troves opened, IMD minted, Stability Pool deposits, redemptions and unique users, from events in a verified block range. It states the network, the range it covers and how far behind the chain head it is.</p>
+
+<h2>Read the same data on gnoweb</h2>
+<p>Every realm renders its own state as Markdown. Add these paths to the realm URL, for example <code>gno.land/r/…/imara/v2:sp</code>:</p>
+<table>
+<thead><tr><th>Path</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td>(none)</td><td>System totals, price, custody</td></tr>
+<tr><td><code>:trove/&lt;address&gt;</code></td><td>One trove, the IMD needed to close, ICR and surplus</td></tr>
+<tr><td><code>:troves</code> or <code>:troves/&lt;offset&gt;</code></td><td>The sorted ledger, 20 at a time</td></tr>
+<tr><td><code>:sp</code></td><td>Stability Pool totals, <code>P</code>, epoch and scale</td></tr>
+<tr><td><code>:savings</code></td><td>Vault assets, shares, share price and realised rate</td></tr>
+<tr><td><code>:params</code></td><td>Every parameter and unallocated fees</td></tr>
+</tbody></table>

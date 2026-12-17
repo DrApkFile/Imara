@@ -1,0 +1,25 @@
+<!-- {"description": "Audit status, how Imara is tested, the design choices that limit damage, and how to report a vulnerability privately."} -->
+<h2>Audit status</h2>
+<p>Imara has <strong>not</strong> been audited. The mainnet deployment matches a build rehearsed on a local gno v1.9.0 node, but no independent party has reviewed it. Treat every deployment as experimental.</p>
+
+<h2>How the code is checked</h2>
+<ul>
+<li><strong>Gno tests</strong> next to each realm file cover troves, redemption, redistribution, the Stability Pool, savings, parameters and rendering.</li>
+<li><strong>Shared test vectors</strong> make the web app's TypeScript maths agree with the Gno maths.</li>
+<li><strong>Live proofs on Onyx</strong> exercised liquidation through the Stability Pool, redemption, savings and the freeze on a stale price, with real wallet signatures.</li>
+<li><strong>The evidence folder</strong> in the repository records deployments, transaction hashes and what each proof does and does not show.</li>
+</ul>
+
+<h2>Design choices that limit damage</h2>
+<ul>
+<li><strong>Closed error set.</strong> Every failure uses one known code, so unexpected states panic instead of continuing.</li>
+<li><strong>Checked 128-bit maths</strong> with rounding that never favours the person taking value out.</li>
+<li><strong>Custody check.</strong> <code>NativeCustody()</code> compares the realm's GNOT with what it owes. Any shortfall is printed as a custody mismatch on the realm's page.</li>
+<li><strong>GNOT only where expected.</strong> Only <code>OpenTrove</code> and <code>AddColl</code> accept attached GNOT, and only as a direct user call.</li>
+<li><strong>Freeze over guess.</strong> No stale or out-of-range price is ever used.</li>
+<li><strong>No admin keys</strong> on the live protocol or oracle.</li>
+</ul>
+
+<h2>Report a vulnerability</h2>
+<p>Please report privately through GitHub's <a href="https://github.com/DrApkFile/Imara/security/advisories/new" rel="noreferrer">private vulnerability report form</a> for DrApkFile/Imara. Include the network, the realm path, the impact, steps to reproduce, and any public transaction hashes. Never include recovery phrases, private keys or passwords, keep details out of public issues, and don't move other users' funds to prove a bug.</p>
+<p>There is no bug bounty and no promised response time. Because the realms can't be patched, a confirmed issue would lead to public guidance and, if needed, a new path that users can move to.</p>

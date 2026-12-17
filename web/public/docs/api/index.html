@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>Protocol API reference · Imara Docs</title>
+<meta name="description" content="Every public function of the Imara realm: arguments, units, what it changes, whether it needs a price, and what it returns.">
+<meta property="og:title" content="Protocol API reference · Imara Docs">
+<meta property="og:description" content="Every public function of the Imara realm: arguments, units, what it changes, whether it needs a price, and what it returns.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/api/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/" aria-current="page">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Developers</p>
+      <h1>Protocol API reference</h1>
+      <p class="lede">Every public function of the Imara realm: arguments, units, what it changes, whether it needs a price, and what it returns.</p>
+<p>All amounts are integers: GNOT in ugnot, IMD in micro-IMD, prices with 8 decimals. Write functions are <em>crossing</em> functions that take <code>cur realm</code> first; from <code>gnokey</code> or Adena you pass only the arguments listed here. Unless noted, write functions refuse attached GNOT with <code>ERR_BAD_SEND</code>.</p>
+
+<h2 id="troves">Troves<a class="anchor" href="#troves" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Price</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>OpenTrove(amount uint64)</code></td><td>Yes</td><td>Send GNOT as collateral. Must be a direct call from a user. Mints <code>amount</code> IMD to you. Debt is amount + ceil(0.5%) + 0.5 IMD.</td></tr>
+<tr><td><code>AddColl()</code></td><td>No</td><td>Send GNOT to add to your trove. Must be a direct call from a user.</td></tr>
+<tr><td><code>WithdrawColl(amount uint64)</code></td><td>Yes</td><td>Returns <code>amount</code> ugnot if the trove stays at or above 150%.</td></tr>
+<tr><td><code>Borrow(amount uint64)</code></td><td>Yes</td><td>Mints more IMD and adds amount + ceil(0.5%) to debt.</td></tr>
+<tr><td><code>Repay(amount uint64)</code></td><td>No</td><td>Burns your IMD. Net debt must stay at least 2 IMD.</td></tr>
+<tr><td><code>CloseTrove()</code></td><td>No</td><td>Burns debt − 0.5 IMD from you, burns the reserve, returns all GNOT.</td></tr>
+<tr><td><code>ClaimSurplus() uint64</code></td><td>No</td><td>Pays GNOT left after your trove was fully redeemed. Returns ugnot.</td></tr>
+</tbody></table></div>
+
+<h2 id="redemption-and-liquidation">Redemption and liquidation<a class="anchor" href="#redemption-and-liquidation" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Price</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>Redeem(amount, maxFeeBps uint64) uint64</code></td><td>Yes</td><td>Redeems up to <code>amount</code> IMD. <code>maxFeeBps</code> must be at least 50. Returns the IMD actually redeemed.</td></tr>
+<tr><td><code>Liquidate(who address)</code></td><td>Yes</td><td>Liquidates one trove below 150%.</td></tr>
+<tr><td><code>LiquidateBatch(n int) int</code></td><td>Yes</td><td>Liquidates up to min(n, 10) troves from the lowest ratio. Returns the count.</td></tr>
+</tbody></table></div>
+
+<h2 id="stability-pool">Stability Pool<a class="anchor" href="#stability-pool" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>DepositSP(amount uint64)</code></td><td>Deposits IMD and pays pending GNOT gains.</td></tr>
+<tr><td><code>WithdrawSP(amount uint64) uint64</code></td><td>Withdraws up to your compounded deposit and pays gains. Returns IMD withdrawn.</td></tr>
+<tr><td><code>ClaimSPGains() uint64</code></td><td>Pays gains only. Returns ugnot.</td></tr>
+</tbody></table></div>
+
+<h2 id="savings">Savings<a class="anchor" href="#savings" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>DepositSavings(amount uint64) uint64</code></td><td>Deposits IMD. Returns shares minted.</td></tr>
+<tr><td><code>WithdrawSavings(shares uint64) uint64</code></td><td>Burns shares. Returns IMD paid.</td></tr>
+</tbody></table></div>
+
+<h2 id="imd-token">IMD token<a class="anchor" href="#imd-token" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>Transfer(to address, amount uint64)</code></td><td>Sends IMD.</td></tr>
+<tr><td><code>Approve(spender address, amount uint64)</code></td><td>Sets an allowance.</td></tr>
+<tr><td><code>TransferFrom(from, to address, amount uint64)</code></td><td>Spends an allowance.</td></tr>
+<tr><td><code>BalanceOf(who address) uint64</code></td><td>Balance in micro-IMD.</td></tr>
+<tr><td><code>Allowance(owner, spender address) uint64</code></td><td>Current allowance.</td></tr>
+<tr><td><code>TotalSupply() uint64</code></td><td>All IMD in existence.</td></tr>
+<tr><td><code>TokenID() string</code>, <code>RegistryKey() string</code></td><td>The token's ID and its <code>grc20reg</code> key.</td></tr>
+</tbody></table></div>
+<p>The token is named <em>Imara Dollar</em>, symbol <code>IMD</code>, 6 decimals.</p>
+
+<h2 id="reads">Reads<a class="anchor" href="#reads" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Returns</th></tr></thead>
+<tbody>
+<tr><td><code>GetTrove(who address) Trove</code></td><td><code>{Collateral, Debt}</code> including pending redistribution. Zero debt means no trove.</td></tr>
+<tr><td><code>Totals() (collateral, debt uint64, count int)</code></td><td>System totals and number of troves.</td></tr>
+<tr><td><code>OraclePrice() (uint64, bool, string)</code></td><td>Price, whether it is usable, and its source or the reason it isn't.</td></tr>
+<tr><td><code>SurplusOf(who address) uint64</code></td><td>Claimable surplus in ugnot.</td></tr>
+<tr><td><code>SPDepositOf(who)</code>, <code>SPGainOf(who)</code></td><td>Compounded deposit and pending GNOT gain.</td></tr>
+<tr><td><code>SPTotals() (deposits, collateral, epoch, scale, product uint64)</code></td><td>Pool state.</td></tr>
+<tr><td><code>UnallocatedRedemptionFees() uint64</code></td><td>Fees that arrived while the pool was empty.</td></tr>
+<tr><td><code>SavingsAssets()</code>, <code>SavingsShares()</code>, <code>SavingsSharesOf(who)</code></td><td>Vault IMD, total shares, your shares.</td></tr>
+<tr><td><code>SavingsSharePrice() uint64</code></td><td>IMD per 1,000,000 shares, including the virtual offset.</td></tr>
+<tr><td><code>SavingsTotalFees() uint64</code></td><td>All borrowing fees paid to savers.</td></tr>
+<tr><td><code>NativeCustody() (bank, assigned, dust uint64)</code></td><td>Realm GNOT balance, GNOT owed to users, and the excess.</td></tr>
+<tr><td><code>Render(path string) string</code></td><td>The gnoweb page. See <a href="/docs/monitor/#read-the-same-data-on-gnoweb">paths</a>.</td></tr>
+</tbody></table></div>
+
+<h2 id="demo-only">Demo only<a class="anchor" href="#demo-only" aria-label="Link to this section">#</a></h2>
+<p><code>SetDemoPrice(price uint64)</code> sets the Demo price. Only the deployer can call it, only on the demo instance.</p>
+
+<h2 id="who-may-call">Who may call<a class="anchor" href="#who-may-call" aria-label="Link to this section">#</a></h2>
+<p><code>OpenTrove</code> and <code>AddColl</code> must be direct user calls, because only those can attach GNOT. The other functions work from a user or from another realm. When a realm calls, the realm's own address is the actor. See <a href="/docs/payments/">Accept IMD payments</a> for building on IMD from a realm.</p>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/contracts/"><small>Previous</small>Packages and addresses</a>
+          <a class="next" href="/docs/reading-data/"><small>Next</small>Read and call from the CLI</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/api.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#troves">Troves</a></li><li class="l2"><a href="#redemption-and-liquidation">Redemption and liquidation</a></li><li class="l2"><a href="#stability-pool">Stability Pool</a></li><li class="l2"><a href="#savings">Savings</a></li><li class="l2"><a href="#imd-token">IMD token</a></li><li class="l2"><a href="#reads">Reads</a></li><li class="l2"><a href="#demo-only">Demo only</a></li><li class="l2"><a href="#who-may-call">Who may call</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

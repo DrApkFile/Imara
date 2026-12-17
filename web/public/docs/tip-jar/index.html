@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>Tip jar walkthrough · Imara Docs</title>
+<meta name="description" content="A complete IMD merchant realm on Onyx: how the tip jar creates requests, takes payments and shows receipts, and how to pay one step by step.">
+<meta property="og:title" content="Tip jar walkthrough · Imara Docs">
+<meta property="og:description" content="A complete IMD merchant realm on Onyx: how the tip jar creates requests, takes payments and shows receipts, and how to pay one step by step.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/tip-jar/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/" aria-current="page">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Developers</p>
+      <h1>Tip jar walkthrough</h1>
+      <p class="lede">A complete IMD merchant realm on Onyx: how the tip jar creates requests, takes payments and shows receipts, and how to pay one step by step.</p>
+<p>The tip jar is a full example merchant built on the <a href="/docs/payments/">payments kit</a>. It is live on Onyx testnet at <code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1</code>. Copy its pattern for your own shop, donation page or paywall.</p>
+
+<h2 id="what-it-does">What it does<a class="anchor" href="#what-it-does" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The owner, the address that deployed it, creates payment requests. Each one names its own payee, so payments can go to a treasury rather than the owner.</li>
+<li>Requests must expire within 22,600 blocks, about a day.</li>
+<li>Anyone can pay an open request once. Payments go straight to the payee; the tip jar never holds customer funds.</li>
+<li>Its gnoweb page lists requests 20 at a time, with ready-made links to approve the exact amount and to check out.</li>
+</ul>
+
+<h2 id="functions">Functions<a class="anchor" href="#functions" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Who</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>CreateRequest(amount, memo, expiresAt, payee) uint64</code></td><td>Owner</td><td>Stores a new request and returns its ID.</td></tr>
+<tr><td><code>Cancel(id)</code></td><td>Owner</td><td>Cancels an unpaid request.</td></tr>
+<tr><td><code>Checkout(id)</code></td><td>Anyone</td><td>Pays a request through the kit and stores the receipt.</td></tr>
+<tr><td><code>Status(id) string</code></td><td>Read</td><td><code>open</code>, <code>paid</code>, <code>cancelled</code>, <code>expired</code> or <code>missing</code>.</td></tr>
+<tr><td><code>GetRequest(id)</code>, <code>GetReceipt(id)</code></td><td>Read</td><td>Copies of the request and, if paid, the receipt.</td></tr>
+<tr><td><code>Merchant()</code>, <code>Owner()</code>, <code>NextID()</code>, <code>TotalReceived()</code></td><td>Read</td><td>The realm's address to approve, its owner, the next ID, and all IMD received.</td></tr>
+</tbody></table></div>
+
+<h2 id="pay-a-request">Pay a request<a class="anchor" href="#pay-a-request" aria-label="Link to this section">#</a></h2>
+<ol class="steps">
+<li><strong>Open the request page</strong> at <code>…/imara/tipjar/v1:request/&lt;id&gt;</code> on Onyx gnoweb and check the amount, payee and expiry.</li>
+<li><strong>Approve exactly the amount</strong> using the page's first link. It calls <code>Approve</code> on the IMD realm with the tip jar's address as spender.</li>
+<li><strong>Check out</strong> using the page's second link, which calls <code>Checkout(id)</code>.</li>
+<li><strong>Confirm</strong> that <code>Status(id)</code> now reads <code>paid</code> and your receipt appears.</li>
+</ol>
+
+<h2 id="from-the-command-line">From the command line<a class="anchor" href="#from-the-command-line" aria-label="Link to this section">#</a></h2>
+<pre><code>export REMOTE=https://rpc.onyx.testnets.gno.land:443
+export IMD=gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2
+export JAR=gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1
+
+# 1. Find the address to approve
+gnokey query vm/qeval -remote $REMOTE -data "$JAR.Merchant()"
+
+# 2. Approve 0.1 IMD to it
+gnokey maketx call -pkgpath $IMD -func Approve -args &lt;merchant address&gt; -args 100000 \
+  -gas-wanted 20000000 -gas-fee 20000ugnot -chainid onyx-1 -remote $REMOTE -broadcast yourkey
+
+# 3. Pay request 1
+gnokey maketx call -pkgpath $JAR -func Checkout -args 1 \
+  -gas-wanted 40000000 -gas-fee 40000ugnot -chainid onyx-1 -remote $REMOTE -broadcast yourkey</code></pre>
+
+<h2 id="how-it-stays-safe">How it stays safe<a class="anchor" href="#how-it-stays-safe" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Checkout takes only an ID, so the payer can't change the amount, payee or expiry.</li>
+<li>Paid and cancelled flags live in a private tree that nothing outside the realm can write.</li>
+<li>Every check runs before the transfer. Only bookkeeping follows it.</li>
+</ul>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/payments/"><small>Previous</small>Accept IMD payments</a>
+          <a class="next" href="/docs/risks/"><small>Next</small>Risks and limits</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/tip-jar.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#what-it-does">What it does</a></li><li class="l2"><a href="#functions">Functions</a></li><li class="l2"><a href="#pay-a-request">Pay a request</a></li><li class="l2"><a href="#from-the-command-line">From the command line</a></li><li class="l2"><a href="#how-it-stays-safe">How it stays safe</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

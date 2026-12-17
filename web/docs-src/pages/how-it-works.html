@@ -1,0 +1,39 @@
+<!-- {"description": "The whole protocol in one page: troves, the IMD token, redemption, the Stability Pool, redistribution, savings and the oracle, and how they fit together."} -->
+<p>Imara has five moving parts, all inside one realm: troves, the IMD token, redemption, the Stability Pool and Savings. A sixth part, the price oracle, lives in its own realm and is only read.</p>
+
+<h2>The flow of value</h2>
+<table>
+<thead><tr><th>Who</th><th>Puts in</th><th>Gets</th><th>Earns or pays</th></tr></thead>
+<tbody>
+<tr><td>Borrower</td><td>GNOT</td><td>IMD</td><td>Pays a one-time 0.5% fee, keeps GNOT upside</td></tr>
+<tr><td>Saver</td><td>IMD</td><td>sIMD shares</td><td>Earns every borrowing fee</td></tr>
+<tr><td>Stability Pool depositor</td><td>IMD</td><td>GNOT gains</td><td>Earns liquidated collateral and redemption fees</td></tr>
+<tr><td>Redeemer</td><td>IMD</td><td>$1 of GNOT per IMD</td><td>Pays a 0.5% fee in GNOT</td></tr>
+<tr><td>Liquidator</td><td>A transaction</td><td>0.5 IMD reserve plus 0.5% of the GNOT</td><td>Paid for keeping the system safe</td></tr>
+</tbody></table>
+
+<h2>1. Troves create IMD</h2>
+<p>IMD only comes into existence when someone locks GNOT worth at least 150% of what they owe. Each trove is checked on its own: net debt of at least 2 IMD and a collateral ratio of at least 150% at a fresh oracle price. See <a href="/docs/borrow/">Open a trove</a>.</p>
+
+<h2>2. IMD is a normal token</h2>
+<p>IMD is a GRC20 token with 6 decimals, symbol <code>IMD</code>, registered in the chain's <code>grc20reg</code> registry so wallets and other realms can find it. You can send it, approve a spender and use it in other realms. See <a href="/docs/payments/">Accept IMD payments</a>.</p>
+
+<h2>3. Redemption gives IMD a floor</h2>
+<p>Anyone can swap IMD for $1 of GNOT, minus 0.5%, taken from the healthy troves with the lowest collateral ratios. Whenever redemption is open, any holder can exit at about $0.995 of GNOT per IMD, and borrowers have a reason to keep their ratios above the lowest troves. See <a href="/docs/redeem/">Redeem IMD</a>.</p>
+
+<h2>4. Liquidation removes bad debt</h2>
+<p>When a trove falls below 150%, anyone can liquidate it. The Stability Pool burns IMD to cancel the debt and takes the GNOT. If the pool is too small, the rest of the debt and GNOT is shared among all other troves in proportion to their collateral. See <a href="/docs/liquidations/">Liquidation and redistribution</a>.</p>
+
+<h2>5. Fees go to the people who carry risk</h2>
+<p>Borrowing fees go to savers. Redemption fees go to Stability Pool depositors. Liquidation bonuses go to whoever liquidates. The protocol itself keeps nothing, and there is no treasury or team fee.</p>
+
+<h2>6. The oracle prices GNOT</h2>
+<p>Every action that compares GNOT with dollars reads one GNOT/USD price with 8 decimals. If too few attesters have posted recently, the price is <em>unavailable</em>, and those actions stop rather than guess. See <a href="/docs/oracle/">Price oracle</a> and <a href="/docs/frozen/">When the price is stale</a>.</p>
+
+<h2>What Imara leaves out, on purpose</h2>
+<ul>
+<li><strong>No admin.</strong> Parameters are constants. Nobody can pause, upgrade or change the live instances.</li>
+<li><strong>No interest.</strong> Debt never grows by itself, only through your own borrowing or a redistribution.</li>
+<li><strong>No recovery mode.</strong> Liquity v1 changes its rules when the whole system falls below 150%. Imara keeps one set of rules and only stops redemptions in that case.</li>
+<li><strong>No governance token.</strong> There is nothing to vote with.</li>
+</ul>

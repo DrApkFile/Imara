@@ -1,0 +1,50 @@
+<!-- {"description": "Read Imara state and send transactions from the command line with gnokey, with copy-ready examples for both networks."} -->
+<p>Everything the app does, you can do with <code>gnokey</code>, the gno.land command-line client. Reads are free and need no key. Writes are signed by a key in your local keybase.</p>
+
+<h2>Set up</h2>
+<pre><code># Mainnet
+export REMOTE=https://rpc.gno.land:443
+export CHAIN=gnoland-1
+# or Onyx testnet
+export REMOTE=https://rpc.onyx.testnets.gno.land:443
+export CHAIN=onyx-1
+
+export IMARA=gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2</code></pre>
+<p>Use <code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3</code> for the Demo instance on Onyx.</p>
+
+<h2>Read</h2>
+<p><code>vm/qeval</code> evaluates a read function. Pass addresses as <code>address("g1…")</code>.</p>
+<pre><code># Current price, whether it is usable, and its source
+gnokey query vm/qeval -remote $REMOTE -data "$IMARA.OraclePrice()"
+
+# One trove: collateral (ugnot) and debt (micro-IMD)
+gnokey query vm/qeval -remote $REMOTE -data "$IMARA.GetTrove(address(\"g1youraddress\"))"
+
+# System totals and IMD balance
+gnokey query vm/qeval -remote $REMOTE -data "$IMARA.Totals()"
+gnokey query vm/qeval -remote $REMOTE -data "$IMARA.BalanceOf(address(\"g1youraddress\"))"</code></pre>
+<p><code>vm/qrender</code> returns the same Markdown page gnoweb shows:</p>
+<pre><code>gnokey query vm/qrender -remote $REMOTE -data "$IMARA:params"
+gnokey query vm/qrender -remote $REMOTE -data "$IMARA:trove/g1youraddress"</code></pre>
+
+<h2>Write</h2>
+<p>Every write is a <code>maketx call</code>. Arguments are integers in base units. Set the fee to cover the gas you allow: on gno.land, 1 ugnot pays for 1,000 gas. <code>-max-deposit</code> caps the storage deposit the call may lock.</p>
+<pre><code># Open a trove: lock 150 GNOT, mint 2 IMD
+gnokey maketx call -pkgpath $IMARA -func OpenTrove -args 2000000 \
+  -send 150000000ugnot -max-deposit 3000000ugnot \
+  -gas-wanted 50000000 -gas-fee 50000ugnot \
+  -chainid $CHAIN -remote $REMOTE -broadcast yourkey
+
+# Repay 1 IMD
+gnokey maketx call -pkgpath $IMARA -func Repay -args 1000000 \
+  -gas-wanted 50000000 -gas-fee 50000ugnot \
+  -chainid $CHAIN -remote $REMOTE -broadcast yourkey
+
+# Redeem 1 IMD with a 0.5% fee limit
+gnokey maketx call -pkgpath $IMARA -func Redeem -args 1000000 -args 50 \
+  -gas-wanted 80000000 -gas-fee 80000ugnot \
+  -chainid $CHAIN -remote $REMOTE -broadcast yourkey</code></pre>
+<div class="callout warn"><span class="label">Check before you broadcast</span><p>The gas figures above are generous examples, not measured values. Use <code>-simulate only</code> first to see what a call really uses, and check every path and amount. On Mainnet these commands move real GNOT.</p></div>
+
+<h2>Watch events</h2>
+<p>Each transaction result lists the events it emitted, with their keys. See <a href="/docs/events/">Events</a> for the full list. GnoScan shows them on each transaction page.</p>

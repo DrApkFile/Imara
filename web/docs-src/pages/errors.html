@@ -1,0 +1,68 @@
+<!-- {"description": "Every error code Imara's realms can raise, what causes it, and what to do about it."} -->
+<p>Imara uses a closed set of error codes. Every failure in the protocol realm panics with exactly one of the codes below, so a failed transaction always tells you why. Adena and the app show the code with a plain explanation.</p>
+
+<h2>Protocol</h2>
+<table>
+<thead><tr><th>Code</th><th>Cause</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td><code>ERR_ORACLE_UNAVAILABLE</code></td><td>No fresh, in-range price</td><td>Wait for prices. Repay, close and pool actions still work.</td></tr>
+<tr><td><code>ERR_BELOW_MCR</code></td><td>The trove would be under 150%, or you asked to withdraw more GNOT than it holds</td><td>Add GNOT, borrow less or withdraw less.</td></tr>
+<tr><td><code>ERR_BELOW_MIN_DEBT</code></td><td>Net debt would be under 2 IMD</td><td>Borrow at least 1.990049 IMD, or close instead of repaying all.</td></tr>
+<tr><td><code>ERR_TROVE_EXISTS</code></td><td>This address already has a trove</td><td>Adjust the existing trove.</td></tr>
+<tr><td><code>ERR_NO_TROVE</code></td><td>This address has no trove</td><td>Open one first.</td></tr>
+<tr><td><code>ERR_INSUFFICIENT_IMD</code></td><td>Not enough IMD, or not enough sIMD shares</td><td>Check the balance the action needs, such as <em>IMD needed to close</em>.</td></tr>
+<tr><td><code>ERR_NOT_LIQUIDATABLE</code></td><td>The trove is at or above 150%, or a batch found nothing</td><td>Nothing to do.</td></tr>
+<tr><td><code>ERR_SP_INSUFFICIENT</code></td><td>Last trove left and the pool can't cover its debt</td><td>More IMD must be in the Stability Pool first.</td></tr>
+<tr><td><code>ERR_TCR_BELOW_MCR</code></td><td>Redemption while the system ratio is under 150%</td><td>Wait until liquidations or new collateral restore the ratio.</td></tr>
+<tr><td><code>ERR_FEE_TOO_HIGH</code></td><td>Your <code>maxFeeBps</code> is below the 50 bps fee</td><td>Pass 50 or more.</td></tr>
+<tr><td><code>ERR_NOTHING_TO_REDEEM</code></td><td>No healthy trove could be redeemed</td><td>Try a different amount or later.</td></tr>
+<tr><td><code>ERR_AMOUNT_ZERO</code></td><td>Amount is zero, rounds to zero shares, or there is nothing to claim</td><td>Use a larger amount.</td></tr>
+<tr><td><code>ERR_BAD_SEND</code></td><td>GNOT attached where none is allowed, or missing or wrong where it is required</td><td>Attach ugnot only to <code>OpenTrove</code> and <code>AddColl</code>.</td></tr>
+<tr><td><code>ERR_NOT_USER_CALL</code></td><td><code>OpenTrove</code> or <code>AddColl</code> called from another realm</td><td>Call directly from a wallet.</td></tr>
+<tr><td><code>ERR_MATH</code></td><td>An amount would overflow, or an internal check failed</td><td>Use smaller amounts. Report it if it persists.</td></tr>
+<tr><td><code>ERR_NOT_DEPLOYER</code></td><td>Someone other than the deployer called <code>SetDemoPrice</code></td><td>Only for Demo.</td></tr>
+<tr><td><code>ERR_DEMO_ONLY</code></td><td><code>SetDemoPrice</code> called on a non-demo instance</td><td>Not available outside Demo.</td></tr>
+</tbody></table>
+
+<h2>Mainnet oracle</h2>
+<table>
+<thead><tr><th>Code</th><th>Cause</th></tr></thead>
+<tbody>
+<tr><td><code>ERR_NOT_ATTESTER</code></td><td>Caller is not one of the three attesters</td></tr>
+<tr><td><code>ERR_BAD_SYMBOL</code></td><td>Symbol is not <code>GNOT/USD</code></td></tr>
+<tr><td><code>ERR_BAD_PRICE</code></td><td>Price outside $0.0001 to $10,000</td></tr>
+<tr><td><code>ERR_BAD_HEIGHT</code></td><td>Invalid block height</td></tr>
+<tr><td><code>ERR_NOT_USER_CALL</code>, <code>ERR_BAD_SEND</code></td><td>Called from a realm, or with GNOT attached</td></tr>
+</tbody></table>
+
+<h2>Payments kit</h2>
+<p>The kit returns codes instead of panicking, and the tip jar panics with them.</p>
+<table>
+<thead><tr><th>Code</th><th>Cause</th></tr></thead>
+<tbody>
+<tr><td><code>PAYMENTS_ERR_AMOUNT</code></td><td>Amount is zero or too large</td></tr>
+<tr><td><code>PAYMENTS_ERR_MEMO</code></td><td>Memo over 160 bytes, invalid UTF-8, or has control characters</td></tr>
+<tr><td><code>PAYMENTS_ERR_PAYEE</code></td><td>Invalid payee address</td></tr>
+<tr><td><code>PAYMENTS_ERR_EXPIRY</code></td><td>Expiry height not positive</td></tr>
+<tr><td><code>PAYMENTS_ERR_EXPIRED</code></td><td>Current height is at or past the expiry</td></tr>
+<tr><td><code>PAYMENTS_ERR_REALM</code></td><td>Checkout not called with the merchant realm's own current realm, or invalid payer</td></tr>
+<tr><td><code>PAYMENTS_ERR_NATIVE_SEND</code></td><td>GNOT was attached</td></tr>
+<tr><td><code>PAYMENTS_ERR_TOKEN</code></td><td>Token is not the exact IMD token with 6 decimals</td></tr>
+<tr><td><code>PAYMENTS_ERR_SELF_PAYMENT</code></td><td>Payer is the payee</td></tr>
+<tr><td><code>PAYMENTS_ERR_BALANCE</code></td><td>Payer holds too little IMD</td></tr>
+<tr><td><code>PAYMENTS_ERR_ALLOWANCE</code></td><td>Payer hasn't approved the merchant realm for enough IMD</td></tr>
+<tr><td><code>PAYMENTS_ERR_OVERFLOW</code></td><td>Payee balance would overflow</td></tr>
+<tr><td><code>PAYMENTS_ERR_TRANSFER</code></td><td>The token transfer failed</td></tr>
+</tbody></table>
+
+<h2>Tip jar</h2>
+<table>
+<thead><tr><th>Code</th><th>Cause</th></tr></thead>
+<tbody>
+<tr><td><code>TIPJAR_ERR_UNAUTHORIZED</code></td><td>Only the owner may create or cancel requests</td></tr>
+<tr><td><code>TIPJAR_ERR_NATIVE_SEND</code></td><td>GNOT was attached</td></tr>
+<tr><td><code>TIPJAR_ERR_MISSING</code></td><td>No request with that ID</td></tr>
+<tr><td><code>TIPJAR_ERR_PAID</code>, <code>TIPJAR_ERR_CANCELLED</code></td><td>Request already paid or cancelled</td></tr>
+<tr><td><code>TIPJAR_ERR_LIMIT</code></td><td>Expiry not in the next 22,600 blocks, or a counter limit</td></tr>
+<tr><td><code>TIPJAR_ERR_TOKEN</code></td><td>IMD isn't in the token registry</td></tr>
+</tbody></table>

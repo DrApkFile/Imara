@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>Imara Docs</title>
+<meta name="description" content="Imara is a dollar stablecoin for gno.land. Lock GNOT, mint IMD, and keep your GNOT upside, under rules fixed in code with no admin key.">
+<meta property="og:title" content="Imara Docs">
+<meta property="og:description" content="Imara is a dollar stablecoin for gno.land. Lock GNOT, mint IMD, and keep your GNOT upside, under rules fixed in code with no admin key.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/" aria-current="page">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Get started</p>
+      <h1>Imara documentation</h1>
+      <p class="lede">Imara is a dollar stablecoin for gno.land. Lock GNOT, mint IMD, and keep your GNOT upside, under rules fixed in code with no admin key.</p>
+<p><strong>IMD</strong> (Imara Dollar) is a GNOT-backed dollar that lives entirely inside one Gno realm. You lock GNOT in a <strong>trove</strong>, mint IMD against it, and pay the IMD back whenever you want your GNOT. Anyone can turn 1 IMD into $1 of GNOT through <a href="/docs/redeem/">redemption</a>, which is what holds IMD close to a dollar. Unsafe troves are closed by the <a href="/docs/stability-pool/">Stability Pool</a>, and every borrowing fee flows to <a href="/docs/savings/">savers</a>.</p>
+
+<div class="callout warn"><span class="label">Unaudited</span>
+<p>Imara is new and has not had an independent security review. The mainnet deployment holds real GNOT. Use only amounts you can afford to lose, and read <a href="/docs/risks/">Risks and limits</a> before you sign anything.</p></div>
+
+<h2 id="start-here">Start here<a class="anchor" href="#start-here" aria-label="Link to this section">#</a></h2>
+<div class="cards">
+  <a class="card" href="/docs/quick-start/"><strong>Quick start</strong><span>Try every action in five minutes on Demo, with test GNOT and a fixed $1 price.</span></a>
+  <a class="card" href="/docs/borrow/"><strong>Open a trove</strong><span>Lock GNOT, mint IMD, and understand your ratio and liquidation price.</span></a>
+  <a class="card" href="/docs/how-it-works/"><strong>How Imara works</strong><span>Troves, redemption, liquidation and savings in one picture.</span></a>
+  <a class="card" href="/docs/payments/"><strong>Accept IMD payments</strong><span>Price goods in IMD from your own realm with the payments kit.</span></a>
+  <a class="card" href="/docs/contracts/"><strong>Packages and addresses</strong><span>Every package path, deployer and attester on Mainnet and Onyx.</span></a>
+  <a class="card" href="/docs/risks/"><strong>Risks and limits</strong><span>What can go wrong, stated plainly, before you put GNOT in.</span></a>
+</div>
+
+<h2 id="what-you-can-do-with-imara">What you can do with Imara<a class="anchor" href="#what-you-can-do-with-imara" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Action</th><th>What happens</th><th>Needs a fresh price?</th></tr></thead>
+<tbody>
+<tr><td><a href="/docs/borrow/">Borrow</a></td><td>Lock GNOT and mint IMD at a 150% minimum collateral ratio. One-time 0.5% fee, no interest.</td><td>Yes</td></tr>
+<tr><td><a href="/docs/manage-trove/">Repay and close</a></td><td>Burn IMD to lower your debt, or burn the rest and take all your GNOT back.</td><td>No</td></tr>
+<tr><td><a href="/docs/redeem/">Redeem</a></td><td>Swap IMD for $1 of GNOT per IMD, minus a 0.5% fee, taken from the lowest-ratio healthy troves.</td><td>Yes</td></tr>
+<tr><td><a href="/docs/stability-pool/">Stability Pool</a></td><td>Deposit IMD. Earn GNOT from liquidations and from redemption fees.</td><td>No</td></tr>
+<tr><td><a href="/docs/savings/">Savings (sIMD)</a></td><td>Deposit IMD for shares that grow with every borrowing fee.</td><td>No</td></tr>
+<tr><td><a href="/docs/payments/">Pay and get paid</a></td><td>Move IMD like any GRC20 token, or accept it in your realm with the payments kit.</td><td>No</td></tr>
+</tbody></table></div>
+
+<h2 id="design-in-four-lines">Design in four lines<a class="anchor" href="#design-in-four-lines" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>No admin.</strong> Every parameter is a constant in the realm source. There is no owner, setter, pause switch or upgrade path on the live instances. See <a href="/docs/parameters/">Parameters</a>.</li>
+<li><strong>Immutable paths.</strong> Gno package paths can't be replaced. A fix ships as a new path that people opt into; the old one keeps its rules.</li>
+<li><strong>Honest freezing.</strong> When the price feed is stale, actions that need a price stop, while repay, close, add collateral, the Stability Pool and Savings keep working. See <a href="/docs/frozen/">When the price is stale</a>.</li>
+<li><strong>Integer maths only.</strong> No floats anywhere. Every multiply-then-divide is exact 128-bit maths and rounds against the person withdrawing or borrowing. See <a href="/docs/formulas/">Units and formulas</a>.</li>
+</ul>
+
+<h2 id="where-imara-runs">Where Imara runs<a class="anchor" href="#where-imara-runs" aria-label="Link to this section">#</a></h2>
+<p>The web app at <a href="https://useimara.xyz">useimara.xyz</a> has three modes. You switch between them with the buttons at the top of the app.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mode</th><th>Chain</th><th>Price</th><th>GNOT</th></tr></thead>
+<tbody>
+<tr><td><span class="badge">Demo</span></td><td>Onyx testnet (<code>onyx-1</code>)</td><td>Fixed $1 demo price</td><td>Free test GNOT</td></tr>
+<tr><td><span class="badge">Testnet</span></td><td>Onyx testnet (<code>onyx-1</code>)</td><td>Real GNOT/USD market price</td><td>Free test GNOT</td></tr>
+<tr><td><span class="badge clay">Mainnet</span></td><td>gno.land mainnet (<code>gnoland-1</code>)</td><td>Real GNOT/USD market price</td><td>Real GNOT with real value</td></tr>
+</tbody></table></div>
+<p>The details, including RPC addresses and package paths, are on <a href="/docs/networks/">Networks and modes</a>.</p>
+
+<h2 id="credits">Credits<a class="anchor" href="#credits" aria-label="Link to this section">#</a></h2>
+<p>The trove, Stability Pool and redemption design follows <a href="https://github.com/liquity/dev" rel="noreferrer">Liquity v1</a>, adapted to Gno and with Imara's own parameters. On Onyx testnet the price comes from <a href="/docs/oracle/">Clarion v3</a>, an oracle built by another Gnome Tavern team. Imara is open source under the MIT licence: <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">github.com/DrApkFile/Imara</a>.</p>
+      <footer class="page-foot">
+        <div class="pager">
+          <span></span>
+          <a class="next" href="/docs/quick-start/"><small>Next</small>Quick start</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/index.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#start-here">Start here</a></li><li class="l2"><a href="#what-you-can-do-with-imara">What you can do with Imara</a></li><li class="l2"><a href="#design-in-four-lines">Design in four lines</a></li><li class="l2"><a href="#where-imara-runs">Where Imara runs</a></li><li class="l2"><a href="#credits">Credits</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

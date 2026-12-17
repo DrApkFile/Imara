@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>Glossary · Imara Docs</title>
+<meta name="description" content="Short definitions of the terms used across Imara and these docs, from attester to ugnot.">
+<meta property="og:title" content="Glossary · Imara Docs">
+<meta property="og:description" content="Short definitions of the terms used across Imara and these docs, from attester to ugnot.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/glossary/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/" aria-current="page">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Reference</p>
+      <h1>Glossary</h1>
+      <p class="lede">Short definitions of the terms used across Imara and these docs, from attester to ugnot.</p>
+<dl class="terms">
+<dt>Adena</dt><dd>The browser wallet for gno.land that signs Imara transactions. See <a href="/docs/wallet/">Set up Adena</a>.</dd>
+<dt>Attester</dt><dd>An address allowed to post GNOT/USD prices to an oracle. Mainnet has three, fixed in code.</dd>
+<dt>Basis point (bps)</dt><dd>One hundredth of a percent. 50 bps = 0.5%; 15,000 bps = 150%.</dd>
+<dt>Borrowing fee</dt><dd>A one-time 0.5% of the IMD you mint, added to your debt and paid to Savings.</dd>
+<dt>Clarion</dt><dd>An oracle built by another Gnome Tavern team, used by the Testnet instance on Onyx.</dd>
+<dt>Collateral</dt><dd>The GNOT locked in a trove.</dd>
+<dt>Compounded deposit</dt><dd>What remains of your Stability Pool deposit after liquidations have used part of it.</dd>
+<dt>Crossing function</dt><dd>A Gno realm function that takes <code>cur realm</code> and can change the realm's state.</dd>
+<dt>Debt</dt><dd>Everything a trove owes: borrowed IMD, fees and the 0.5 IMD reserve, plus any redistributed debt.</dd>
+<dt>Demo</dt><dd>The Onyx instance with a fixed $1 price, for learning.</dd>
+<dt>Epoch and scale</dt><dd>Counters the Stability Pool uses to keep its maths precise. A new epoch starts when the pool is emptied.</dd>
+<dt>Frozen</dt><dd>The state when no fresh price is available and price-dependent actions stop.</dd>
+<dt>gnoweb</dt><dd>The web front end of a gno.land chain, which shows each realm's <code>Render</code> output and source.</dd>
+<dt>GNOT</dt><dd>The native coin of gno.land. On-chain amounts are in ugnot.</dd>
+<dt>GRC20</dt><dd>gno.land's fungible token standard. IMD is a GRC20 token.</dd>
+<dt>grc20reg</dt><dd>The chain's registry of GRC20 tokens, where IMD is listed so other realms can find it.</dd>
+<dt>ICR</dt><dd>Individual collateral ratio: a trove's GNOT value divided by its debt.</dd>
+<dt>IMD</dt><dd>Imara Dollar, the GNOT-backed stablecoin, with 6 decimals.</dd>
+<dt>Liquidation</dt><dd>Closing a trove below 150% and passing its debt and GNOT to the Stability Pool and other troves.</dd>
+<dt>Liquidation price</dt><dd>The GNOT price at which a trove's ICR reaches 150%.</dd>
+<dt>Liquidation reserve</dt><dd>0.5 IMD added to every trove's debt, paid to the liquidator or burned on a normal close.</dd>
+<dt>MCR</dt><dd>Minimum collateral ratio, 150%.</dd>
+<dt>micro-IMD</dt><dd>One millionth of an IMD, the unit used on-chain.</dd>
+<dt>Net debt</dt><dd>Debt minus the 0.5 IMD reserve. It must be at least 2 IMD.</dd>
+<dt>NICR</dt><dd>Nominal collateral ratio: collateral divided by debt, with no price. Troves are sorted by it.</dd>
+<dt>Onyx</dt><dd>The gno.land testnet, chain ID <code>onyx-1</code>.</dd>
+<dt>Package path</dt><dd>The permanent on-chain address of Gno code, such as <code>gno.land/r/…/imara/v2</code>.</dd>
+<dt>Realm</dt><dd>A Gno package with its own state, under <code>gno.land/r/</code>.</dd>
+<dt>Redemption</dt><dd>Swapping IMD for $1 of GNOT per IMD, minus 0.5%, from the lowest-ratio healthy troves.</dd>
+<dt>Redistribution</dt><dd>Sharing a liquidated trove's leftover debt and GNOT among all other troves.</dd>
+<dt>sIMD</dt><dd>Shares in the Savings vault. Not a transferable token.</dd>
+<dt>Stability Pool</dt><dd>A pool of IMD that absorbs liquidated debt and earns GNOT.</dd>
+<dt>Stale price</dt><dd>A price with too few samples newer than 900 blocks.</dd>
+<dt>Surplus</dt><dd>GNOT left to a trove owner after their trove was fully redeemed, claimed with <code>ClaimSurplus</code>.</dd>
+<dt>TCR</dt><dd>Total collateral ratio of the whole system. Redemption needs it at 150% or more.</dd>
+<dt>Trove</dt><dd>A borrowing position: locked GNOT and the IMD debt against it.</dd>
+<dt>ugnot</dt><dd>One millionth of a GNOT.</dd>
+</dl>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/security/"><small>Previous</small>Security and audits</a>
+          <a class="next" href="/docs/faq/"><small>Next</small>FAQ</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/glossary.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

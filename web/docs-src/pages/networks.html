@@ -1,0 +1,37 @@
+<!-- {"description": "The three ways to use Imara, which chain each one runs on, where its price comes from, and the addresses you need to reach it."} -->
+<p>Imara runs the same protocol code in three places. They differ only in the chain, the price source and, on Testnet versus Mainnet, how many oracle attesters must agree. Pick the mode at the top of <a href="https://useimara.xyz">the app</a>, or with the <code>instance</code> and <code>network</code> URL parameters shown below.</p>
+
+<table>
+<thead><tr><th></th><th><span class="badge">Demo</span></th><th><span class="badge">Testnet</span></th><th><span class="badge clay">Mainnet</span></th></tr></thead>
+<tbody>
+<tr><td>Chain</td><td>Onyx testnet, <code>onyx-1</code></td><td>Onyx testnet, <code>onyx-1</code></td><td>gno.land, <code>gnoland-1</code></td></tr>
+<tr><td>Realm</td><td><code>…/imara/demo3</code></td><td><code>…/imara/v2</code></td><td><code>…/imara/v2</code></td></tr>
+<tr><td>Price source</td><td>DemoFeed: a fixed $1.00 set by the deployer</td><td>Clarion v3 oracle, GNOT/USD</td><td>Imara oracle v1, GNOT/USD</td></tr>
+<tr><td>Fresh attesters needed</td><td>None</td><td>3</td><td>2 of 3</td></tr>
+<tr><td>GNOT</td><td>Test GNOT, free from the faucet</td><td>Test GNOT, free from the faucet</td><td>Real GNOT</td></tr>
+<tr><td>App link</td><td><code>/borrow?instance=demo</code></td><td><code>/borrow?instance=live</code></td><td><code>/borrow?instance=live&amp;network=mainnet</code></td></tr>
+</tbody></table>
+<p>In this table <code>…</code> stands for <code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh</code>, the deployer's namespace. Full paths are on <a href="/docs/contracts/">Packages and addresses</a>.</p>
+
+<h2>Demo</h2>
+<p>Demo exists so you can learn every action with small numbers. Its price is a fixed $1.00 per GNOT that only the deployer can set, with <code>SetDemoPrice</code>. A price older than 900 blocks counts as stale, so a scheduled job re-posts the same $1.00 with pre-signed calls until 22 December 2026, 00:00 UTC. The app shows a DEMO banner and every gnoweb page of the realm says that the price is deployer-set and not a market oracle.</p>
+<div class="callout"><span class="label">Note</span><p>Because the price never moves, nothing on Demo gets liquidated by the market. Use Testnet to see real price behaviour.</p></div>
+
+<h2>Testnet</h2>
+<p>Testnet is the full protocol on Onyx with a real market price. The price comes from <a href="/docs/oracle/#testnet-clarion-v3">Clarion v3</a>, an oracle built by another team in the Gnome Tavern. Imara accepts a Clarion price only when at least 3 attesters have posted fresh samples. Onyx also has a small GnoSwap pool between IMD and wrapped GNOT, so you can see IMD trade.</p>
+
+<h2>Mainnet</h2>
+<p>Mainnet went live on gno.land on 16 December 2026. The protocol code is the same as Testnet. The only differences are the price source, <a href="/docs/oracle/">Imara's own oracle</a>, and the quorum: 2 of its 3 fixed attesters must have a fresh sample. There is no GnoSwap pool for IMD on mainnet yet.</p>
+<div class="callout warn"><span class="label">Price feed end date</span><p>The attesters that post mainnet prices are scheduled to stop on 22 December 2026, 00:00 UTC. After that, unless someone keeps posting, the mainnet price goes stale about 900 blocks later and Imara freezes the actions that need a price. Your GNOT stays safe and you can still repay and close. See <a href="/docs/frozen/">When the price is stale</a>.</p></div>
+
+<h2>Endpoints</h2>
+<table>
+<thead><tr><th></th><th>Onyx testnet</th><th>gno.land mainnet</th></tr></thead>
+<tbody>
+<tr><td>Chain ID</td><td><code>onyx-1</code></td><td><code>gnoland-1</code></td></tr>
+<tr><td>RPC</td><td><code>https://rpc.onyx.testnets.gno.land:443</code></td><td><code>https://rpc.gno.land:443</code></td></tr>
+<tr><td>gnoweb</td><td><a href="https://onyx.testnets.gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2" rel="noreferrer">onyx.testnets.gno.land</a></td><td><a href="https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2" rel="noreferrer">gno.land</a></td></tr>
+<tr><td>Explorer</td><td><a href="https://gnoscan.io" rel="noreferrer">gnoscan.io</a> (Onyx)</td><td><a href="https://gnoscan.io" rel="noreferrer">gnoscan.io</a> (Mainnet)</td></tr>
+<tr><td>Test GNOT</td><td><a href="https://faucet.gno.land" rel="noreferrer">faucet.gno.land</a></td><td>None. Mainnet GNOT is real.</td></tr>
+</tbody></table>
+<p>The web app reads the chain through its own proxy paths on useimara.xyz and checks that each RPC reports the expected chain ID before it trusts any data.</p>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>How Imara works · Imara Docs</title>
+<meta name="description" content="The whole protocol in one page: troves, the IMD token, redemption, the Stability Pool, redistribution, savings and the oracle, and how they fit together.">
+<meta property="og:title" content="How Imara works · Imara Docs">
+<meta property="og:description" content="The whole protocol in one page: troves, the IMD token, redemption, the Stability Pool, redistribution, savings and the oracle, and how they fit together.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/how-it-works/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/" aria-current="page">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Protocol</p>
+      <h1>How Imara works</h1>
+      <p class="lede">The whole protocol in one page: troves, the IMD token, redemption, the Stability Pool, redistribution, savings and the oracle, and how they fit together.</p>
+<p>Imara has five moving parts, all inside one realm: troves, the IMD token, redemption, the Stability Pool and Savings. A sixth part, the price oracle, lives in its own realm and is only read.</p>
+
+<h2 id="the-flow-of-value">The flow of value<a class="anchor" href="#the-flow-of-value" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Who</th><th>Puts in</th><th>Gets</th><th>Earns or pays</th></tr></thead>
+<tbody>
+<tr><td>Borrower</td><td>GNOT</td><td>IMD</td><td>Pays a one-time 0.5% fee, keeps GNOT upside</td></tr>
+<tr><td>Saver</td><td>IMD</td><td>sIMD shares</td><td>Earns every borrowing fee</td></tr>
+<tr><td>Stability Pool depositor</td><td>IMD</td><td>GNOT gains</td><td>Earns liquidated collateral and redemption fees</td></tr>
+<tr><td>Redeemer</td><td>IMD</td><td>$1 of GNOT per IMD</td><td>Pays a 0.5% fee in GNOT</td></tr>
+<tr><td>Liquidator</td><td>A transaction</td><td>0.5 IMD reserve plus 0.5% of the GNOT</td><td>Paid for keeping the system safe</td></tr>
+</tbody></table></div>
+
+<h2 id="1-troves-create-imd">1. Troves create IMD<a class="anchor" href="#1-troves-create-imd" aria-label="Link to this section">#</a></h2>
+<p>IMD only comes into existence when someone locks GNOT worth at least 150% of what they owe. Each trove is checked on its own: net debt of at least 2 IMD and a collateral ratio of at least 150% at a fresh oracle price. See <a href="/docs/borrow/">Open a trove</a>.</p>
+
+<h2 id="2-imd-is-a-normal-token">2. IMD is a normal token<a class="anchor" href="#2-imd-is-a-normal-token" aria-label="Link to this section">#</a></h2>
+<p>IMD is a GRC20 token with 6 decimals, symbol <code>IMD</code>, registered in the chain's <code>grc20reg</code> registry so wallets and other realms can find it. You can send it, approve a spender and use it in other realms. See <a href="/docs/payments/">Accept IMD payments</a>.</p>
+
+<h2 id="3-redemption-gives-imd-a-floor">3. Redemption gives IMD a floor<a class="anchor" href="#3-redemption-gives-imd-a-floor" aria-label="Link to this section">#</a></h2>
+<p>Anyone can swap IMD for $1 of GNOT, minus 0.5%, taken from the healthy troves with the lowest collateral ratios. Whenever redemption is open, any holder can exit at about $0.995 of GNOT per IMD, and borrowers have a reason to keep their ratios above the lowest troves. See <a href="/docs/redeem/">Redeem IMD</a>.</p>
+
+<h2 id="4-liquidation-removes-bad-debt">4. Liquidation removes bad debt<a class="anchor" href="#4-liquidation-removes-bad-debt" aria-label="Link to this section">#</a></h2>
+<p>When a trove falls below 150%, anyone can liquidate it. The Stability Pool burns IMD to cancel the debt and takes the GNOT. If the pool is too small, the rest of the debt and GNOT is shared among all other troves in proportion to their collateral. See <a href="/docs/liquidations/">Liquidation and redistribution</a>.</p>
+
+<h2 id="5-fees-go-to-the-people-who-carry-risk">5. Fees go to the people who carry risk<a class="anchor" href="#5-fees-go-to-the-people-who-carry-risk" aria-label="Link to this section">#</a></h2>
+<p>Borrowing fees go to savers. Redemption fees go to Stability Pool depositors. Liquidation bonuses go to whoever liquidates. The protocol itself keeps nothing, and there is no treasury or team fee.</p>
+
+<h2 id="6-the-oracle-prices-gnot">6. The oracle prices GNOT<a class="anchor" href="#6-the-oracle-prices-gnot" aria-label="Link to this section">#</a></h2>
+<p>Every action that compares GNOT with dollars reads one GNOT/USD price with 8 decimals. If too few attesters have posted recently, the price is <em>unavailable</em>, and those actions stop rather than guess. See <a href="/docs/oracle/">Price oracle</a> and <a href="/docs/frozen/">When the price is stale</a>.</p>
+
+<h2 id="what-imara-leaves-out-on-purpose">What Imara leaves out, on purpose<a class="anchor" href="#what-imara-leaves-out-on-purpose" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>No admin.</strong> Parameters are constants. Nobody can pause, upgrade or change the live instances.</li>
+<li><strong>No interest.</strong> Debt never grows by itself, only through your own borrowing or a redistribution.</li>
+<li><strong>No recovery mode.</strong> Liquity v1 changes its rules when the whole system falls below 150%. Imara keeps one set of rules and only stops redemptions in that case.</li>
+<li><strong>No governance token.</strong> There is nothing to vote with.</li>
+</ul>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/monitor/"><small>Previous</small>Read the System page</a>
+          <a class="next" href="/docs/parameters/"><small>Next</small>Parameters</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/how-it-works.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#the-flow-of-value">The flow of value</a></li><li class="l2"><a href="#1-troves-create-imd">1. Troves create IMD</a></li><li class="l2"><a href="#2-imd-is-a-normal-token">2. IMD is a normal token</a></li><li class="l2"><a href="#3-redemption-gives-imd-a-floor">3. Redemption gives IMD a floor</a></li><li class="l2"><a href="#4-liquidation-removes-bad-debt">4. Liquidation removes bad debt</a></li><li class="l2"><a href="#5-fees-go-to-the-people-who-carry-risk">5. Fees go to the people who carry risk</a></li><li class="l2"><a href="#6-the-oracle-prices-gnot">6. The oracle prices GNOT</a></li><li class="l2"><a href="#what-imara-leaves-out-on-purpose">What Imara leaves out, on purpose</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

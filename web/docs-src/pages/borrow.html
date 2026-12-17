@@ -1,0 +1,58 @@
+<!-- {"description": "Lock GNOT in a trove and mint IMD: what you pay, what you owe, the minimums, and how to read your collateral ratio and liquidation price."} -->
+<p>A <strong>trove</strong> is your personal loan position. It holds the GNOT you lock and records the IMD you owe. Each address can have one trove per Imara instance. There is no interest: you pay a one-time 0.5% fee when you borrow and nothing over time.</p>
+
+<h2>What you owe when you open</h2>
+<p>When you open a trove and mint an amount <em>A</em> of IMD, your recorded debt is:</p>
+<pre><code>debt = A + borrowing fee + liquidation reserve
+     = A + ceil(0.5% × A) + 0.5 IMD</code></pre>
+<ul>
+<li>You receive <strong>A</strong> IMD in your wallet.</li>
+<li>The <strong>borrowing fee</strong> is minted to the Savings vault, where it raises the value of every sIMD share. It is rounded up to the next micro-IMD.</li>
+<li>The <strong>liquidation reserve</strong> of 0.5 IMD is minted to a reserve address the realm controls. It pays whoever liquidates the trove if that ever happens. If you close the trove yourself, the reserve is burned and you don't need to repay it.</li>
+</ul>
+<p><strong>Net debt</strong> is your debt minus the 0.5 IMD reserve. It is the part you actually repay.</p>
+
+<h2>The two rules every trove must meet</h2>
+<p>Opening, borrowing more or withdrawing collateral only succeeds if the trove afterwards meets both rules at the current oracle price:</p>
+<table>
+<thead><tr><th>Rule</th><th>Value</th><th>Error if broken</th></tr></thead>
+<tbody>
+<tr><td>Minimum net debt</td><td>2 IMD</td><td><code>ERR_BELOW_MIN_DEBT</code></td></tr>
+<tr><td>Minimum collateral ratio (MCR)</td><td>150%</td><td><code>ERR_BELOW_MCR</code></td></tr>
+</tbody></table>
+<p>Because the fee counts toward net debt, the smallest amount you can mint is <strong>1.990049 IMD</strong>: that plus its 0.009951 IMD fee is exactly 2 IMD of net debt.</p>
+<p>The collateral ratio, or ICR, compares the dollar value of your GNOT with your <em>whole</em> debt, reserve included:</p>
+<pre><code>ICR = (GNOT locked × GNOT price) ÷ debt</code></pre>
+
+<h2>How much GNOT you need</h2>
+<p>At the minimum, your GNOT must be worth 1.5 times your debt:</p>
+<pre><code>minimum GNOT = debt × 1.5 ÷ GNOT price</code></pre>
+<table>
+<thead><tr><th>You mint</th><th>Debt</th><th>GNOT at $1.00 (Demo)</th><th>GNOT at $0.04</th></tr></thead>
+<tbody>
+<tr><td>2 IMD</td><td>2.51 IMD</td><td>3.77 GNOT</td><td>about 94.1 GNOT</td></tr>
+<tr><td>10 IMD</td><td>10.55 IMD</td><td>15.83 GNOT</td><td>about 395.6 GNOT</td></tr>
+<tr><td>100 IMD</td><td>101 IMD</td><td>151.5 GNOT</td><td>about 3,787.5 GNOT</td></tr>
+</tbody></table>
+<div class="callout warn"><span class="label">Don't open at the minimum</span><p>A trove at exactly 150% can be liquidated by the smallest price drop. Most borrowers keep 200% or more. The Borrow page colours your ratio and shows the liquidation price before you sign.</p></div>
+
+<h2>Your liquidation price</h2>
+<p>The liquidation price is the GNOT price at which your ICR falls to 150%:</p>
+<pre><code>liquidation price = debt × 1.5 ÷ GNOT locked</code></pre>
+<p>Example: 150 GNOT locked against 2 IMD minted has 2.51 IMD of debt, so it can be liquidated if GNOT falls to $0.0251. At $0.0403 that trove sits at about 241%.</p>
+
+<h2>Open a trove in the app</h2>
+<ol class="steps">
+<li><strong>Pick a mode and connect.</strong> Choose Demo, Testnet or Mainnet at the top and connect Adena. See <a href="/docs/wallet/">Set up Adena</a>.</li>
+<li><strong>Enter your collateral and the IMD you want.</strong> The form fills a suggested amount, and you can type over it. The preview shows the fee, the refundable reserve, your total debt, your ratio and your liquidation price.</li>
+<li><strong>Check the price is live.</strong> Opening needs a fresh oracle price. If the feed is stale, the app explains that and the button stays off.</li>
+<li><strong>Sign.</strong> Adena shows one <code>OpenTrove</code> call that sends your GNOT. Approve it and wait for the receipt.</li>
+</ol>
+
+<h2>Things to know</h2>
+<ul>
+<li><strong>One trove per address.</strong> A second <code>OpenTrove</code> from the same address fails with <code>ERR_TROVE_EXISTS</code>. Use <em>Borrow more IMD</em> or <em>Add collateral</em> instead.</li>
+<li><strong>No system-wide check on borrowing.</strong> Imara only checks your own trove when you open or borrow, as Liquity v1 does in normal mode. There is no recovery mode.</li>
+<li><strong>Redemptions can touch your trove.</strong> If yours is among the lowest-ratio healthy troves, IMD holders can redeem against it. You lose no value, but your debt and collateral shrink. See <a href="/docs/redeem/">Redeem IMD</a>.</li>
+<li><strong>You may receive redistributed debt.</strong> If a liquidation is larger than the Stability Pool, the remainder is shared among all troves. See <a href="/docs/liquidations/">Liquidation and redistribution</a>.</li>
+</ul>

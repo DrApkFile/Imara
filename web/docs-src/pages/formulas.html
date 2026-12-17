@@ -1,0 +1,49 @@
+<!-- {"description": "Units, decimals and the exact integer formulas Imara uses for value, ratios, fees, redemption, liquidation and savings, with rounding directions."} -->
+<p>Imara does all its maths with unsigned 64-bit integers. Every multiply-then-divide goes through the <code>mathx</code> package, which computes the product in 128 bits and fails with <code>ERR_MATH</code> instead of overflowing. Rounding always goes against the person taking value out.</p>
+
+<h2>Units</h2>
+<table>
+<thead><tr><th>Quantity</th><th>Unit on-chain</th><th>One whole unit</th></tr></thead>
+<tbody>
+<tr><td>GNOT</td><td>ugnot</td><td>1 GNOT = 1,000,000 ugnot</td></tr>
+<tr><td>IMD and debt</td><td>micro-IMD</td><td>1 IMD = 1,000,000 micro-IMD</td></tr>
+<tr><td>Price</td><td>USD per GNOT with 8 decimals</td><td>$1 = 100,000,000</td></tr>
+<tr><td>Ratios and fees</td><td>basis points</td><td>100% = 10,000 bps</td></tr>
+<tr><td>sIMD shares</td><td>share units</td><td>Share price is quoted per 1,000,000 units</td></tr>
+</tbody></table>
+<p>Because ugnot and micro-IMD both have 6 decimals, a GNOT value in micro-dollars is directly comparable with a debt in micro-IMD.</p>
+
+<h2>Value and ratios</h2>
+<pre><code>CollValue(coll, price) = coll × price ÷ 10^8                  // micro-USD, rounded down
+ICR(coll, debt, price) = CollValue × 10,000 ÷ debt            // bps, rounded down
+NICR(coll, debt)       = coll × 10^9 ÷ debt                   // price-free, rounded down
+TCR                    = ICR(total collateral, total debt, price)</code></pre>
+<p>A trove with no debt has an infinite ratio. NICR does not depend on the price, so the sorted order of troves stays valid when the price moves. Troves are stored in an ordered tree keyed by the 20-digit zero-padded NICR followed by <code>:</code> and the owner's address.</p>
+
+<h2>Borrowing</h2>
+<pre><code>fee        = ceil(amount × 50 ÷ 10,000)
+debt added = amount + fee                       (+ 500,000 reserve on open)
+safe if    debt − 500,000 ≥ 2,000,000  and  ICR ≥ 15,000</code></pre>
+
+<h2>Redemption</h2>
+<pre><code>gross = take × 10^8 ÷ price                    // rounded down
+fee   = ceil(gross × 50 ÷ 10,000)              // rounded up
+paid  = gross − fee</code></pre>
+<p>Rounding down <code>gross</code> means a redeemer never receives more than $1 of GNOT per IMD.</p>
+
+<h2>Liquidation</h2>
+<pre><code>bonus        = coll × 50 ÷ 10,000                   // to liquidator, rounded down
+offset       = min(debt, Stability Pool total)
+pool GNOT    = (coll − bonus) × offset ÷ debt        // to the pool, rounded down
+redistribute = (coll − bonus − pool GNOT, debt − offset)</code></pre>
+
+<h2>Savings</h2>
+<pre><code>shares = amount × (totalShares + 10^6) ÷ (assets + 10^6)     // rounded down
+assets = shares × (assets + 10^6) ÷ (totalShares + 10^6)     // rounded down
+share price = assets for 10^6 shares
+rate (bps/year) = (share price − 10^6) × 82,490 ÷ blocks elapsed</code></pre>
+
+<h2>Helpers you can reproduce in the browser</h2>
+<p>The web app uses the same formulas in TypeScript with <code>BigInt</code>, checked against vectors generated from the Gno code. Two that the app shows:</p>
+<pre><code>liquidation price = debt × 15,000 ÷ 10,000 × 10^8 ÷ coll
+minimum collateral = debt × 15,000 ÷ 10,000 × 10^8 ÷ price</code></pre>

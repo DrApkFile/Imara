@@ -1,0 +1,49 @@
+<!-- {"description": "Imara is a dollar stablecoin for gno.land. Lock GNOT, mint IMD, and keep your GNOT upside, under rules fixed in code with no admin key."} -->
+<p><strong>IMD</strong> (Imara Dollar) is a GNOT-backed dollar that lives entirely inside one Gno realm. You lock GNOT in a <strong>trove</strong>, mint IMD against it, and pay the IMD back whenever you want your GNOT. Anyone can turn 1 IMD into $1 of GNOT through <a href="/docs/redeem/">redemption</a>, which is what holds IMD close to a dollar. Unsafe troves are closed by the <a href="/docs/stability-pool/">Stability Pool</a>, and every borrowing fee flows to <a href="/docs/savings/">savers</a>.</p>
+
+<div class="callout warn"><span class="label">Unaudited</span>
+<p>Imara is new and has not had an independent security review. The mainnet deployment holds real GNOT. Use only amounts you can afford to lose, and read <a href="/docs/risks/">Risks and limits</a> before you sign anything.</p></div>
+
+<h2>Start here</h2>
+<div class="cards">
+  <a class="card" href="/docs/quick-start/"><strong>Quick start</strong><span>Try every action in five minutes on Demo, with test GNOT and a fixed $1 price.</span></a>
+  <a class="card" href="/docs/borrow/"><strong>Open a trove</strong><span>Lock GNOT, mint IMD, and understand your ratio and liquidation price.</span></a>
+  <a class="card" href="/docs/how-it-works/"><strong>How Imara works</strong><span>Troves, redemption, liquidation and savings in one picture.</span></a>
+  <a class="card" href="/docs/payments/"><strong>Accept IMD payments</strong><span>Price goods in IMD from your own realm with the payments kit.</span></a>
+  <a class="card" href="/docs/contracts/"><strong>Packages and addresses</strong><span>Every package path, deployer and attester on Mainnet and Onyx.</span></a>
+  <a class="card" href="/docs/risks/"><strong>Risks and limits</strong><span>What can go wrong, stated plainly, before you put GNOT in.</span></a>
+</div>
+
+<h2>What you can do with Imara</h2>
+<table>
+<thead><tr><th>Action</th><th>What happens</th><th>Needs a fresh price?</th></tr></thead>
+<tbody>
+<tr><td><a href="/docs/borrow/">Borrow</a></td><td>Lock GNOT and mint IMD at a 150% minimum collateral ratio. One-time 0.5% fee, no interest.</td><td>Yes</td></tr>
+<tr><td><a href="/docs/manage-trove/">Repay and close</a></td><td>Burn IMD to lower your debt, or burn the rest and take all your GNOT back.</td><td>No</td></tr>
+<tr><td><a href="/docs/redeem/">Redeem</a></td><td>Swap IMD for $1 of GNOT per IMD, minus a 0.5% fee, taken from the lowest-ratio healthy troves.</td><td>Yes</td></tr>
+<tr><td><a href="/docs/stability-pool/">Stability Pool</a></td><td>Deposit IMD. Earn GNOT from liquidations and from redemption fees.</td><td>No</td></tr>
+<tr><td><a href="/docs/savings/">Savings (sIMD)</a></td><td>Deposit IMD for shares that grow with every borrowing fee.</td><td>No</td></tr>
+<tr><td><a href="/docs/payments/">Pay and get paid</a></td><td>Move IMD like any GRC20 token, or accept it in your realm with the payments kit.</td><td>No</td></tr>
+</tbody></table>
+
+<h2>Design in four lines</h2>
+<ul>
+<li><strong>No admin.</strong> Every parameter is a constant in the realm source. There is no owner, setter, pause switch or upgrade path on the live instances. See <a href="/docs/parameters/">Parameters</a>.</li>
+<li><strong>Immutable paths.</strong> Gno package paths can't be replaced. A fix ships as a new path that people opt into; the old one keeps its rules.</li>
+<li><strong>Honest freezing.</strong> When the price feed is stale, actions that need a price stop, while repay, close, add collateral, the Stability Pool and Savings keep working. See <a href="/docs/frozen/">When the price is stale</a>.</li>
+<li><strong>Integer maths only.</strong> No floats anywhere. Every multiply-then-divide is exact 128-bit maths and rounds against the person withdrawing or borrowing. See <a href="/docs/formulas/">Units and formulas</a>.</li>
+</ul>
+
+<h2>Where Imara runs</h2>
+<p>The web app at <a href="https://useimara.xyz">useimara.xyz</a> has three modes. You switch between them with the buttons at the top of the app.</p>
+<table>
+<thead><tr><th>Mode</th><th>Chain</th><th>Price</th><th>GNOT</th></tr></thead>
+<tbody>
+<tr><td><span class="badge">Demo</span></td><td>Onyx testnet (<code>onyx-1</code>)</td><td>Fixed $1 demo price</td><td>Free test GNOT</td></tr>
+<tr><td><span class="badge">Testnet</span></td><td>Onyx testnet (<code>onyx-1</code>)</td><td>Real GNOT/USD market price</td><td>Free test GNOT</td></tr>
+<tr><td><span class="badge clay">Mainnet</span></td><td>gno.land mainnet (<code>gnoland-1</code>)</td><td>Real GNOT/USD market price</td><td>Real GNOT with real value</td></tr>
+</tbody></table>
+<p>The details, including RPC addresses and package paths, are on <a href="/docs/networks/">Networks and modes</a>.</p>
+
+<h2>Credits</h2>
+<p>The trove, Stability Pool and redemption design follows <a href="https://github.com/liquity/dev" rel="noreferrer">Liquity v1</a>, adapted to Gno and with Imara's own parameters. On Onyx testnet the price comes from <a href="/docs/oracle/">Clarion v3</a>, an oracle built by another Gnome Tavern team. Imara is open source under the MIT licence: <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">github.com/DrApkFile/Imara</a>.</p>

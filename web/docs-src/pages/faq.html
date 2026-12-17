@@ -1,0 +1,46 @@
+<!-- {"description": "Quick answers about costs, safety, the peg, the oracle, networks and building on IMD."} -->
+<h2>Using Imara</h2>
+<h3>Is there interest on my loan?</h3>
+<p>No. You pay a one-time 0.5% fee when you borrow. Your debt only grows if you borrow more or receive debt from a redistribution.</p>
+<h3>What is the smallest loan?</h3>
+<p>2 IMD of net debt, which means minting at least 1.990049 IMD. At a GNOT price of $0.04 that needs about 94 GNOT at the 150% minimum, and more for a safe buffer.</p>
+<h3>Why do I need more IMD to close than I borrowed?</h3>
+<p>Because your debt includes the 0.5% fee, which went to savers rather than to you. The 0.5 IMD reserve is not needed: it is burned when you close. See <a href="/docs/manage-trove/#close">Close</a>.</p>
+<h3>Can someone take my GNOT without liquidating me?</h3>
+<p>Redeemers can, if your trove has one of the lowest ratios, but they cancel debt of equal dollar value at the oracle price, and any leftover GNOT from a full redemption stays yours to claim. Keep your ratio above other troves to avoid it.</p>
+<h3>Can I lose more than my collateral?</h3>
+<p>No. The worst case for a borrower is liquidation: you lose the GNOT in the trove and keep the IMD you borrowed.</p>
+<h3>What does the app charge?</h3>
+<p>Nothing beyond the protocol fees and network gas and storage. There is no front-end fee.</p>
+
+<h2>The peg and the price</h2>
+<h3>What keeps IMD at $1?</h3>
+<p>Redemption, which always gives $1 of GNOT per IMD minus 0.5% while redemptions are open. If IMD trades above $1, borrowers can mint and sell it. Every IMD is backed by at least 150% in GNOT when it is created.</p>
+<h3>Where does the price come from?</h3>
+<p>On Mainnet, from Imara's own oracle with three team-run attesters, 2 of which must be fresh. On Testnet, from Clarion v3 with 3 fresh attesters. On Demo, a fixed $1. See <a href="/docs/oracle/">Price oracle</a>.</p>
+<h3>What happens after 22 December 2026?</h3>
+<p>The attesters are scheduled to stop posting. Unless posting continues, the mainnet price goes stale and Imara freezes opening, borrowing, withdrawing collateral, redemption and liquidation. Repaying, closing, the Stability Pool and Savings keep working.</p>
+
+<h2>Trust</h2>
+<h3>Can the team change the rules or take funds?</h3>
+<p>No. Parameters are constants, there is no admin function on the live protocol or oracle, and Gno package paths can't be replaced. The team does run the oracle attesters, which is a real trust assumption. See <a href="/docs/risks/#oracle-risk">Oracle risk</a>.</p>
+<h3>Is Imara audited?</h3>
+<p>No. See <a href="/docs/security/">Security and audits</a>.</p>
+<h3>Is this the same as Liquity?</h3>
+<p>The design follows Liquity v1, but the code is new Gno code with different parameters: a 150% minimum, fixed 0.5% fees, savings for borrowers' fees, and no recovery mode.</p>
+
+<h2>Networks</h2>
+<h3>Which network should I use?</h3>
+<p>Start on Demo to learn, try Testnet to see a real price, and use Mainnet only with amounts you can afford to lose. See <a href="/docs/networks/">Networks and modes</a>.</p>
+<h3>Is Testnet IMD the same as Mainnet IMD?</h3>
+<p>No. They live on different chains and have no value link. Demo IMD is separate again.</p>
+<h3>Where can I trade IMD?</h3>
+<p>On Onyx there is a small IMD/wrapped GNOT pool on GnoSwap. There is no mainnet market yet.</p>
+
+<h2>Building</h2>
+<h3>Can my realm use IMD?</h3>
+<p>Yes. IMD is a GRC20 token in <code>grc20reg</code>. To take payments, use the <a href="/docs/payments/">payments kit</a> on Onyx, or call <code>TransferFrom</code> after the payer approves your realm.</p>
+<h3>Can a realm open a trove?</h3>
+<p>No. <code>OpenTrove</code> and <code>AddColl</code> must be direct wallet calls because they carry GNOT. Other functions, including Stability Pool and Savings deposits, can be called by a realm with its own IMD.</p>
+<h3>How do I follow what happens on-chain?</h3>
+<p>Read the <a href="/docs/events/">events</a> in each transaction, or poll the read functions in the <a href="/docs/api/">API reference</a>.</p>

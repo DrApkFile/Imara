@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDownUp,
   BookOpen,
+  BookText,
   ChartNoAxesCombined,
   CircleHelp,
   Leaf,
@@ -227,6 +228,10 @@ export default function App() {
               </a>
             );
           })}
+          <a href="/docs/">
+            <BookText size={20} />
+            Docs
+          </a>
         </nav>
         <div className="sidebar-bottom">
           <div className="immutable">

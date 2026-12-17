@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#163e37">
+<title>Error codes · Imara Docs</title>
+<meta name="description" content="Every error code Imara's realms can raise, what causes it, and what to do about it.">
+<meta property="og:title" content="Error codes · Imara Docs">
+<meta property="og:description" content="Every error code Imara's realms can raise, what causes it, and what to do about it.">
+<link rel="icon" type="image/svg+xml" href="/imara.svg">
+<link rel="canonical" href="https://useimara.xyz/docs/errors/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="top">
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="/docs/" aria-label="Imara Docs home">
+    <span class="brand-mark"><i></i><i></i><i></i></span>
+    <span>imara<span class="dot">.</span></span>
+    <span class="brand-docs">Docs</span>
+  </a>
+  <button class="search-open" type="button" aria-label="Search the docs">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Search docs</span><kbd>/</kbd>
+  </button>
+  <nav class="top-links" aria-label="Site">
+    <a href="/borrow?instance=live">Open app</a>
+    <a href="https://github.com/DrApkFile/Imara" rel="noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Documentation"><div class="side-group"><p>Get started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/quick-start/">Quick start</a></li><li><a href="/docs/networks/">Networks and modes</a></li><li><a href="/docs/wallet/">Set up Adena</a></li></ul></div><div class="side-group"><p>Use Imara</p><ul><li><a href="/docs/borrow/">Open a trove</a></li><li><a href="/docs/manage-trove/">Manage or close a trove</a></li><li><a href="/docs/redeem/">Redeem IMD</a></li><li><a href="/docs/stability-pool/">Stability Pool</a></li><li><a href="/docs/savings/">Savings (sIMD)</a></li><li><a href="/docs/monitor/">Read the System page</a></li></ul></div><div class="side-group"><p>Protocol</p><ul><li><a href="/docs/how-it-works/">How Imara works</a></li><li><a href="/docs/parameters/">Parameters</a></li><li><a href="/docs/formulas/">Units and formulas</a></li><li><a href="/docs/liquidations/">Liquidation and redistribution</a></li><li><a href="/docs/oracle/">Price oracle</a></li><li><a href="/docs/frozen/">When the price is stale</a></li></ul></div><div class="side-group"><p>Developers</p><ul><li><a href="/docs/contracts/">Packages and addresses</a></li><li><a href="/docs/api/">Protocol API reference</a></li><li><a href="/docs/reading-data/">Read and call from the CLI</a></li><li><a href="/docs/events/">Events</a></li><li><a href="/docs/errors/" aria-current="page">Error codes</a></li><li><a href="/docs/payments/">Accept IMD payments</a></li><li><a href="/docs/tip-jar/">Tip jar walkthrough</a></li></ul></div><div class="side-group"><p>Safety</p><ul><li><a href="/docs/risks/">Risks and limits</a></li><li><a href="/docs/security/">Security and audits</a></li></ul></div><div class="side-group"><p>Reference</p><ul><li><a href="/docs/glossary/">Glossary</a></li><li><a href="/docs/faq/">FAQ</a></li></ul></div></aside>
+  <main id="content" tabindex="-1">
+    <article>
+      <p class="eyebrow">Developers</p>
+      <h1>Error codes</h1>
+      <p class="lede">Every error code Imara's realms can raise, what causes it, and what to do about it.</p>
+<p>Imara uses a closed set of error codes. Every failure in the protocol realm panics with exactly one of the codes below, so a failed transaction always tells you why. Adena and the app show the code with a plain explanation.</p>
+
+<h2 id="protocol">Protocol<a class="anchor" href="#protocol" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Code</th><th>Cause</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td><code>ERR_ORACLE_UNAVAILABLE</code></td><td>No fresh, in-range price</td><td>Wait for prices. Repay, close and pool actions still work.</td></tr>
+<tr><td><code>ERR_BELOW_MCR</code></td><td>The trove would be under 150%, or you asked to withdraw more GNOT than it holds</td><td>Add GNOT, borrow less or withdraw less.</td></tr>
+<tr><td><code>ERR_BELOW_MIN_DEBT</code></td><td>Net debt would be under 2 IMD</td><td>Borrow at least 1.990049 IMD, or close instead of repaying all.</td></tr>
+<tr><td><code>ERR_TROVE_EXISTS</code></td><td>This address already has a trove</td><td>Adjust the existing trove.</td></tr>
+<tr><td><code>ERR_NO_TROVE</code></td><td>This address has no trove</td><td>Open one first.</td></tr>
+<tr><td><code>ERR_INSUFFICIENT_IMD</code></td><td>Not enough IMD, or not enough sIMD shares</td><td>Check the balance the action needs, such as <em>IMD needed to close</em>.</td></tr>
+<tr><td><code>ERR_NOT_LIQUIDATABLE</code></td><td>The trove is at or above 150%, or a batch found nothing</td><td>Nothing to do.</td></tr>
+<tr><td><code>ERR_SP_INSUFFICIENT</code></td><td>Last trove left and the pool can't cover its debt</td><td>More IMD must be in the Stability Pool first.</td></tr>
+<tr><td><code>ERR_TCR_BELOW_MCR</code></td><td>Redemption while the system ratio is under 150%</td><td>Wait until liquidations or new collateral restore the ratio.</td></tr>
+<tr><td><code>ERR_FEE_TOO_HIGH</code></td><td>Your <code>maxFeeBps</code> is below the 50 bps fee</td><td>Pass 50 or more.</td></tr>
+<tr><td><code>ERR_NOTHING_TO_REDEEM</code></td><td>No healthy trove could be redeemed</td><td>Try a different amount or later.</td></tr>
+<tr><td><code>ERR_AMOUNT_ZERO</code></td><td>Amount is zero, rounds to zero shares, or there is nothing to claim</td><td>Use a larger amount.</td></tr>
+<tr><td><code>ERR_BAD_SEND</code></td><td>GNOT attached where none is allowed, or missing or wrong where it is required</td><td>Attach ugnot only to <code>OpenTrove</code> and <code>AddColl</code>.</td></tr>
+<tr><td><code>ERR_NOT_USER_CALL</code></td><td><code>OpenTrove</code> or <code>AddColl</code> called from another realm</td><td>Call directly from a wallet.</td></tr>
+<tr><td><code>ERR_MATH</code></td><td>An amount would overflow, or an internal check failed</td><td>Use smaller amounts. Report it if it persists.</td></tr>
+<tr><td><code>ERR_NOT_DEPLOYER</code></td><td>Someone other than the deployer called <code>SetDemoPrice</code></td><td>Only for Demo.</td></tr>
+<tr><td><code>ERR_DEMO_ONLY</code></td><td><code>SetDemoPrice</code> called on a non-demo instance</td><td>Not available outside Demo.</td></tr>
+</tbody></table></div>
+
+<h2 id="mainnet-oracle">Mainnet oracle<a class="anchor" href="#mainnet-oracle" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Code</th><th>Cause</th></tr></thead>
+<tbody>
+<tr><td><code>ERR_NOT_ATTESTER</code></td><td>Caller is not one of the three attesters</td></tr>
+<tr><td><code>ERR_BAD_SYMBOL</code></td><td>Symbol is not <code>GNOT/USD</code></td></tr>
+<tr><td><code>ERR_BAD_PRICE</code></td><td>Price outside $0.0001 to $10,000</td></tr>
+<tr><td><code>ERR_BAD_HEIGHT</code></td><td>Invalid block height</td></tr>
+<tr><td><code>ERR_NOT_USER_CALL</code>, <code>ERR_BAD_SEND</code></td><td>Called from a realm, or with GNOT attached</td></tr>
+</tbody></table></div>
+
+<h2 id="payments-kit">Payments kit<a class="anchor" href="#payments-kit" aria-label="Link to this section">#</a></h2>
+<p>The kit returns codes instead of panicking, and the tip jar panics with them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Code</th><th>Cause</th></tr></thead>
+<tbody>
+<tr><td><code>PAYMENTS_ERR_AMOUNT</code></td><td>Amount is zero or too large</td></tr>
+<tr><td><code>PAYMENTS_ERR_MEMO</code></td><td>Memo over 160 bytes, invalid UTF-8, or has control characters</td></tr>
+<tr><td><code>PAYMENTS_ERR_PAYEE</code></td><td>Invalid payee address</td></tr>
+<tr><td><code>PAYMENTS_ERR_EXPIRY</code></td><td>Expiry height not positive</td></tr>
+<tr><td><code>PAYMENTS_ERR_EXPIRED</code></td><td>Current height is at or past the expiry</td></tr>
+<tr><td><code>PAYMENTS_ERR_REALM</code></td><td>Checkout not called with the merchant realm's own current realm, or invalid payer</td></tr>
+<tr><td><code>PAYMENTS_ERR_NATIVE_SEND</code></td><td>GNOT was attached</td></tr>
+<tr><td><code>PAYMENTS_ERR_TOKEN</code></td><td>Token is not the exact IMD token with 6 decimals</td></tr>
+<tr><td><code>PAYMENTS_ERR_SELF_PAYMENT</code></td><td>Payer is the payee</td></tr>
+<tr><td><code>PAYMENTS_ERR_BALANCE</code></td><td>Payer holds too little IMD</td></tr>
+<tr><td><code>PAYMENTS_ERR_ALLOWANCE</code></td><td>Payer hasn't approved the merchant realm for enough IMD</td></tr>
+<tr><td><code>PAYMENTS_ERR_OVERFLOW</code></td><td>Payee balance would overflow</td></tr>
+<tr><td><code>PAYMENTS_ERR_TRANSFER</code></td><td>The token transfer failed</td></tr>
+</tbody></table></div>
+
+<h2 id="tip-jar">Tip jar<a class="anchor" href="#tip-jar" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Code</th><th>Cause</th></tr></thead>
+<tbody>
+<tr><td><code>TIPJAR_ERR_UNAUTHORIZED</code></td><td>Only the owner may create or cancel requests</td></tr>
+<tr><td><code>TIPJAR_ERR_NATIVE_SEND</code></td><td>GNOT was attached</td></tr>
+<tr><td><code>TIPJAR_ERR_MISSING</code></td><td>No request with that ID</td></tr>
+<tr><td><code>TIPJAR_ERR_PAID</code>, <code>TIPJAR_ERR_CANCELLED</code></td><td>Request already paid or cancelled</td></tr>
+<tr><td><code>TIPJAR_ERR_LIMIT</code></td><td>Expiry not in the next 22,600 blocks, or a counter limit</td></tr>
+<tr><td><code>TIPJAR_ERR_TOKEN</code></td><td>IMD isn't in the token registry</td></tr>
+</tbody></table></div>
+      <footer class="page-foot">
+        <div class="pager">
+          <a class="prev" href="/docs/events/"><small>Previous</small>Events</a>
+          <a class="next" href="/docs/payments/"><small>Next</small>Accept IMD payments</a>
+        </div>
+        <p class="foot-meta"><a href="https://github.com/DrApkFile/Imara/blob/main/web/docs-src/pages/errors.html" rel="noreferrer">Edit this page on GitHub</a> · Facts on these pages come from the realm source in <a href="https://github.com/DrApkFile/Imara/tree/main/gno" rel="noreferrer">gno/</a>. Unaudited software; use small amounts.</p>
+      </footer>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#protocol">Protocol</a></li><li class="l2"><a href="#mainnet-oracle">Mainnet oracle</a></li><li class="l2"><a href="#payments-kit">Payments kit</a></li><li class="l2"><a href="#tip-jar">Tip jar</a></li></ul></nav>
+  </main>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-box">
+    <input type="search" placeholder="Search the docs, for example: redeem fee" aria-label="Search query" autocomplete="off" spellcheck="false">
+    <ul class="results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

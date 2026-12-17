@@ -1,0 +1,72 @@
+<!-- {"description": "Accept IMD in your own Gno realm with the payments kit: requests, the approve-then-checkout flow, receipts, and the rules your realm must follow."} -->
+<p>IMD is a standard GRC20 token, so any realm can accept it. The <strong>payments kit</strong> is a small library that does the checks for you: it validates the request, confirms the token is real IMD, and moves the exact amount from the payer to the payee in one step. It holds no funds, charges no fee and never reads a price.</p>
+<div class="callout warn"><span class="label">Onyx only today</span><p>The kit and its example are deployed on Onyx testnet and pay in Testnet IMD. They are not deployed on mainnet yet. Like the rest of Imara, they are unaudited.</p></div>
+
+<h2>Import</h2>
+<pre><code>import (
+    "gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1"
+    "gno.land/r/nt/grc20reg/v0"
+)</code></pre>
+
+<h2>The model</h2>
+<ul>
+<li>A <strong>request</strong> is an immutable value: an amount in micro-IMD, a memo of up to 160 bytes, an expiry block height and a fixed payee.</li>
+<li>Your realm is the <strong>merchant</strong>. It stores requests under its own IDs and records which are paid or cancelled. The kit is stateless and can't stop a request being paid twice on its own.</li>
+<li>The <strong>payer</strong> first approves your realm's address to spend the amount on the IMD token, then calls your realm's checkout with only the request ID.</li>
+</ul>
+
+<h2>Create a request</h2>
+<pre><code>request, code := payments.NewRequest(100000, "Coffee", expiryHeight, shopPayee)
+if code != "" {
+    panic(code)
+}
+// Store request privately under a new ID.</code></pre>
+<p>The expiry is <strong>exclusive</strong>: at block <code>expiryHeight</code> the request is already expired.</p>
+
+<h2>Check out</h2>
+<pre><code>func Checkout(cur realm, id uint64) {
+    entry := mustLoad(id)            // reject missing, paid or cancelled IDs
+    receipt, code := payments.Checkout(0, cur, entry.request,
+        grc20reg.MustGet(payments.IMDTokenKey))
+    if code != "" {
+        panic(code)
+    }
+    // Only now: mark id paid, store receipt, deliver the goods.
+}</code></pre>
+<p><code>payments.Checkout</code> is not a crossing function. You forward your own <code>cur</code>, and it checks that it really is your realm. It then:</p>
+<ol class="steps">
+<li>rejects any attached GNOT and any expired or invalid request, using the real chain height;</li>
+<li>checks that the token is the exact IMD token ID with 6 decimals;</li>
+<li>takes the payer from your realm's immediate caller, and refuses a payer who is also the payee;</li>
+<li>checks the payer's balance and their allowance to <em>your realm's address</em>;</li>
+<li>moves the amount straight to the payee and emits <code>imd_payment</code>;</li>
+<li>returns a <code>Receipt</code> with payer, payee, merchant, amount, memo and height.</li>
+</ol>
+<p>All checks happen before the transfer. On any failure it returns a code from <a href="/docs/errors/#payments-kit">Error codes</a> and moves nothing.</p>
+
+<h2>Rules for your realm</h2>
+<ul>
+<li><strong>Checkout takes only an ID.</strong> Never rebuild a request from values the payer sends, or they could change the amount or payee.</li>
+<li><strong>Own the one-time status.</strong> Mark a request paid after a successful checkout and refuse it next time.</li>
+<li><strong>Deliver only after success.</strong> Propagate the error code and grant access only when a receipt came back.</li>
+<li><strong>Don't treat a timeout as failure.</strong> Look up the transaction hash before you let anyone retry.</li>
+</ul>
+
+<h2>The payer's side</h2>
+<ol class="steps">
+<li>Read the request and check the amount, payee, expiry and merchant.</li>
+<li>Call <code>Approve(merchantRealmAddress, amount)</code> on the IMD realm, with no GNOT attached. Approve the merchant realm, not the kit or the IMD realm.</li>
+<li>Call the merchant's <code>Checkout(id)</code>, with no GNOT attached.</li>
+<li>Revoke any allowance you no longer need by approving 0.</li>
+</ol>
+
+<h2>Constants</h2>
+<table>
+<thead><tr><th>Name</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>IMDRealm</code></td><td><code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2</code></td></tr>
+<tr><td><code>IMDTokenKey</code></td><td><code>IMDRealm + ".IMD"</code></td></tr>
+<tr><td><code>IMDTokenID</code></td><td><code>IMDTokenKey + ".0000000"</code></td></tr>
+<tr><td><code>MaxMemoBytes</code></td><td>160</td></tr>
+</tbody></table>
+<p>The kit accepts only that exact token ID, so Demo IMD or another token named IMD is refused. See the <a href="/docs/tip-jar/">tip jar walkthrough</a> for a complete merchant realm.</p>

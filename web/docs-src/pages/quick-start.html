@@ -1,0 +1,27 @@
+<!-- {"description": "Open a trove, earn in the Stability Pool and Savings, and redeem IMD on the Demo instance in about five minutes, using free test GNOT."} -->
+<p>The fastest way to learn Imara is to use it with test money. The <strong>Demo</strong> instance runs on Onyx testnet with a fixed $1 GNOT price, so small amounts work and nothing moves under you while you learn.</p>
+
+<h2>Before you start</h2>
+<ul>
+<li>A desktop browser with the <a href="https://www.adena.app" rel="noreferrer">Adena</a> wallet extension. See <a href="/docs/wallet/">Set up Adena</a>.</li>
+<li>Adena switched to Onyx testnet, chain ID <code>onyx-1</code>.</li>
+<li>Some test GNOT from the <a href="https://faucet.gno.land" rel="noreferrer">gno.land faucet</a>. Test GNOT has no value.</li>
+</ul>
+<p>You can read everything without a wallet: every page of the app and every gnoweb page shows live chain data, and the Borrow form previews a trove before you connect.</p>
+
+<h2>Five steps on Demo</h2>
+<ol class="steps">
+<li><strong>Open the app in Demo mode.</strong> Go to <a href="https://useimara.xyz/borrow?instance=demo">useimara.xyz/borrow?instance=demo</a>. A DEMO banner confirms you're on the demo instance. Press <strong>Connect</strong> and approve Imara in Adena.</li>
+<li><strong>Open a trove.</strong> In <strong>Borrow</strong>, enter <strong>6 GNOT</strong> to lock and <strong>3 IMD</strong> to mint. The preview shows a ratio of about 170%, the 0.015 IMD fee, the refundable 0.5 IMD reserve and your liquidation price. Press <strong>Open trove</strong> and confirm in Adena, which shows gas and storage before you sign.</li>
+<li><strong>Deposit to the Stability Pool.</strong> In <strong>Earn</strong>, deposit 1 IMD in the Stability Pool. You'll earn GNOT whenever a trove is liquidated or IMD is redeemed.</li>
+<li><strong>Save.</strong> In <strong>Earn</strong>, deposit 1 IMD in Savings. You receive sIMD shares that grow with borrowing fees.</li>
+<li><strong>Redeem.</strong> In <strong>Redeem</strong>, enter 0.1 IMD. The preview shows the GNOT you'll get, the 0.5% fee and which trove pays. If yours is the lowest-ratio trove, you redeem against yourself, which is allowed.</li>
+</ol>
+<p>Every confirmed transaction shows a receipt with its hash and a GnoScan link, and the <strong>System</strong> page updates after the next block.</p>
+
+<h2>Then try Testnet</h2>
+<p>Switch to <strong>Testnet</strong> at the top of the app. It is the same code on Onyx, but priced by the real GNOT/USD feed, so you need much more test GNOT for the same IMD. At a GNOT price of $0.04, a 2 IMD trove needs at least about 94 GNOT locked. The Borrow page always shows the current minimum.</p>
+
+<h2>Going to Mainnet</h2>
+<div class="callout warn"><span class="label">Real money</span>
+<p>Mainnet uses real GNOT. Before you open a mainnet trove, read <a href="/docs/risks/">Risks and limits</a>, check that the price feed is live on the <a href="/docs/monitor/">System page</a>, and keep enough IMD in mind to close: you owe your borrowed amount plus the fee. See <a href="/docs/manage-trove/#closing-needs-a-little-more-imd-than-you-minted">closing needs a little more IMD than you minted</a>.</p></div>

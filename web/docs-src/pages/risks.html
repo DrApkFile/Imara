@@ -1,0 +1,40 @@
+<!-- {"description": "What can go wrong with Imara, stated plainly: unaudited code, a team-run oracle, a scheduled end to price posting, liquidation, peg and liquidity limits."} -->
+<div class="callout warn"><span class="label">Read this first</span><p>Imara is new, unaudited software built during a hackathon. Mainnet holds real GNOT. Use only small amounts you can afford to lose. Nothing here is financial advice.</p></div>
+
+<h2>Smart contract risk</h2>
+<ul>
+<li><strong>Unaudited.</strong> No independent security firm has reviewed the code. Tests and rehearsals reduce risk but can't rule out bugs.</li>
+<li><strong>No pause, no upgrade.</strong> The live realms have no admin key. That protects you from the team, but it also means a bug can't be patched in place. A fix would be a new path that users move to by choice.</li>
+<li><strong>New platform.</strong> gno.land mainnet and its tools are young. A problem in the chain, the VM or a shared package could affect Imara.</li>
+</ul>
+
+<h2>Oracle risk</h2>
+<ul>
+<li><strong>Team-run attesters.</strong> The Imara team runs all three mainnet attesters, and the three Clarion attesters on Onyx. This is not a decentralised oracle.</li>
+<li><strong>Key compromise.</strong> Anyone controlling two of the three mainnet attester keys could post a false price, which could trigger unfair liquidations or over-generous redemptions.</li>
+<li><strong>Scheduled end.</strong> Price posting is scheduled to stop on 22 December 2026, 00:00 UTC. After that the mainnet instance freezes price-dependent actions unless posting continues. See <a href="/docs/frozen/">When the price is stale</a>.</li>
+<li><strong>Source quality.</strong> GNOT trades on few markets. The bots need two of three sources to agree within 3%, but thin markets can still move sharply.</li>
+</ul>
+
+<h2>Borrower risk</h2>
+<ul>
+<li><strong>Liquidation.</strong> If GNOT falls far enough that your trove drops below 150%, anyone can liquidate it and you lose your GNOT, keeping only the IMD you borrowed. Keep a wide buffer.</li>
+<li><strong>Redistribution.</strong> A large liquidation the Stability Pool can't cover adds debt to every other trove, which lowers your ratio.</li>
+<li><strong>Redemption.</strong> If your trove has one of the lowest ratios, redeemers can take part or all of your GNOT and debt at the oracle price. You don't lose value at that price, but you lose your GNOT exposure.</li>
+<li><strong>Closing needs extra IMD.</strong> You owe the 0.5% fee on top of what you received, and there is no mainnet IMD market yet to buy it.</li>
+</ul>
+
+<h2>IMD holder and depositor risk</h2>
+<ul>
+<li><strong>Peg.</strong> Redemption gives IMD a floor of about $0.995 in GNOT, but only while redemptions are open: with a fresh price and a system ratio of at least 150%. There is no ceiling mechanism beyond new borrowing.</li>
+<li><strong>Liquidity.</strong> There is no IMD market on mainnet. On Onyx a small GnoSwap pool exists, not deep liquidity.</li>
+<li><strong>Stability Pool.</strong> Your IMD deposit shrinks in liquidations and is replaced by GNOT, which can then fall in price.</li>
+<li><strong>Savings.</strong> The vault holds IMD. If the protocol failed, savers would hold IMD with the same problem.</li>
+</ul>
+
+<h2>Operational risk</h2>
+<ul>
+<li><strong>Public RPC.</strong> The app reads public nodes and indexers that can lag or fail. It labels stale values, but the chain is always the source of truth.</li>
+<li><strong>Front end.</strong> useimara.xyz is one way in. You can always read and call the realm directly on gnoweb or with <code>gnokey</code>. See <a href="/docs/reading-data/">Read and call from the CLI</a>.</li>
+<li><strong>Phishing.</strong> Check the package path in every Adena request against <a href="/docs/contracts/">Packages and addresses</a>. Imara will never ask for your recovery phrase.</li>
+</ul>
