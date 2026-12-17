@@ -1,0 +1,13 @@
+$ /home/user/bin19/gnokey maketx enablepkg -pkgpath gno.land/p/g1qps2e6s4agnr8jhr56u3t7pmjzes8mnyy97uuh/imara/payments/v1 -pkgdir pay/payments -pkg-height 9 -gas-fee 25000ugnot -gas-wanted 20000000 -insecure-password-stdin -chainid rehearsal-local -remote http://127.0.0.1:26657 -home /home/user/rh2/keys -broadcast test1
+Enter password.
+
+OK!
+GAS WANTED: 20000000
+GAS USED:   10526772
+HEIGHT:     10
+STORAGE DELTA:  8213 bytes
+STORAGE FEE:    821300ugnot
+TOTAL TX COST:  846300ugnot
+EVENTS:     [{"bytes_delta":8213,"fee_delta":{"denom":"ugnot","amount":821300},"pkg_path":"gno.land/p/g1qps2e6s4agnr8jhr56u3t7pmjzes8mnyy97uuh/imara/payments/v1"}]
+INFO:       
+TX HASH:    F5//ZL3/HgaSByggq3WOBbDLblRo3AlFy0w7/LO1/X0=

@@ -271,6 +271,56 @@ clear-router, clear-lp), each step shown in full and confirmed with a typed
 yes. The same script made pool position #31 on Onyx
 (`evidence/gnoswap/README.md`).
 
+## Step 10: top up the three attesters (1 GNOT each)
+
+Read on 2026-12-17 08:20 UTC: the attesters held 1.42705, 1.42855 and
+1.42855 GNOT, about 0.07 GNOT spent each since the first post (about 19
+posts). At the most a run can cost, 3 posts an hour at 0.00375 GNOT, each
+needs about 1.26 GNOT more to reach 2026-12-22 00:00 UTC, so they would just
+make it. One more GNOT each is a buffer, not a fix. Each send: dry run first
+by adding `-simulate only`, then broadcast.
+
+```sh
+gnokey maketx send -to g1nvjgkpzak2kuc732zehp9zs9jczc288q9lprur -send 1000000ugnot -gas-fee 1875ugnot -gas-wanted 1500000 -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+gnokey maketx send -to g1wtew5qxgqzt99qspldctzlk4y8mkmzv9dla677 -send 1000000ugnot -gas-fee 1875ugnot -gas-wanted 1500000 -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+gnokey maketx send -to g16zdeexk6qhtc5vp9vuwh5sjyx6nlw8l7ckgal5 -send 1000000ugnot -gas-fee 1875ugnot -gas-wanted 1500000 -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+```
+
+Each costs 1.001875 GNOT, 3.005625 GNOT in all.
+
+## Steps 11 and 12: the IMD payments kit and tip jar
+
+Both paths read **absent** on `gnoland-1` on 2026-12-17 08:21 UTC. New
+packages only; nothing live changes. Rehearsed on a local v1.9.0 node:
+`evidence/local-rehearsal-v1.9.0/payments-kit/`. Gas limits are about 20%
+above the gas used and fees are 1.25 ugnot per 1,000 gas; the storage caps
+keep about 30% over the measured storage.
+
+| Step | Gas fee | Storage at activation | Expected | Most it can cost |
+|---|---|---|---|---|
+| 11 Submit payments kit | 0.03 | 0.8213 (8,213 bytes) | 0.8513 | 1.13 |
+| 12 Submit tip jar | 0.03625 | 2.1656 (21,656 bytes) | 2.20185 | 2.83625 |
+| **Total** | **0.06625** | **2.9869** | **3.05315** | **3.96625** |
+
+Step 11, the payments kit (no local `replace`, uploaded as it is):
+
+```sh
+gnokey maketx addpkg -pkgpath gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1 -pkgdir ./gno/p/imara/payments -gas-fee 30000ugnot -gas-wanted 24000000 -max-deposit 1100000ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+```
+
+Step 12, the tip jar, **only after the payments kit reads live** (it
+imports the kit). Stage it first to drop the local `[[replace]]`:
+
+```sh
+python3 scripts/mainnet/stage-deploy.py gno/r/imara/tipjar build/deploy/tipjar
+gnokey maketx addpkg -pkgpath gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1 -pkgdir ./build/deploy/tipjar -gas-fee 36250ugnot -gas-wanted 29000000 -max-deposit 2800000ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 -broadcast imara-dev
+```
+
+Add `-simulate only` before `imara-dev` for a free dry run of either
+(expect `GAS USED:` about 20,132,2xx and 23,886,9xx). After both are enabled,
+the tip jar's owner is imara-dev. Expected imara-dev balance after steps 10
+to 12: about 74.047 GNOT (at least 73.134).
+
 ## After launch
 
 - Site: `https://<site>/?network=mainnet&instance=live` appears once all
