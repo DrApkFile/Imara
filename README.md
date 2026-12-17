@@ -24,7 +24,7 @@ To sign a transaction yourself: connect Adena on Onyx (`onyx-1`), get test GNOT 
 - **Web app:** https://useimara.xyz (Onyx Live and Demo instances, desktop and mobile; the earlier imara-omega.vercel.app address still works)
 - **Live realm:** `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2`
 - **Demo realm:** `gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/demo3`
-- Built for the Gnome Tavern hackathon. **Unaudited.** **Live on gno.land mainnet (`gnoland-1`)** since 2026-12-16: [`imara/v2`](https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2), its [oracle](https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1) and `mathx`, deployed from the 100 GNOT grant ([deploy record](evidence/mainnet-deploy/README.md)). The web app shows a Mainnet option because all three packages read `live`. Use only small amounts you can afford to lose.
+- Built for the Gnome Tavern hackathon. **Unaudited.** **Live on gno.land mainnet (`gnoland-1`)** since 2026-12-16: [`imara/v2`](https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2), its [oracle](https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/oracle/v1) and `mathx`, plus the IMD [payments kit](https://gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/payments/v1) and its [tip jar](https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1) since 2026-12-17, deployed from the 100 GNOT grant ([deploy record](evidence/mainnet-deploy/README.md)). The web app shows a Mainnet option because all three packages read `live`. Use only small amounts you can afford to lose.
 
 ![Borrow on the Live instance: 200 GNOT against 2 IMD previews a 314% ratio, the 0.01 IMD fee and the liquidation price before you sign](docs/img/borrow.png)
 
@@ -54,7 +54,7 @@ The mainnet realm is live and its own oracle posts a real GNOT/USD price, signed
 
 ![The IMD payments example realm (tip jar) on Onyx testnet, built on the payments kit](docs/img/payments-tipjar.png)
 
-<sub>IMD payments kit on Onyx testnet: any realm can import [`imara/payments/v1`](gno/p/imara/payments/README.md) to accept IMD with payment requests and checkout links. The tip jar above is the example realm. Testnet only, unaudited.</sub>
+<sub>IMD payments kit, live on mainnet and Onyx testnet at the same paths: any realm can import [`imara/payments/v1`](gno/p/imara/payments/README.md) to accept IMD with payment requests and checkout links. The tip jar above, shown on Onyx, is the example realm. Mainnet has no IMD until its first trove opens, so mainnet payments start then. Unaudited.</sub>
 
 ## Why Imara exists
 
@@ -152,7 +152,7 @@ Failed runs and timeouts are kept beside the successful ones on purpose.
 
 1. **Mainnet IMD/GNOT liquidity:** a small Onyx pool is verified; on mainnet it needs about 60 to 85 GNOT more than the 100 GNOT grant (a 2 IMD trove plus the 100 GNS creation fee).
 2. **IMD lending market:** lend and borrow IMD and GNOT.
-3. **Pay with IMD:** the separate payments kit and example are built and tested; both are live on Onyx ([evidence](evidence/payments/README.md)).
+3. **Pay with IMD:** the separate payments kit and example are built and tested; both are live on mainnet and Onyx ([evidence](evidence/payments/README.md)); next is a first merchant taking real IMD.
 
 The design roadmap separates shipped behavior from future work. Independent review remains a separate prerequisite for larger mainnet amounts.
 

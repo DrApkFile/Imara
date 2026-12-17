@@ -1,6 +1,6 @@
 <!-- {"description": "Accept IMD in your own Gno realm with the payments kit: requests, the approve-then-checkout flow, receipts, and the rules your realm must follow."} -->
 <p>IMD is a standard GRC20 token, so any realm can accept it. The <strong>payments kit</strong> is a small library that does the checks for you: it validates the request, confirms the token is real IMD, and moves the exact amount from the payer to the payee in one step. It holds no funds, charges no fee and never reads a price.</p>
-<div class="callout warn"><span class="label">Onyx only today</span><p>The kit and its example are deployed on Onyx testnet and pay in Testnet IMD. They are not deployed on mainnet yet. Like the rest of Imara, they are unaudited.</p></div>
+<div class="callout warn"><span class="label">Mainnet and Onyx</span><p>The kit and its example are live on mainnet and on Onyx testnet, at the same paths. Each pays in its own chain's IMD, and mainnet has no IMD until its first trove opens. Like the rest of Imara, they are unaudited.</p></div>
 
 <h2>Import</h2>
 <pre><code>import (

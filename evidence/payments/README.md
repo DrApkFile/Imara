@@ -1,9 +1,27 @@
-# IMD payments kit — Onyx submission evidence
+# IMD payments kit — mainnet and Onyx evidence
 
 Built and tested independently of Imara's protocol. **Both new packages are
 live on Onyx** (read with `vm/qpkgmeta_json` on 2026-12-16 at 23:08 UTC: status
 `live` for each, same creator, heights 1824971 and 1825114). The tip jar page
-renders and records 0 IMD of payments so far. No mainnet deployment or runbook change.
+renders and records 0 IMD of payments so far.
+
+## Mainnet (gnoland-1)
+
+Both packages were deployed to mainnet on 2026-12-17 from the same key, at the
+same paths, after a cost rehearsal on a local v1.9.0 node
+([rehearsal](../local-rehearsal-v1.9.0/payments-kit/README.md)). Each submit is
+in the [launch sheet](../../briefing/MAINNET_LAUNCH.md), steps 11 and 12.
+
+| Package | Height | Transaction hash | Gas used | Live |
+|---|---|---|---|---|
+| `payments/v1` | 2344845 | `rPx/oW9S9wHO7+NFg7M9B8jchpB2DuHdEBCs0ug1Bno=` | 20,144,155 | 10:19 UTC, storage 0.8213 GNOT |
+| `tipjar/v1` | 2347200 | `fL8B9Tp8DFLTpyfc4q6ISzKQmLd8aZQyIqG2ZcD/Hvk=` | 23,897,780 | 12:51 UTC, storage about 2.1657 GNOT |
+
+Read on 2026-12-17 at 12:53 UTC: the tip jar renders on gno.land with owner
+`g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh` and 0 IMD of payments, and imara-dev
+holds 74.0474 GNOT. Its page still opens with "Onyx testnet only", because that
+line is in the realm's code and a published path can't be changed. Mainnet has
+no IMD until its first trove opens, so the mainnet tip jar has no payments yet. The Onyx record below is unchanged.
 
 ## New paths
 

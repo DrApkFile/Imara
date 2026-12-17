@@ -1,5 +1,6 @@
-<!-- {"description": "A complete IMD merchant realm on Onyx: how the tip jar creates requests, takes payments and shows receipts, and how to pay one step by step."} -->
-<p>The tip jar is a full example merchant built on the <a href="/docs/payments/">payments kit</a>. It is live on Onyx testnet at <code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1</code>. Copy its pattern for your own shop, donation page or paywall.</p>
+<!-- {"description": "A complete IMD merchant realm on mainnet and Onyx: how the tip jar creates requests, takes payments and shows receipts, and how to pay one step by step."} -->
+<p>The tip jar is a full example merchant built on the <a href="/docs/payments/">payments kit</a>. It is live on mainnet and on Onyx testnet, at the same path <code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/tipjar/v1</code>. Copy its pattern for your own shop, donation page or paywall.</p>
+<p>The realm's own page still says "Onyx testnet only", because that line is in its code and a published path can't be changed. The mainnet copy works the same way.</p>
 
 <h2>What it does</h2>
 <ul>
@@ -23,7 +24,7 @@
 
 <h2>Pay a request</h2>
 <ol class="steps">
-<li><strong>Open the request page</strong> at <code>…/imara/tipjar/v1:request/&lt;id&gt;</code> on Onyx gnoweb and check the amount, payee and expiry.</li>
+<li><strong>Open the request page</strong> at <code>…/imara/tipjar/v1:request/&lt;id&gt;</code> on gnoweb (gno.land for mainnet, Onyx for testnet) and check the amount, payee and expiry.</li>
 <li><strong>Approve exactly the amount</strong> using the page's first link. It calls <code>Approve</code> on the IMD realm with the tip jar's address as spender.</li>
 <li><strong>Check out</strong> using the page's second link, which calls <code>Checkout(id)</code>.</li>
 <li><strong>Confirm</strong> that <code>Status(id)</code> now reads <code>paid</code> and your receipt appears.</li>
@@ -44,6 +45,7 @@ gnokey maketx call -pkgpath $IMD -func Approve -args &lt;merchant address&gt; -a
 # 3. Pay request 1
 gnokey maketx call -pkgpath $JAR -func Checkout -args 1 \
   -gas-wanted 40000000 -gas-fee 40000ugnot -chainid onyx-1 -remote $REMOTE -broadcast yourkey</code></pre>
+<p>On mainnet, set <code>REMOTE=https://rpc.gno.land:443</code> and use <code>-chainid gnoland-1</code>. Mainnet has no IMD until its first trove opens.</p>
 
 <h2>How it stays safe</h2>
 <ul>
