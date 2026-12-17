@@ -110,6 +110,8 @@ Recorded in [`evidence/mainnet-deploy/`](../evidence/mainnet-deploy/README.md).
 | 4 to 6 attesters | 2026-12-16 ~13:27-13:29 UTC, heights 2326616, 2326620, 2326658 | each attester holds 1.5 GNOT; imara-dev 92.825875 GNOT as expected |
 | 7 first prices | 2026-12-16 18:29 UTC, Actions run 49872237381 | all 3 attesters fresh, GNOT/USD 4217209 (8 decimals); protocol unfrozen |
 | 8 scheduled prices | 2026-12-16 22:48 UTC, Actions run 49924547409 started by the Cloudflare trigger | all 3 attesters fresh, GNOT/USD 4034216 (8 decimals); trigger runs at :07, :27, :47 until 2026-12-22 00:00 UTC |
+| 10 attester top-ups | 2026-12-17 ~09:17 UTC, heights 2344837, 2344840, 2344843, tx `yEZJR9YwO/hRF2758oxhysgauIBsTDseWQzF7YEU3Rg=`, `ClJV+Gg0Rl3FxyK7siYWY8eZtg9l8UWIalb+FE7uwSU=`, `mNyh1yTYK1GS+O4rhLvMpj1e5sJLwmzVdz3JgBDcpNc=` | 1 GNOT each (gas used 934,745); attester 3 read 2.42105 GNOT after |
+| 11 payments kit | 2026-12-17 ~09:17 UTC, height 2344845, tx `rPx/oW9S9wHO7+NFg7M9B8jchpB2DuHdEBCs0ug1Bno=`, gas used 20,144,155 | checker passed it at 09:17:34 UTC, enabling at 10:17:34 UTC; imara-dev 77.07055 GNOT before the storage charge |
 
 ## Step 1: submit mathx
 
