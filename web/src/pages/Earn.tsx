@@ -1,4 +1,5 @@
 import { Droplets, Leaf, ShieldCheck } from "lucide-react";
+import { config } from "../config";
 import {
   assetsForShares,
   attempt,
@@ -279,7 +280,8 @@ export function Earn({
         <Droplets size={20} />
         <p>
           Stability Pool and Savings remain available when the oracle is frozen.
-          All funds and returns are testnet assets.
+          {config.network !== "mainnet" &&
+            " All funds and returns are testnet assets."}
         </p>
       </div>
     </>
