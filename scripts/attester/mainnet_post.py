@@ -11,7 +11,7 @@ caps (3,000,000 gas, 3,750 ugnot fee, 10,000 ugnot storage cap). gnokey
 simulates every post before broadcasting it, so a post the chain would refuse
 is not sent and costs nothing. A signer posts at most once per run, only when
 the planner says its sample is due (450 blocks old or the market moved 0.5%),
-never on retry, and never after 2026-12-22 00:00 UTC.
+never on retry, and never after 2026-12-26 00:00 UTC.
 """
 import argparse
 import json

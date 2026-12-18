@@ -1,6 +1,6 @@
 // Mainnet trigger: dispatches the mainnet attester workflow. No chain client or keys.
 export const workflowURL = 'https://api.github.com/repos/DrApkFile/Imara/actions/workflows/mainnet-attester.yml/dispatches';
-export const cutoff = Date.parse('2026-12-22T00:00:00Z');
+export const cutoff = Date.parse('2026-12-26T00:00:00Z');
 export async function scheduled(controller, env, send = fetch, log = console.log, now = Date.now()) {
   const base = { event: 'mainnet_plan_dispatch', planned_at: new Date(controller.scheduledTime).toISOString(), broadcast_enabled: false };
   if (env.IMARA_MAINNET_ENABLED !== 'true' || now >= cutoff || controller.scheduledTime >= cutoff) {

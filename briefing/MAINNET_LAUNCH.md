@@ -229,6 +229,11 @@ minutes; run the planner again for a fresh one. Either:
 
 ## Step 8: automatic attester posts (separate yes, off by default)
 
+**Cutoff moved, 2026-12-18.** Results now come by December 24, so automatic posting on
+mainnet and Onyx Live stops at **2026-12-26 00:00 UTC** instead of December 22
+(`scripts/attester/schedule.py`, both Cloudflare workers). The December 22 figures
+below are the original plan. Demo keeps its December 22 end.
+
 Ready and off; see `briefing/MAINNET_AUTOMATION.md`. The workflow's `sign`
 job posts from GitHub Actions with the three attester keys already stored as
 repository secrets: only `Submit` on the Imara oracle, at 3,000,000 gas and

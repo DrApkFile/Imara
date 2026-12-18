@@ -17,7 +17,7 @@ import receipts
 import schedule
 import topup
 
-NOW = datetime(2026, 12, 21, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 25, tzinfo=timezone.utc)
 
 def profile():
     return {'version': 1, 'network': 'onyx-1', 'measured_until': NOW.isoformat(), 'forecast': 'fixture',

@@ -25,7 +25,7 @@ concurrency:
 jobs:
   demo:
     needs: window
-    if: needs.window.outputs.enabled == 'true' && vars.IMARA_HOSTED_DEMO_ENABLED == 'true'
+    if: needs.window.outputs.demo_enabled == 'true' && vars.IMARA_HOSTED_DEMO_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -95,6 +95,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       enabled: ${{ steps.window.outputs.enabled }}
+      demo_enabled: ${{ steps.window.outputs.demo_enabled }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -112,7 +113,10 @@ jobs:
               "actual_at": datetime.now(timezone.utc).isoformat()}))
           PY
       - id: window
-        run: python3 scripts/attester/schedule.py >> "$GITHUB_OUTPUT"
+        run: |
+          python3 scripts/attester/schedule.py >> "$GITHUB_OUTPUT"
+          # Demo's pre-signed queue ends on its own date (demo_schedule.py).
+          python3 scripts/attester/demo_schedule.py | sed 's/^/demo_/' >> "$GITHUB_OUTPUT"
   attest:
     needs: window
     if: needs.window.outputs.enabled == 'true'

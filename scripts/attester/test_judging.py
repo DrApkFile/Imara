@@ -16,7 +16,7 @@ class JudgingTests(unittest.TestCase):
 
     def test_funding_distinguishes_gas_from_storage_and_all_trigger_sources(self):
         balances = {address: 100_000_000 for _, address in funding.bot.KEYS}
-        report = funding.projection(balances, datetime(2026, 12, 21, tzinfo=timezone.utc))
+        report = funding.projection(balances, datetime(2026, 12, 25, tzinfo=timezone.utc))
         self.assertEqual((report['remote_slots_per_key'], report['all_slots_per_key']), (144, 216))
         for row in report['attesters']:
             self.assertTrue(row['covers_gas_only'])

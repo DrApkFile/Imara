@@ -33,19 +33,21 @@ class WindowTests(unittest.TestCase):
                 with self.assertRaises(schedule.Paused):
                     schedule.require_window(stop)
 
-    def test_judging_has_no_former_gap_and_stops_at_december22(self):
+    def test_judging_has_no_former_gap_and_stops_at_december26(self):
         for now in (datetime(2026, 12, 16, 13, tzinfo=UTC),
                     datetime(2026, 12, 17, 11, 59, tzinfo=UTC),
                     datetime(2026, 12, 19, tzinfo=UTC),
-                    datetime(2026, 12, 21, 23, 59, tzinfo=UTC)):
+                    datetime(2026, 12, 21, 23, 59, tzinfo=UTC),
+                    datetime(2026, 12, 24, tzinfo=UTC),
+                    datetime(2026, 12, 25, 23, 59, tzinfo=UTC)):
             self.assertIsNotNone(schedule.require_window(now))
-        for now in (datetime(2026, 12, 22, tzinfo=UTC), datetime(2027, 1, 1, tzinfo=UTC)):
+        for now in (datetime(2026, 12, 26, tzinfo=UTC), datetime(2027, 1, 1, tzinfo=UTC)):
             with self.assertRaises(schedule.Paused): schedule.require_window(now)
 
     def test_checks_normalize_offsets_and_refuse_naive_timestamps(self):
         lagos = timezone(timedelta(hours=1))
-        self.assertIsNone(schedule.active_window(datetime(2026, 12, 22, 1, tzinfo=lagos)))
-        self.assertIsNotNone(schedule.active_window(datetime(2026, 12, 22, 0, tzinfo=lagos)))
+        self.assertIsNone(schedule.active_window(datetime(2026, 12, 26, 1, tzinfo=lagos)))
+        self.assertIsNotNone(schedule.active_window(datetime(2026, 12, 26, 0, tzinfo=lagos)))
         with self.assertRaises(ValueError):
             schedule.require_window(datetime(2026, 12, 12))
 
@@ -68,10 +70,10 @@ class WindowTests(unittest.TestCase):
     def test_counts_all_trigger_opportunities_and_conservative_spending_ceiling(self):
         start = datetime(2026, 12, 13, tzinfo=UTC)
         rounds = schedule.scheduled_rounds(start, schedule.PRIMARY_END)
-        self.assertEqual((rounds, schedule.RUNS_PER_DAY), (1944, 216))
+        self.assertEqual((rounds, schedule.RUNS_PER_DAY), (2808, 216))
         cap = bot.SUBMISSION_FEE + bot.STORAGE_ALLOWANCE
         self.assertEqual(cap * schedule.RUNS_PER_DAY, 140_400_000)
-        self.assertEqual(cap * rounds, 1_263_600_000)
+        self.assertEqual(cap * rounds, 1_825_200_000)
 
     def test_manual_submit_after_cutoff_cannot_reach_preflight_or_sources(self):
         with patch.object(schedule, 'utcnow', return_value=schedule.PRIMARY_END), \

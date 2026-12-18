@@ -126,7 +126,7 @@ class MainnetPostTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mainnet_post.execute('/bin/gnokey', self.workdir, MNEMONICS[:2], run=FakeGnokey(),
                                  prepare=lambda: called.append(1))
-        with patch.object(schedule, 'utcnow', return_value=datetime(2026, 12, 22, tzinfo=timezone.utc)), \
+        with patch.object(schedule, 'utcnow', return_value=datetime(2026, 12, 26, tzinfo=timezone.utc)), \
              self.assertRaises(schedule.Paused):
             mainnet_post.execute('/bin/gnokey', self.workdir, MNEMONICS, run=FakeGnokey(),
                                  prepare=lambda: called.append(1))

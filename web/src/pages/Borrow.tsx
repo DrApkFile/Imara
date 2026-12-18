@@ -366,7 +366,7 @@ export function Borrow(props: PageProps) {
             <p className="fine-print">
               To close later you'll need about 0.5% more IMD than you receive,
               and mainnet has no IMD market yet. Withdrawing collateral needs a
-              live price, which is scheduled to stop on 22 December.
+              live price, which is scheduled to stop on 26 December.
             </p>
           )}
         </Panel>

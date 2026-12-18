@@ -1,6 +1,6 @@
 export const workflowURL = 'https://api.github.com/repos/DrApkFile/Imara/actions/workflows/attester.yml/dispatches';
 export const windows = [
-  [Date.parse('2026-12-11T21:47:00Z'), Date.parse('2026-12-22T00:00:00Z')],
+  [Date.parse('2026-12-11T21:47:00Z'), Date.parse('2026-12-26T00:00:00Z')],
 ];
 export const active = (now) => windows.some(([start, end]) => start <= now && now < end);
 

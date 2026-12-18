@@ -95,7 +95,7 @@ class HostedCapacityTests(unittest.TestCase):
         self.assertEqual(schedule.scheduled_rounds(start,end),216)
 
     def test_cutoff_timezone_and_subsecond_boundaries_are_exact(self):
-        at=datetime(2026,12,21,23,47,tzinfo=timezone.utc)
+        at=datetime(2026,12,25,23,47,tzinfo=timezone.utc)
         self.assertEqual(schedule.hosted_rounds(at),2)
         self.assertEqual(schedule.hosted_rounds(at+timedelta(microseconds=1)),1)
         self.assertEqual(schedule.hosted_rounds(schedule.PRIMARY_END),0)
@@ -124,7 +124,7 @@ class HostedCapacityTests(unittest.TestCase):
             path=Path(root)/'manifest.json';path.write_text(json.dumps(manifest))
             data={'accounts':[{'address':advice.ADDRESS,'remaining_posts':1}]}
             with patch.object(demo_queue,'MANIFEST',path),patch.object(demo_queue,'account',return_value=(6699,100)):
-                result=health.queue_runway(data,now=schedule.PRIMARY_END-timedelta(hours=1))
+                result=health.queue_runway(data,now=demo_queue.schedule.PRIMARY_END-timedelta(hours=1))
         self.assertEqual(result['hosted_trigger_opportunities'],6)
         self.assertEqual(result['required_with_20_percent_reserve'],8)
         self.assertEqual(result['forecast_with_20_percent_reserve'],2)

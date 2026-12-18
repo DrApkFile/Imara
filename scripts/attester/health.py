@@ -27,7 +27,8 @@ def queue_runway(funding, now=None):
         remaining = max(0, manifest['start_sequence']+manifest['count']-sequence)
         if now is None:
             now = datetime.fromisoformat(funding['at']) if funding.get('at') else datetime.now(timezone.utc)
-        opportunities = hosted_rounds(now)
+        # The pre-signed Demo queue ends on Demo's own date, not the market feed's.
+        opportunities = hosted_rounds(now, demo_queue.schedule.PRIMARY_END)
         required = (opportunities*120+99)//100
         return {'state':'AVAILABLE' if remaining >= required else 'LOW_CAPACITY',
                 'remaining_signed_calls':remaining,'required_with_20_percent_reserve':required,
@@ -143,7 +144,7 @@ def main(argv=None):
                   f"{row['fresh']}/{row['required']} | window {row['window_blocks']} | block {row['height']}")
     funding = report.get('funding', {})
     if not args.json and funding:
-        print('Funding through ' + funding.get('cutoff_exclusive', '2026-12-22 00:00 UTC') + ' (measured costs + 20% reserve)')
+        print('Funding through ' + funding.get('cutoff_exclusive', '2026-12-26 00:00 UTC') + ' (measured costs + 20% reserve)')
         if funding.get('state') == 'UNVERIFIABLE': print('FUNDING UNVERIFIABLE: ' + funding['details'])
         if funding.get('cost_data_stale'): print('FUNDING COST DATA STALE: refresh receipts.py before relying on this forecast')
         for row in funding.get('accounts', []):

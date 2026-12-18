@@ -87,7 +87,8 @@ These three repository Secrets are configured using GitHub public-key encryption
 Their plaintext values are never logged or committed.
 
 `.github/workflows/attester.yml` runs continuously from the existing December 11
-start through **2026-12-22 00:00 UTC**, excluding the cutoff. There is no December
+start through **2026-12-26 00:00 UTC**, excluding the cutoff (moved from December 22
+on 2026-12-18; Demo keeps its own December 22 end in `demo_schedule.py`). There is no December
 16–17 pause. The workflow, key restoration and every submission enforce the
 same window using `schedule.py`. Read-only previews remain available afterward.
 Cloudflare and GitHub keep running while the laptop is off; the local dispatcher
@@ -208,7 +209,7 @@ backoff. One failed instance does not hide the other one's result.
 ## Extended judging funding and mainnet preparation
 
 Run `python3 scripts/attester/funding.py` for read-only gas **and storage** coverage
-to December 22. Gas-only coverage does not establish total transaction coverage.
+to December 26. Gas-only coverage does not establish total transaction coverage.
 The December 13 report finds enough for gas alone, but not for the conservative
 all-trigger gas-plus-storage ceiling. See
 [judging readiness](../../evidence/judging-readiness/README.md) for balances and
