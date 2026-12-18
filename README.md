@@ -6,7 +6,7 @@
 
 [Design choices and roadmap](docs/DESIGN.md) · [Report a security bug privately](SECURITY.md) · [Usage](https://useimara.xyz/usage?instance=live)
 
-**Demo video (2:20):** https://youtu.be/FTuc0CZdr5w
+**Demo video (2:20):** https://youtu.be/u2dCoIYdWS8
 
 ### 60-second judge path (no wallet needed for 1 to 4)
 

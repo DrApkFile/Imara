@@ -4,6 +4,8 @@ Imara is Gno.land's own dollar: lock GNOT, mint IMD and keep your upside, under 
 
 This page maps each Gnome Tavern judging criterion to where Imara meets it, with a file, a page or a transaction you can check. Imara runs on **Onyx testnet (`onyx-1`)**, where most of the evidence below comes from, and is **live on gno.land mainnet (`gnoland-1`)** at [`imara/v2`](https://gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2) since 2026-12-16 ([deploy record](evidence/mainnet-deploy/README.md)). Imara is unaudited.
 
+**Demo video (2:20):** https://youtu.be/u2dCoIYdWS8
+
 ## 60-second judge path
 
 No wallet needed for steps 1 to 4.
