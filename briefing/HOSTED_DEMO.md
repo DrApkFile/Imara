@@ -56,7 +56,7 @@ and warns when signatures cannot cover every remaining hosted trigger slot plus
 unexpected Onyx activity can require replenishing the batch locally. Mainnet
 nonces and signatures are separate. Hosted jobs never sign anything.
 
-The exclusive stop is **2026-12-22 00:00 UTC**, checked by the workflow and both
+The exclusive stop is **2026-12-26 00:00 UTC** (moved from December 22 on 2026-12-18; the signed calls carry no date, so only the manifest's cutoff changed), checked by the workflow and both
 prepare/broadcast phases. Signatures themselves have no cryptographic expiry;
 the hosted guards enforce timing. Treat the queued authorizations as sensitive
 and do not publish them or upload them as artifacts. Artifacts contain only

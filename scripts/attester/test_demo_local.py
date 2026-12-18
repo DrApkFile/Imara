@@ -154,7 +154,7 @@ class DemoLocalTests(unittest.TestCase):
         self.assertIn('*:00,20,40:00 UTC', timer)
         self.assertIn('2026-12-13..21', timer)
         self.assertNotIn('2026-12-22 ', timer)
-        self.assertEqual(schedule.PRIMARY_END, datetime(2026, 12, 22, tzinfo=timezone.utc))
+        self.assertEqual(schedule.PRIMARY_END, datetime(2026, 12, 26, tzinfo=timezone.utc))
 
     def test_read_retries_transport_failures_with_backoff_before_success(self):
         with patch.object(demo, 'fetch_json', side_effect=[TimeoutError('slow'), OSError('DNS'), STATUS]) as read, \

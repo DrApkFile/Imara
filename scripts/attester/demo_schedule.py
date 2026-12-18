@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Approved continuous local Demo window through December22; key stays local."""
+"""Approved continuous local Demo window through December 26; key stays local."""
 from datetime import datetime, timezone
 
 UTC = timezone.utc
@@ -9,7 +9,7 @@ GITHUB_MINUTES = (17, 37, 57)
 TRIGGER_MINUTES = tuple(sorted(CLOUDFLARE_MINUTES + LOCAL_MINUTES + GITHUB_MINUTES))
 RUNS_PER_DAY = 24 * len(TRIGGER_MINUTES)
 PRIMARY_START = datetime(2026, 12, 11, 21, 47, tzinfo=UTC)
-PRIMARY_END = datetime(2026, 12, 22, 0, 0, tzinfo=UTC)
+PRIMARY_END = datetime(2026, 12, 26, 0, 0, tzinfo=UTC)
 WINDOWS = ((PRIMARY_START, PRIMARY_END),)
 
 class Paused(RuntimeError):

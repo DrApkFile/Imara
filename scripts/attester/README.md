@@ -88,7 +88,7 @@ Their plaintext values are never logged or committed.
 
 `.github/workflows/attester.yml` runs continuously from the existing December 11
 start through **2026-12-26 00:00 UTC**, excluding the cutoff (moved from December 22
-on 2026-12-18; Demo keeps its own December 22 end in `demo_schedule.py`). There is no December
+on 2026-12-18 for Live and Demo). There is no December
 16–17 pause. The workflow, key restoration and every submission enforce the
 same window using `schedule.py`. Read-only previews remain available afterward.
 Cloudflare and GitHub keep running while the laptop is off; the local dispatcher
