@@ -44,6 +44,13 @@ class WindowTests(unittest.TestCase):
         for now in (datetime(2026, 12, 26, tzinfo=UTC), datetime(2027, 1, 1, tzinfo=UTC)):
             with self.assertRaises(schedule.Paused): schedule.require_window(now)
 
+    def test_mainnet_window_runs_past_onyx_and_stops_january_3(self):
+        for now in (datetime(2026, 12, 27, 23, tzinfo=UTC), datetime(2027, 1, 2, 23, 59, tzinfo=UTC)):
+            self.assertIsNotNone(schedule.require_mainnet_window(now))
+            self.assertIsNone(schedule.active_window(now))
+        with self.assertRaises(schedule.Paused):
+            schedule.require_mainnet_window(datetime(2027, 1, 3, tzinfo=UTC))
+
     def test_checks_normalize_offsets_and_refuse_naive_timestamps(self):
         lagos = timezone(timedelta(hours=1))
         self.assertIsNone(schedule.active_window(datetime(2026, 12, 26, 1, tzinfo=lagos)))

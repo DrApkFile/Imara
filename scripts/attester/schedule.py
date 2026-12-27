@@ -11,6 +11,11 @@ RUNS_PER_DAY = 24 * len(TRIGGER_MINUTES)
 PRIMARY_START = datetime(2026, 12, 11, 21, 47, tzinfo=UTC)
 PRIMARY_END = datetime(2026, 12, 26, 0, 0, tzinfo=UTC)
 WINDOWS = ((PRIMARY_START, PRIMARY_END),)
+# Mainnet restarted 2026-12-27 on the owner's ask. The three signers hold ~1.13 GNOT each
+# and GNOT transfers are halted chain-wide, so they cannot be topped up: stop after about
+# six days of observed spend (~0.15 GNOT/day each), keeping a small reserve on each key.
+MAINNET_END = datetime(2027, 1, 3, 0, 0, tzinfo=UTC)
+MAINNET_WINDOWS = ((PRIMARY_START, MAINNET_END),)
 
 class Paused(RuntimeError):
     pass
@@ -29,6 +34,19 @@ def require_window(now=None):
     window = active_window(now)
     if window is None:
         raise Paused('Onyx attestation is paused outside the approved continuous judging window')
+    return window
+
+def active_mainnet_window(now=None):
+    now = utcnow() if now is None else now
+    if now.tzinfo is None:
+        raise ValueError('schedule checks require a timezone-aware timestamp')
+    now = now.astimezone(UTC)
+    return next((window for window in MAINNET_WINDOWS if window[0] <= now < window[1]), None)
+
+def require_mainnet_window(now=None):
+    window = active_mainnet_window(now)
+    if window is None:
+        raise Paused('Mainnet attestation is paused outside its approved window')
     return window
 
 def scheduled_rounds(start, end):
@@ -50,4 +68,6 @@ def hosted_rounds(start, end=PRIMARY_END):
                for minute in minutes)
 
 if __name__ == '__main__':
-    print('enabled=' + ('true' if active_window() else 'false'))
+    import sys
+    check = active_mainnet_window if '--mainnet' in sys.argv[1:] else active_window
+    print('enabled=' + ('true' if check() else 'false'))

@@ -72,7 +72,7 @@ test('enabled mainnet trigger dispatches only the separate public planning workf
 });
 test('mainnet trigger refuses the judging cutoff even if enabled', async () => {
   let calls = 0;
-  const end=Date.parse('2026-12-26T00:00:00Z');
+  const end=Date.parse('2027-01-03T00:00:00Z');
   await mainnetScheduled({scheduledTime:end}, {IMARA_MAINNET_ENABLED:'true'}, async()=>{calls++;},()=>{},end);
   assert.equal(calls,0);
 });
@@ -91,7 +91,8 @@ test('mainnet readiness shows only booleans and never the token', () => {
   assert.ok(!JSON.stringify(r).includes('secret-value'));
   const off = mainnetReadiness({}, before);
   assert.equal(off.dispatch_enabled, false); assert.equal(off.token_configured, false);
-  assert.equal(mainnetReadiness({IMARA_MAINNET_ENABLED:'true'}, Date.parse('2026-12-26T00:00:00Z')).dispatch_enabled, false);
+  assert.equal(mainnetReadiness({IMARA_MAINNET_ENABLED:'true'}, Date.parse('2026-12-30T00:00:00Z')).dispatch_enabled, true);
+  assert.equal(mainnetReadiness({IMARA_MAINNET_ENABLED:'true'}, Date.parse('2027-01-03T00:00:00Z')).dispatch_enabled, false);
 });
 
 test('mainnet default export ignores the Cloudflare ctx argument and dispatches with fetch', async () => {

@@ -11,7 +11,7 @@ caps (3,000,000 gas, 3,750 ugnot fee, 10,000 ugnot storage cap). gnokey
 simulates every post before broadcasting it, so a post the chain would refuse
 is not sent and costs nothing. A signer posts at most once per run, only when
 the planner says its sample is due (450 blocks old or the market moved 0.5%),
-never on retry, and never after 2026-12-26 00:00 UTC.
+never on retry, and never after the mainnet window in schedule.py (2027-01-03 00:00 UTC).
 """
 import argparse
 import json
@@ -74,7 +74,7 @@ def execute(gnokey, workdir, mnemonics, run=subprocess.run, prepare=None, balanc
     """The workdir must be new; only keys for due posts are restored into it."""
     prepare = prepare or mainnet_plan.prepare
     balance = balance or read_balance
-    schedule.require_window()
+    schedule.require_mainnet_window()
     if len(mnemonics) != len(mainnet_plan.KEYS) or any(len(m.split()) != 24 for m in mnemonics):
         raise ValueError('all three 24-word mainnet mnemonic secrets are required')
     plan = prepare()
@@ -104,7 +104,7 @@ def execute(gnokey, workdir, mnemonics, run=subprocess.run, prepare=None, balanc
                 raise Refused(name + ': not one of the approved mainnet attesters')
             if shlex.join(mainnet_plan.command(name, price)) not in plan['commands']:
                 raise Refused(name + ': post differs from the printed plan')
-            schedule.require_window()
+            schedule.require_mainnet_window()
             funds = balance(address)
             if funds < COST_UGNOT:
                 emit('post_skipped', key=name, reason='balance below fee plus storage cap',

@@ -124,7 +124,7 @@ Sources: [GitHub PAT setup](https://docs.github.com/en/authentication/keeping-yo
 `wrangler-mainnet.toml` and `mainnet-worker.mjs` run a **separate** Worker,
 `imara-mainnet-attester-trigger`, at the same :07/:27/:47 cadence. It dispatches
 only `mainnet-attester.yml` on `main`, holds no chain keys, and stops at
-2026-12-26 00:00 UTC (moved from December 22 on 2026-12-18, since results come by December 24). `IMARA_MAINNET_ENABLED` is `"true"` in the toml since the
+2027-01-03 00:00 UTC (restarted 2026-12-27 after the December 26 stop; the signers cannot be topped up while GNOT transfers are halted, so it stops before their gas runs low). `IMARA_MAINNET_ENABLED` is `"true"` in the toml since the
 mainnet launch on 2026-12-16. Deploy and give it its own copy of the
 Actions-write PAT:
 
