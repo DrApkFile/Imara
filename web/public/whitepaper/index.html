@@ -1,0 +1,1973 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imara Whitepaper: Tokenomics of IMD | Imara</title>
+<meta name="description" content="How a GNOT-backed dollar on gno.land
+holds its value, who pays, who earns, and what breaks it">
+<meta property="og:title" content="Imara Whitepaper: Tokenomics of IMD">
+<meta property="og:description" content="How a GNOT-backed dollar on
+gno.land holds its value, who pays, who earns, and what breaks it">
+<link rel="icon" href="/imara.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#173f36;--forest-2:#24584b;--sand:#f7f5ef;--side:#efeee6;--clay:#ae6d4f;--ink:#263d35;--muted:#6f786e;--border:#e3e3d8;--white:#fffefa;--code:#eceadf;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--sand)}
+*{box-sizing:border-box}html{scroll-padding-top:84px}body{margin:0;line-height:1.7;font-size:17px}
+a{color:var(--forest-2);text-underline-offset:3px}a:hover{color:var(--clay)}
+.top{position:sticky;top:0;z-index:10;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px;background:rgba(247,245,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.brand{font-family:Manrope,sans-serif;font-weight:800;font-size:24px;letter-spacing:-1px;color:var(--forest);text-decoration:none}.brand span{color:var(--clay)}
+.tag{font-size:13px;font-weight:600;color:var(--forest);background:#e3e8dc;border-radius:999px;padding:4px 10px}
+.top nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600}.top nav a{text-decoration:none;color:var(--forest)}
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1240px;margin:0 auto}
+.toc{position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;padding:28px 18px;border-right:1px solid var(--border);font-size:14px}
+.toc p{font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-size:12px;margin:0 0 8px}
+.toc ul{list-style:none;padding:0;margin:0}.toc li{margin:2px 0}.toc li ul{padding-left:12px}.toc a{text-decoration:none;color:var(--ink);display:block;padding:3px 6px;border-radius:6px}.toc a:hover{background:var(--side)}
+main{padding:40px 48px 96px;max-width:860px}
+header.hero{border-bottom:1px solid var(--border);padding-bottom:24px;margin-bottom:24px}
+header.hero h1{font-family:Manrope,sans-serif;font-size:40px;line-height:1.15;letter-spacing:-1px;color:var(--forest);margin:0 0 12px}
+header.hero .sub{font-size:19px;color:var(--muted);margin:0 0 12px}.meta{font-size:14px;color:var(--muted)}
+.notice{background:#f7e9e1;border:1px solid #ebd2c4;border-radius:10px;padding:12px 16px;font-size:15px;margin:16px 0}
+h1{font-family:Manrope,sans-serif;color:var(--forest);font-size:30px;letter-spacing:-.6px;margin:56px 0 12px}
+h2{font-family:Manrope,sans-serif;color:var(--forest);font-size:22px;margin:36px 0 8px}
+h3{font-size:18px;margin:28px 0 6px}
+table{border-collapse:collapse;width:100%;margin:16px 0 24px;font-size:15px;background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--side);font-weight:700}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--clay);background:var(--white);border-radius:0 10px 10px 0}blockquote p{margin:0}
+figure{margin:24px 0}figure img{width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:var(--white)}figcaption{display:none}
+footer{border-top:1px solid var(--border);margin-top:48px;padding-top:16px;font-size:14px;color:var(--muted)}
+@media (max-width:900px){.shell{grid-template-columns:1fr}.toc{display:none}main{padding:28px 18px 64px}header.hero h1{font-size:30px}.top nav{display:none}}
+@media print{.top,.toc{display:none}.shell{display:block}main{max-width:none}}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="/">imara<span>.</span></a><span class="tag">Whitepaper</span><nav><a href="/">App</a><a href="/docs/">Docs</a><a href="https://github.com/DrApkFile/Imara">GitHub</a></nav></div>
+<div class="shell">
+<aside class="toc"><p>Contents</p><ul>
+<li><a href="#summary" id="toc-summary">Summary</a></li>
+<li><a href="#what-imd-is-in-plain-words"
+id="toc-what-imd-is-in-plain-words">1. What IMD is, in plain words</a>
+<ul>
+<li><a href="#where-imd-comes-from-no-premint-no-team-allocation"
+id="toc-where-imd-comes-from-no-premint-no-team-allocation">1.1 Where
+IMD comes from: no premint, no team allocation</a></li>
+<li><a href="#where-it-runs" id="toc-where-it-runs">1.2 Where it
+runs</a></li>
+</ul></li>
+<li><a href="#how-we-evaluate-a-stablecoin"
+id="toc-how-we-evaluate-a-stablecoin">2. How we evaluate a
+stablecoin</a>
+<ul>
+<li><a href="#where-imd-fits" id="toc-where-imd-fits">2.1 Where IMD
+fits</a></li>
+<li><a href="#the-five-pillars" id="toc-the-five-pillars">2.2 The five
+pillars</a></li>
+</ul></li>
+<li><a href="#pillar-1-backing-and-collateral"
+id="toc-pillar-1-backing-and-collateral">3. Pillar 1: Backing and
+collateral</a>
+<ul>
+<li><a href="#what-backs-imd" id="toc-what-backs-imd">3.1 What backs
+IMD</a></li>
+<li><a href="#how-good-is-gnot-as-collateral"
+id="toc-how-good-is-gnot-as-collateral">3.2 How good is GNOT as
+collateral?</a></li>
+<li><a href="#external-dependencies" id="toc-external-dependencies">3.3
+External dependencies</a></li>
+<li><a href="#who-absorbs-the-risk-the-bis-view"
+id="toc-who-absorbs-the-risk-the-bis-view">3.4 Who absorbs the risk (the
+BIS view)</a></li>
+</ul></li>
+<li><a href="#pillar-2-peg-stability-and-the-arbitrage-loop"
+id="toc-pillar-2-peg-stability-and-the-arbitrage-loop">4. Pillar 2: Peg
+stability and the arbitrage loop</a>
+<ul>
+<li><a href="#the-floor-redemption" id="toc-the-floor-redemption">4.1
+The floor: redemption</a></li>
+<li><a href="#the-ceiling-borrowing" id="toc-the-ceiling-borrowing">4.2
+The ceiling: borrowing</a></li>
+<li><a href="#the-loop-in-one-picture"
+id="toc-the-loop-in-one-picture">4.3 The loop in one picture</a></li>
+<li><a href="#what-the-loop-needs-that-does-not-exist-yet"
+id="toc-what-the-loop-needs-that-does-not-exist-yet">4.4 What the loop
+needs that does not exist yet</a></li>
+</ul></li>
+<li><a href="#pillar-3-value-accrual-and-who-captures-it"
+id="toc-pillar-3-value-accrual-and-who-captures-it">5. Pillar 3: Value
+accrual and who captures it</a>
+<ul>
+<li><a href="#where-the-money-comes-from"
+id="toc-where-the-money-comes-from">5.1 Where the money comes
+from</a></li>
+<li><a href="#what-savers-earn" id="toc-what-savers-earn">5.2 What
+savers earn</a></li>
+<li><a href="#what-stability-pool-depositors-earn"
+id="toc-what-stability-pool-depositors-earn">5.3 What Stability Pool
+depositors earn</a></li>
+<li><a href="#what-the-team-earns-nothing-today"
+id="toc-what-the-team-earns-nothing-today">5.4 What the team earns:
+nothing, today</a></li>
+<li><a href="#compared-with-others" id="toc-compared-with-others">5.5
+Compared with others</a></li>
+</ul></li>
+<li><a href="#pillar-4-governance-and-upgradeability"
+id="toc-pillar-4-governance-and-upgradeability">6. Pillar 4: Governance
+and upgradeability</a>
+<ul>
+<li><a href="#who-controls-the-protocol-today"
+id="toc-who-controls-the-protocol-today">6.1 Who controls the protocol
+today</a></li>
+<li><a href="#the-price-feed-in-detail"
+id="toc-the-price-feed-in-detail">6.2 The price feed in detail</a></li>
+<li><a href="#how-the-protocol-changes"
+id="toc-how-the-protocol-changes">6.3 How the protocol changes</a></li>
+</ul></li>
+<li><a href="#pillar-5-stress-tests" id="toc-pillar-5-stress-tests">7.
+Pillar 5: Stress tests</a>
+<ul>
+<li><a href="#method" id="toc-method">7.1 Method</a></li>
+<li><a href="#sudden-drops-with-no-chance-to-liquidate"
+id="toc-sudden-drops-with-no-chance-to-liquidate">7.2 Sudden drops with
+no chance to liquidate</a></li>
+<li><a href="#replaying-december-24-2026"
+id="toc-replaying-december-24-2026">7.3 Replaying December 24,
+2026</a></li>
+<li><a href="#the-feed-off-scenario-which-imara-actually-lived"
+id="toc-the-feed-off-scenario-which-imara-actually-lived">7.4 The
+feed-off scenario, which Imara actually lived</a></li>
+<li><a href="#the-whole-history-from-the-september-23-peak"
+id="toc-the-whole-history-from-the-september-23-peak">7.5 The whole
+history, from the September 23 peak</a></li>
+<li><a href="#a-run-on-imd" id="toc-a-run-on-imd">7.6 A run on
+IMD</a></li>
+<li><a href="#a-liquidity-crunch-on-gnot"
+id="toc-a-liquidity-crunch-on-gnot">7.7 A liquidity crunch on
+GNOT</a></li>
+</ul></li>
+<li><a href="#size-limits-and-the-effect-on-gnot"
+id="toc-size-limits-and-the-effect-on-gnot">8. Size limits and the
+effect on GNOT</a>
+<ul>
+<li><a href="#how-big-can-imd-safely-get"
+id="toc-how-big-can-imd-safely-get">8.1 How big can IMD safely
+get?</a></li>
+<li><a href="#how-much-gnot-gets-locked"
+id="toc-how-much-gnot-gets-locked">8.2 How much GNOT gets
+locked</a></li>
+</ul></li>
+<li><a href="#risk-register" id="toc-risk-register">9. Risk
+register</a></li>
+<li><a href="#comparison-with-other-crypto-backed-dollars"
+id="toc-comparison-with-other-crypto-backed-dollars">10. Comparison with
+other crypto-backed dollars</a></li>
+<li><a href="#decisions-the-team-has-made"
+id="toc-decisions-the-team-has-made">11. Decisions the team has
+made</a></li>
+<li><a href="#method-data-and-sources"
+id="toc-method-data-and-sources">12. Method, data and sources</a></li>
+<li><a href="#appendix-a-glossary" id="toc-appendix-a-glossary">Appendix
+A: Glossary</a></li>
+</ul></aside>
+<main>
+<header class="hero"><h1>Imara Whitepaper: Tokenomics of
+IMD</h1><p class="sub">How a GNOT-backed dollar on gno.land holds its
+value, who pays, who earns, and what breaks it</p><p class="meta">Imara
+Labs · Draft for review, December 27, 2026</p>
+<div class="notice">Imara is unaudited software on gno.land mainnet. This paper is analysis, not financial advice, and promises no yield, price or redemption in cash.</div></header>
+<h1 id="summary">Summary</h1>
+<p>Imara is a dollar stablecoin on gno.land. You lock GNOT in a loan (a
+“trove”) and mint IMD, the Imara Dollar. Every IMD is somebody’s debt,
+backed by at least $1.50 of GNOT at the moment it is created. Anyone can
+hand IMD back to the protocol and receive $1 of GNOT for it, less a 0.5%
+fee. The rules are constants in the deployed code. There is no admin
+key, no pause switch and no way for the team to change a parameter.</p>
+<p>This paper is the tokenomics analysis the gno.land founder asked for.
+It is organised around five questions that institutional stablecoin
+analysts ask: what backs the token, what holds the peg, who earns the
+money, who controls the system, and what happens when things go wrong.
+We borrow our frameworks from ARK Invest’s stablecoin guide, BIS Paper
+179, Campbell Harvey’s Duke course on stablecoins and Lukka’s
+institutional guide. Every Imara parameter is quoted from the mainnet
+realm code. Every GNOT price is real market data from Kraken.</p>
+<p>The short version:</p>
+<ul>
+<li><strong>Supply today is zero.</strong> IMD is not preminted. On
+December 27, 2026 the mainnet realm holds 0 troves, 0 IMD, 0 in the
+Stability Pool and 0 in savings. IMD only exists when a borrower locks
+GNOT.</li>
+<li><strong>The 150% floor sits right at the edge of what GNOT has
+done.</strong> On December 24, 2026 GNOT fell 32.7% close to close and
+43.1% from open to low in one day, after an attacker dumped stolen GNOT.
+A loan opened at exactly 150% is worth its debt after a 33.3% fall.
+Loans at 150% would have survived that day only because liquidations
+could act on the hourly prices before the bottom.</li>
+<li><strong>Liquidations, not price, are the real defence.</strong> When
+the price feed is live and liquidations run, our replays of every day of
+GNOT’s trading history show no loan ending short in the Dec 24 crash.
+When the feed is frozen while the price falls, which is how Imara’s code
+fails safe, loans do end short when it resumes: replaying the actual Dec
+21 to Dec 25 fall with the feed off, 10% to 64% of loans end short
+depending on how carefully borrowers set their ratios.</li>
+<li><strong>GNOT’s market is thin, so IMD must start small.</strong>
+About $26,000 of selling on December 24 moved GNOT 27% to 35% on Kraken.
+Our stress tests point to a first borrowing cap of tens of thousands of
+dollars of IMD, raised as GNOT trading deepens. The current code has no
+cap, so this needs a new version.</li>
+<li><strong>The team earns nothing today.</strong> Borrow fees go to
+savers, redemption fees and liquidated collateral go to Stability Pool
+depositors, and liquidation bonuses go to whoever liquidates. The team
+pays to run the price feed. The team has decided that a future version
+will send a slice of fees to an Imara Labs treasury.</li>
+<li><strong>The team has set its plans.</strong> A governance token only
+possibly, and later. Fees split between Earn depositors and a treasury
+slice. Controls with the team now, a multisig with outside signers
+later. A borrowing cap tied to GNOT’s depth. ATOM as the next
+collateral, then USDC. All of these need a new version of the protocol,
+because today’s has no admin and cannot be changed.</li>
+<li><strong>The biggest risk is the price feed.</strong> Three team-run
+keys post the GNOT price, and any two of them can set it. That is simple
+and cheap, but it means IMD’s safety rests on the team. The team has
+decided to add outside price posters later and to move to an outside
+oracle once a solid one runs on gno.land.</li>
+</ul>
+<p>We are honest about where Imara stands. It is unaudited. The price
+feed has been off since December 26. GNOT transfers on gno.land have
+been halted since December 25 after the wugnot exploit, and new packages
+cannot be deployed until the chain is upgraded. There is no IMD market
+on GnoSwap yet. None of this is hidden, and all of it is fixable.</p>
+<h1 id="what-imd-is-in-plain-words">1. What IMD is, in plain words</h1>
+<p>Think of a pawnshop that only takes GNOT and only lends dollars. You
+hand over $150 worth of GNOT and walk out with up to $100 of IMD. You
+can spend the IMD, save it or trade it. When you want your GNOT back,
+you return the IMD you borrowed and the shop gives your GNOT back. If
+GNOT’s price falls so far that your GNOT is worth less than $1.50 for
+every IMD you owe, anyone may close your loan: your debt is paid off
+from a shared pool, and the pool keeps your GNOT.</p>
+<p>Imara is that pawnshop, written as a gno.land realm. Four pieces make
+it work:</p>
+<ol type="1">
+<li><strong>Troves.</strong> Each address can open one loan. It locks
+GNOT and mints IMD. The loan must stay at or above a 150% collateral
+ratio whenever the owner borrows more or takes GNOT out.</li>
+<li><strong>Redemption.</strong> Anyone holding IMD can swap it for $1
+of GNOT, less 0.5%. The GNOT comes out of the riskiest loans first. This
+is what stops IMD from trading far below $1.</li>
+<li><strong>The Stability Pool.</strong> People deposit IMD here. When a
+loan falls below 150%, the pool burns IMD to cancel that loan’s debt and
+receives the loan’s GNOT in return. Because the GNOT is worth up to
+$1.50 for each IMD burned, depositors normally come out ahead.</li>
+<li><strong>Savings (sIMD).</strong> People deposit IMD and receive
+shares. The 0.5% borrow fee is minted straight into this vault, so each
+share slowly grows in IMD.</li>
+</ol>
+<h2 id="where-imd-comes-from-no-premint-no-team-allocation">1.1 Where
+IMD comes from: no premint, no team allocation</h2>
+<p>IMD is not minted like an ordinary token with a fixed supply handed
+out at launch. There is no premint, no team allocation and no sale. The
+code has exactly two minting paths, <code>OpenTrove</code> and
+<code>Borrow</code>, and both require locked GNOT that keeps the loan at
+or above 150%. The burning paths are repaying, closing, redeeming and
+Stability Pool liquidations.</p>
+<p>The code enforces this as invariant INV-1 in the project’s design
+document: total IMD supply equals the sum of all trove debt. Each
+trove’s debt is made of three parts, all minted at once:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part of a trove’s debt</th>
+<th>Who receives the minted IMD</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The amount borrowed</td>
+<td>The borrower</td>
+<td>What they ask for</td>
+</tr>
+<tr class="even">
+<td>Borrow fee</td>
+<td>The savings vault</td>
+<td>0.5% of the amount borrowed, rounded up</td>
+</tr>
+<tr class="odd">
+<td>Liquidation reserve</td>
+<td>A reserve address inside the realm</td>
+<td>0.5 IMD per trove</td>
+</tr>
+</tbody>
+</table>
+<p>So when someone borrows 100 IMD, the realm mints 100 IMD to them, 0.5
+IMD to savers and 0.5 IMD to the reserve, and their trove owes 101 IMD.
+The reserve is burned when the trove closes or is fully redeemed, and
+paid to the liquidator if the trove is liquidated.</p>
+<p>On December 27, 2026 the mainnet realm <code>imara/v2</code> shows 0
+troves and 0 IMD. The supply will grow only as people choose to
+borrow.</p>
+<h2 id="where-it-runs">1.2 Where it runs</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Piece</th>
+<th>Mainnet path (chain <code>gnoland-1</code>)</th>
+<th>Source in the repository</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Protocol realm</td>
+<td><code>gno.land/r/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/v2</code></td>
+<td><code>gno/r/imara/mainnet/</code></td>
+</tr>
+<tr class="even">
+<td>Price oracle realm</td>
+<td><code>.../imara/oracle/v1</code></td>
+<td><code>gno/r/imara/oracle/</code></td>
+</tr>
+<tr class="odd">
+<td>Maths package</td>
+<td><code>gno.land/p/g1t8yrksdm32y64qltyfsccj4xxw53dm7elmvwdh/imara/mathx/v1</code></td>
+<td><code>gno/p/imara/mathx/</code></td>
+</tr>
+<tr class="even">
+<td>Payments kit and tip jar</td>
+<td><code>.../imara/payments/v1</code>,
+<code>.../imara/tipjar/v1</code></td>
+<td><code>gno/p/imara/payments/</code>,
+<code>gno/r/imara/tipjar/</code></td>
+</tr>
+</tbody>
+</table>
+<p>All numbers in this paper refer to the code at commit
+<code>46a939c</code> of <code>DrApkFile/Imara</code>.</p>
+<h1 id="how-we-evaluate-a-stablecoin">2. How we evaluate a
+stablecoin</h1>
+<p>We did not invent a scorecard. We used four published frameworks and
+applied them to IMD.</p>
+<p><strong>ARK Invest, “A Guide To Stablecoins” (four parts, 2025 to
+2026).</strong> ARK sorts stablecoins into three designs: fiat-backed,
+multi-collateral and synthetic dollar models. It judges each on
+transparency, durability, sovereignty, accessibility and incentives, and
+it asks a legal question first: is the holder’s claim an asset or a
+debt? We read Part Three (DAI and USDS) in full on ARK’s site and Part
+One through two faithful republications. We did not read Parts Two and
+Four in full.</p>
+<p><strong>BIS Papers No 179, “Stablecoin 101” (Benigno and Hofmann,
+December 2026).</strong> The BIS traces each dollar of stablecoin
+issuance through the balance sheets of the economy and asks who ends up
+holding the risk. Its point is that the design of a stablecoin decides
+“macroeconomic incidence”. We read about four-fifths of the paper. It is
+written for fiat-reserve coins, so we adapt its method to crypto
+collateral in Section 3.4 and say where we do.</p>
+<p><strong>Duke University, “Understanding Stablecoins” (Campbell R.
+Harvey, Coursera).</strong> Harvey’s course gives a risk taxonomy split
+into macro, market-structure, micro and legal risks, and case studies
+including MakerDAO’s DAI and Terra’s UST. We read the full syllabus and
+module outlines. We did not watch the lectures.</p>
+<p><strong>Lukka, “The Institutional Guide to Stablecoins” (November
+2026).</strong> Lukka shows how auditors and institutions test a
+stablecoin: nine due-diligence dimensions (issuer, reserves, redemption,
+market, peg, blockchain, counterparty ecosystem, regulation and
+transparency), a ten-part risk stack, and the proposed FASB test for
+when a stablecoin counts as cash. We read it in full.</p>
+<h2 id="where-imd-fits">2.1 Where IMD fits</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Framework</th>
+<th>Question</th>
+<th>IMD’s answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ARK design type</td>
+<td>Fiat-backed, multi-collateral or synthetic?</td>
+<td>Crypto-collateralised, single collateral (GNOT only). It is ARK’s
+multi-collateral design with one asset. Liquity’s LUSD is the closest
+relative.</td>
+</tr>
+<tr class="even">
+<td>ARK legal type</td>
+<td>Asset or debt instrument?</td>
+<td>Neither in the legal sense. IMD holders have no claim on an issuer.
+They have a code-enforced right to swap IMD for $1 of GNOT out of the
+riskiest loans, while the system is healthy.</td>
+</tr>
+<tr class="odd">
+<td>Lukka FASB test</td>
+<td>On-demand cash redemption, direct with the issuer, segregated 1:1
+cash reserves?</td>
+<td>Fails all three. There is no issuer, redemption pays GNOT not cash,
+and the backing is a volatile crypto asset. IMD is not a cash equivalent
+for accounting purposes and we do not claim it is.</td>
+</tr>
+<tr class="even">
+<td>Harvey taxonomy</td>
+<td>Fiat, gold, crypto-collateralised, algorithmic, hedged?</td>
+<td>Crypto-collateralised and over-collateralised, like DAI’s original
+single-collateral version. It is not algorithmic: no IMD is ever minted
+without collateral.</td>
+</tr>
+<tr class="odd">
+<td>BIS incidence</td>
+<td>Who absorbs the risk when supply grows?</td>
+<td>GNOT holders and Stability Pool depositors, not banks or bond
+markets. See Section 3.4.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-five-pillars">2.2 The five pillars</h2>
+<p>The rest of the paper follows five pillars:</p>
+<ol type="1">
+<li>Backing and collateral: what stands behind each IMD, and how liquid
+and safe it is.</li>
+<li>Peg stability and arbitrage: the exact loop that pulls IMD back to
+$1.</li>
+<li>Value accrual: where revenue comes from and who captures it.</li>
+<li>Governance and upgradeability: who can change, pause or fix
+anything.</li>
+<li>Stress tests: what happens in a crash, a run, or a liquidity
+crunch.</li>
+</ol>
+<h1 id="pillar-1-backing-and-collateral">3. Pillar 1: Backing and
+collateral</h1>
+<h2 id="what-backs-imd">3.1 What backs IMD</h2>
+<p>Every IMD is backed by GNOT locked in a trove. No other asset is
+accepted. The rules, from
+<code>gno/r/imara/mainnet/params.gno</code>:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Value</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Minimum collateral ratio</td>
+<td>150%</td>
+<td>Opening, borrowing more or withdrawing GNOT must leave the loan at
+150% or above. Below 150%, anyone may liquidate it.</td>
+</tr>
+<tr class="even">
+<td>Borrow fee</td>
+<td>0.5%, once</td>
+<td>Charged when IMD is minted, rounded up. There is no ongoing
+interest.</td>
+</tr>
+<tr class="odd">
+<td>Redemption fee</td>
+<td>0.5% of the GNOT paid out</td>
+<td>Redeemers receive $0.995 of GNOT per IMD.</td>
+</tr>
+<tr class="even">
+<td>Liquidator bonus</td>
+<td>0.5% of the loan’s collateral</td>
+<td>Paid in GNOT to whoever sends the liquidation.</td>
+</tr>
+<tr class="odd">
+<td>Liquidation reserve</td>
+<td>0.5 IMD per trove</td>
+<td>Minted at opening, paid to the liquidator.</td>
+</tr>
+<tr class="even">
+<td>Minimum net debt</td>
+<td>2 IMD</td>
+<td>Smallest loan, excluding the reserve.</td>
+</tr>
+<tr class="odd">
+<td>Redemption batch</td>
+<td>20 troves per call</td>
+<td>A single redemption touches at most 20 loans. It can be
+repeated.</td>
+</tr>
+<tr class="even">
+<td>Liquidation batch</td>
+<td>10 troves per call</td>
+<td><code>LiquidateBatch</code> closes at most 10 loans per call.</td>
+</tr>
+<tr class="odd">
+<td>Oracle quorum</td>
+<td>2 fresh attesters</td>
+<td>The protocol needs at least 2 of the 3 price posters to be
+fresh.</td>
+</tr>
+<tr class="even">
+<td>Price bounds</td>
+<td>$0.0001 to $10,000</td>
+<td>Prices outside this range are refused.</td>
+</tr>
+</tbody>
+</table>
+<p>GNOT is held by the realm itself. The design document’s invariant
+INV-2 says the realm’s GNOT balance always equals the sum of trove
+collateral, Stability Pool gains, claimable surpluses and dust. No
+person holds the keys to this GNOT. It can only leave through the
+realm’s own functions.</p>
+<h2 id="how-good-is-gnot-as-collateral">3.2 How good is GNOT as
+collateral?</h2>
+<p>Lukka’s reserve test asks about composition, quality, liquidity and
+custody. Custody is strong: the collateral sits in an on-chain realm
+with no admin. Quality and liquidity are weak, and we will not pretend
+otherwise.</p>
+<figure>
+<img src="/whitepaper/charts/gnot-price.svg"
+alt="GNOT daily price on Kraken" />
+<figcaption aria-hidden="true">GNOT daily price on Kraken</figcaption>
+</figure>
+<p>The facts, from Kraken’s daily GNOT/USD candles (September 16 to
+December 27, 2026, 103 days) and CoinGecko’s GNOT page (read December
+27):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Price on December 27 (Kraken close, partial day)</td>
+<td>$0.02659</td>
+</tr>
+<tr class="even">
+<td>All-time high</td>
+<td>$0.13333 intraday, September 23</td>
+</tr>
+<tr class="odd">
+<td>Lowest price</td>
+<td>$0.01895 intraday, December 24</td>
+</tr>
+<tr class="even">
+<td>Fall from the highest close ($0.09292) to the lowest low</td>
+<td>79.6%</td>
+</tr>
+<tr class="odd">
+<td>Daily price swings, excluding listing day</td>
+<td>8.55% standard deviation, about 163% a year</td>
+</tr>
+<tr class="even">
+<td>Worst one-day fall, open to low</td>
+<td>43.1% (December 24)</td>
+</tr>
+<tr class="odd">
+<td>Worst one-day fall, close to close</td>
+<td>32.7% (December 24)</td>
+</tr>
+<tr class="even">
+<td>Worst fall within 7 days, from a close to a later low</td>
+<td>54.2% (from December 17)</td>
+</tr>
+<tr class="odd">
+<td>Worst fall within 30 days</td>
+<td>61.9% (from November 25)</td>
+</tr>
+<tr class="even">
+<td>Market value</td>
+<td>$9.50M (CoinGecko)</td>
+</tr>
+<tr class="odd">
+<td>Circulating supply</td>
+<td>362.186M GNOT of 1.333B total</td>
+</tr>
+<tr class="even">
+<td>24-hour trading volume</td>
+<td>$1.07M, of which 98.7% is on HTX</td>
+</tr>
+<tr class="odd">
+<td>Kraken’s median daily volume, last 30 days</td>
+<td>about $9,500</td>
+</tr>
+</tbody>
+</table>
+<p>Three things stand out.</p>
+<p>First, GNOT is extremely volatile. Its daily swings are several times
+larger than bitcoin’s. For a collateral asset, that means the cushion
+above the debt can disappear in a day.</p>
+<p>Second, almost all reported volume sits on one exchange. Kraken,
+KuCoin and MEXC together traded about $14,000 in CoinGecko’s 24-hour
+snapshot. Reported volume is not the same as depth. When someone
+actually tried to sell, the price fell fast (Section 7.4).</p>
+<p>Third, the price has fallen steadily since listing. A protocol that
+borrows dollars against GNOT is a bet that GNOT holders want dollars
+without selling, and the falling price shows why they might. It also
+shows why loan sizes must start small.</p>
+<h2 id="external-dependencies">3.3 External dependencies</h2>
+<p>ARK asks what outside parties a stablecoin depends on. For IMD:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dependency</th>
+<th>What happens if it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The Imara price feed (three team keys)</td>
+<td>If it stops, every price-dependent action freezes. If two keys are
+compromised, the price can be set to anything inside the bounds. See
+Pillar 4.</td>
+</tr>
+<tr class="even">
+<td>Price sources used by the posters (CoinGecko, Kraken,
+CoinMarketCap)</td>
+<td>The posting bot needs two sources within 3% of each other. If they
+split, it refuses to post and the feed goes stale.</td>
+</tr>
+<tr class="odd">
+<td>gno.land itself</td>
+<td>On December 25, 2026 gno.land’s GovDAO halted GNOT transfers and
+froze an attacker’s address after the wugnot exploit. Chain governance
+can stop GNOT from moving, which would stop redemptions and liquidations
+from paying out.</td>
+</tr>
+<tr class="even">
+<td>GnoSwap</td>
+<td>IMD has no mainnet pool yet, so it has no market price. Without a
+pool, the peg loop in Pillar 2 cannot run.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="who-absorbs-the-risk-the-bis-view">3.4 Who absorbs the risk (the
+BIS view)</h2>
+<p>BIS Paper 179 asks where the dollars come from when a stablecoin is
+minted and who ends up holding the risk. For a fiat coin, the answer
+runs through bank deposits and treasury bills. For IMD it runs entirely
+through GNOT. This section is our adaptation of the BIS method, not the
+authors’ own analysis:</p>
+<ul>
+<li><strong>Funding source.</strong> A new IMD is funded by locking GNOT
+that already exists. In BIS terms this is crypto funding, the case the
+paper leaves outside its scope. No bank deposit, money fund or bill
+changes hands.</li>
+<li><strong>Who holds the asset.</strong> Locked GNOT moves from holders
+who might sell at any time to a realm that cannot sell it. While loans
+are open, that GNOT is off the market. Section 8 sizes this.</li>
+<li><strong>Who absorbs losses.</strong> When loans are liquidated,
+Stability Pool depositors give up IMD and take GNOT, so they take on
+GNOT price risk. If the pool is too small, the remaining borrowers take
+the debt and collateral of the failed loan in proportion to their
+collateral. In the worst case, IMD holders are left holding a token
+backed by less than $1.</li>
+<li><strong>Forced selling.</strong> The GNOT that liquidations hand to
+the pool is not sold by the protocol. Depositors choose when to sell.
+This is a key difference from MakerDAO’s 2020 design, which auctioned
+collateral during the crash.</li>
+</ul>
+<p>So IMD’s growth changes the GNOT market, not dollar markets. The
+incidence falls on GNOT’s float and on Stability Pool depositors.</p>
+<h1 id="pillar-2-peg-stability-and-the-arbitrage-loop">4. Pillar 2: Peg
+stability and the arbitrage loop</h1>
+<h2 id="the-floor-redemption">4.1 The floor: redemption</h2>
+<p>If IMD trades below $1, anyone can buy it cheaply and redeem it for
+$1 of GNOT. The code, <code>redeem.gno</code>:</p>
+<ol type="1">
+<li>Read the oracle price. If it is unavailable, stop.</li>
+<li>Check the system’s total collateral ratio. If it is below 150%,
+stop: redemptions are refused.</li>
+<li>Walk the troves from the lowest collateral ratio upward, skipping
+any below 150%, for at most 20 troves. Take debt from each until the
+requested amount is covered. A partial redemption must leave at least 2
+IMD of net debt in the trove.</li>
+<li>Burn the redeemer’s IMD. Pay out $1 of GNOT per IMD at the oracle
+price, minus 0.5%. The 0.5% goes to Stability Pool depositors.</li>
+</ol>
+<p>A worked example at GNOT = $0.02659: Ada buys 1,000 IMD on a market
+at $0.97 for $970. She redeems them and receives 1,000 ÷ 0.02659 × 0.995
+= 37,420 GNOT, worth $995. If she can sell that GNOT without moving the
+price much, she makes about $25. Her buying lifts IMD’s price and her
+redemption shrinks its supply. Both push IMD back toward $1.</p>
+<p>The borrowers whose loans were redeemed lose nothing. Their debt and
+their GNOT both fall by the same dollar value. They do lose their
+position, which is why borrowers who keep a higher collateral ratio are
+redeemed last.</p>
+<p>So the floor is about <strong>$0.995, minus the cost of selling the
+GNOT</strong>. On a market as thin as GNOT’s, a large redemption could
+cost several percent in slippage, so the practical floor for a big
+redemption is lower than $0.995.</p>
+<p><strong>When the floor disappears.</strong> Redemptions stop if the
+oracle is down, or if the whole system’s collateral ratio falls below
+150%. This second rule is stricter than Liquity’s original design, which
+kept redemptions open until the system fell below its 110% minimum. In
+Imara, the floor goes away exactly when the system is under stress. That
+is a design choice worth revisiting in a future version.</p>
+<h2 id="the-ceiling-borrowing">4.2 The ceiling: borrowing</h2>
+<p>If IMD trades above $1, GNOT holders can open loans, mint IMD and
+sell it. Each IMD costs them a 0.5% fee. The arbitrage pays once IMD
+trades above about $1.005, plus whatever return the borrower wants for
+tying up GNOT. When IMD later falls back, they buy it cheaply and
+repay.</p>
+<p>There is also a hard ceiling. A borrower can lock $1.50 of GNOT per
+IMD, sell the IMD and walk away from the loan. That makes sense once IMD
+trades above about $1.51. So IMD can never sustainably trade above
+roughly $1.51, but between $1.005 and $1.51 nothing forces it down
+except borrowers’ willingness to borrow.</p>
+<p>This soft ceiling is real. Liquity’s LUSD traded at $1.02 and its
+successor BOLD at $1.01 on December 27, 2026 (DeFiLlama). Both use the
+same redemption floor and neither has a fast way to mint at $1. Imara
+does not have a peg stability module, the tool DAI uses to swap USDC one
+to one, because no trusted dollar asset exists on gno.land yet.</p>
+<h2 id="the-loop-in-one-picture">4.3 The loop in one picture</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>IMD price</th>
+<th>Who acts</th>
+<th>What they do</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Below about $0.995</td>
+<td>Redeemers</td>
+<td>Buy IMD, redeem for GNOT, sell GNOT</td>
+<td>Supply falls, price rises</td>
+</tr>
+<tr class="even">
+<td>Below $1</td>
+<td>Borrowers</td>
+<td>Buy cheap IMD to repay loans</td>
+<td>Supply falls, price rises</td>
+</tr>
+<tr class="odd">
+<td>$0.995 to $1.005</td>
+<td>Nobody needs to</td>
+<td></td>
+<td>Stable band</td>
+</tr>
+<tr class="even">
+<td>Above about $1.005</td>
+<td>Borrowers</td>
+<td>Mint IMD and sell it</td>
+<td>Supply rises, price falls</td>
+</tr>
+<tr class="odd">
+<td>Above about $1.51</td>
+<td>Anyone with GNOT</td>
+<td>Mint at 150%, sell, abandon the loan</td>
+<td>Hard cap</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-the-loop-needs-that-does-not-exist-yet">4.4 What the loop
+needs that does not exist yet</h2>
+<ul>
+<li><strong>A market.</strong> IMD has no mainnet GnoSwap pool. Without
+one, “IMD’s price” has no meaning. Seeding a pool was estimated at
+roughly 160 to 185 more GNOT than the team holds.</li>
+<li><strong>A live price feed.</strong> The feed has been off since
+December 26. While it is off, nobody can open loans, borrow, withdraw,
+redeem or liquidate. Repaying, closing, adding collateral, Stability
+Pool deposits and savings still work.</li>
+<li><strong>GNOT liquidity.</strong> Redeemers need to sell GNOT.
+Section 7.4 shows how little selling the market absorbed on December
+24.</li>
+</ul>
+<h1 id="pillar-3-value-accrual-and-who-captures-it">5. Pillar 3: Value
+accrual and who captures it</h1>
+<figure>
+<img src="/whitepaper/charts/fee-flows.svg" alt="Fee flows in Imara" />
+<figcaption aria-hidden="true">Fee flows in Imara</figcaption>
+</figure>
+<h2 id="where-the-money-comes-from">5.1 Where the money comes from</h2>
+<p>Imara has three sources of value, all set in the code:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Who pays</th>
+<th>Who receives</th>
+<th>In what</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Borrow fee, 0.5% once</td>
+<td>Borrowers</td>
+<td>Savings vault (sIMD holders)</td>
+<td>IMD</td>
+</tr>
+<tr class="even">
+<td>Redemption fee, 0.5%</td>
+<td>Redeemers</td>
+<td>Stability Pool depositors</td>
+<td>GNOT</td>
+</tr>
+<tr class="odd">
+<td>Liquidation discount</td>
+<td>Borrowers whose loans fall below 150%</td>
+<td>Stability Pool depositors</td>
+<td>GNOT</td>
+</tr>
+<tr class="even">
+<td>Liquidator bonus, 0.5% of collateral plus 0.5 IMD</td>
+<td>Borrowers being liquidated</td>
+<td>The liquidator</td>
+<td>GNOT and IMD</td>
+</tr>
+</tbody>
+</table>
+<p>There is no ongoing interest, no reserve yield and no funding rate.
+Imara earns only when people borrow, redeem or get liquidated.</p>
+<h2 id="what-savers-earn">5.2 What savers earn</h2>
+<p>Savers earn the borrow fee and nothing else. If new borrowing over a
+year is B and savings deposits are S, the savings yield is roughly 0.005
+× B ÷ S. Some examples:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>New IMD borrowed in a year</th>
+<th>IMD in savings</th>
+<th>Approximate savings yield</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>$100,000</td>
+<td>$100,000</td>
+<td>0.5%</td>
+</tr>
+<tr class="even">
+<td>$100,000</td>
+<td>$25,000</td>
+<td>2.0%</td>
+</tr>
+<tr class="odd">
+<td>$500,000</td>
+<td>$50,000</td>
+<td>5.0%</td>
+</tr>
+</tbody>
+</table>
+<p>This is honest but modest. It also depends on new borrowing: a fee
+charged once does not repeat while a loan stays open. The code labels
+the savings rate “realised, not a promise”, and the share price can
+never fall (invariant INV-5).</p>
+<h2 id="what-stability-pool-depositors-earn">5.3 What Stability Pool
+depositors earn</h2>
+<p>When the pool absorbs a loan that fell just below 150%, depositors
+burn $1 of IMD and receive up to $1.4925 of GNOT (150% less the 0.5%
+bonus). That is a gain of up to 49% on the IMD used, before any further
+move in GNOT’s price. They also collect redemption fees. They carry the
+risk that GNOT keeps falling after they receive it, and in a large gap
+they can lose (Section 7).</p>
+<h2 id="what-the-team-earns-nothing-today">5.4 What the team earns:
+nothing, today</h2>
+<p>The mainnet code sends no fee to the team. There is no treasury, no
+protocol fee and no governance token. The team’s only role is running
+the price feed, and that costs money.</p>
+<p><strong>Cost of the price feed.</strong> Each poster sends a
+<code>Submit</code> transaction with a gas fee of 3,750 ugnot
+(<code>scripts/attester/mainnet_plan.py</code>), on a schedule of about
+three posts an hour. That caps out at 0.27 GNOT a day per poster. The
+posters’ real balances fell by about 0.15 GNOT a day each. At $0.0266
+per GNOT, three posters cost about $0.012 a day, or about $4.40 a year.
+The cost of the price feed is the team’s time and the security of three
+keys, not gas.</p>
+<p><strong>The team’s decision on fees.</strong> The team has decided
+that a future version will split fees: most will keep going to Earn
+depositors, and a slice will go to an Imara Labs treasury. The size of
+the slice is not decided. The current mainnet code cannot do this,
+because its fees are constants with no admin. It needs a new version of
+the protocol (Section 6.3).</p>
+<h2 id="compared-with-others">5.5 Compared with others</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Protocol</th>
+<th>Revenue model</th>
+<th>Who captures it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Imara (today)</td>
+<td>One-time borrow fee, redemption fee, liquidation discount</td>
+<td>Savers, Stability Pool depositors, liquidators. Team: nothing.</td>
+</tr>
+<tr class="even">
+<td>Liquity V1 (LUSD)</td>
+<td>One-time borrow fee and redemption fee</td>
+<td>LQTY stakers (a separate token). No team fee.</td>
+</tr>
+<tr class="odd">
+<td>Liquity V2 (BOLD)</td>
+<td>Ongoing interest set by each borrower</td>
+<td>Mostly Stability Pool depositors, partly protocol-owned liquidity.
+DeFiLlama: $2.77M fees and $469k revenue over the last year.</td>
+</tr>
+<tr class="even">
+<td>Sky (DAI, USDS)</td>
+<td>Stability fees on loans, reserve yield, lending to “agents”</td>
+<td>Savers through DSR and SSR, and the protocol’s surplus, governed by
+SKY holders.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="pillar-4-governance-and-upgradeability">6. Pillar 4: Governance
+and upgradeability</h1>
+<h2 id="who-controls-the-protocol-today">6.1 Who controls the protocol
+today</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Who holds it today</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Collateral ratio, fees, limits</td>
+<td>Nobody. They are constants.</td>
+<td><code>params.gno</code>: “the live instance has no admin and no
+setter”</td>
+</tr>
+<tr class="even">
+<td>Pause or emergency stop</td>
+<td>Nobody. There is no pause function.</td>
+<td>No such function in <code>gno/r/imara/mainnet/</code></td>
+</tr>
+<tr class="odd">
+<td>Minting IMD without collateral</td>
+<td>Nobody. Only <code>OpenTrove</code> and <code>Borrow</code>
+mint.</td>
+<td><code>trove.gno</code>, INV-4</td>
+</tr>
+<tr class="even">
+<td>Moving locked GNOT</td>
+<td>Nobody. Only the realm’s own functions send GNOT.</td>
+<td><code>custody.gno</code></td>
+</tr>
+<tr class="odd">
+<td>The GNOT price</td>
+<td>Any 2 of 3 fixed team keys</td>
+<td><code>oracle/config.gno</code></td>
+</tr>
+<tr class="even">
+<td>Upgrading the code</td>
+<td>Nobody. gno.land package paths are immutable. A fix means a new
+path.</td>
+<td>gno.land rules</td>
+</tr>
+<tr class="odd">
+<td>Halting GNOT transfers or freezing addresses</td>
+<td>gno.land’s GovDAO, at chain level</td>
+<td>Used on December 25, 2026</td>
+</tr>
+</tbody>
+</table>
+<p>The team does not hold admin keys over the protocol. Its only power
+is the price feed, and that power is large: whoever controls two of the
+three keys controls every price-dependent action in Imara.</p>
+<h2 id="the-price-feed-in-detail">6.2 The price feed in detail</h2>
+<p>The oracle realm (<code>gno/r/imara/oracle/oracle.gno</code>) is
+small and strict:</p>
+<ul>
+<li>Exactly three poster addresses, written into the code. They cannot
+be changed or rotated.</li>
+<li>A post is accepted only from one of those addresses, only for
+GNOT/USD, and only between $0.0001 and $10,000.</li>
+<li>A post counts as fresh for 900 blocks, about an hour at the block
+time the code assumes.</li>
+<li>With three fresh posts, the protocol uses the middle one. With two,
+the midpoint. With fewer than two, the price is unavailable and the
+protocol freezes.</li>
+<li>There is no admin price setter and no stored price history.</li>
+</ul>
+<p>The posting bot (<code>scripts/attester/bot.py</code>) reads
+CoinGecko, Kraken and CoinMarketCap, drops any source more than 3% from
+the median, and refuses to post unless at least two sources agree. All
+three posters run the same bot and are run by the team, so the 2-of-3
+rule protects against one key failing, not against the team.</p>
+<p><strong>What could go wrong.</strong> If two keys were stolen, the
+thief could post a very high price, borrow almost all IMD a loan’s
+collateral allows against a tiny amount of GNOT, and sell it. Or they
+could post a very low price and liquidate every loan into the Stability
+Pool. The code has no limit on how far one post can move the price,
+other than the wide $0.0001 to $10,000 bounds.</p>
+<p><strong>Why it fails closed.</strong> If the posts stop, nothing that
+needs a price can run. Nobody can borrow against a stale price, which is
+good. But nobody can liquidate either, so a fall that happens while the
+feed is off lands all at once when it resumes. Section 7.3 measures
+this.</p>
+<p><strong>Why not just build our own oracle, like Clarion?</strong>
+Imara’s price feed already is its own oracle, separate from Clarion. The
+code is the easy part. What makes an oracle trusted is who runs the
+posters, the way a referee is trusted because they play for neither
+team. Today all three posters are the team, so users have to trust the
+team. Recruiting independent operators, paying them and handling
+disputes between them is the hard part. That is why the team chose
+outside posters first and an outside oracle later.</p>
+<p><strong>The team’s decision on the price feed.</strong> Keep the
+three team posters for now. Add outside posters, such as known gno.land
+builders or validators, once Imara is more established. Move to an
+outside oracle once a solid one runs on gno.land. Each step needs a new
+oracle version, because the poster list is fixed in the code.</p>
+<h2 id="how-the-protocol-changes">6.3 How the protocol changes</h2>
+<p>gno.land packages cannot be edited once deployed. Imara’s parameters
+are constants, so even the team cannot change them. Any change, from a
+fee split to a borrowing cap to new posters, means deploying a new
+version at a new path and asking users to move to it. Old loans stay in
+the old version until their owners close them.</p>
+<p>This makes Imara very predictable: what you see in the code is what
+you get. It also makes fixing a bug slow. After the wugnot exploit,
+gno.land disabled new package deployments until the chain is upgraded,
+so today no new Imara version could be deployed at all.</p>
+<p><strong>The team’s decision on controls.</strong> The team has
+decided that controls stay with the team for now, and that once Imara is
+established they will move to a multisig with outside signers. Note that
+the current mainnet version has no parameter keys at all, so this
+decision applies to the next version: who may change its parameters, and
+who may pause it.</p>
+<p><strong>The team’s decision on a governance token.</strong> A
+governance token is possible later, once IMD has users and an outside
+audit. Nothing is promised. There is no Imara token today and none is
+being sold.</p>
+<h1 id="pillar-5-stress-tests">7. Pillar 5: Stress tests</h1>
+<h2 id="method">7.1 Method</h2>
+<p>Imara’s mainnet holds no loans yet, so we built hypothetical loan
+books and ran them through real GNOT prices with the exact rules from
+the mainnet code: liquidation below 150%, the 0.5% bonus, the Stability
+Pool absorbing debt first, leftovers spread over the remaining loans by
+collateral, no recovery mode, and the rule that the last loan cannot be
+liquidated if the pool cannot cover it. The simulation is in
+<code>sim/stress.py</code> and every run is seeded, so anyone can repeat
+it.</p>
+<p><strong>Three loan books, each 500 loans and $100,000 of
+IMD:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Book</th>
+<th>Collateral ratios</th>
+<th>Median ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tight</td>
+<td>Spread evenly from 150% to 200%</td>
+<td>about 175%</td>
+</tr>
+<tr class="even">
+<td>Typical</td>
+<td>150% plus a random cushion averaging 100 points</td>
+<td>about 220%</td>
+</tr>
+<tr class="odd">
+<td>Cautious</td>
+<td>150% plus a random cushion averaging 200 points</td>
+<td>about 290%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stability Pool sizes:</strong> none, 25% and 50% of the IMD
+supply.</p>
+<p><strong>What we count:</strong></p>
+<ul>
+<li><strong>Loans that end short:</strong> loans whose GNOT, after the
+0.5% bonus, is worth less than their debt at the moment they are
+liquidated. Their shortfall is a loss for Stability Pool depositors, or
+for the other borrowers if the pool is empty.</li>
+<li><strong>System backing:</strong> the remaining loans’ total GNOT
+value divided by their total debt. Below 100%, IMD is not fully
+backed.</li>
+</ul>
+<p>One rule makes everything else easy to read: <strong>a loan at
+collateral ratio c is worth less than its debt once GNOT falls by more
+than 1 − 1/c before it is liquidated.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Fall before liquidation</th>
+<th>Collateral ratio needed to stay covered</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20%</td>
+<td>125%</td>
+</tr>
+<tr class="even">
+<td>30%</td>
+<td>142.9%</td>
+</tr>
+<tr class="odd">
+<td>33.3%</td>
+<td>150%</td>
+</tr>
+<tr class="even">
+<td>40%</td>
+<td>166.7%</td>
+</tr>
+<tr class="odd">
+<td>50%</td>
+<td>200%</td>
+</tr>
+<tr class="even">
+<td>60%</td>
+<td>250%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sudden-drops-with-no-chance-to-liquidate">7.2 Sudden drops with
+no chance to liquidate</h2>
+<figure>
+<img src="/whitepaper/charts/gap-shocks.svg"
+alt="Loans ending short versus size of drop" />
+<figcaption aria-hidden="true">Loans ending short versus size of
+drop</figcaption>
+</figure>
+<p>These tests assume GNOT falls in one jump, then liquidations run at
+the new price.</p>
+<p><strong>Loans that end short, out of 500 (Stability Pool = 50% of
+debt):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Drop</th>
+<th>Tight</th>
+<th>Typical</th>
+<th>Cautious</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10%</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>20%</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>30%</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>33.3%</td>
+<td>9</td>
+<td>6</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>40%</td>
+<td>194</td>
+<td>82</td>
+<td>44</td>
+</tr>
+<tr class="even">
+<td>50%</td>
+<td>499</td>
+<td>223</td>
+<td>121</td>
+</tr>
+<tr class="odd">
+<td>60%</td>
+<td>499</td>
+<td>340</td>
+<td>223</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Shortfall per $100,000 of IMD and what happens after
+(Stability Pool = 50%):</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Drop</th>
+<th>Book</th>
+<th>Shortfall</th>
+<th>Loans liquidated</th>
+<th>System backing after</th>
+<th>Redemptions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>40%</td>
+<td>Tight</td>
+<td>$1,997</td>
+<td>99.8%</td>
+<td>109.5%</td>
+<td>Blocked</td>
+</tr>
+<tr class="even">
+<td>40%</td>
+<td>Typical</td>
+<td>$938</td>
+<td>67.8%</td>
+<td>190.5%</td>
+<td>Open</td>
+</tr>
+<tr class="odd">
+<td>40%</td>
+<td>Cautious</td>
+<td>$458</td>
+<td>44.0%</td>
+<td>278.6%</td>
+<td>Open</td>
+</tr>
+<tr class="even">
+<td>50%</td>
+<td>Typical</td>
+<td>$6,064</td>
+<td>86.4%</td>
+<td>158.1%</td>
+<td>Open</td>
+</tr>
+<tr class="odd">
+<td>60%</td>
+<td>Typical</td>
+<td>$16,362</td>
+<td>99.8%</td>
+<td>124.5%</td>
+<td>Blocked</td>
+</tr>
+<tr class="even">
+<td>60%</td>
+<td>Cautious</td>
+<td>$9,567</td>
+<td>71.8%</td>
+<td>194.1%</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table>
+<p>Three lessons:</p>
+<ol type="1">
+<li><strong>Up to a one-third drop, nothing ends short.</strong>
+Liquidations at the new price still recover more than the debt.</li>
+<li><strong>Past one-third, losses grow fast for tight books.</strong> A
+book full of 150% to 200% loans loses almost everyone at 40%.</li>
+<li><strong>Without a Stability Pool, liquidations cascade.</strong>
+With no pool, each liquidated loan’s debt is spread over the others,
+which pushes more of them below 150%. In the tight book with no pool, a
+20% drop liquidates 99.8% of loans in a chain, until one loan holds
+everything. Nobody loses money at that moment, but almost every borrower
+loses their position. A well-funded Stability Pool is what stops the
+cascade: with the pool at 50%, the same 20% drop liquidates the loans
+below 150% and stops there for the typical and cautious books.</li>
+</ol>
+<h2 id="replaying-december-24-2026">7.3 Replaying December 24, 2026</h2>
+<figure>
+<img src="/whitepaper/charts/dec24-hourly.svg"
+alt="GNOT hourly price on Dec 24" />
+<figcaption aria-hidden="true">GNOT hourly price on Dec 24</figcaption>
+</figure>
+<p>On December 24, an attacker who had drained 1 million GNOT from
+gno.land’s wugnot contract sold about 1.19 million GNOT on MEXC between
+20:17 and 21:28 UTC for about $26,000. On Kraken, GNOT went from a 19:00
+close of $0.02907 to a low of $0.01895 in the 20:00 hour, a fall of
+34.8%. The hour closed at $0.02124, 26.9% down.</p>
+<p>We replayed the hourly prices from the start of December 24 with
+loans opened at the previous close, in three ways:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>How the price feed behaves</th>
+<th>Tight book, no pool</th>
+<th>Typical book, no pool</th>
+<th>Typical book, 50% pool</th>
+<th>Cautious book, 50% pool</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Live, posting hourly closes</td>
+<td>0 loans short</td>
+<td>0 loans short</td>
+<td>0 loans short</td>
+<td>0 loans short</td>
+</tr>
+<tr class="even">
+<td>Frozen from 19:00 to 23:00, then resumes</td>
+<td>0 short, but 87 loans underwater at the worst minute</td>
+<td>0 short, 28 underwater at the worst minute</td>
+<td>0 short, 22 underwater at the worst minute</td>
+<td>0 short, 11 underwater at the worst minute</td>
+</tr>
+<tr class="odd">
+<td>Posting Kraken’s wick low</td>
+<td>51 short, $1,713 shortfall</td>
+<td>3 short, $1</td>
+<td>2 short, $1</td>
+<td>3 short, $1</td>
+</tr>
+</tbody>
+</table>
+<p>With a live feed, Imara would have come through the worst day in
+GNOT’s history without a single loan ending short. That is because the
+posters use a three-source median and post three times an hour, so the
+protocol sees close to the hourly close, not one exchange’s momentary
+low. The wick row shows how much that matters: if a poster had reported
+Kraken’s lowest trade, a tight book would have lost $1,713 per
+$100,000.</p>
+<h2 id="the-feed-off-scenario-which-imara-actually-lived">7.4 The
+feed-off scenario, which Imara actually lived</h2>
+<p>The planned shutdown of the price feed was December 22, later moved
+to December 26. Suppose borrowers had opened loans at the December 21
+close of $0.03715 and the feed had been off until the first hour of
+December 25, when GNOT stood at $0.02196. That is a 40.9% fall that
+liquidations could not act on.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Book</th>
+<th>Stability Pool</th>
+<th>Loans that end short</th>
+<th>Shortfall per $100k</th>
+<th>Loans liquidated</th>
+<th>Backing after</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tight</td>
+<td>none</td>
+<td>322 (64%)</td>
+<td>$4,184</td>
+<td>99.8%</td>
+<td>100.1%</td>
+</tr>
+<tr class="even">
+<td>Tight</td>
+<td>50%</td>
+<td>225 (45%)</td>
+<td>$2,593</td>
+<td>99.8%</td>
+<td>107.9%</td>
+</tr>
+<tr class="odd">
+<td>Typical</td>
+<td>none</td>
+<td>97 (19%)</td>
+<td>$1,300</td>
+<td>99.8%</td>
+<td>142.9%</td>
+</tr>
+<tr class="even">
+<td>Typical</td>
+<td>50%</td>
+<td>88 (18%)</td>
+<td>$1,192</td>
+<td>69.6%</td>
+<td>187.7%</td>
+</tr>
+<tr class="odd">
+<td>Cautious</td>
+<td>none</td>
+<td>51 (10%)</td>
+<td>$612</td>
+<td>53.8%</td>
+<td>203.6%</td>
+</tr>
+<tr class="even">
+<td>Cautious</td>
+<td>50%</td>
+<td>50 (10%)</td>
+<td>$592</td>
+<td>45.2%</td>
+<td>279.2%</td>
+</tr>
+</tbody>
+</table>
+<p>This is the most important result in the paper. <strong>Imara’s
+safety depends on the price feed running through crashes.</strong> A
+frozen feed protects borrowers from a bad price, but it also stops
+liquidations, so the whole fall arrives at once. On real GNOT data, a
+four-day freeze would have left 10% to 64% of loans short.</p>
+<h2 id="the-whole-history-from-the-september-23-peak">7.5 The whole
+history, from the September 23 peak</h2>
+<p>We also ran each book through every day from GNOT’s September 23 peak
+to December 27, liquidating once a day at the close. This is harsh: real
+posters post 72 times a day, and real borrowers add collateral when
+prices fall. Our books do neither, and no new Stability Pool deposits
+arrive.</p>
+<p>The result: GNOT fell 76% from that close to the December 24 close.
+With every loan left alone, liquidations pushed debt onto fewer and
+fewer loans until one loan held it all, and once that last loan fell
+under water nothing could liquidate it. At the end, system backing was
+46.6% for the tight book without a pool, 85.6% for the typical book with
+a 50% pool, and 130.9% for the cautious book with a 50% pool.</p>
+<p>The lesson is not that Imara fails slowly. It is that a
+single-collateral system can only survive a 76% fall if borrowers keep
+adding collateral or closing loans, and if the Stability Pool keeps
+being refilled. Liquity survived its May 19, 2021 crash (ETH from about
+$3,400 to about $1,800, about 310 troves liquidated and 93.5M LUSD of
+debt offset, with every liquidated debt covered) because its Stability
+Pool was large and its borrowers active. Imara needs both.</p>
+<h2 id="a-run-on-imd">7.6 A run on IMD</h2>
+<p>A run means many IMD holders want out at once. In Imara, a holder has
+two exits:</p>
+<ol type="1">
+<li><strong>Redeem.</strong> Swap IMD for $1 of GNOT. Redemptions take
+collateral and debt out in equal dollar amounts from the riskiest loans,
+so as long as the system is above 100%, each redemption leaves the
+remaining IMD better backed, not worse. Early redeemers do not take more
+than their share. This is the opposite of a bank run.</li>
+<li><strong>Sell on a market.</strong> Today there is no market, so this
+exit does not exist.</li>
+</ol>
+<p>The weak point is the rule that blocks redemptions when the system
+falls below 150%. In our 40% drop test with a tight book, system backing
+fell to 109.5%, still above 100%, but redemptions were blocked. At
+exactly the moment holders want out, the redemption exit closes and only
+the market exit remains.</p>
+<h2 id="a-liquidity-crunch-on-gnot">7.7 A liquidity crunch on GNOT</h2>
+<p>Redeemers and Stability Pool depositors both receive GNOT, and at
+some point most of them will sell it. December 24 measured what the
+market can take. About $26,000 of selling coincided with a fall of 26.9%
+(to the hourly close) or 34.8% (to the low) on Kraken. Taken at face
+value:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Dollar amount of selling that moves GNOT 10%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Price moves in step with selling</td>
+<td>about $7,500 to $9,700</td>
+</tr>
+<tr class="even">
+<td>Price moves with the square root of selling (a common market-impact
+rule)</td>
+<td>about $2,100 to $3,600</td>
+</tr>
+</tbody>
+</table>
+<p>These are rough. The sale happened on Christmas Eve, during a halt of
+on-chain transfers and in the middle of an exploit, so normal days are
+likely deeper. But this is the best real measurement available, and it
+says GNOT can absorb a few thousand to around ten thousand dollars of
+selling per hour without a large move.</p>
+<h1 id="size-limits-and-the-effect-on-gnot">8. Size limits and the
+effect on GNOT</h1>
+<h2 id="how-big-can-imd-safely-get">8.1 How big can IMD safely get?</h2>
+<p>In our severe-drop tests, the Stability Pool ends up holding GNOT
+worth between 24% and 64% of all IMD. If depositors sell even a third of
+that within a day, a $100,000 IMD supply puts roughly $8,000 to $21,000
+of GNOT on the market at the worst possible moment. On December 24’s
+evidence, that alone could move GNOT 10% to 25% and trigger more
+liquidations.</p>
+<p>Working backwards from a limit of about a 10% extra price move, with
+the measured depth of $2,000 to $10,000:</p>
+<p>The factor of 6 comes from the tests: roughly half of all IMD comes
+back as GNOT in a severe drop, and we assume a third of that is sold
+within a day, so about one-sixth of the IMD supply hits the market.</p>
+<blockquote>
+<p><strong>Borrowing cap ≈ 6 × the dollar amount of selling that moves
+GNOT by 10%.</strong></p>
+</blockquote>
+<p>On today’s evidence, that gives a cap of roughly <strong>$12,000 to
+$60,000 of IMD</strong>. The team has decided to set a borrowing cap
+tied to GNOT’s trading depth, using this method, and to raise it as
+trading grows. The exact starting number is the team’s to set within
+that range. The current mainnet code has no cap, so this needs a new
+version.</p>
+<p>The cap should be measured again regularly, from real trades, and it
+should rise as GNOT’s liquidity improves, especially once an IMD pool
+exists on GnoSwap and once GNOT trades more on decentralised
+markets.</p>
+<h2 id="how-much-gnot-gets-locked">8.2 How much GNOT gets locked</h2>
+<figure>
+<img src="/whitepaper/charts/gnot-locked.svg"
+alt="GNOT locked versus IMD supply" />
+<figcaption aria-hidden="true">GNOT locked versus IMD
+supply</figcaption>
+</figure>
+<p>Every IMD locks at least $1.50 of GNOT. At an average collateral
+ratio of 250% and GNOT at $0.02659:</p>
+<table>
+<thead>
+<tr class="header">
+<th>IMD in circulation</th>
+<th>GNOT locked</th>
+<th>Share of circulating supply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>$10,000</td>
+<td>0.94M</td>
+<td>0.26%</td>
+</tr>
+<tr class="even">
+<td>$50,000</td>
+<td>4.70M</td>
+<td>1.30%</td>
+</tr>
+<tr class="odd">
+<td>$100,000</td>
+<td>9.40M</td>
+<td>2.60%</td>
+</tr>
+<tr class="even">
+<td>$250,000</td>
+<td>23.5M</td>
+<td>6.49%</td>
+</tr>
+<tr class="odd">
+<td>$500,000</td>
+<td>47.0M</td>
+<td>12.98%</td>
+</tr>
+<tr class="even">
+<td>$1,000,000</td>
+<td>94.0M</td>
+<td>25.96%</td>
+</tr>
+</tbody>
+</table>
+<p>Locked GNOT is GNOT that holders chose not to sell. It reduces the
+float, which supports GNOT’s price while loans are open. It also gives
+GNOT holders something useful to do with their tokens: borrow dollars
+for a payment or a purchase without selling.</p>
+<p>The flip side is that locked GNOT comes back to the market in
+liquidations, and it comes back when prices are already falling. That is
+why the cap in Section 8.1 matters more than the lock-up number.</p>
+<h1 id="risk-register">9. Risk register</h1>
+<p>We combine Harvey’s risk taxonomy with Lukka’s risk stack and rate
+each risk for IMD today.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Risk</th>
+<th>What it means for IMD</th>
+<th>Today</th>
+<th>What reduces it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Oracle control</td>
+<td>2 of 3 team keys set every price</td>
+<td>High</td>
+<td>Outside posters, then an outside oracle (decided)</td>
+</tr>
+<tr class="even">
+<td>Feed outage</td>
+<td>Feed off means no liquidations, so crashes arrive at once</td>
+<td>High (feed off now)</td>
+<td>Funded, monitored posting with backups</td>
+</tr>
+<tr class="odd">
+<td>Collateral volatility</td>
+<td>GNOT moves about 163% a year, with one-day gaps up to 43%</td>
+<td>High</td>
+<td>Cap, higher borrower ratios, more collateral types</td>
+</tr>
+<tr class="even">
+<td>Market liquidity</td>
+<td>No IMD pool. Thin GNOT depth.</td>
+<td>High</td>
+<td>GnoSwap pool, borrowing cap</td>
+</tr>
+<tr class="odd">
+<td>Smart contract</td>
+<td>Unaudited. Internal tests and a safety review only.</td>
+<td>Medium</td>
+<td>Outside audit before growth</td>
+</tr>
+<tr class="even">
+<td>Chain governance</td>
+<td>GovDAO can halt transfers and freeze addresses, and did</td>
+<td>Medium</td>
+<td>Outside our control. Disclose it.</td>
+</tr>
+<tr class="odd">
+<td>Upgrade friction</td>
+<td>Fixes need a new path. Deploys disabled since December 25.</td>
+<td>Medium</td>
+<td>Plan versions, migration tooling</td>
+</tr>
+<tr class="even">
+<td>Redemption block</td>
+<td>Redemptions stop when the system is below 150%</td>
+<td>Medium</td>
+<td>Revisit the rule in the next version</td>
+</tr>
+<tr class="odd">
+<td>Custody and issuer</td>
+<td>No admin, no issuer, no custodian</td>
+<td>Low</td>
+<td>Keep it that way</td>
+</tr>
+<tr class="even">
+<td>Governance capture</td>
+<td>No governance today</td>
+<td>Low now</td>
+<td>Multisig with outside signers when added (decided)</td>
+</tr>
+<tr class="odd">
+<td>Macro and systemic</td>
+<td>Too small to matter to banks or bond markets</td>
+<td>Very low</td>
+<td>Not applicable at this size</td>
+</tr>
+<tr class="even">
+<td>Legal and regulatory</td>
+<td>Not a regulated payment stablecoin. Not a cash equivalent under the
+proposed FASB test.</td>
+<td>Unclear</td>
+<td>Clear disclosures. No promises of yield or redemption in cash.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="comparison-with-other-crypto-backed-dollars">10. Comparison with
+other crypto-backed dollars</h1>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>IMD</th>
+<th>DAI / USDS</th>
+<th>LUSD (Liquity V1)</th>
+<th>BOLD (Liquity V2)</th>
+<th>SILK (Shade)</th>
+<th>UST (Terra)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Design</td>
+<td>Single collateral (GNOT)</td>
+<td>Multi-collateral plus USDC module and real-world assets</td>
+<td>Single collateral (ETH)</td>
+<td>ETH and staked ETH</td>
+<td>Basket-pegged, multi-asset</td>
+<td>Algorithmic</td>
+</tr>
+<tr class="even">
+<td>Supply, Dec 27, 2026</td>
+<td>0</td>
+<td>$3.65B DAI, $4.75B USDS</td>
+<td>$23.0M</td>
+<td>$19.4M</td>
+<td>DeFiLlama lists it as ended on Sep 1, 2026</td>
+<td>Collapsed May 2022</td>
+</tr>
+<tr class="odd">
+<td>Price, Dec 27, 2026</td>
+<td>No market yet</td>
+<td>$1.000 / $0.9997</td>
+<td>$1.02</td>
+<td>$1.01</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Minimum ratio</td>
+<td>150%</td>
+<td>Varies by collateral</td>
+<td>110%, recovery mode under 150% system ratio</td>
+<td>Varies by collateral</td>
+<td></td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>Peg floor</td>
+<td>Redemption at $1 less 0.5%</td>
+<td>USDC swap module</td>
+<td>Redemption</td>
+<td>Redemption</td>
+<td></td>
+<td>Mint and burn against LUNA</td>
+</tr>
+<tr class="even">
+<td>Who controls parameters</td>
+<td>Nobody (constants)</td>
+<td>SKY holders, with two delegates holding over 75% of delegated votes
+(ARK)</td>
+<td>Nobody (immutable)</td>
+<td>Nobody for core rules</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Oracle</td>
+<td>3 team keys, 2 needed</td>
+<td>Maker oracle network</td>
+<td>Chainlink, Tellor fallback</td>
+<td>Chainlink</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Worst event</td>
+<td>None yet</td>
+<td>Black Thursday, March 12, 2020: ETH fell over 40%, zero-bid
+auctions, about 5.67M DAI shortfall</td>
+<td>May 19, 2021: about 310 troves liquidated, all debt covered</td>
+<td></td>
+<td></td>
+<td>About $40B to $50B lost</td>
+</tr>
+</tbody>
+</table>
+<p>What Imara takes from each:</p>
+<ul>
+<li><strong>From MakerDAO’s Black Thursday:</strong> never rely on
+auctions in a crash. Imara’s Stability Pool takes collateral at a fixed
+rule with no bidding. MakerDAO’s failure came from congestion, slow
+oracles and keepers that could not get transactions in. Imara’s feed
+must keep running through a crash.</li>
+<li><strong>From Liquity:</strong> immutability and redemptions work,
+and a large Stability Pool is what carries the system through a crash.
+Liquity also shows the soft ceiling: LUSD trades above $1.</li>
+<li><strong>From SILK:</strong> a stablecoin on a small chain lives or
+dies with that chain’s liquidity. Size limits are not optional.</li>
+<li><strong>From UST:</strong> never mint without collateral, and never
+pay yield the system does not earn. Imara does neither.</li>
+</ul>
+<h1 id="decisions-the-team-has-made">11. Decisions the team has
+made</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Decision</th>
+<th>Needs a new version?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Governance token</td>
+<td>Possibly later, once IMD has users and an outside audit. Nothing
+promised.</td>
+<td>Separate project</td>
+</tr>
+<tr class="even">
+<td>Where fees go</td>
+<td>Split: most to Earn depositors, a slice to an Imara Labs treasury.
+Size not decided.</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Who holds the controls</td>
+<td>Team now. A multisig with outside signers once established.</td>
+<td>Yes (today’s version has no controls)</td>
+</tr>
+<tr class="even">
+<td>Price feed</td>
+<td>Three team posters now. Outside posters later. An outside oracle
+once a solid one runs on gno.land.</td>
+<td>Yes, for each step</td>
+</tr>
+<tr class="odd">
+<td>Borrowing cap</td>
+<td>Tied to GNOT trading depth, using Section 8.1’s method</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Next collateral</td>
+<td>ATOM first, through the AtomOne link to gno.land once it opens. USDC
+once a bridge for it exists. No dates.</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What ATOM needs before it can back loans.</strong> ATOM gets
+its own price feed, enough ATOM trading on gno.land for liquidations and
+redemptions to work, and stricter limits than GNOT until it has a track
+record: a higher minimum ratio and its own, smaller borrowing cap.
+Adding a second collateral means a new protocol version with separate
+rules per collateral, as DAI and Liquity V2 have. A bridged dollar like
+USDC would be the safest collateral of all, and would make a USDC swap
+module possible, the tool that holds DAI’s peg. It waits on a
+bridge.</p>
+<p>Two further questions this analysis raises for the next version:</p>
+<ol type="1">
+<li><strong>Keep redemptions open below a 150% system ratio?</strong>
+Liquity kept them open until its 110% minimum. Keeping the floor alive
+during stress protects IMD holders.</li>
+<li><strong>Raise the minimum ratio, or add a recovery mode?</strong>
+GNOT’s worst one-day close-to-close fall, 32.7%, almost exactly matches
+the 33.3% cushion a 150% loan has. A higher minimum or a system-wide
+safety mode would add margin.</li>
+</ol>
+<h1 id="method-data-and-sources">12. Method, data and sources</h1>
+<p><strong>Code.</strong> All parameters come from
+<code>DrApkFile/Imara</code> at commit <code>46a939c</code>, mainly
+<code>gno/r/imara/mainnet/params.gno</code>, <code>trove.gno</code>,
+<code>redeem.gno</code>, <code>liquidate.gno</code>,
+<code>redistribute.gno</code>, <code>sp.gno</code>,
+<code>savings.gno</code>, <code>oracle.gno</code> and
+<code>gno/r/imara/oracle/oracle.gno</code>, <code>config.gno</code>. The
+mainnet state (0 troves, 0 IMD, frozen) was read from the realm’s
+rendered page on gno.land on December 27, 2026.</p>
+<p><strong>Prices.</strong> Kraken’s public OHLC API, pair GNOT/USD:
+daily candles from September 16 to December 27, 2026, and hourly candles
+from December 23 to December 26, 2026. Saved in <code>data/</code>.
+CoinGecko’s GNOT page for supply, market value and venue volumes, read
+December 27, 2026.</p>
+<p><strong>Other stablecoins.</strong> DeFiLlama’s stablecoin pages and
+API for DAI, USDS, LUSD, BOLD and SILK, and its Liquity V2 page, read
+December 27, 2026. Token Terminal and Dune were not used in this
+version. None of these tools cover gno.land, so every Imara figure comes
+from the chain or the code.</p>
+<p><strong>Events.</strong> The December 24 exploit and halt:
+NewTendermint’s statement as reported by PrimeXBT. MakerDAO’s Black
+Thursday: ARK Part One and The Block. Liquity’s May 2021 stress test:
+Liquity’s own post-mortem.</p>
+<p><strong>Frameworks.</strong> ARK Invest, “A Guide To Stablecoins”
+(Part Three read in full on ARK’s site; Part One read through
+republications; Parts Two and Four not read in full). BIS Papers No 179,
+“Stablecoin 101: a sectoral analysis across regulatory regimes” (about
+80% read). Duke University, “Understanding Stablecoins”, Campbell R.
+Harvey (syllabus and module outlines; lectures not watched). Lukka, “The
+Institutional Guide to Stablecoins” (read in full).</p>
+<p><strong>Simulation.</strong> <code>sim/stress.py</code> and
+<code>sim/results.json</code>. The loan books are hypothetical and say
+so. Every run is seeded and repeatable.</p>
+<p><strong>What this paper is not.</strong> It is not an audit,
+financial advice or a promise of any yield, price or redemption in cash.
+Imara is unaudited software. Read the code before you use it.</p>
+<h1 id="appendix-a-glossary">Appendix A: Glossary</h1>
+<ul>
+<li><strong>Trove:</strong> one address’s loan. It holds GNOT and owes
+IMD.</li>
+<li><strong>Collateral ratio:</strong> the dollar value of a trove’s
+GNOT divided by its IMD debt.</li>
+<li><strong>Liquidation:</strong> closing a trove that fell below 150%.
+Its debt is cancelled and its GNOT moves to the Stability Pool, the
+liquidator and, if needed, the other troves.</li>
+<li><strong>Redistribution:</strong> when the Stability Pool is too
+small, the leftover debt and GNOT of a liquidated trove are shared among
+the other troves in proportion to their GNOT.</li>
+<li><strong>Redemption:</strong> swapping IMD for $1 of GNOT, less 0.5%,
+taken from the riskiest troves.</li>
+<li><strong>Stability Pool:</strong> IMD deposited to absorb liquidated
+debt in return for GNOT.</li>
+<li><strong>sIMD:</strong> shares in the savings vault, which receives
+the borrow fee.</li>
+<li><strong>Price poster (attester):</strong> one of three team keys
+that post the GNOT price.</li>
+<li><strong>System backing (total collateral ratio):</strong> all
+troves’ GNOT value divided by all IMD debt.</li>
+</ul>
+<footer>Imara Labs · Source code, data and the stress-test simulation are in the <a href="https://github.com/DrApkFile/Imara/tree/main/research/tokenomics">Imara repository</a>.</footer>
+</main></div>
+</body></html>

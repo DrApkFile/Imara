@@ -1,0 +1,1707 @@
+{
+ "data": {
+  "days": 103,
+  "first": "2026-09-16",
+  "last": "2026-12-27",
+  "peak_close": [
+   0.09292,
+   "2026-09-23"
+  ],
+  "peak_high": [
+   0.13333,
+   "2026-09-23"
+  ],
+  "trough_low": [
+   0.01895,
+   "2026-12-24"
+  ],
+  "worst_day_open_to_low": [
+   [
+    -0.4312725090036015,
+    "2026-12-24"
+   ],
+   [
+    -0.26516666666666666,
+    "2026-09-17"
+   ],
+   [
+    -0.23196104471004864,
+    "2026-09-21"
+   ],
+   [
+    -0.20843636363636364,
+    "2026-10-15"
+   ],
+   [
+    -0.19897236002834862,
+    "2026-09-19"
+   ]
+  ],
+  "worst_close_to_close": [
+   [
+    -0.3274173806609547,
+    "2026-12-24"
+   ],
+   [
+    -0.15649635036496357,
+    "2026-10-15"
+   ],
+   [
+    -0.14930606281957637,
+    "2026-09-18"
+   ],
+   [
+    -0.13687102867937484,
+    "2026-09-19"
+   ],
+   [
+    -0.13313063307633843,
+    "2026-09-25"
+   ]
+  ],
+  "worst_window_close_to_low": {
+   "1": [
+    -0.4201346389228886,
+    "2026-12-23"
+   ],
+   "3": [
+    -0.4899057873485868,
+    "2026-12-21"
+   ],
+   "7": [
+    -0.5417170495767836,
+    "2026-12-17"
+   ],
+   "14": [
+    -0.5665599268069533,
+    "2026-12-11"
+   ],
+   "30": [
+    -0.6188656476267096,
+    "2026-11-25"
+   ]
+  },
+  "worst_hourly_close_to_close": [
+   [
+    -0.2693498452012384,
+    "2026-12-24 20:00"
+   ],
+   [
+    -0.2270779777206512,
+    "2026-12-25 09:00"
+   ],
+   [
+    -0.06562974203338401,
+    "2026-12-25 17:00"
+   ]
+  ],
+  "worst_hourly_prevclose_to_low": [
+   [
+    -0.34812521499828,
+    "2026-12-24 20:00"
+   ],
+   [
+    -0.25107112253641817,
+    "2026-12-25 09:00"
+   ],
+   [
+    -0.08189262966333033,
+    "2026-12-24 22:00"
+   ]
+  ],
+  "daily_vol_ex_listing_pct": 8.55,
+  "annualised_vol_pct": 163.3
+ },
+ "gap_shocks": {
+  "tight|sp0|drop10": {
+   "troves_liquidated_pct": 50.6,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 66.9,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 156.3,
+   "redemptions_blocked": false
+  },
+  "tight|sp0|drop20": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 580.2,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 135.5,
+   "redemptions_blocked": true
+  },
+  "tight|sp0|drop30": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 580.2,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 118.5,
+   "redemptions_blocked": true
+  },
+  "tight|sp0|drop33": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 9,
+   "shortfall_usd_per_100k": 3.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 580.2,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 112.9,
+   "redemptions_blocked": true
+  },
+  "tight|sp0|drop40": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 269,
+   "shortfall_usd_per_100k": 2928.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 580.2,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 101.6,
+   "redemptions_blocked": true
+  },
+  "tight|sp0|drop50": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 499,
+   "shortfall_usd_per_100k": 90190.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 580.2,
+   "remaining_underwater_troves": 1,
+   "bad_debt_usd_per_100k": 15337.0,
+   "tcr_pct": 84.7,
+   "redemptions_blocked": true
+  },
+  "tight|sp0|drop60": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 499,
+   "shortfall_usd_per_100k": 188197.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 580.2,
+   "remaining_underwater_troves": 1,
+   "bad_debt_usd_per_100k": 32270.0,
+   "tcr_pct": 67.7,
+   "redemptions_blocked": true
+  },
+  "tight|sp25|drop10": {
+   "troves_liquidated_pct": 38.8,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 16.2,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 162.2,
+   "redemptions_blocked": false
+  },
+  "tight|sp25|drop20": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 415.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 140.4,
+   "redemptions_blocked": true
+  },
+  "tight|sp25|drop30": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 415.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 122.8,
+   "redemptions_blocked": true
+  },
+  "tight|sp25|drop33": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 9,
+   "shortfall_usd_per_100k": 3.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 3.0,
+   "redistributed_pct_of_debt": 415.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 117.1,
+   "redemptions_blocked": true
+  },
+  "tight|sp25|drop40": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 201,
+   "shortfall_usd_per_100k": 2042.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 1732.0,
+   "redistributed_pct_of_debt": 415.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 105.3,
+   "redemptions_blocked": true
+  },
+  "tight|sp25|drop50": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 499,
+   "shortfall_usd_per_100k": 56684.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 5610.0,
+   "redistributed_pct_of_debt": 415.0,
+   "remaining_underwater_troves": 1,
+   "bad_debt_usd_per_100k": 9191.0,
+   "tcr_pct": 87.7,
+   "redemptions_blocked": true
+  },
+  "tight|sp25|drop60": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 499,
+   "shortfall_usd_per_100k": 133342.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 9488.0,
+   "redistributed_pct_of_debt": 415.0,
+   "remaining_underwater_troves": 1,
+   "bad_debt_usd_per_100k": 22353.0,
+   "tcr_pct": 70.2,
+   "redemptions_blocked": true
+  },
+  "tight|sp50|drop10": {
+   "troves_liquidated_pct": 37.6,
+   "debt_remaining_pct": 61.8,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 76.4,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 0.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 165.4,
+   "redemptions_blocked": false
+  },
+  "tight|sp50|drop20": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 50.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 257.3,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 146.0,
+   "redemptions_blocked": true
+  },
+  "tight|sp50|drop30": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 50.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 257.3,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 127.7,
+   "redemptions_blocked": true
+  },
+  "tight|sp50|drop33": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 50.0,
+   "loans_ended_short": 9,
+   "shortfall_usd_per_100k": 3.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 3.0,
+   "redistributed_pct_of_debt": 257.3,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 121.7,
+   "redemptions_blocked": true
+  },
+  "tight|sp50|drop40": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 50.0,
+   "loans_ended_short": 194,
+   "shortfall_usd_per_100k": 1997.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 1997.0,
+   "redistributed_pct_of_debt": 257.3,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 109.5,
+   "redemptions_blocked": true
+  },
+  "tight|sp50|drop50": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 50.0,
+   "loans_ended_short": 499,
+   "shortfall_usd_per_100k": 32086.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 9871.0,
+   "redistributed_pct_of_debt": 257.3,
+   "remaining_underwater_troves": 1,
+   "bad_debt_usd_per_100k": 4387.0,
+   "tcr_pct": 91.2,
+   "redemptions_blocked": true
+  },
+  "tight|sp50|drop60": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 50.0,
+   "loans_ended_short": 499,
+   "shortfall_usd_per_100k": 87133.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 17897.0,
+   "redistributed_pct_of_debt": 257.3,
+   "remaining_underwater_troves": 1,
+   "bad_debt_usd_per_100k": 13509.0,
+   "tcr_pct": 73.0,
+   "redemptions_blocked": true
+  },
+  "typical|sp0|drop10": {
+   "troves_liquidated_pct": 16.8,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 19.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 222.6,
+   "redemptions_blocked": false
+  },
+  "typical|sp0|drop20": {
+   "troves_liquidated_pct": 39.8,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 47.4,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 197.7,
+   "redemptions_blocked": false
+  },
+  "typical|sp0|drop30": {
+   "troves_liquidated_pct": 65.0,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 91.7,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 172.7,
+   "redemptions_blocked": false
+  },
+  "typical|sp0|drop33": {
+   "troves_liquidated_pct": 73.4,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 6,
+   "shortfall_usd_per_100k": 2.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 112.4,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 164.4,
+   "redemptions_blocked": false
+  },
+  "typical|sp0|drop40": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 87,
+   "shortfall_usd_per_100k": 1021.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 507.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 145.0,
+   "redemptions_blocked": true
+  },
+  "typical|sp0|drop50": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 273,
+   "shortfall_usd_per_100k": 8073.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 507.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 120.8,
+   "redemptions_blocked": true
+  },
+  "typical|sp0|drop60": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 499,
+   "shortfall_usd_per_100k": 42901.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 507.0,
+   "remaining_underwater_troves": 1,
+   "bad_debt_usd_per_100k": 3324.0,
+   "tcr_pct": 96.7,
+   "redemptions_blocked": true
+  },
+  "typical|sp25|drop10": {
+   "troves_liquidated_pct": 16.0,
+   "debt_remaining_pct": 82.7,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 69.0,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 0.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 239.5,
+   "redemptions_blocked": false
+  },
+  "typical|sp25|drop20": {
+   "troves_liquidated_pct": 36.2,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 11.7,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 220.5,
+   "redemptions_blocked": false
+  },
+  "typical|sp25|drop30": {
+   "troves_liquidated_pct": 57.6,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 36.2,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 192.7,
+   "redemptions_blocked": false
+  },
+  "typical|sp25|drop33": {
+   "troves_liquidated_pct": 62.8,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 6,
+   "shortfall_usd_per_100k": 2.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 2.0,
+   "redistributed_pct_of_debt": 45.8,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 183.5,
+   "redemptions_blocked": false
+  },
+  "typical|sp25|drop40": {
+   "troves_liquidated_pct": 77.8,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 82,
+   "shortfall_usd_per_100k": 938.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 938.0,
+   "redistributed_pct_of_debt": 76.4,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 164.8,
+   "redemptions_blocked": false
+  },
+  "typical|sp25|drop50": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 237,
+   "shortfall_usd_per_100k": 6280.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 4743.0,
+   "redistributed_pct_of_debt": 365.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 134.7,
+   "redemptions_blocked": true
+  },
+  "typical|sp25|drop60": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 392,
+   "shortfall_usd_per_100k": 19823.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 8795.0,
+   "redistributed_pct_of_debt": 365.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 107.8,
+   "redemptions_blocked": true
+  },
+  "typical|sp50|drop10": {
+   "troves_liquidated_pct": 16.0,
+   "debt_remaining_pct": 82.7,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 34.5,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 0.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 239.5,
+   "redemptions_blocked": false
+  },
+  "typical|sp50|drop20": {
+   "troves_liquidated_pct": 35.8,
+   "debt_remaining_pct": 64.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 72.1,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 0.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 233.5,
+   "redemptions_blocked": false
+  },
+  "typical|sp50|drop30": {
+   "troves_liquidated_pct": 52.8,
+   "debt_remaining_pct": 50.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 1.5,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 222.6,
+   "redemptions_blocked": false
+  },
+  "typical|sp50|drop33": {
+   "troves_liquidated_pct": 58.6,
+   "debt_remaining_pct": 50.0,
+   "loans_ended_short": 6,
+   "shortfall_usd_per_100k": 2.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 2.0,
+   "redistributed_pct_of_debt": 7.1,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 212.0,
+   "redemptions_blocked": false
+  },
+  "typical|sp50|drop40": {
+   "troves_liquidated_pct": 67.8,
+   "debt_remaining_pct": 50.0,
+   "loans_ended_short": 82,
+   "shortfall_usd_per_100k": 938.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 938.0,
+   "redistributed_pct_of_debt": 19.8,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 190.5,
+   "redemptions_blocked": false
+  },
+  "typical|sp50|drop50": {
+   "troves_liquidated_pct": 86.4,
+   "debt_remaining_pct": 50.0,
+   "loans_ended_short": 223,
+   "shortfall_usd_per_100k": 6064.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 6064.0,
+   "redistributed_pct_of_debt": 64.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 158.1,
+   "redemptions_blocked": false
+  },
+  "typical|sp50|drop60": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 50.0,
+   "loans_ended_short": 340,
+   "shortfall_usd_per_100k": 16362.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 14768.0,
+   "redistributed_pct_of_debt": 228.4,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 124.5,
+   "redemptions_blocked": true
+  },
+  "cautious|sp0|drop10": {
+   "troves_liquidated_pct": 8.6,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 8.9,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 310.5,
+   "redemptions_blocked": false
+  },
+  "cautious|sp0|drop20": {
+   "troves_liquidated_pct": 17.6,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 19.1,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 275.9,
+   "redemptions_blocked": false
+  },
+  "cautious|sp0|drop30": {
+   "troves_liquidated_pct": 34.2,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 37.3,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 241.3,
+   "redemptions_blocked": false
+  },
+  "cautious|sp0|drop33": {
+   "troves_liquidated_pct": 39.0,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 3,
+   "shortfall_usd_per_100k": 1.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 45.3,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 229.9,
+   "redemptions_blocked": false
+  },
+  "cautious|sp0|drop40": {
+   "troves_liquidated_pct": 52.0,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 45,
+   "shortfall_usd_per_100k": 472.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 61.7,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 206.6,
+   "redemptions_blocked": false
+  },
+  "cautious|sp0|drop50": {
+   "troves_liquidated_pct": 71.8,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 131,
+   "shortfall_usd_per_100k": 3466.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 102.8,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 171.9,
+   "redemptions_blocked": false
+  },
+  "cautious|sp0|drop60": {
+   "troves_liquidated_pct": 99.8,
+   "debt_remaining_pct": 100.0,
+   "loans_ended_short": 267,
+   "shortfall_usd_per_100k": 11991.0,
+   "sp_used_pct": null,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 491.4,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 134.9,
+   "redemptions_blocked": true
+  },
+  "cautious|sp25|drop10": {
+   "troves_liquidated_pct": 8.6,
+   "debt_remaining_pct": 91.3,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 35.0,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 0.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 326.6,
+   "redemptions_blocked": false
+  },
+  "cautious|sp25|drop20": {
+   "troves_liquidated_pct": 17.4,
+   "debt_remaining_pct": 81.8,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 72.8,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 0.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 307.6,
+   "redemptions_blocked": false
+  },
+  "cautious|sp25|drop30": {
+   "troves_liquidated_pct": 31.2,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 5.4,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 281.0,
+   "redemptions_blocked": false
+  },
+  "cautious|sp25|drop33": {
+   "troves_liquidated_pct": 35.8,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 3,
+   "shortfall_usd_per_100k": 1.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 1.0,
+   "redistributed_pct_of_debt": 11.5,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 267.7,
+   "redemptions_blocked": false
+  },
+  "cautious|sp25|drop40": {
+   "troves_liquidated_pct": 45.4,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 44,
+   "shortfall_usd_per_100k": 458.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 458.0,
+   "redistributed_pct_of_debt": 23.9,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 240.7,
+   "redemptions_blocked": false
+  },
+  "cautious|sp25|drop50": {
+   "troves_liquidated_pct": 62.4,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 121,
+   "shortfall_usd_per_100k": 3157.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 3157.0,
+   "redistributed_pct_of_debt": 44.2,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 200.4,
+   "redemptions_blocked": false
+  },
+  "cautious|sp25|drop60": {
+   "troves_liquidated_pct": 84.0,
+   "debt_remaining_pct": 75.0,
+   "loans_ended_short": 230,
+   "shortfall_usd_per_100k": 9828.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 7514.0,
+   "redistributed_pct_of_debt": 95.1,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 159.8,
+   "redemptions_blocked": false
+  },
+  "cautious|sp50|drop10": {
+   "troves_liquidated_pct": 8.6,
+   "debt_remaining_pct": 91.3,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 17.5,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 0.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 326.6,
+   "redemptions_blocked": false
+  },
+  "cautious|sp50|drop20": {
+   "troves_liquidated_pct": 17.4,
+   "debt_remaining_pct": 81.8,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 36.4,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 0.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 307.6,
+   "redemptions_blocked": false
+  },
+  "cautious|sp50|drop30": {
+   "troves_liquidated_pct": 30.8,
+   "debt_remaining_pct": 69.9,
+   "loans_ended_short": 0,
+   "shortfall_usd_per_100k": 0.0,
+   "sp_used_pct": 60.2,
+   "sp_loss_usd_per_100k": 0.0,
+   "redistributed_pct_of_debt": 0.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 290.9,
+   "redemptions_blocked": false
+  },
+  "cautious|sp50|drop33": {
+   "troves_liquidated_pct": 35.6,
+   "debt_remaining_pct": 64.5,
+   "loans_ended_short": 3,
+   "shortfall_usd_per_100k": 1.0,
+   "sp_used_pct": 71.0,
+   "sp_loss_usd_per_100k": 1.0,
+   "redistributed_pct_of_debt": 0.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 288.1,
+   "redemptions_blocked": false
+  },
+  "cautious|sp50|drop40": {
+   "troves_liquidated_pct": 44.0,
+   "debt_remaining_pct": 55.3,
+   "loans_ended_short": 44,
+   "shortfall_usd_per_100k": 458.0,
+   "sp_used_pct": 89.4,
+   "sp_loss_usd_per_100k": 458.0,
+   "redistributed_pct_of_debt": 0.0,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 278.6,
+   "redemptions_blocked": false
+  },
+  "cautious|sp50|drop50": {
+   "troves_liquidated_pct": 58.6,
+   "debt_remaining_pct": 50.0,
+   "loans_ended_short": 121,
+   "shortfall_usd_per_100k": 3157.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 3157.0,
+   "redistributed_pct_of_debt": 7.1,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 242.9,
+   "redemptions_blocked": false
+  },
+  "cautious|sp50|drop60": {
+   "troves_liquidated_pct": 71.8,
+   "debt_remaining_pct": 50.0,
+   "loans_ended_short": 223,
+   "shortfall_usd_per_100k": 9567.0,
+   "sp_used_pct": 100.0,
+   "sp_loss_usd_per_100k": 9567.0,
+   "redistributed_pct_of_debt": 25.7,
+   "remaining_underwater_troves": 0,
+   "bad_debt_usd_per_100k": 0.0,
+   "tcr_pct": 194.1,
+   "redemptions_blocked": false
+  }
+ },
+ "dec24_replay": {
+  "tight|sp0|live_oracle": {
+   "end": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 580.2,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 126.2,
+    "redemptions_blocked": true
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 580.2,
+    "remaining_underwater_troves": 1,
+    "bad_debt_usd_per_100k": 1814.0,
+    "tcr_pct": 98.2,
+    "redemptions_blocked": true
+   }
+  },
+  "tight|sp0|frozen_19_to_23": {
+   "end": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 580.2,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 126.2,
+    "redemptions_blocked": true
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 53.4,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 71.8,
+    "remaining_underwater_troves": 87,
+    "bad_debt_usd_per_100k": 556.0,
+    "tcr_pct": 100.7,
+    "redemptions_blocked": true
+   }
+  },
+  "tight|sp0|oracle_sees_wick": {
+   "end": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 51,
+    "shortfall_usd_per_100k": 1713.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 580.2,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 127.4,
+    "redemptions_blocked": true
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 51,
+    "shortfall_usd_per_100k": 1713.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 580.2,
+    "remaining_underwater_troves": 1,
+    "bad_debt_usd_per_100k": 874.0,
+    "tcr_pct": 99.1,
+    "redemptions_blocked": true
+   }
+  },
+  "tight|sp50|live_oracle": {
+   "end": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 257.3,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 135.9,
+    "redemptions_blocked": true
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 0.0,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 0.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 172.6,
+    "redemptions_blocked": false
+   }
+  },
+  "tight|sp50|frozen_19_to_23": {
+   "end": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 257.3,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 135.9,
+    "redemptions_blocked": true
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 38.8,
+    "debt_remaining_pct": 60.2,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 79.5,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 54,
+    "bad_debt_usd_per_100k": 147.0,
+    "tcr_pct": 106.8,
+    "redemptions_blocked": true
+   }
+  },
+  "tight|sp50|oracle_sees_wick": {
+   "end": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 5,
+    "shortfall_usd_per_100k": 1.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 1.0,
+    "redistributed_pct_of_debt": 257.3,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 137.2,
+    "redemptions_blocked": true
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 0.0,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 0.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 174.3,
+    "redemptions_blocked": false
+   }
+  },
+  "typical|sp0|live_oracle": {
+   "end": {
+    "troves_liquidated_pct": 79.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 131.9,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 183.5,
+    "redemptions_blocked": false
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 0.0,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 245.2,
+    "redemptions_blocked": false
+   }
+  },
+  "typical|sp0|frozen_19_to_23": {
+   "end": {
+    "troves_liquidated_pct": 74.0,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 112.6,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 183.6,
+    "redemptions_blocked": false
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 17.4,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 19.3,
+    "remaining_underwater_troves": 28,
+    "bad_debt_usd_per_100k": 60.0,
+    "tcr_pct": 143.4,
+    "redemptions_blocked": true
+   }
+  },
+  "typical|sp0|oracle_sees_wick": {
+   "end": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 3,
+    "shortfall_usd_per_100k": 1.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 507.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 181.8,
+    "redemptions_blocked": false
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 0.0,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 247.5,
+    "redemptions_blocked": false
+   }
+  },
+  "typical|sp50|live_oracle": {
+   "end": {
+    "troves_liquidated_pct": 61.2,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 11.4,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 236.8,
+    "redemptions_blocked": false
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 0.0,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 0.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 245.2,
+    "redemptions_blocked": false
+   }
+  },
+  "typical|sp50|frozen_19_to_23": {
+   "end": {
+    "troves_liquidated_pct": 58.6,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 7.1,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 236.8,
+    "redemptions_blocked": false
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 16.2,
+    "debt_remaining_pct": 82.6,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 34.9,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 22,
+    "bad_debt_usd_per_100k": 37.0,
+    "tcr_pct": 154.4,
+    "redemptions_blocked": false
+   }
+  },
+  "typical|sp50|oracle_sees_wick": {
+   "end": {
+    "troves_liquidated_pct": 70.2,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 2,
+    "shortfall_usd_per_100k": 1.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 1.0,
+    "redistributed_pct_of_debt": 24.3,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 238.8,
+    "redemptions_blocked": false
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 0.0,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 0.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 247.5,
+    "redemptions_blocked": false
+   }
+  },
+  "cautious|sp0|live_oracle": {
+   "end": {
+    "troves_liquidated_pct": 43.2,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 51.3,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 256.7,
+    "redemptions_blocked": false
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 0.0,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 341.8,
+    "redemptions_blocked": false
+   }
+  },
+  "cautious|sp0|frozen_19_to_23": {
+   "end": {
+    "troves_liquidated_pct": 39.0,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 45.3,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 256.8,
+    "redemptions_blocked": false
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 9.0,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 9.2,
+    "remaining_underwater_troves": 13,
+    "bad_debt_usd_per_100k": 35.0,
+    "tcr_pct": 200.0,
+    "redemptions_blocked": false
+   }
+  },
+  "cautious|sp0|oracle_sees_wick": {
+   "end": {
+    "troves_liquidated_pct": 55.4,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 65.7,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 259.0,
+    "redemptions_blocked": false
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 0.0,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 345.0,
+    "redemptions_blocked": false
+   }
+  },
+  "cautious|sp50|live_oracle": {
+   "end": {
+    "troves_liquidated_pct": 38.0,
+    "debt_remaining_pct": 61.1,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 77.8,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 330.3,
+    "redemptions_blocked": false
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 0.0,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 0.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 341.8,
+    "redemptions_blocked": false
+   }
+  },
+  "cautious|sp50|frozen_19_to_23": {
+   "end": {
+    "troves_liquidated_pct": 35.8,
+    "debt_remaining_pct": 64.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 72.1,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 323.2,
+    "redemptions_blocked": false
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 8.8,
+    "debt_remaining_pct": 91.1,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 17.8,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 11,
+    "bad_debt_usd_per_100k": 30.0,
+    "tcr_pct": 210.6,
+    "redemptions_blocked": false
+   }
+  },
+  "cautious|sp50|oracle_sees_wick": {
+   "end": {
+    "troves_liquidated_pct": 45.8,
+    "debt_remaining_pct": 53.1,
+    "loans_ended_short": 3,
+    "shortfall_usd_per_100k": 1.0,
+    "sp_used_pct": 93.8,
+    "sp_loss_usd_per_100k": 1.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 355.8,
+    "redemptions_blocked": false
+   },
+   "worst_hour": {
+    "troves_liquidated_pct": 0.0,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 0.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 345.0,
+    "redemptions_blocked": false
+   }
+  }
+ },
+ "history_replay_from_sep23": {
+  "tight|sp0": {
+   "end": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 580.2,
+    "remaining_underwater_troves": 1,
+    "bad_debt_usd_per_100k": 53423.0,
+    "tcr_pct": 46.6,
+    "redemptions_blocked": true
+   },
+   "worst_day": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 580.2,
+    "remaining_underwater_troves": 1,
+    "bad_debt_usd_per_100k": 65468.0,
+    "tcr_pct": 34.5,
+    "redemptions_blocked": true
+   }
+  },
+  "tight|sp50": {
+   "end": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 257.3,
+    "remaining_underwater_troves": 1,
+    "bad_debt_usd_per_100k": 24906.0,
+    "tcr_pct": 50.2,
+    "redemptions_blocked": true
+   },
+   "worst_day": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 257.3,
+    "remaining_underwater_troves": 1,
+    "bad_debt_usd_per_100k": 31395.0,
+    "tcr_pct": 37.2,
+    "redemptions_blocked": true
+   }
+  },
+  "typical|sp0": {
+   "end": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 507.0,
+    "remaining_underwater_troves": 1,
+    "bad_debt_usd_per_100k": 33517.0,
+    "tcr_pct": 66.5,
+    "redemptions_blocked": true
+   },
+   "worst_day": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 507.0,
+    "remaining_underwater_troves": 1,
+    "bad_debt_usd_per_100k": 50710.0,
+    "tcr_pct": 49.3,
+    "redemptions_blocked": true
+   }
+  },
+  "typical|sp50": {
+   "end": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 228.4,
+    "remaining_underwater_troves": 1,
+    "bad_debt_usd_per_100k": 7199.0,
+    "tcr_pct": 85.6,
+    "redemptions_blocked": true
+   },
+   "worst_day": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 228.4,
+    "remaining_underwater_troves": 1,
+    "bad_debt_usd_per_100k": 18268.0,
+    "tcr_pct": 63.5,
+    "redemptions_blocked": true
+   }
+  },
+  "cautious|sp0": {
+   "end": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 491.4,
+    "remaining_underwater_troves": 1,
+    "bad_debt_usd_per_100k": 7206.0,
+    "tcr_pct": 92.8,
+    "redemptions_blocked": true
+   },
+   "worst_day": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 491.4,
+    "remaining_underwater_troves": 1,
+    "bad_debt_usd_per_100k": 31203.0,
+    "tcr_pct": 68.8,
+    "redemptions_blocked": true
+   }
+  },
+  "cautious|sp50": {
+   "end": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 223.4,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 130.9,
+    "redemptions_blocked": true
+   },
+   "worst_day": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 0,
+    "shortfall_usd_per_100k": 0.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 223.4,
+    "remaining_underwater_troves": 1,
+    "bad_debt_usd_per_100k": 1464.0,
+    "tcr_pct": 97.1,
+    "redemptions_blocked": true
+   }
+  }
+ },
+ "feed_off_dec21_to_dec25": {
+  "open_price": 0.03715,
+  "resume_price": 0.02196,
+  "drop_pct": -40.9,
+  "worst_low_while_off": 0.01895,
+  "results": {
+   "tight|sp0": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 322,
+    "shortfall_usd_per_100k": 4184.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 580.2,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 100.1,
+    "redemptions_blocked": true
+   },
+   "tight|sp50": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 225,
+    "shortfall_usd_per_100k": 2593.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 2593.0,
+    "redistributed_pct_of_debt": 257.3,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 107.9,
+    "redemptions_blocked": true
+   },
+   "typical|sp0": {
+    "troves_liquidated_pct": 99.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 97,
+    "shortfall_usd_per_100k": 1300.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 507.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 142.9,
+    "redemptions_blocked": true
+   },
+   "typical|sp50": {
+    "troves_liquidated_pct": 69.6,
+    "debt_remaining_pct": 50.0,
+    "loans_ended_short": 88,
+    "shortfall_usd_per_100k": 1192.0,
+    "sp_used_pct": 100.0,
+    "sp_loss_usd_per_100k": 1192.0,
+    "redistributed_pct_of_debt": 23.1,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 187.7,
+    "redemptions_blocked": false
+   },
+   "cautious|sp0": {
+    "troves_liquidated_pct": 53.8,
+    "debt_remaining_pct": 100.0,
+    "loans_ended_short": 51,
+    "shortfall_usd_per_100k": 612.0,
+    "sp_used_pct": null,
+    "sp_loss_usd_per_100k": 0.0,
+    "redistributed_pct_of_debt": 64.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 203.6,
+    "redemptions_blocked": false
+   },
+   "cautious|sp50": {
+    "troves_liquidated_pct": 45.2,
+    "debt_remaining_pct": 53.3,
+    "loans_ended_short": 50,
+    "shortfall_usd_per_100k": 592.0,
+    "sp_used_pct": 93.4,
+    "sp_loss_usd_per_100k": 592.0,
+    "redistributed_pct_of_debt": 0.0,
+    "remaining_underwater_troves": 0,
+    "bad_debt_usd_per_100k": 0.0,
+    "tcr_pct": 279.2,
+    "redemptions_blocked": false
+   }
+  }
+ },
+ "cr_needed_to_survive_gap": {
+  "20%": 125.0,
+  "30%": 142.9,
+  "33%": 149.9,
+  "35%": 153.8,
+  "40%": 166.7,
+  "50%": 200.0,
+  "60%": 250.0
+ }
+}
