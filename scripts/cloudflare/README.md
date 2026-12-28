@@ -6,7 +6,7 @@ later at12,32,52; GitHub cron at17,37,57 is the third fallback. Signing and all
 three Onyx attester mnemonic Secrets remain in GitHub. imara-dev is never in CI
 or Cloudflare. The Worker contains no chain client or price input.
 
-The hosted Live and Demo jobs run continuously until **2026-12-26 00:00 UTC**
+The hosted Live job runs until **2027-01-31 00:00 UTC** (restarted 2026-12-28; Demo stopped at 2026-12-26 00:00 UTC)
 (exclusive), with no December 16–17 gap. Actual signing checks this window before
 every call. Demo uses locally pre-signed fixed calls held in GitHub Secrets,
 without the imara-dev key. Cloudflare dispatches both jobs; GitHub cron is the

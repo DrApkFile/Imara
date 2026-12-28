@@ -95,7 +95,7 @@ class HostedCapacityTests(unittest.TestCase):
         self.assertEqual(schedule.scheduled_rounds(start,end),216)
 
     def test_cutoff_timezone_and_subsecond_boundaries_are_exact(self):
-        at=datetime(2026,12,25,23,47,tzinfo=timezone.utc)
+        at=datetime(2027,1,30,23,47,tzinfo=timezone.utc)
         self.assertEqual(schedule.hosted_rounds(at),2)
         self.assertEqual(schedule.hosted_rounds(at+timedelta(microseconds=1)),1)
         self.assertEqual(schedule.hosted_rounds(schedule.PRIMARY_END),0)

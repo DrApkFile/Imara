@@ -9,7 +9,9 @@ GITHUB_MINUTES = (17, 37, 57)
 TRIGGER_MINUTES = tuple(sorted(CLOUDFLARE_MINUTES + LOCAL_MINUTES + GITHUB_MINUTES))
 RUNS_PER_DAY = 24 * len(TRIGGER_MINUTES)
 PRIMARY_START = datetime(2026, 12, 11, 21, 47, tzinfo=UTC)
-PRIMARY_END = datetime(2026, 12, 26, 0, 0, tzinfo=UTC)
+# Onyx Live restarted 2026-12-28 on the owner's ask so users can test-borrow while mainnet
+# waits on the GNOT transfer halt; free test GNOT (~155-200 per signer) covers a month easily.
+PRIMARY_END = datetime(2027, 1, 31, 0, 0, tzinfo=UTC)
 WINDOWS = ((PRIMARY_START, PRIMARY_END),)
 # Mainnet restarted 2026-12-27 on the owner's ask. The three signers hold ~1.13 GNOT each
 # and GNOT transfers are halted chain-wide, so they cannot be topped up: stop after about
