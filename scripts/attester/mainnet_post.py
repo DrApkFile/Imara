@@ -42,8 +42,8 @@ def emit(event, **data):
 def clean_environment():
     return {k: v for k, v in os.environ.items() if not k.startswith(SECRET_PREFIXES)}
 
-def read_balance(address):
-    text, _ = mainnet_plan.query('bank/balances/' + address, '', mainnet_plan.RPC)
+def read_balance(address, target=mainnet_plan):
+    text, _ = target.query('bank/balances/' + address, '', target.RPC)
     coins = json.loads(text)
     if not isinstance(coins, str):
         raise Refused(address + ': invalid bank response')
@@ -55,8 +55,8 @@ def read_balance(address):
         amounts[match[2]] = int(match[1])
     return amounts.get('ugnot', 0)
 
-def signing_command(gnokey, keybase, name, price):
-    public = mainnet_plan.command(name, price)
+def signing_command(gnokey, keybase, name, price, target=mainnet_plan):
+    public = target.command(name, price)
     if public[:3] != ['gnokey', 'maketx', 'call'] or '-simulate' in public:
         raise Refused('unexpected planner command')
     return [gnokey, 'maketx', 'call', '-home', str(keybase), '-insecure-password-stdin', *public[3:]]
@@ -70,19 +70,25 @@ def restore(gnokey, keybase, name, address, mnemonic, password, run):
     if result.returncode or f'{name} (local) - addr: {address} ' not in result.stdout:
         raise Refused(name + ': restoration failed or mnemonic gives a different address')
 
-def execute(gnokey, workdir, mnemonics, run=subprocess.run, prepare=None, balance=None):
-    """The workdir must be new; only keys for due posts are restored into it."""
-    prepare = prepare or mainnet_plan.prepare
-    balance = balance or read_balance
-    schedule.require_mainnet_window()
-    if len(mnemonics) != len(mainnet_plan.KEYS) or any(len(m.split()) != 24 for m in mnemonics):
-        raise ValueError('all three 24-word mainnet mnemonic secrets are required')
+def execute(gnokey, workdir, mnemonics, run=subprocess.run, prepare=None, balance=None,
+            target=mainnet_plan, window=None):
+    """The workdir must be new; only keys for due posts are restored into it.
+
+    target is the planner module (mainnet_plan, or onyx_v2_plan for the next
+    version's oracle on Onyx); window is the schedule check for that target."""
+    prepare = prepare or target.prepare
+    balance = balance or (lambda address: read_balance(address, target))
+    window = window or schedule.require_mainnet_window
+    cost = target.GAS_FEE_UGNOT + target.MAX_DEPOSIT_UGNOT
+    window()
+    if len(mnemonics) != len(target.KEYS) or any(len(m.split()) != 24 for m in mnemonics):
+        raise ValueError('all three 24-word attester mnemonic secrets are required')
     plan = prepare()
     if plan.get('state') != READY:
         emit('nothing_to_sign', state=plan.get('state'), chain=plan.get('chain'))
         return 0
-    if plan.get('chain') != 'gnoland-1' or plan.get('oracle') != mainnet_plan.ORACLE:
-        raise Refused('planner is not pointed at the Imara mainnet oracle')
+    if plan.get('chain') != target.CHAIN or plan.get('oracle') != target.ORACLE:
+        raise Refused('planner is not pointed at the expected Imara oracle')
     price = plan['price']
     due = [d for d in plan['decisions'] if d['decision'] == 'post']
     emit('plan', price_8_decimals=price, height=plan['height'], commands=plan['commands'],
@@ -91,8 +97,8 @@ def execute(gnokey, workdir, mnemonics, run=subprocess.run, prepare=None, balanc
                     for d in plan['decisions']])
     if not due:
         return 0
-    secret_by_name = {name: mnemonic for (name, _), mnemonic in zip(mainnet_plan.KEYS, mnemonics)}
-    approved = {name: address for name, address in mainnet_plan.KEYS}
+    secret_by_name = {name: mnemonic for (name, _), mnemonic in zip(target.KEYS, mnemonics)}
+    approved = {name: address for name, address in target.KEYS}
     passwords = []
     failures = 0
     workdir.mkdir(mode=0o700, parents=False, exist_ok=False)
@@ -101,23 +107,24 @@ def execute(gnokey, workdir, mnemonics, run=subprocess.run, prepare=None, balanc
         for decision in due:
             name, address = decision['key'], decision['address']
             if approved.get(name) != address:
-                raise Refused(name + ': not one of the approved mainnet attesters')
-            if shlex.join(mainnet_plan.command(name, price)) not in plan['commands']:
+                raise Refused(name + ': not one of the approved attesters')
+            if shlex.join(target.command(name, price)) not in plan['commands']:
                 raise Refused(name + ': post differs from the printed plan')
-            schedule.require_mainnet_window()
+            window()
             funds = balance(address)
-            if funds < COST_UGNOT:
+            if funds < cost:
                 emit('post_skipped', key=name, reason='balance below fee plus storage cap',
-                     balance_ugnot=funds, needed_ugnot=COST_UGNOT)
+                     balance_ugnot=funds, needed_ugnot=cost)
                 failures += 1
                 continue
             password = secrets.token_urlsafe(48)
             passwords.append(password)
             restore(gnokey, keybase, name, address, secret_by_name[name], password, run)
-            command = signing_command(gnokey, keybase, name, price)
-            emit('post_intent', key=name, price_8_decimals=price, balance_ugnot=funds,
-                 gas_wanted=mainnet_plan.GAS_WANTED, gas_fee_ugnot=mainnet_plan.GAS_FEE_UGNOT,
-                 max_deposit_ugnot=mainnet_plan.MAX_DEPOSIT_UGNOT)
+            command = signing_command(gnokey, keybase, name, price, target)
+            emit('post_intent', key=name, chain=target.CHAIN, oracle=target.ORACLE,
+                 price_8_decimals=price, balance_ugnot=funds,
+                 gas_wanted=target.GAS_WANTED, gas_fee_ugnot=target.GAS_FEE_UGNOT,
+                 max_deposit_ugnot=target.MAX_DEPOSIT_UGNOT)
             try:
                 result = run(command, input=password + '\n', text=True, stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT, timeout=90, env=clean_environment())

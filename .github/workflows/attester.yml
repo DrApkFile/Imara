@@ -191,3 +191,54 @@ jobs:
           path: ${{ runner.temp }}/imara-live-price
           if-no-files-found: error
           retention-days: 7
+  oracle-v2:
+    # Imara's next version (imara/v3) on Onyx reads its price from Imara's own
+    # oracle/v2, whose posters are the three team attester keys also used on
+    # mainnet. A signature covers the chain id, so these onyx-1 posts cannot be
+    # replayed on mainnet. On by default; set the repository variable
+    # IMARA_ONYX_V2_FEED to 'false' to stop it.
+    needs: window
+    if: needs.window.outputs.enabled == 'true' && vars.IMARA_ONYX_V2_FEED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Select temporary key directory
+        shell: bash
+        run: |
+          printf 'IMARA_V2_TEMP=%s/imara-onyx-v2-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.25.9'
+          cache: false
+      - name: Build verified Gno v1.8.1 gnokey
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch v1.8.1 https://github.com/gnolang/gno.git "$RUNNER_TEMP/imara-v2-gno"
+          test "$(git -C "$RUNNER_TEMP/imara-v2-gno" rev-parse HEAD)" = '296f29ac3a70e2110bdc84c0975aa43625b31132'
+          mkdir -p "$RUNNER_TEMP/imara-v2-bin"
+          go -C "$RUNNER_TEMP/imara-v2-gno" build -trimpath -o "$RUNNER_TEMP/imara-v2-bin/gnokey" ./gno.land/cmd/gnokey
+      - name: Test attester safeguards
+        run: python3 -m unittest discover -s scripts/attester -p 'test_*.py'
+      - name: Restore due keys, post simulated-first Submit calls to oracle/v2, remove keys
+        env:
+          IMARA_MAINNET_ATTESTER_1_MNEMONIC: ${{ secrets.IMARA_MAINNET_ATTESTER_1_MNEMONIC }}
+          IMARA_MAINNET_ATTESTER_2_MNEMONIC: ${{ secrets.IMARA_MAINNET_ATTESTER_2_MNEMONIC }}
+          IMARA_MAINNET_ATTESTER_3_MNEMONIC: ${{ secrets.IMARA_MAINNET_ATTESTER_3_MNEMONIC }}
+        run: >-
+          python3 scripts/attester/onyx_v2_post.py
+          --gnokey "$RUNNER_TEMP/imara-v2-bin/gnokey"
+          --workdir "$IMARA_V2_TEMP"
+      - name: Remove temporary keybase on every exit
+        if: always()
+        shell: bash
+        run: |
+          if [[ -n "${IMARA_V2_TEMP:-}" ]]; then
+            rm -rf -- "$IMARA_V2_TEMP"
+          fi

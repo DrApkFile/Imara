@@ -1,5 +1,14 @@
 # Clarion attesters (Onyx testnet only)
 
+> **Next version on Onyx.** Imara v3 on Onyx reads its price from Imara's own
+> `oracle/v2`, not Clarion. The `oracle-v2` job in `.github/workflows/attester.yml`
+> posts there with `onyx_v2_post.py` (plan: `python3 scripts/attester/onyx_v2_plan.py`,
+> read-only). oracle/v2's posters are the three team keys used on mainnet; a
+> signature covers the chain id, so an onyx-1 post cannot be replayed on mainnet.
+> Those three addresses need test GNOT on Onyx. Set the repository variable
+> `IMARA_ONYX_V2_FEED` to `false` to stop this job. The Clarion job below keeps
+> running for the current testnet app (imara/v2) until the web app switches.
+
 The Imara team controls these three testnet keys. Never reuse them on mainnet.
 The bot reads real GNOT market prices; the DEMO instance is the only place for artificial prices.
 
