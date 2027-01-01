@@ -208,7 +208,7 @@ jobs:
       - name: Select temporary key directory
         shell: bash
         run: |
-          printf 'IMARA_V2_TEMP=%s/imara-onyx-v2-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+          printf 'IMARA_ATTESTER_V2_TEMP=%s/imara-onyx-v2-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
@@ -234,11 +234,11 @@ jobs:
         run: >-
           python3 scripts/attester/onyx_v2_post.py
           --gnokey "$RUNNER_TEMP/imara-v2-bin/gnokey"
-          --workdir "$IMARA_V2_TEMP"
+          --workdir "$IMARA_ATTESTER_V2_TEMP"
       - name: Remove temporary keybase on every exit
         if: always()
         shell: bash
         run: |
-          if [[ -n "${IMARA_V2_TEMP:-}" ]]; then
-            rm -rf -- "$IMARA_V2_TEMP"
+          if [[ -n "${IMARA_ATTESTER_V2_TEMP:-}" ]]; then
+            rm -rf -- "$IMARA_ATTESTER_V2_TEMP"
           fi

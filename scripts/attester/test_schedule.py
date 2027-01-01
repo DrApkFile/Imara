@@ -21,8 +21,16 @@ ACTIVE = datetime(2026, 12, 12, tzinfo=UTC)
 class WindowTests(unittest.TestCase):
     def test_workflow_requests_only_onyx_attesters_and_bounded_demo_signatures(self):
         workflow = Path(__file__).resolve().parents[2] / '.github/workflows/attester.yml'
-        names = set(re.findall(r'secrets\.([A-Z0-9_]+)', workflow.read_text()))
+        text = workflow.read_text()
+        # The oracle-v2 job (the next version's feed) is the last job and the only
+        # one that may read the team poster keys also used on mainnet.
+        before, sep, v2_job = text.partition('\n  oracle-v2:\n')
+        self.assertTrue(sep)
+        self.assertNotRegex(v2_job, r'\n  [a-z][a-z0-9-]*:\n')
+        names = set(re.findall(r'secrets\.([A-Z0-9_]+)', before))
         self.assertEqual(names, {f'IMARA_ATTESTER_{i}_MNEMONIC' for i in range(1, 4)} | {f'IMARA_DEMO_QUEUE_{i}' for i in range(1, 9)})
+        self.assertEqual(set(re.findall(r'secrets\.([A-Z0-9_]+)', v2_job)),
+                         {f'IMARA_MAINNET_ATTESTER_{i}_MNEMONIC' for i in range(1, 4)})
 
     def test_both_windows_include_start_and_exclude_stop(self):
         for start, stop in schedule.WINDOWS:
